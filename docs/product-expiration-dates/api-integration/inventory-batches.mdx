@@ -1,23 +1,11 @@
 ---
 description: "Manage inventory batches programmatically with the Product Expiration Dates API: query or set expiration dates and quantities by SKU, barcode, or variant ID."
-sidebar_position: 20
+sidebar_position: 1
 ---
 
-import Link from '@site/src/components/ProductExpirationDates/Link';
+# Inventory Batches
 
-# API Integration
-
-***API integration is only available under the <Link path="/charges/recurring/new">Platinum Plan</Link>***
-
-The Product Expiration Dates app provides an API that allows one to manage inventory batches programmatically.
-
-API requests are authenticated using your shop's API key. You can find your API key on the <Link path="/settings">General tab of the settings page</Link>. Include your API key in the `X-API-Key` header with each request.
-
-Requests require you to specificy a product or variant identifer. This can be: `sku`, `barcode`, `variant_id`, or Product Expiration Date app ID.
-
-## Base URL
-
-All API endpoints are relative to: `https://apps.screenstaring.com/ed`
+Requests require you to specify a product or variant identifier. This can be: `sku`, `barcode`, `variant_id`, or Product Expiration Date app ID.
 
 ### GET `/api/inventories/expiration_dates`
 
@@ -229,15 +217,3 @@ curl -X DELETE -H "X-API-Key: YOUR_API_KEY" https://apps.screenstaring.com/ed/ap
   }
 }
 ```
-
-## Error Responses
-
-The API returns appropriate HTTP status codes and error messages:
-
-| Status Code | Description | Example Response |
-| --- | --- | --- |
-| `400` | Bad Request - Missing or invalid parameters | `{"errors": ["param is missing or the value is empty: id"]}` |
-| `401` | Unauthorized - Invalid or missing API key | `{"errors": ["Shop not found"]}` |
-| `403` | Forbidden - Plan does not allow API access | `{"errors": ["API access not available for your subscription"]}` |
-| `404` | Not Found - Product, variant, location, or inventory batch not found | `{"errors": ["Inventory batch not found"]}` |
-| `422` | Unprocessable Entity - Validation errors | `{"errors": ["Quantity must be greater than 0"]}` |
