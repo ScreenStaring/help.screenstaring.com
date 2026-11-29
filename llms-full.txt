@@ -2197,23 +2197,55 @@ Parsing the value can be done in any language by retrieving the order's attribut
 
 ## API Integration
 
-Source: https://help.screenstaring.com/docs/product-expiration-dates/api-integration
+Source: https://help.screenstaring.com/docs/product-expiration-dates/api-integration/
 
 ***API integration is only available under the Platinum Plan***
 
-The Product Expiration Dates app provides an API that allows one to manage inventory batches programmatically.
+The Product Expiration Dates app provides an API that allows one to manage inventory batches and order batch assignments programmatically.
 
 API requests are authenticated using your shop's API key. You can find your API key on the General tab of the settings page. Include your API key in the `X-API-Key` header with each request.
-
-Requests require you to specificy a product or variant identifer. This can be: `sku`, `barcode`, `variant_id`, or Product Expiration Date app ID.
 
 ## Base URL
 
 All API endpoints are relative to: `https://apps.screenstaring.com/ed`
 
+## Resources
+
+- [Inventory Batches](https://help.screenstaring.com/docs/product-expiration-dates/api-integration/inventory-batches) - Retrieve, create, update, and delete inventory batches for products or variants.
+- [Orders](https://help.screenstaring.com/docs/product-expiration-dates/api-integration/orders) - Retrieve orders and assign or update inventory batches for order line items.
+
+## Error Responses
+
+The API returns appropriate HTTP status codes and error messages:
+
+| Status Code | Description | Example Response |
+| --- | --- | --- |
+| `400` | Bad Request - Missing, invalid, or conflicting parameters, or malformed JSON | `{"errors": ["only one of id, sku, or barcode may be given"]}` |
+| `401` | Unauthorized - Invalid or missing API key | `{"errors": ["Missing credentials"]}` |
+| `403` | Forbidden - Account suspended, trial expired, or plan does not allow API access | `{"errors": ["API access not available for your subscription"]}` |
+| `404` | Not Found - Product, variant, location, order, line item, or inventory batch not found | `{"errors": ["Order not found"]}` |
+| `422` | Unprocessable Entity - Validation errors | `{"errors": ["Quantity must be greater than 0"]}` |
+
+---
+
+## Inventory Batches
+
+Source: https://help.screenstaring.com/docs/product-expiration-dates/api-integration/inventory-batches
+
+## Attributes
+
+-   `id` - Product Expiration Dates app ID for the inventory batch (also used for locations and inventories)
+-   `expires` - Expiration date in `YYYY-MM-DD` format
+-   `quantity` - Quantity available in the batch
+-   `batch_number` - Batch number
+-   `location` - The location where the batch is stored. Includes its Product Expiration Dates app ID (`id`), Shopify location ID (`external_id`), and location name (`name`)
+-   `inventory` - The product/variant inventory details. Includes its Product Expiration Dates app ID (`id`), SKU (`sku`), barcode (`barcode`), Shopify variant ID (`variant_id`), and Shopify product ID (`product_id`)
+
+## API Endpoints
+
 ### GET `/api/inventories/expiration_dates`
 
-Retrieve inventory batches for a product or variant. You can query by SKU, barcode, or Shopify variant ID
+Retrieve inventory batches for a product or variant. Requests require a product or variant identifier: `sku`, `barcode`, or `variant_id`.
 
 **Query Parameters:**
 
@@ -2245,6 +2277,7 @@ curl -H "X-API-Key: YOUR_API_KEY" https://apps.screenstaring.com/ed/api/inventor
     "inventory": {
       "id": 789,
       "sku": "PRODUCT-SKU",
+      "barcode": "0123456789012",
       "variant_id": "456789",
       "product_id": "123456"
     }
@@ -2262,6 +2295,7 @@ curl -H "X-API-Key: YOUR_API_KEY" https://apps.screenstaring.com/ed/api/inventor
     "inventory": {
       "id": 789,
       "sku": "PRODUCT-SKU",
+      "barcode": "0123456789012",
       "variant_id": "456789",
       "product_id": "123456"
     }
@@ -2271,7 +2305,7 @@ curl -H "X-API-Key: YOUR_API_KEY" https://apps.screenstaring.com/ed/api/inventor
 
 ### POST `/api/inventories/expiration_dates`
 
-Create or update an inventory batch. Updates are based on the SKU/barcode combined with either: a) expiration date and location or b) batch number and location. Otherwise, a new batch is created.
+Create or update an inventory batch. Requests require a product or variant identifier (`sku`, `barcode`, or `variant_id`). Updates are based on the SKU/barcode combined with either: a) expiration date and location or b) batch number and location. Otherwise, a new batch is created.
 
 **Request Parameters:**
 
@@ -2296,6 +2330,7 @@ Create or update an inventory batch. Updates are based on the SKU/barcode combin
 ```bash
 curl -X POST -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
     "sku": "PRODUCT-SKU",
+    "barcode": "0123456789012",
     "expires": "2026-12-31",
     "quantity": 10,
     "batch_number": "BATCH-001",
@@ -2320,6 +2355,7 @@ curl -X POST -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d
   "inventory": {
     "id": 789,
     "sku": "PRODUCT-SKU",
+    "barcode": "0123456789012",
     "variant_id": "456789",
     "product_id": "123456"
   }
@@ -2374,6 +2410,7 @@ curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -
   "inventory": {
     "id": 789,
     "sku": "PRODUCT-SKU",
+    "barcode": "0123456789012",
     "variant_id": "456789",
     "product_id": "123456"
   }
@@ -2410,22 +2447,589 @@ curl -X DELETE -H "X-API-Key: YOUR_API_KEY" https://apps.screenstaring.com/ed/ap
   "inventory": {
     "id": 789,
     "sku": "PRODUCT-SKU",
+    "barcode": "0123456789012",
     "variant_id": "456789",
     "product_id": "123456"
   }
 }
 ```
 
-## Error Responses
+---
 
-The API returns appropriate HTTP status codes and error messages:
+## Orders
 
-| Status Code | Description | Example Response |
+Source: https://help.screenstaring.com/docs/product-expiration-dates/api-integration/orders
+
+## Attributes
+
+-   `id` - Product Expiration Dates app ID for the order (also used for line items, batch allocations, and locations)
+-   `external_id` - Shopify ID for orders, line items, or locations
+-   `name` - Shopify order name (e.g., `#1001`)
+-   `created_at` - Timestamp when the order was created
+-   `updated_at` - Timestamp when the order was last updated
+-   `line_items` - The order's line items. Each line item includes its Product Expiration Dates app ID (`id`), Shopify line item ID (`external_id`), ordered quantity (`quantity`), timestamps (`created_at`, `updated_at`), product/variant inventory details (`inventory`), and assigned inventory batches (`inventory_batches`)
+-   `inventory_batches` - The inventory batches assigned to an order line item. Each batch includes the allocation ID (`id`), batch number (`batch_number`), assigned quantity (`quantity`), expiration date (`expires`), Shopify component/variant ID (`variant_id`), timestamps (`created_at`, `updated_at`), and location details (`location`)
+
+## Updating Inventory Batches
+
+### Batch Matching & Validation
+
+Each batch in `inventory_batches` is matched using its `location_id` combined with `batch_number`, `expires`, or both:
+
+-   **Missing batch**: If a batch does not match an existing batch in the product's inventory or an existing allocation on the line item, the request fails with a `batch not found` error.
+-   **Multiple matching batches**: If more than one batch matches the specified criteria (for example, if only `expires` is provided and multiple batches at that location share the same expiration date), the request fails with a `more than one batch matches` error.
+-   **Duplicate batches**: A batch cannot be listed more than once for the same line item (or for the same component in a bundle line item).
+-   **Date format**: When provided, `expires` must be a string formatted as `YYYY-MM-DD`.
+-   **Atomic validation**: When multiple line items or batches are submitted, all entries are validated before any changes are saved. If any batch fails validation (e.g., it is not found, matches multiple batches, or exceeds available inventory), **no changes are made** to the order or any of its line items, and the API returns `422 Unprocessable Entity` identifying the entry and batch index that caused the failure.
+
+### Quantity Checks
+
+The API performs several internal quantity validations:
+
+-   **Non-negative integers**: Every batch `quantity` must be a non-negative whole integer (`>= 0`). Floats, booleans, and negative numbers are rejected. Setting a batch `quantity` to `0` (or omitting a previously assigned batch) releases it.
+-   **Line item total quantity**: For standard products, the sum of quantities across all assigned batches for a line item cannot exceed the line item's ordered quantity.
+-   **Batch available inventory**: For each batch, the assigned quantity cannot exceed the batch's available inventory at that location (plus any quantity already allocated to this line item from that batch).
+-   **Cumulative consumption across line items**: When multiple line items in a request allocate from the same inventory batch, the API tracks cumulative consumption across all submitted entries. The combined quantity requested across entries cannot exceed the batch's available stock. Note that batch releases in the request do not credit back toward new allocations within the same request because operation ordering is not guaranteed.
+
+### Bundled Products
+
+Some bundle apps create order line items using the bundled products while others create them using the bundle product itself. If your app is creating them using the bundle product itself you will have to target the appropriate bundle component product when assigning batches. See *Component targeting* below.
+
+-   **Component targeting**: Each batch object in `inventory_batches` for a bundle line item must include `variant_id` identifying the component variant.
+-   **Quantity limits**: Component quantities are validated against `line_item.quantity * component_ratio` (where `component_ratio` is the quantity of that component configured in the bundle).
+-   **Releasing component batches**: Any previously assigned component batches not included in the request are released. Providing an empty array (`"inventory_batches": []`) releases all batch allocations across all components of that bundle line item.
+-   **Standard products**: For standard (non-bundle) line items, `variant_id` in a batch object is optional; if provided, it must match the line item's variant ID.
+-   **Unsupported products**: Material-based products and nested bundles are not supported for batch assignment.
+
+## API Endpoints
+
+### GET `/api/orders`
+
+Retrieve recent orders and their assigned inventory batches, or filter orders by order ID/name, variant SKU, or barcode. When retrieving recent orders without filtering by SKU or barcode, returns up to 10 orders per page from within the last 60 days, ordered newest first. When filtering by `sku` or `barcode`, orders across all time are returned (not restricted to the last 60 days). All line items belonging to each matching order are included in the response.
+
+**Query Parameters:**
+
+-   `id` - Shopify order ID or order name (e.g., `#1001` or `1001`) (optional)
+-   `sku` - Variant SKU to filter orders by (optional)
+-   `barcode` - Variant barcode to filter orders by (optional)
+-   `cursor` - Pagination cursor from `next_cursor` in a previous response (optional). An opaque cursor string; if an invalid cursor is provided, a `400 Bad Request` is returned.
+
+Only one of `id`, `sku`, or `barcode` may be provided in a request. If more than one filter parameter is specified, a `400 Bad Request` is returned.
+
+If no orders match the specified filter criteria (`id`, `sku`, or `barcode`), or when listing recent orders without filter criteria and no orders exist within the last 60 days, a `200 OK` is returned with an empty list (`"orders": []`).
+
+**Examples using curl:**
+
+Retrieve recent orders:
+
+```bash
+curl -H "X-API-Key: YOUR_API_KEY" https://apps.screenstaring.com/ed/api/orders
+```
+
+Query orders matching a SKU:
+
+```bash
+curl -H "X-API-Key: YOUR_API_KEY" "https://apps.screenstaring.com/ed/api/orders?sku=PRODUCT-SKU"
+```
+
+Query orders matching a barcode:
+
+```bash
+curl -H "X-API-Key: YOUR_API_KEY" "https://apps.screenstaring.com/ed/api/orders?barcode=0123456789012"
+```
+
+**Response (200 OK):**
+
+```json
+{
+  "orders": [
+    {
+      "id": 123456789,
+      "external_id": 123456789,
+      "name": "#1001",
+      "created_at": "2026-11-20T14:30:00Z",
+      "updated_at": "2026-11-20T14:30:00Z",
+      "line_items": [
+        {
+          "id": 101,
+          "external_id": 987654321,
+          "quantity": 2,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "inventory": {
+            "id": 789,
+            "sku": "PRODUCT-SKU",
+            "barcode": "0123456789012",
+            "variant_id": 456789
+          },
+          "inventory_batches": [
+            {
+              "id": 1,
+              "batch_number": "BATCH-001",
+              "quantity": 2,
+              "variant_id": 456789,
+              "created_at": "2026-11-20T14:30:00Z",
+              "updated_at": "2026-11-20T14:30:00Z",
+              "location": {
+                "id": 10,
+                "external_id": "123456",
+                "name": "Main Warehouse"
+              },
+              "expires": "2027-01-01"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "next_cursor": "MTAy"
+}
+```
+
+### PATCH `/api/orders/:id`
+
+Assign or update inventory batches for one or more line items in an order. Line items not included in the request are left unchanged. For line items included in the request, `inventory_batches` represents the complete set of batches assigned; any previously assigned batches not included in the request will be released.
+
+Note that material-based products and nested bundles are not supported for batch assignment.
+
+**URL Parameters:**
+
+-   `:id` - The order ID (required). Note that order names (e.g., `#1001`) are not supported.
+
+**Request Parameters:**
+
+The request body is a JSON object with:
+
+-   `line_items` - A non-empty array of line item objects to update (required; up to 500 items). Each object accepts:
+    -   `id` - Product Expiration Dates app ID for the order line item (required if `external_id` not provided)
+    -   `external_id` - Shopify line item ID (required if `id` not provided)
+    -   `inventory_batches` - Array of batch objects representing the complete set of batches assigned to the line item. To release all batches from the line item, provide an empty array `[]` (required). Each batch object accepts:
+        -   `location_id` - Product Expiration Dates app location ID (required)
+        -   `batch_number` - Batch number (required if `expires` is not provided)
+        -   `expires` - Expiration date, **must be a string in YYYY-MM-DD format** (required if `batch_number` is not provided)
+        -   `quantity` - Quantity assigned to the line item from this batch; must be a non-negative integer (required)
+        -   `variant_id` - Shopify variant ID of the bundle component (required for bundle line items; optional for standard line items, but if provided must match the line item's variant ID)
+
+If multiple line item identifiers are provided (`id`, `external_id`), all provided identifiers must match the line item.
+
+**Example using curl:**
+
+```bash
+curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
+  "line_items": [
+    {
+      "external_id": 987654321,
+      "inventory_batches": [
+        {
+          "location_id": 10,
+          "batch_number": "BATCH-001",
+          "quantity": 2
+        }
+      ]
+    }
+  ]
+}' "https://apps.screenstaring.com/ed/api/orders/123456789"
+```
+
+**Response (200 OK):**
+
+```json
+{
+  "id": 123456789,
+  "external_id": 123456789,
+  "name": "#1001",
+  "created_at": "2026-11-20T14:30:00Z",
+  "updated_at": "2026-11-20T14:30:00Z",
+  "line_items": [
+    {
+      "id": 101,
+      "external_id": 987654321,
+      "quantity": 2,
+      "created_at": "2026-11-20T14:30:00Z",
+      "updated_at": "2026-11-20T14:30:00Z",
+      "inventory": {
+        "id": 789,
+        "sku": "PRODUCT-SKU",
+        "barcode": "0123456789012",
+        "variant_id": 456789
+      },
+      "inventory_batches": [
+        {
+          "id": 1,
+          "batch_number": "BATCH-001",
+          "quantity": 2,
+          "variant_id": 456789,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}
+```
+
+#### Setting Batches for a Bundle:
+
+For example, consider **My Bundle** (`variant_id: 200`), configured with the following components:
+
+| Component | Variant ID | Bundled Quantity |
 | --- | --- | --- |
-| `400` | Bad Request - Missing or invalid parameters | `{"errors": ["param is missing or the value is empty: id"]}` |
-| `401` | Unauthorized - Invalid or missing API key | `{"errors": ["Shop not found"]}` |
-| `403` | Forbidden - Plan does not allow API access | `{"errors": ["API access not available for your subscription"]}` |
-| `404` | Not Found - Product, variant, or location not found | `{"errors": ["Record not found"]}` |
-| `422` | Unprocessable Entity - Validation errors | `{"errors": ["Quantity must be greater than 0"]}` |
+| Product A | `201` | 2 |
+| Product B | `202` | 1 |
+| Product C | `203` | 1 |
+
+In order `#1001` (`id: 1234`), a line item (`external_id: 500`) for 1x **My Bundle** currently has the following component batch assignments at Main Warehouse (`location_id: 10`). Note that **Product A** is missing a batch assignment—only 1 is assigned even though the bundle contains 2:
+
+| Component | Variant ID | Assigned Batch | Expiration Date | Assigned Quantity |
+| --- | --- | --- | --- | --- |
+| Product A | `201` | `BATCH-001` | `2027-01-01` | 1 *(1 unassigned)* |
+| Product B | `202` | `BATCH-005` | `2027-03-15` | 1 |
+| Product C | `203` | `BATCH-009` | `2027-02-01` | 1 |
+
+The following request updates the bundle line item's batch assignments by targeting each component with its `variant_id`:
+
+-   Updates **Product A** (`variant_id: 201`) to assign quantity `2` from `BATCH-001` (matched by `batch_number`), covering the missing unit.
+-   Reassigns **Product B** (`variant_id: 202`) from `BATCH-005` to the batch expiring `2027-06-30` (`BATCH-002`) with quantity `1` (matched by `expires`).
+-   Keeps **Product C** (`variant_id: 203`) assigned to `BATCH-009` with quantity `1` (included so it is not released).
+
+```bash
+curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
+  "line_items": [
+    {
+      "external_id": 500,
+      "inventory_batches": [
+        {
+          "variant_id": 201,
+          "location_id": 10,
+          "batch_number": "BATCH-001",
+          "quantity": 2
+        },
+        {
+          "variant_id": 202,
+          "location_id": 10,
+          "expires": "2027-06-30",
+          "quantity": 1
+        },
+        {
+          "variant_id": 203,
+          "location_id": 10,
+          "batch_number": "BATCH-009",
+          "quantity": 1
+        }
+      ]
+    }
+  ]
+}' "https://apps.screenstaring.com/ed/api/orders/1234"
+```
+
+After the request, all bundle components have their full batch assignments:
+
+| Component | Variant ID | Assigned Batch | Expiration Date | Assigned Quantity |
+| --- | --- | --- | --- | --- |
+| Product A | `201` | `BATCH-001` | `2027-01-01` | 2 |
+| Product B | `202` | `BATCH-002` | `2027-06-30` | 1 |
+| Product C | `203` | `BATCH-009` | `2027-02-01` | 1 |
+
+**Response (200 OK):**
+
+```json
+{
+  "id": 1234,
+  "external_id": 1234,
+  "name": "#1001",
+  "created_at": "2026-11-20T14:30:00Z",
+  "updated_at": "2026-11-20T14:30:00Z",
+  "line_items": [
+    {
+      "id": 101,
+      "external_id": 500,
+      "quantity": 1,
+      "created_at": "2026-11-20T14:30:00Z",
+      "updated_at": "2026-11-20T14:30:00Z",
+      "inventory": {
+        "id": 788,
+        "sku": "BUNDLE-SKU",
+        "barcode": "0123456789000",
+        "variant_id": 200
+      },
+      "inventory_batches": [
+        {
+          "id": 1,
+          "batch_number": "BATCH-001",
+          "quantity": 2,
+          "variant_id": 201,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-01-01"
+        },
+        {
+          "id": 2,
+          "batch_number": "BATCH-002",
+          "quantity": 1,
+          "variant_id": 202,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-06-30"
+        },
+        {
+          "id": 3,
+          "batch_number": "BATCH-009",
+          "quantity": 1,
+          "variant_id": 203,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-02-01"
+        }
+      ]
+    }
+  ]
+}
+```
+
+### PATCH `/api/orders/:id/line_items/:line_item_id`
+
+Update all assigned inventory batches for a specific line item in an order. Batches currently assigned to the line item that are not included in the request are released. Setting a batch `quantity` to `0` also releases it. To release all batches from the line item, provide an empty array `[]` for `inventory_batches`.
+
+The same batch matching rules, atomic validation, and internal quantity checks described in [Updating Inventory Batches](#updating-inventory-batches) apply.
+
+Note that material-based products and nested bundles are not supported for batch assignment.
+
+**URL Parameters:**
+
+-   `:id` - The order ID (required). Note that order names (e.g., `#1001`) are not supported.
+-   `:line_item_id` - The Product Expiration Dates app ID for the order line item (required)
+
+**Request Parameters:**
+
+The request body is a JSON object with:
+
+-   `inventory_batches` - Array of batch objects representing the complete set of batches assigned to the line item. To release all batches from the line item, provide an empty array `[]` (required). Each batch object accepts:
+    -   `location_id` - Product Expiration Dates app location ID (required)
+    -   `batch_number` - Batch number (required if `expires` is not provided)
+    -   `expires` - Expiration date, **must be a string in YYYY-MM-DD format** (required if `batch_number` is not provided)
+    -   `quantity` - Quantity assigned to the line item from this batch; must be a non-negative integer (required)
+    -   `variant_id` - Shopify variant ID of the bundle component (required for bundle line items; optional for standard line items, but if provided must match the line item's variant ID)
+
+**Example using curl:**
+
+```bash
+curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
+  "inventory_batches": [
+    {
+      "location_id": 10,
+      "batch_number": "BATCH-001",
+      "quantity": 2
+    }
+  ]
+}' "https://apps.screenstaring.com/ed/api/orders/123456789/line_items/101"
+```
+
+**Response (200 OK):**
+
+```json
+{
+  "id": 123456789,
+  "external_id": 123456789,
+  "name": "#1001",
+  "created_at": "2026-11-20T14:30:00Z",
+  "updated_at": "2026-11-20T14:30:00Z",
+  "line_items": [
+    {
+      "id": 101,
+      "external_id": 987654321,
+      "quantity": 2,
+      "created_at": "2026-11-20T14:30:00Z",
+      "updated_at": "2026-11-20T14:30:00Z",
+      "inventory": {
+        "id": 789,
+        "sku": "PRODUCT-SKU",
+        "barcode": "0123456789012",
+        "variant_id": 456789
+      },
+      "inventory_batches": [
+        {
+          "id": 1,
+          "batch_number": "BATCH-001",
+          "quantity": 2,
+          "variant_id": 456789,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}
+```
+
+#### Setting Batches for a Bundle:
+
+To assign batches to components of a bundle line item, include each component's `variant_id` in the `inventory_batches` entries. See the [Setting Batches for a Bundle](#setting-batches-for-a-bundle) example under `PATCH /api/orders/:id`.
+
+## Example Error Responses
+
+When updating orders and line items, all changes are validated before anything is saved. If any validation fails, no changes are made and the API returns `422 Unprocessable Entity` with error details describing which line item entry and batch caused the issue.
+
+Below we show some examples of common errors.
+
+### Not Enough Quantity in Batch
+
+When the requested quantity exceeds the batch's available inventory:
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): batch 0: quantity 5 is more than the batch's available quantity 2"
+  ]
+}
+```
+
+If multiple line item entries in the request allocate from the same batch and their cumulative requested quantity exceeds the batch's available inventory:
+
+```json
+{
+  "errors": [
+    "Entry 1 (external_id 987654322): batch 0: quantity 8 is more than the batch's available quantity 2"
+  ]
+}
+```
+
+If available quantity was concurrently claimed by another request during save:
+
+```json
+{
+  "errors": [
+    "batch no longer has enough available quantity"
+  ]
+}
+```
+
+### Multiple Batches Match
+
+When multiple batches match the specified criteria (for example, if only `expires` is provided and multiple batches at that location share the same expiration date):
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): batch 0: more than one batch matches"
+  ]
+}
+```
+
+### Duplicate Batch in Line Item
+
+When the same batch is listed more than once for a line item:
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): batch 1: duplicate of batch 0: the batch is given more than once"
+  ]
+}
+```
+
+### Total Quantity Exceeds Line Item Quantity
+
+When the total assigned quantity across all batches exceeds the line item's ordered quantity:
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): total assigned quantity 5 is more than the line item quantity 2"
+  ]
+}
+```
+
+For bundle line items, when the total assigned quantity for a component exceeds `line_item.quantity * component_ratio`:
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): total assigned quantity 3 for variant_id 456789 is more than the allowed quantity 2"
+  ]
+}
+```
+
+### Bundle Component Errors
+
+When a batch for a bundle line item is missing `variant_id`:
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): batch 0: variant_id is required for bundle components"
+  ]
+}
+```
+
+When a batch provides a `variant_id` that does not belong to the bundle:
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): batch 0: variant_id 999999 is not a component of this bundle"
+  ]
+}
+```
+
+### Too Many Line Items in Order
+
+When the number of submitted line item entries exceeds the total number of line items that exist in the order (`422 Unprocessable Entity`):
+
+```json
+{
+  "errors": [
+    "too many line items: order has 1"
+  ]
+}
+```
+
+When the request exceeds the maximum allowed payload size of 500 line items (`400 Bad Request`):
+
+```json
+{
+  "errors": [
+    "line_items cannot have more than 500 items"
+  ]
+}
+```
+
+### Duplicate Line Item Entry
+
+When a line item is submitted more than once in the same request (`422 Unprocessable Entity`):
+
+```json
+{
+  "errors": [
+    "Entry 1 (id 101): duplicate of entry 0: the line item is given more than once"
+  ]
+}
+```
 
 ---

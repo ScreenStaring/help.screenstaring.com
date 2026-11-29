@@ -61,7 +61,9 @@
 - [Disabled Products](https://help.screenstaring.com/docs/product-expiration-dates/disabled-products): Products deleted in Shopify keep their batch history as disabled products. Disable a duplicate product to stop it being processed when stores share inventory.
 - [Expiration Data Metafields](https://help.screenstaring.com/docs/product-expiration-dates/expiration-data-metafields): Reference for expiration date metafields added under the expiration_dates namespace, covering allocations, use within values, bundles, and soonest expiring.
 - [Expiration Data Assigned to an Order](https://help.screenstaring.com/docs/product-expiration-dates/expiration-data-orders): Expose expiration dates and batch numbers assigned to order line items as a Shopify order attribute, including the property format and a Liquid parsing example.
-- [API Integration](https://help.screenstaring.com/docs/product-expiration-dates/api-integration): Manage inventory batches programmatically with the Product Expiration Dates API: query or set expiration dates and quantities by SKU, barcode, or variant ID.
+- [API Integration](https://help.screenstaring.com/docs/product-expiration-dates/api-integration/): Manage inventory batches and order batch assignments programmatically with the Product Expiration Dates API.
+- [Inventory Batches](https://help.screenstaring.com/docs/product-expiration-dates/api-integration/inventory-batches): Manage inventory batches programmatically with the Product Expiration Dates API: query or set expiration dates and quantities by SKU, barcode, or variant ID.
+- [Orders](https://help.screenstaring.com/docs/product-expiration-dates/api-integration/orders): Manage order batch assignments programmatically with the Product Expiration Dates API: query orders and assign or update batches on order line items.
 
 ## Other Languages
 

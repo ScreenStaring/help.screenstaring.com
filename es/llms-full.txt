@@ -2217,23 +2217,55 @@ El valor se puede analizar en cualquier lenguaje obteniendo los atributos del pe
 
 ## Integración con la API
 
-Source: https://help.screenstaring.com/es/docs/product-expiration-dates/api-integration
+Source: https://help.screenstaring.com/es/docs/product-expiration-dates/api-integration/
 
 ***La integración con la API solo está disponible con el Plan Platinum***
 
-La aplicación Product Expiration Dates proporciona una API que permite administrar lotes de inventario mediante programación.
+La aplicación Product Expiration Dates proporciona una API que permite administrar lotes de inventario y asignaciones de lotes a pedidos mediante programación.
 
 Las solicitudes a la API se autentican con la clave de API de tu tienda. Puedes encontrar tu clave de API en la pestaña General de la página de configuración. Incluye tu clave de API en el encabezado `X-API-Key` en cada solicitud.
-
-Las solicitudes requieren que especifiques un identificador de producto o variante. Puede ser: `sku`, `barcode`, `variant_id` o el ID de la aplicación Product Expiration Dates.
 
 ## URL base
 
 Todos los endpoints de la API son relativos a: `https://apps.screenstaring.com/ed`
 
+## Recursos
+
+- [Lotes de inventario](https://help.screenstaring.com/es/docs/product-expiration-dates/api-integration/inventory-batches): recupera, crea, actualiza y elimina lotes de inventario para productos o variantes.
+- [Pedidos](https://help.screenstaring.com/es/docs/product-expiration-dates/api-integration/orders): recupera pedidos y asigna o actualiza lotes de inventario para líneas de pedido.
+
+## Respuestas de error
+
+La API devuelve los códigos de estado HTTP y los mensajes de error correspondientes:
+
+| Código de estado | Descripción | Ejemplo de respuesta |
+| --- | --- | --- |
+| `400` | Solicitud incorrecta: parámetros faltantes, no válidos o contradictorios, o JSON con formato incorrecto | `{"errors": ["only one of id, sku, or barcode may be given"]}` |
+| `401` | No autorizado: clave de API no válida o ausente | `{"errors": ["Missing credentials"]}` |
+| `403` | Prohibido: cuenta suspendida, período de prueba vencido o el plan no permite el acceso a la API | `{"errors": ["API access not available for your subscription"]}` |
+| `404` | No encontrado: no se encontró el producto, la variante, la ubicación, el pedido, la línea de pedido o el lote de inventario | `{"errors": ["Order not found"]}` |
+| `422` | Entidad no procesable: errores de validación | `{"errors": ["Quantity must be greater than 0"]}` |
+
+---
+
+## Lotes de inventario
+
+Source: https://help.screenstaring.com/es/docs/product-expiration-dates/api-integration/inventory-batches
+
+## Atributos
+
+-   `id`: ID de la aplicación Product Expiration Dates para el lote de inventario (también se usa para ubicaciones e inventarios)
+-   `expires`: fecha de vencimiento en formato `YYYY-MM-DD`
+-   `quantity`: cantidad disponible en el lote
+-   `batch_number`: número de lote
+-   `location`: la ubicación donde se almacena el lote. Incluye su ID de la aplicación Product Expiration Dates (`id`), el ID de ubicación de Shopify (`external_id`) y el nombre de la ubicación (`name`)
+-   `inventory`: los detalles de inventario del producto/variante. Incluye su ID de la aplicación Product Expiration Dates (`id`), SKU (`sku`), código de barras (`barcode`), ID de variante de Shopify (`variant_id`) e ID de producto de Shopify (`product_id`)
+
+## Endpoints de la API
+
 ### GET `/api/inventories/expiration_dates`
 
-Recupera los lotes de inventario de un producto o una variante. Puedes consultar por SKU, código de barras o ID de variante de Shopify
+Recupera lotes de inventario para un producto o variante. Las solicitudes requieren un identificador de producto o variante: `sku`, `barcode` o `variant_id`.
 
 **Parámetros de consulta:**
 
@@ -2265,6 +2297,7 @@ curl -H "X-API-Key: YOUR_API_KEY" https://apps.screenstaring.com/ed/api/inventor
     "inventory": {
       "id": 789,
       "sku": "PRODUCT-SKU",
+      "barcode": "0123456789012",
       "variant_id": "456789",
       "product_id": "123456"
     }
@@ -2282,6 +2315,7 @@ curl -H "X-API-Key: YOUR_API_KEY" https://apps.screenstaring.com/ed/api/inventor
     "inventory": {
       "id": 789,
       "sku": "PRODUCT-SKU",
+      "barcode": "0123456789012",
       "variant_id": "456789",
       "product_id": "123456"
     }
@@ -2291,7 +2325,7 @@ curl -H "X-API-Key: YOUR_API_KEY" https://apps.screenstaring.com/ed/api/inventor
 
 ### POST `/api/inventories/expiration_dates`
 
-Crea o actualiza un lote de inventario. Las actualizaciones se basan en el SKU o el código de barras combinado con: a) la fecha de vencimiento y la ubicación o b) el número de lote y la ubicación. De lo contrario, se crea un nuevo lote.
+Crea o actualiza un lote de inventario. Las solicitudes requieren un identificador de producto o variante (`sku`, `barcode` o `variant_id`). Las actualizaciones se basan en el SKU o el código de barras combinado con: a) la fecha de vencimiento y la ubicación o b) el número de lote y la ubicación. De lo contrario, se crea un nuevo lote.
 
 **Parámetros de la solicitud:**
 
@@ -2316,6 +2350,7 @@ Crea o actualiza un lote de inventario. Las actualizaciones se basan en el SKU o
 ```bash
 curl -X POST -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
     "sku": "PRODUCT-SKU",
+    "barcode": "0123456789012",
     "expires": "2026-12-31",
     "quantity": 10,
     "batch_number": "BATCH-001",
@@ -2340,6 +2375,7 @@ curl -X POST -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d
   "inventory": {
     "id": 789,
     "sku": "PRODUCT-SKU",
+    "barcode": "0123456789012",
     "variant_id": "456789",
     "product_id": "123456"
   }
@@ -2394,6 +2430,7 @@ curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -
   "inventory": {
     "id": 789,
     "sku": "PRODUCT-SKU",
+    "barcode": "0123456789012",
     "variant_id": "456789",
     "product_id": "123456"
   }
@@ -2430,22 +2467,589 @@ curl -X DELETE -H "X-API-Key: YOUR_API_KEY" https://apps.screenstaring.com/ed/ap
   "inventory": {
     "id": 789,
     "sku": "PRODUCT-SKU",
+    "barcode": "0123456789012",
     "variant_id": "456789",
     "product_id": "123456"
   }
 }
 ```
 
-## Respuestas de error
+---
 
-La API devuelve los códigos de estado HTTP y los mensajes de error correspondientes:
+## Pedidos
 
-| Código de estado | Descripción | Respuesta de ejemplo |
+Source: https://help.screenstaring.com/es/docs/product-expiration-dates/api-integration/orders
+
+## Atributos
+
+-   `id`: ID de la aplicación Product Expiration Dates para el pedido (también se usa para líneas de pedido, asignaciones de lotes y ubicaciones)
+-   `external_id`: ID de Shopify para pedidos, líneas de pedido o ubicaciones
+-   `name`: nombre del pedido en Shopify (p. ej., `#1001`)
+-   `created_at`: marca de tiempo de cuándo se creó el pedido
+-   `updated_at`: marca de tiempo de la última actualización del pedido
+-   `line_items`: las líneas de pedido del pedido. Cada línea de pedido incluye su ID de la aplicación Product Expiration Dates (`id`), el ID de línea de pedido de Shopify (`external_id`), la cantidad pedida (`quantity`), las marcas de tiempo (`created_at`, `updated_at`), los detalles de inventario del producto/variante (`inventory`) y los lotes de inventario asignados (`inventory_batches`)
+-   `inventory_batches`: los lotes de inventario asignados a una línea de pedido. Cada lote incluye el ID de asignación (`id`), el número de lote (`batch_number`), la cantidad asignada (`quantity`), la fecha de vencimiento (`expires`), el ID de componente/variante de Shopify (`variant_id`), las marcas de tiempo (`created_at`, `updated_at`) y los detalles de ubicación (`location`)
+
+## Actualización de lotes de inventario
+
+### Coincidencia y validación de lotes
+
+Cada lote en `inventory_batches` se busca utilizando su `location_id` combinado con `batch_number`, `expires` o ambos:
+
+-   **Lote faltante**: si un lote no coincide con un lote existente en el inventario del producto o con una asignación existente en la línea de pedido, la solicitud falla con el error `batch not found`.
+-   **Múltiples lotes coincidentes**: si más de un lote coincide con los criterios especificados (por ejemplo, si solo se proporciona `expires` y varios lotes en esa ubicación comparten la misma fecha de vencimiento), la solicitud falla con el error `more than one batch matches`.
+-   **Lotes duplicados**: un lote no puede aparecer más de una vez para la misma línea de pedido (o para el mismo componente en una línea de pedido empaquetada).
+-   **Formato de fecha**: cuando se proporcione, `expires` debe ser una cadena con formato `YYYY-MM-DD`.
+-   **Validación atómica**: cuando se envían varias líneas de pedido o lotes, se validan todas las entradas antes de guardar cualquier cambio. Si algún lote no pasa la validación (por ejemplo, no se encuentra, coincide con múltiples lotes o supera el inventario disponible), **no se realiza ningún cambio** en el pedido ni en ninguna de sus líneas de pedido, y la API devuelve `422 Unprocessable Entity` identificando la entrada y el índice de lote que causó el error.
+
+### Comprobaciones de cantidad
+
+La API realiza varias validaciones internas de cantidad:
+
+-   **Enteros no negativos**: cada `quantity` de lote debe ser un número entero no negativo (`>= 0`). Se rechazan números decimales, booleanos y números negativos. Establecer la `quantity` de un lote en `0` (u omitir un lote asignado previamente) lo libera.
+-   **Cantidad total de la línea de pedido**: para productos estándar, la suma de las cantidades de todos los lotes asignados a una línea de pedido no puede superar la cantidad pedida en la línea de pedido.
+-   **Inventario disponible del lote**: para cada lote, la cantidad asignada no puede superar el inventario disponible del lote en esa ubicación (más cualquier cantidad ya asignada a esta línea de pedido de ese lote).
+-   **Consumo acumulado entre líneas de pedido**: cuando varias líneas de pedido en una solicitud asignan desde el mismo lote de inventario, la API rastrea el consumo acumulado en todas las entradas enviadas. La cantidad total solicitada entre las entradas no puede superar el stock disponible del lote. Ten en cuenta que las liberaciones de lotes en la solicitud no se acreditan para nuevas asignaciones dentro de la misma solicitud porque el orden de las operaciones no está garantizado.
+
+### Productos empaquetados (Bundles)
+
+Algunas aplicaciones de paquetes crean líneas de pedido utilizando los productos agrupados, mientras que otras las crean utilizando el producto del paquete en sí. Si tu aplicación las crea utilizando el producto del paquete en sí, deberás orientar la asignación al producto componente correspondiente al asignar lotes. Consulta *Orientación a componentes* a continuación.
+
+-   **Orientación a componentes**: cada objeto de lote en `inventory_batches` para una línea de pedido de un paquete debe incluir `variant_id` que identifique la variante componente.
+-   **Límites de cantidad**: las cantidades de componentes se validan contra `line_item.quantity * component_ratio` (donde `component_ratio` es la cantidad de ese componente configurada en el paquete).
+-   **Liberación de lotes de componentes**: cualquier lote de componente asignado previamente que no se incluya en la solicitud se liberará. Proporcionar una matriz vacía (`"inventory_batches": []`) libera todas las asignaciones de lotes en todos los componentes de esa línea de pedido de paquete.
+-   **Productos estándar**: para líneas de pedido estándar (no paquetes), `variant_id` en un objeto de lote es opcional; si se proporciona, debe coincidir con el ID de variante de la línea de pedido.
+-   **Productos no admitidos**: los productos basados en materiales y los paquetes anidados no se admiten para la asignación de lotes.
+
+## Endpoints de la API
+
+### GET `/api/orders`
+
+Recupera pedidos recientes y sus lotes de inventario asignados, o filtra pedidos por ID/nombre de pedido, SKU de variante o código de barras. Al recuperar pedidos recientes sin filtrar por SKU o código de barras, devuelve hasta 10 pedidos por página de los últimos 60 días, ordenados del más reciente al más antiguo. Al filtrar por `sku` o `barcode`, se devuelven pedidos de todo el historial (no restringidos a los últimos 60 días). Se incluyen en la respuesta todas las líneas de pedido correspondientes a cada pedido coincidente.
+
+**Parámetros de consulta:**
+
+-   `id`: ID o nombre del pedido de Shopify (p. ej., `#1001` o `1001`) (opcional)
+-   `sku`: SKU de variante para filtrar pedidos (opcional)
+-   `barcode`: código de barras de variante para filtrar pedidos (opcional)
+-   `cursor`: cursor de paginación de `next_cursor` de una respuesta anterior (opcional). Una cadena de cursor opaca; si se proporciona un cursor no válido, se devuelve `400 Bad Request`.
+
+Solo se puede proporcionar uno de `id`, `sku` o `barcode` en una solicitud. Si se especifica más de un parámetro de filtro, se devuelve `400 Bad Request`.
+
+Si ningún pedido coincide con los criterios de filtro especificados (`id`, `sku` o `barcode`), o al enumerar pedidos recientes sin criterios de filtro y no existen pedidos en los últimos 60 días, se devuelve `200 OK` con una lista vacía (`"orders": []`).
+
+**Ejemplos usando curl:**
+
+Recuperar pedidos recientes:
+
+```bash
+curl -H "X-API-Key: YOUR_API_KEY" https://apps.screenstaring.com/ed/api/orders
+```
+
+Consultar pedidos que coincidan con un SKU:
+
+```bash
+curl -H "X-API-Key: YOUR_API_KEY" "https://apps.screenstaring.com/ed/api/orders?sku=PRODUCT-SKU"
+```
+
+Consultar pedidos que coincidan con un código de barras:
+
+```bash
+curl -H "X-API-Key: YOUR_API_KEY" "https://apps.screenstaring.com/ed/api/orders?barcode=0123456789012"
+```
+
+**Respuesta (200 OK):**
+
+```json
+{
+  "orders": [
+    {
+      "id": 123456789,
+      "external_id": 123456789,
+      "name": "#1001",
+      "created_at": "2026-11-20T14:30:00Z",
+      "updated_at": "2026-11-20T14:30:00Z",
+      "line_items": [
+        {
+          "id": 101,
+          "external_id": 987654321,
+          "quantity": 2,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "inventory": {
+            "id": 789,
+            "sku": "PRODUCT-SKU",
+            "barcode": "0123456789012",
+            "variant_id": 456789
+          },
+          "inventory_batches": [
+            {
+              "id": 1,
+              "batch_number": "BATCH-001",
+              "quantity": 2,
+              "variant_id": 456789,
+              "created_at": "2026-11-20T14:30:00Z",
+              "updated_at": "2026-11-20T14:30:00Z",
+              "location": {
+                "id": 10,
+                "external_id": "123456",
+                "name": "Main Warehouse"
+              },
+              "expires": "2027-01-01"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "next_cursor": "MTAy"
+}
+```
+
+### PATCH `/api/orders/:id`
+
+Asigna o actualiza lotes de inventario para una o más líneas de pedido en un pedido. Las líneas de pedido no incluidas en la solicitud no se modifican. Para las líneas de pedido incluidas en la solicitud, `inventory_batches` representa el conjunto completo de lotes asignados; cualquier lote asignado previamente que no esté incluido en la solicitud se liberará.
+
+Ten en cuenta que los productos basados en materiales y los paquetes anidados no se admiten para la asignación de lotes.
+
+**Parámetros de URL:**
+
+-   `:id`: el ID del pedido (obligatorio). Ten en cuenta que no se admiten nombres de pedidos (p. ej., `#1001`).
+
+**Parámetros de la solicitud:**
+
+El cuerpo de la solicitud es un objeto JSON con:
+
+-   `line_items`: una matriz no vacía de objetos de línea de pedido para actualizar (obligatorio; hasta 500 elementos). Cada objeto acepta:
+    -   `id`: ID de la aplicación Product Expiration Dates para la línea de pedido (obligatorio si no se proporciona `external_id`)
+    -   `external_id`: ID de la línea de pedido de Shopify (obligatorio si no se proporciona `id`)
+    -   `inventory_batches`: matriz de objetos de lote que representan el conjunto completo de lotes asignados a la línea de pedido. Para liberar todos los lotes de la línea de pedido, proporciona una matriz vacía `[]` (obligatorio). Cada objeto de lote acepta:
+        -   `location_id`: ID de ubicación de la aplicación Product Expiration Dates (obligatorio)
+        -   `batch_number`: número de lote (obligatorio si no se proporciona `expires`)
+        -   `expires`: fecha de vencimiento, **debe ser una cadena en formato YYYY-MM-DD** (obligatorio si no se proporciona `batch_number`)
+        -   `quantity`: cantidad asignada a la línea de pedido desde este lote; debe ser un entero no negativo (obligatorio)
+        -   `variant_id`: ID de variante de Shopify del componente del paquete (obligatorio para líneas de pedido de paquetes; opcional para líneas de pedido estándar, pero si se proporciona debe coincidir con el ID de variante de la línea de pedido)
+
+Si se proporcionan varios identificadores de línea de pedido (`id`, `external_id`), todos los identificadores proporcionados deben coincidir con la línea de pedido.
+
+**Ejemplo usando curl:**
+
+```bash
+curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
+  "line_items": [
+    {
+      "external_id": 987654321,
+      "inventory_batches": [
+        {
+          "location_id": 10,
+          "batch_number": "BATCH-001",
+          "quantity": 2
+        }
+      ]
+    }
+  ]
+}' "https://apps.screenstaring.com/ed/api/orders/123456789"
+```
+
+**Respuesta (200 OK):**
+
+```json
+{
+  "id": 123456789,
+  "external_id": 123456789,
+  "name": "#1001",
+  "created_at": "2026-11-20T14:30:00Z",
+  "updated_at": "2026-11-20T14:30:00Z",
+  "line_items": [
+    {
+      "id": 101,
+      "external_id": 987654321,
+      "quantity": 2,
+      "created_at": "2026-11-20T14:30:00Z",
+      "updated_at": "2026-11-20T14:30:00Z",
+      "inventory": {
+        "id": 789,
+        "sku": "PRODUCT-SKU",
+        "barcode": "0123456789012",
+        "variant_id": 456789
+      },
+      "inventory_batches": [
+        {
+          "id": 1,
+          "batch_number": "BATCH-001",
+          "quantity": 2,
+          "variant_id": 456789,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}
+```
+
+#### Asignación de lotes para un paquete:
+
+Por ejemplo, considera **Mi paquete** (`variant_id: 200`), configurado con los siguientes componentes:
+
+| Componente | ID de variante | Cantidad empaquetada |
 | --- | --- | --- |
-| `400` | Bad Request - Faltan parámetros o no son válidos | `{"errors": ["param is missing or the value is empty: id"]}` |
-| `401` | Unauthorized - Clave de API no válida o faltante | `{"errors": ["Shop not found"]}` |
-| `403` | Forbidden - El plan no permite el acceso a la API | `{"errors": ["API access not available for your subscription"]}` |
-| `404` | Not Found - Producto, variante o ubicación no encontrados | `{"errors": ["Record not found"]}` |
-| `422` | Unprocessable Entity - Errores de validación | `{"errors": ["Quantity must be greater than 0"]}` |
+| Producto A | `201` | 2 |
+| Producto B | `202` | 1 |
+| Producto C | `203` | 1 |
+
+En el pedido `#1001` (`id: 1234`), una línea de pedido (`external_id: 500`) para 1x **Mi paquete** tiene actualmente las siguientes asignaciones de lotes de componentes en Main Warehouse (`location_id: 10`). Ten en cuenta que a **Producto A** le falta una asignación de lote: solo tiene 1 asignado aunque el paquete contiene 2:
+
+| Componente | ID de variante | Lote asignado | Fecha de vencimiento | Cantidad asignada |
+| --- | --- | --- | --- | --- |
+| Producto A | `201` | `BATCH-001` | `2027-01-01` | 1 *(1 no asignado)* |
+| Producto B | `202` | `BATCH-005` | `2027-03-15` | 1 |
+| Producto C | `203` | `BATCH-009` | `2027-02-01` | 1 |
+
+La siguiente solicitud actualiza las asignaciones de lotes de la línea de pedido del paquete especificando cada componente con su `variant_id`:
+
+-   Actualiza **Producto A** (`variant_id: 201`) para asignar la cantidad `2` de `BATCH-001` (coincidente por `batch_number`), cubriendo la unidad faltante.
+-   Reasigna **Producto B** (`variant_id: 202`) de `BATCH-005` al lote que vence el `2027-06-30` (`BATCH-002`) con una cantidad de `1` (coincidente por `expires`).
+-   Mantiene **Producto C** (`variant_id: 203`) asignado a `BATCH-009` con una cantidad de `1` (incluido para no ser liberado).
+
+```bash
+curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
+  "line_items": [
+    {
+      "external_id": 500,
+      "inventory_batches": [
+        {
+          "variant_id": 201,
+          "location_id": 10,
+          "batch_number": "BATCH-001",
+          "quantity": 2
+        },
+        {
+          "variant_id": 202,
+          "location_id": 10,
+          "expires": "2027-06-30",
+          "quantity": 1
+        },
+        {
+          "variant_id": 203,
+          "location_id": 10,
+          "batch_number": "BATCH-009",
+          "quantity": 1
+        }
+      ]
+    }
+  ]
+}' "https://apps.screenstaring.com/ed/api/orders/1234"
+```
+
+Después de la solicitud, todos los componentes del paquete tienen sus asignaciones de lotes completas:
+
+| Componente | ID de variante | Lote asignado | Fecha de vencimiento | Cantidad asignada |
+| --- | --- | --- | --- | --- |
+| Producto A | `201` | `BATCH-001` | `2027-01-01` | 2 |
+| Producto B | `202` | `BATCH-002` | `2027-06-30` | 1 |
+| Producto C | `203` | `BATCH-009` | `2027-02-01` | 1 |
+
+**Respuesta (200 OK):**
+
+```json
+{
+  "id": 1234,
+  "external_id": 1234,
+  "name": "#1001",
+  "created_at": "2026-11-20T14:30:00Z",
+  "updated_at": "2026-11-20T14:30:00Z",
+  "line_items": [
+    {
+      "id": 101,
+      "external_id": 500,
+      "quantity": 1,
+      "created_at": "2026-11-20T14:30:00Z",
+      "updated_at": "2026-11-20T14:30:00Z",
+      "inventory": {
+        "id": 788,
+        "sku": "BUNDLE-SKU",
+        "barcode": "0123456789000",
+        "variant_id": 200
+      },
+      "inventory_batches": [
+        {
+          "id": 1,
+          "batch_number": "BATCH-001",
+          "quantity": 2,
+          "variant_id": 201,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-01-01"
+        },
+        {
+          "id": 2,
+          "batch_number": "BATCH-002",
+          "quantity": 1,
+          "variant_id": 202,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-06-30"
+        },
+        {
+          "id": 3,
+          "batch_number": "BATCH-009",
+          "quantity": 1,
+          "variant_id": 203,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-02-01"
+        }
+      ]
+    }
+  ]
+}
+```
+
+### PATCH `/api/orders/:id/line_items/:line_item_id`
+
+Actualiza todos los lotes de inventario asignados para una línea de pedido específica en un pedido. Los lotes asignados actualmente a la línea de pedido que no estén incluidos en la solicitud se liberan. Establecer una `quantity` de lote en `0` también lo libera. Para liberar todos los lotes de la línea de pedido, proporciona una matriz vacía `[]` para `inventory_batches`.
+
+Se aplican las mismas reglas de coincidencia de lotes, validación atómica y comprobaciones internas de cantidad descritas en [Actualización de lotes de inventario](#actualización-de-lotes-de-inventario).
+
+Ten en cuenta que los productos basados en materiales y los paquetes anidados no se admiten para la asignación de lotes.
+
+**Parámetros de URL:**
+
+-   `:id`: el ID del pedido (obligatorio). Ten en cuenta que no se admiten nombres de pedidos (p. ej., `#1001`).
+-   `:line_item_id`: el ID de la aplicación Product Expiration Dates para la línea de pedido (obligatorio)
+
+**Parámetros de la solicitud:**
+
+El cuerpo de la solicitud es un objeto JSON con:
+
+-   `inventory_batches`: matriz de objetos de lote que representan el conjunto completo de lotes asignados a la línea de pedido. Para liberar todos los lotes de la línea de pedido, proporciona una matriz vacía `[]` (obligatorio). Cada objeto de lote acepta:
+    -   `location_id`: ID de ubicación de la aplicación Product Expiration Dates (obligatorio)
+    -   `batch_number`: número de lote (obligatorio si no se proporciona `expires`)
+    -   `expires`: fecha de vencimiento, **debe ser una cadena en formato YYYY-MM-DD** (obligatorio si no se proporciona `batch_number`)
+    -   `quantity`: cantidad asignada a la línea de pedido desde este lote; debe ser un entero no negativo (obligatorio)
+    -   `variant_id`: ID de variante de Shopify del componente del paquete (obligatorio para líneas de pedido de paquetes; opcional para líneas de pedido estándar, pero si se proporciona debe coincidir con el ID de variante de la línea de pedido)
+
+**Ejemplo usando curl:**
+
+```bash
+curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
+  "inventory_batches": [
+    {
+      "location_id": 10,
+      "batch_number": "BATCH-001",
+      "quantity": 2
+    }
+  ]
+}' "https://apps.screenstaring.com/ed/api/orders/123456789/line_items/101"
+```
+
+**Respuesta (200 OK):**
+
+```json
+{
+  "id": 123456789,
+  "external_id": 123456789,
+  "name": "#1001",
+  "created_at": "2026-11-20T14:30:00Z",
+  "updated_at": "2026-11-20T14:30:00Z",
+  "line_items": [
+    {
+      "id": 101,
+      "external_id": 987654321,
+      "quantity": 2,
+      "created_at": "2026-11-20T14:30:00Z",
+      "updated_at": "2026-11-20T14:30:00Z",
+      "inventory": {
+        "id": 789,
+        "sku": "PRODUCT-SKU",
+        "barcode": "0123456789012",
+        "variant_id": 456789
+      },
+      "inventory_batches": [
+        {
+          "id": 1,
+          "batch_number": "BATCH-001",
+          "quantity": 2,
+          "variant_id": 456789,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}
+```
+
+#### Asignación de lotes para un paquete:
+
+Para asignar lotes a los componentes de una línea de pedido de un paquete, incluye el `variant_id` de cada componente en las entradas de `inventory_batches`. Consulta el ejemplo [Asignación de lotes para un paquete](#setting-batches-for-a-bundle) en `PATCH /api/orders/:id`.
+
+## Ejemplos de respuestas de error
+
+Al actualizar pedidos y líneas de pedido, todos los cambios se validan antes de guardar nada. Si alguna validación falla, no se realiza ningún cambio y la API devuelve `422 Unprocessable Entity` con detalles del error que describen qué entrada de línea de pedido y qué lote causaron el problema.
+
+A continuación mostramos algunos ejemplos de errores comunes.
+
+### Cantidad insuficiente en el lote
+
+Cuando la cantidad solicitada supera el inventario disponible del lote:
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): batch 0: quantity 5 is more than the batch's available quantity 2"
+  ]
+}
+```
+
+Si varias entradas de línea de pedido en la solicitud asignan desde el mismo lote y su cantidad acumulada solicitada supera el inventario disponible del lote:
+
+```json
+{
+  "errors": [
+    "Entry 1 (external_id 987654322): batch 0: quantity 8 is more than the batch's available quantity 2"
+  ]
+}
+```
+
+Si la cantidad disponible fue reclamada simultáneamente por otra solicitud durante el guardado:
+
+```json
+{
+  "errors": [
+    "batch no longer has enough available quantity"
+  ]
+}
+```
+
+### Múltiples lotes coincidentes
+
+Cuando varios lotes coinciden con los criterios especificados (por ejemplo, si solo se proporciona `expires` y varios lotes en esa ubicación comparten la misma fecha de vencimiento):
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): batch 0: more than one batch matches"
+  ]
+}
+```
+
+### Lote duplicado en la línea de pedido
+
+Cuando el mismo lote se incluye más de una vez para una línea de pedido:
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): batch 1: duplicate of batch 0: the batch is given more than once"
+  ]
+}
+```
+
+### La cantidad total supera la cantidad de la línea de pedido
+
+Cuando la cantidad total asignada en todos los lotes supera la cantidad pedida en la línea de pedido:
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): total assigned quantity 5 is more than the line item quantity 2"
+  ]
+}
+```
+
+Para líneas de pedido empaquetadas, cuando la cantidad total asignada para un componente supera `line_item.quantity * component_ratio`:
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): total assigned quantity 3 for variant_id 456789 is more than the allowed quantity 2"
+  ]
+}
+```
+
+### Errores de componentes de paquetes
+
+Cuando a un lote para una línea de pedido empaquetada le falta `variant_id`:
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): batch 0: variant_id is required for bundle components"
+  ]
+}
+```
+
+Cuando un lote proporciona un `variant_id` que no pertenece al paquete:
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): batch 0: variant_id 999999 is not a component of this bundle"
+  ]
+}
+```
+
+### Demasiadas líneas de pedido en el pedido
+
+Cuando el número de entradas de líneas de pedido enviadas supera el número total de líneas de pedido que existen en el pedido (`422 Unprocessable Entity`):
+
+```json
+{
+  "errors": [
+    "too many line items: order has 1"
+  ]
+}
+```
+
+Cuando la solicitud supera el tamaño máximo de carga útil permitido de 500 líneas de pedido (`400 Bad Request`):
+
+```json
+{
+  "errors": [
+    "line_items cannot have more than 500 items"
+  ]
+}
+```
+
+### Entrada de línea de pedido duplicada
+
+Cuando se envía una línea de pedido más de una vez en la misma solicitud (`422 Unprocessable Entity`):
+
+```json
+{
+  "errors": [
+    "Entry 1 (id 101): duplicate of entry 0: the line item is given more than once"
+  ]
+}
+```
 
 ---

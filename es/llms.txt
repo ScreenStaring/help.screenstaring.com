@@ -61,7 +61,9 @@
 - [Productos desactivados](https://help.screenstaring.com/es/docs/product-expiration-dates/disabled-products): Los productos eliminados en Shopify conservan su historial de lotes como productos desactivados. Desactiva un producto duplicado para evitar que se procese.
 - [Metacampos de datos de vencimiento](https://help.screenstaring.com/es/docs/product-expiration-dates/expiration-data-metafields): Referencia de los metacampos de fecha de vencimiento del namespace expiration_dates (allocations, valores de plazo de uso, paquetes y soonest expiring).
 - [Datos de vencimiento asignados a un pedido](https://help.screenstaring.com/es/docs/product-expiration-dates/expiration-data-orders): Expón las fechas de vencimiento y los números de lote de las líneas de pedido como atributo de pedido de Shopify, con su formato y un ejemplo de análisis en Liquid.
-- [Integración con la API](https://help.screenstaring.com/es/docs/product-expiration-dates/api-integration): Administra lotes de inventario mediante programación con la API de Product Expiration Dates: consulta o define fechas y cantidades por SKU o código de barras.
+- [Integración con la API](https://help.screenstaring.com/es/docs/product-expiration-dates/api-integration/): Administra lotes de inventario y asignaciones de lotes a pedidos mediante programación con la API de Product Expiration Dates.
+- [Lotes de inventario](https://help.screenstaring.com/es/docs/product-expiration-dates/api-integration/inventory-batches): Administra lotes de inventario mediante programación con la API de Product Expiration Dates: consulta o define fechas y cantidades por SKU o código de barras.
+- [Pedidos](https://help.screenstaring.com/es/docs/product-expiration-dates/api-integration/orders): Administra asignaciones de lotes a pedidos mediante programación con la API de Product Expiration Dates: consulta pedidos y asigna o actualiza lotes en líneas de pedido.
 
 ## Otros idiomas
 

@@ -61,7 +61,9 @@
 - [Produtos Desativados](https://help.screenstaring.com/pt-BR/docs/product-expiration-dates/disabled-products): Entenda por que um produto excluído na Shopify fica desativado no aplicativo e como usar o botão Disable para ignorar produtos duplicados.
 - [Metacampos de Dados de Validade](https://help.screenstaring.com/pt-BR/docs/product-expiration-dates/expiration-data-metafields): Conheça os metacampos do namespace expiration_dates com datas de validade, quantidades, números de lote e prazos de uso para temas e apps externos.
 - [Dados de Validade Atribuídos a um Pedido](https://help.screenstaring.com/pt-BR/docs/product-expiration-dates/expiration-data-orders): Habilite uma propriedade de pedido com as datas de validade e números de lote atribuídos e saiba analisar o valor em Liquid ou em outra linguagem.
-- [Integração via API](https://help.screenstaring.com/pt-BR/docs/product-expiration-dates/api-integration): Gerencie lotes de estoque de forma programática com a API do Product Expiration Dates, autenticada pela chave de API da sua loja.
+- [Integração via API](https://help.screenstaring.com/pt-BR/docs/product-expiration-dates/api-integration/): Gerencie lotes de estoque e atribuições de lotes a pedidos de forma programática com a API do Product Expiration Dates.
+- [Lotes de estoque](https://help.screenstaring.com/pt-BR/docs/product-expiration-dates/api-integration/inventory-batches): Gerencie lotes de estoque de forma programática com a API do Product Expiration Dates, autenticada pela chave de API da sua loja.
+- [Pedidos](https://help.screenstaring.com/pt-BR/docs/product-expiration-dates/api-integration/orders): Gerencie atribuições de lotes a pedidos de forma programática com a API do Product Expiration Dates: consulte pedidos e atribua ou atualize lotes em itens de pedido.
 
 ## Outros idiomas
 

@@ -2213,23 +2213,55 @@ L'analyse de la valeur peut se faire dans n'importe quel langage en récupérant
 
 ## Intégration de l'API
 
-Source: https://help.screenstaring.com/fr/docs/product-expiration-dates/api-integration
+Source: https://help.screenstaring.com/fr/docs/product-expiration-dates/api-integration/
 
 ***L'intégration de l'API n'est disponible qu'avec le forfait Platinum***
 
-L'application Product Expiration Dates fournit une API qui permet de gérer les lots d'inventaire par programmation.
+L'application Product Expiration Dates fournit une API qui permet de gérer les lots d'inventaire et les attributions de lots aux commandes par programmation.
 
 Les requêtes API sont authentifiées à l'aide de la clé API de votre boutique. Vous trouverez votre clé API dans l'onglet Général de la page des paramètres. Incluez votre clé API dans l'en-tête `X-API-Key` de chaque requête.
-
-Les requêtes vous demandent de préciser un identifiant de produit ou de variante. Cela peut être : `sku`, `barcode`, `variant_id` ou l'ID de l'application Product Expiration Dates.
 
 ## URL de base
 
 Tous les points de terminaison de l'API sont relatifs à : `https://apps.screenstaring.com/ed`
 
+## Ressources
+
+- [Lots d'inventaire](https://help.screenstaring.com/fr/docs/product-expiration-dates/api-integration/inventory-batches) – Récupérer, créer, mettre à jour et supprimer des lots d'inventaire pour des produits ou des variantes.
+- [Commandes](https://help.screenstaring.com/fr/docs/product-expiration-dates/api-integration/orders) – Récupérer des commandes et attribuer ou mettre à jour les lots d'inventaire pour les lignes de commande.
+
+## Réponses d'erreur
+
+L'API renvoie les codes d'état HTTP et les messages d'erreur appropriés :
+
+| Code d'état | Description | Exemple de réponse |
+| --- | --- | --- |
+| `400` | Requête incorrecte – Paramètres manquants, non valides ou contradictoires, ou JSON malformé | `{"errors": ["only one of id, sku, or barcode may be given"]}` |
+| `401` | Non autorisé – Clé API non valide ou manquante | `{"errors": ["Missing credentials"]}` |
+| `403` | Interdit – Compte suspendu, période d'essai expirée ou forfait n'autorisant pas l'accès à l'API | `{"errors": ["API access not available for your subscription"]}` |
+| `404` | Non trouvé – Produit, variante, emplacement, commande, ligne de commande ou lot d'inventaire introuvable | `{"errors": ["Order not found"]}` |
+| `422` | Entité non traitable – Erreurs de validation | `{"errors": ["Quantity must be greater than 0"]}` |
+
+---
+
+## Lots d'inventaire
+
+Source: https://help.screenstaring.com/fr/docs/product-expiration-dates/api-integration/inventory-batches
+
+## Attributs
+
+-   `id` - Identifiant de l'application Product Expiration Dates pour le lot d'inventaire (également utilisé pour les emplacements et les inventaires)
+-   `expires` - Date d'expiration au format `YYYY-MM-DD`
+-   `quantity` - Quantité disponible dans le lot
+-   `batch_number` - Numéro de lot
+-   `location` - L'emplacement où le lot est stocké. Comprend son identifiant d'application Product Expiration Dates (`id`), son identifiant d'emplacement Shopify (`external_id`) et le nom de l'emplacement (`name`)
+-   `inventory` - Les détails d'inventaire du produit/de la variante. Comprend son identifiant d'application Product Expiration Dates (`id`), son SKU (`sku`), son code-barres (`barcode`), son identifiant de variante Shopify (`variant_id`) et son identifiant de produit Shopify (`product_id`)
+
+## Points de terminaison de l'API
+
 ### GET `/api/inventories/expiration_dates`
 
-Récupère les lots d'inventaire d'un produit ou d'une variante. Vous pouvez interroger par SKU, code-barres ou ID de variante Shopify
+Récupérer des lots d'inventaire pour un produit ou une variante. Les requêtes nécessitent un identifiant de produit ou de variante : `sku`, `barcode` ou `variant_id`.
 
 **Paramètres de requête :**
 
@@ -2261,6 +2293,7 @@ curl -H "X-API-Key: YOUR_API_KEY" https://apps.screenstaring.com/ed/api/inventor
     "inventory": {
       "id": 789,
       "sku": "PRODUCT-SKU",
+      "barcode": "0123456789012",
       "variant_id": "456789",
       "product_id": "123456"
     }
@@ -2278,6 +2311,7 @@ curl -H "X-API-Key: YOUR_API_KEY" https://apps.screenstaring.com/ed/api/inventor
     "inventory": {
       "id": 789,
       "sku": "PRODUCT-SKU",
+      "barcode": "0123456789012",
       "variant_id": "456789",
       "product_id": "123456"
     }
@@ -2287,7 +2321,7 @@ curl -H "X-API-Key: YOUR_API_KEY" https://apps.screenstaring.com/ed/api/inventor
 
 ### POST `/api/inventories/expiration_dates`
 
-Crée ou met à jour un lot d'inventaire. Les mises à jour sont basées sur le SKU/le code-barres combiné à : a) la date d'expiration et l'emplacement ou b) le numéro de lot et l'emplacement. Sinon, un nouveau lot est créé.
+Crée ou met à jour un lot d'inventaire. Les requêtes nécessitent un identifiant de produit ou de variante (`sku`, `barcode` ou `variant_id`). Les mises à jour sont basées sur le SKU/le code-barres combiné à : a) la date d'expiration et l'emplacement ou b) le numéro de lot et l'emplacement. Sinon, un nouveau lot est créé.
 
 **Paramètres de la requête :**
 
@@ -2312,6 +2346,7 @@ Crée ou met à jour un lot d'inventaire. Les mises à jour sont basées sur le 
 ```bash
 curl -X POST -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
     "sku": "PRODUCT-SKU",
+    "barcode": "0123456789012",
     "expires": "2026-12-31",
     "quantity": 10,
     "batch_number": "BATCH-001",
@@ -2336,6 +2371,7 @@ curl -X POST -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d
   "inventory": {
     "id": 789,
     "sku": "PRODUCT-SKU",
+    "barcode": "0123456789012",
     "variant_id": "456789",
     "product_id": "123456"
   }
@@ -2390,6 +2426,7 @@ curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -
   "inventory": {
     "id": 789,
     "sku": "PRODUCT-SKU",
+    "barcode": "0123456789012",
     "variant_id": "456789",
     "product_id": "123456"
   }
@@ -2426,22 +2463,589 @@ curl -X DELETE -H "X-API-Key: YOUR_API_KEY" https://apps.screenstaring.com/ed/ap
   "inventory": {
     "id": 789,
     "sku": "PRODUCT-SKU",
+    "barcode": "0123456789012",
     "variant_id": "456789",
     "product_id": "123456"
   }
 }
 ```
 
-## Réponses d'erreur
+---
 
-L'API renvoie les codes de statut HTTP et les messages d'erreur appropriés :
+## Commandes
 
-| Code de statut | Description | Exemple de réponse |
+Source: https://help.screenstaring.com/fr/docs/product-expiration-dates/api-integration/orders
+
+## Attributs
+
+-   `id` - Identifiant de l'application Product Expiration Dates pour la commande (également utilisé pour les lignes de commande, les attributions de lots et les emplacements)
+-   `external_id` - Identifiant Shopify pour les commandes, les lignes de commande ou les emplacements
+-   `name` - Nom de la commande Shopify (par ex. `#1001`)
+-   `created_at` - Horodatage de création de la commande
+-   `updated_at` - Horodatage de la dernière mise à jour de la commande
+-   `line_items` - Les lignes de commande de la commande. Chaque ligne de commande comprend son identifiant d'application Product Expiration Dates (`id`), son identifiant de ligne de commande Shopify (`external_id`), la quantité commandée (`quantity`), les horodatages (`created_at`, `updated_at`), les détails d'inventaire du produit/de la variante (`inventory`) et les lots d'inventaire attribués (`inventory_batches`)
+-   `inventory_batches` - Les lots d'inventaire attribués à une ligne de commande. Chaque lot comprend l'identifiant d'attribution (`id`), le numéro de lot (`batch_number`), la quantité attribuée (`quantity`), la date d'expiration (`expires`), l'identifiant de composant/variante Shopify (`variant_id`), les horodatages (`created_at`, `updated_at`) et les détails de l'emplacement (`location`)
+
+## Mise à jour des lots d'inventaire
+
+### Correspondance et validation des lots
+
+Chaque lot dans `inventory_batches` fait l'objet d'une recherche à l'aide de son `location_id` combiné avec `batch_number`, `expires` ou les deux :
+
+-   **Lot manquant** : Si un lot ne correspond à aucun lot existant dans l'inventaire du produit ou à une attribution existante sur la ligne de commande, la requête échoue avec l'erreur `batch not found`.
+-   **Lots correspondants multiples** : Si plusieurs lots correspondent aux critères spécifiés (par exemple, si seul `expires` est fourni et que plusieurs lots à cet emplacement partagent la même date d'expiration), la requête échoue avec l'erreur `more than one batch matches`.
+-   **Lots en double** : Un lot ne peut pas être répertorié plus d'une fois pour la même ligne de commande (ou pour le même composant dans une ligne de commande de bundle).
+-   **Format de date** : Lorsqu'il est fourni, `expires` doit être une chaîne au format `YYYY-MM-DD`.
+-   **Validation atomique** : Lorsque plusieurs lignes de commande ou lots sont soumis, toutes les entrées sont validées avant que toute modification ne soit enregistrée. Si un lot échoue à la validation (par exemple s'il est introuvable, correspond à plusieurs lots ou dépasse l'inventaire disponible), **aucune modification n'est apportée** à la commande ou à ses lignes de commande, et l'API renvoie `422 Unprocessable Entity` en indiquant l'entrée et l'index du lot à l'origine de l'échec.
+
+### Vérifications de quantité
+
+L'API effectue plusieurs validations internes de quantité :
+
+-   **Entiers non négatifs** : Chaque `quantity` de lot doit être un nombre entier non négatif (`>= 0`). Les nombres à virgule flottante, les booléens et les nombres négatifs sont rejetés. Définir la `quantity` d'un lot à `0` (ou omettre un lot précédemment attribué) le libère.
+-   **Quantité totale de la ligne de commande** : Pour les produits standard, la somme des quantités de tous les lots attribués à une ligne de commande ne peut pas dépasser la quantité commandée pour cette ligne.
+-   **Inventaire disponible du lot** : Pour chaque lot, la quantité attribuée ne peut pas dépasser l'inventaire disponible du lot à cet emplacement (plus toute quantité déjà attribuée à cette ligne de commande à partir de ce lot).
+-   **Consommation cumulée entre lignes de commande** : Lorsque plusieurs lignes de commande d'une requête prélèvent sur le même lot d'inventaire, l'API suit la consommation cumulée sur l'ensemble des entrées soumises. La quantité totale demandée ne peut pas dépasser le stock disponible du lot. Notez que les libérations de lots effectuées dans la requête ne sont pas recréditées pour de nouvelles attributions au sein de la même requête, l'ordre des opérations n'étant pas garanti.
+
+### Produits groupés (Bundles)
+
+Certaines applications de bundles créent des lignes de commande en utilisant les produits groupés, tandis que d'autres les créent en utilisant le produit bundle lui-même. Si votre application les crée en utilisant le produit bundle lui-même, vous devrez cibler le produit composant approprié lors de l'attribution des lots. Voir *Ciblage des composants* ci-dessous.
+
+-   **Ciblage des composants** : Chaque objet lot dans `inventory_batches` pour une ligne de commande de bundle doit inclure `variant_id` identifiant la variante composante.
+-   **Limites de quantité** : Les quantités de composants sont validées par rapport à `line_item.quantity * component_ratio` (où `component_ratio` est la quantité de ce composant configurée dans le bundle).
+-   **Libération des lots de composants** : Tous les lots de composants précédemment attribués qui ne sont pas inclus dans la requête sont libérés. Fournir un tableau vide (`"inventory_batches": []`) libère toutes les attributions de lots sur tous les composants de cette ligne de commande de bundle.
+-   **Produits standard** : Pour les lignes de commande standard (hors bundle), `variant_id` dans un objet lot est facultatif ; s'il est fourni, il doit correspondre à l'identifiant de variante de la ligne de commande.
+-   **Produits non pris en charge** : Les produits basés sur des matières premières et les bundles imbriqués ne sont pas pris en charge pour l'attribution de lots.
+
+## Points de terminaison de l'API
+
+### GET `/api/orders`
+
+Récupérer les commandes récentes et leurs lots d'inventaire attribués, ou filtrer les commandes par identifiant/nom de commande, SKU de variante ou code-barres. Lors de la récupération des commandes récentes sans filtre par SKU ou code-barres, renvoie jusqu'à 10 commandes par page des 60 derniers jours, classées de la plus récente à la plus ancienne. Lors du filtrage par `sku` ou `barcode`, les commandes de toutes périodes confondues sont renvoyées (sans restriction aux 60 derniers jours). Toutes les lignes de commande appartenant à chaque commande correspondante sont incluses dans la réponse.
+
+**Paramètres de requête :**
+
+-   `id` - Identifiant de commande ou nom de commande Shopify (par ex. `#1001` ou `1001`) (facultatif)
+-   `sku` - SKU de variante pour filtrer les commandes (facultatif)
+-   `barcode` - Code-barres de variante pour filtrer les commandes (facultatif)
+-   `cursor` - Curseur de pagination issu de `next_cursor` d'une réponse précédente (facultatif). Chaîne de curseur opaque ; si un curseur non valide est fourni, une erreur `400 Bad Request` est renvoyée.
+
+Un seul paramètre parmi `id`, `sku` ou `barcode` peut être fourni dans une requête. Si plusieurs paramètres de filtre sont spécifiés, une erreur `400 Bad Request` est renvoyée.
+
+Si aucune commande ne correspond aux critères de filtre spécifiés (`id`, `sku` ou `barcode`), ou lors de la consultation des commandes récentes sans critère de filtre et qu'aucune commande n'existe au cours des 60 derniers jours, un code `200 OK` est renvoyé avec une liste vide (`"orders": []`).
+
+**Exemples avec curl :**
+
+Récupérer les commandes récentes :
+
+```bash
+curl -H "X-API-Key: YOUR_API_KEY" https://apps.screenstaring.com/ed/api/orders
+```
+
+Interroger les commandes correspondant à un SKU :
+
+```bash
+curl -H "X-API-Key: YOUR_API_KEY" "https://apps.screenstaring.com/ed/api/orders?sku=PRODUCT-SKU"
+```
+
+Interroger les commandes correspondant à un code-barres :
+
+```bash
+curl -H "X-API-Key: YOUR_API_KEY" "https://apps.screenstaring.com/ed/api/orders?barcode=0123456789012"
+```
+
+**Réponse (200 OK) :**
+
+```json
+{
+  "orders": [
+    {
+      "id": 123456789,
+      "external_id": 123456789,
+      "name": "#1001",
+      "created_at": "2026-11-20T14:30:00Z",
+      "updated_at": "2026-11-20T14:30:00Z",
+      "line_items": [
+        {
+          "id": 101,
+          "external_id": 987654321,
+          "quantity": 2,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "inventory": {
+            "id": 789,
+            "sku": "PRODUCT-SKU",
+            "barcode": "0123456789012",
+            "variant_id": 456789
+          },
+          "inventory_batches": [
+            {
+              "id": 1,
+              "batch_number": "BATCH-001",
+              "quantity": 2,
+              "variant_id": 456789,
+              "created_at": "2026-11-20T14:30:00Z",
+              "updated_at": "2026-11-20T14:30:00Z",
+              "location": {
+                "id": 10,
+                "external_id": "123456",
+                "name": "Main Warehouse"
+              },
+              "expires": "2027-01-01"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "next_cursor": "MTAy"
+}
+```
+
+### PATCH `/api/orders/:id`
+
+Attribuer ou mettre à jour les lots d'inventaire pour une ou plusieurs lignes d'une commande. Les lignes de commande non incluses dans la requête restent inchangées. Pour les lignes de commande incluses dans la requête, `inventory_batches` représente l'ensemble complet des lots attribués ; tous les lots précédemment attribués non inclus dans la requête seront libérés.
+
+Notez que les produits basés sur des matières premières et les bundles imbriqués ne sont pas pris en charge pour l'attribution de lots.
+
+**Paramètres d'URL :**
+
+-   `:id` - L'identifiant de la commande (obligatoire). Notez que les noms de commande (par ex. `#1001`) ne sont pas pris en charge.
+
+**Paramètres de la requête :**
+
+Le corps de la requête est un objet JSON avec :
+
+-   `line_items` - Un tableau non vide d'objets ligne de commande à mettre à jour (obligatoire ; jusqu'à 500 éléments). Chaque objet accepte :
+    -   `id` - Identifiant de l'application Product Expiration Dates pour la ligne de commande (obligatoire si `external_id` n'est pas fourni)
+    -   `external_id` - Identifiant de la ligne de commande Shopify (obligatoire si `id` n'est pas fourni)
+    -   `inventory_batches` - Tableau d'objets lot représentant l'ensemble complet des lots attribués à la ligne de commande. Pour libérer tous les lots de la ligne de commande, fournissez un tableau vide `[]` (obligatoire). Chaque objet lot accepte :
+        -   `location_id` - Identifiant d'emplacement de l'application Product Expiration Dates (obligatoire)
+        -   `batch_number` - Numéro de lot (obligatoire si `expires` n'est pas fourni)
+        -   `expires` - Date d'expiration, **doit être une chaîne au format YYYY-MM-DD** (obligatoire si `batch_number` n'est pas fourni)
+        -   `quantity` - Quantité attribuée à la ligne de commande à partir de ce lot ; doit être un entier non négatif (obligatoire)
+        -   `variant_id` - Identifiant de variante Shopify du composant du bundle (obligatoire pour les lignes de commande de bundle ; facultatif pour les lignes de commande standard, mais s'il est fourni, il doit correspondre à l'identifiant de variante de la ligne)
+
+Si plusieurs identifiants de ligne de commande sont fournis (`id`, `external_id`), tous les identifiants fournis doivent correspondre à la ligne de commande.
+
+**Exemple avec curl :**
+
+```bash
+curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
+  "line_items": [
+    {
+      "external_id": 987654321,
+      "inventory_batches": [
+        {
+          "location_id": 10,
+          "batch_number": "BATCH-001",
+          "quantity": 2
+        }
+      ]
+    }
+  ]
+}' "https://apps.screenstaring.com/ed/api/orders/123456789"
+```
+
+**Réponse (200 OK) :**
+
+```json
+{
+  "id": 123456789,
+  "external_id": 123456789,
+  "name": "#1001",
+  "created_at": "2026-11-20T14:30:00Z",
+  "updated_at": "2026-11-20T14:30:00Z",
+  "line_items": [
+    {
+      "id": 101,
+      "external_id": 987654321,
+      "quantity": 2,
+      "created_at": "2026-11-20T14:30:00Z",
+      "updated_at": "2026-11-20T14:30:00Z",
+      "inventory": {
+        "id": 789,
+        "sku": "PRODUCT-SKU",
+        "barcode": "0123456789012",
+        "variant_id": 456789
+      },
+      "inventory_batches": [
+        {
+          "id": 1,
+          "batch_number": "BATCH-001",
+          "quantity": 2,
+          "variant_id": 456789,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}
+```
+
+#### Définition des lots pour un bundle :
+
+Par exemple, prenons **Mon bundle** (`variant_id: 200`), configuré avec les composants suivants :
+
+| Composant | Identifiant de variante | Quantité groupée |
 | --- | --- | --- |
-| `400` | Bad Request - Paramètres manquants ou invalides | `{"errors": ["param is missing or the value is empty: id"]}` |
-| `401` | Unauthorized - Clé API invalide ou manquante | `{"errors": ["Shop not found"]}` |
-| `403` | Forbidden - Le forfait ne permet pas l'accès à l'API | `{"errors": ["API access not available for your subscription"]}` |
-| `404` | Not Found - Produit, variante ou emplacement introuvable | `{"errors": ["Record not found"]}` |
-| `422` | Unprocessable Entity - Erreurs de validation | `{"errors": ["Quantity must be greater than 0"]}` |
+| Produit A | `201` | 2 |
+| Produit B | `202` | 1 |
+| Produit C | `203` | 1 |
+
+Dans la commande `#1001` (`id: 1234`), une ligne de commande (`external_id: 500`) pour 1x **Mon bundle** dispose actuellement des attributions de lots de composants suivantes au Main Warehouse (`location_id: 10`). Notez qu'une attribution de lot est manquante pour le **Produit A** : seule 1 unité est attribuée alors que le bundle en contient 2 :
+
+| Composant | Identifiant de variante | Lot attribué | Date d'expiration | Quantité attribuée |
+| --- | --- | --- | --- | --- |
+| Produit A | `201` | `BATCH-001` | `2027-01-01` | 1 *(1 non attribuée)* |
+| Produit B | `202` | `BATCH-005` | `2027-03-15` | 1 |
+| Produit C | `203` | `BATCH-009` | `2027-02-01` | 1 |
+
+La requête suivante met à jour les attributions de lots de la ligne de commande du bundle en ciblant chaque composant avec son `variant_id` :
+
+-   Met à jour le **Produit A** (`variant_id: 201`) pour lui attribuer la quantité `2` de `BATCH-001` (mis en correspondance par `batch_number`), couvrant l'unité manquante.
+-   Réattribue le **Produit B** (`variant_id: 202`) de `BATCH-005` vers le lot expirant le `2027-06-30` (`BATCH-002`) avec la quantité `1` (mis en correspondance par `expires`).
+-   Conserve le **Produit C** (`variant_id: 203`) attribué à `BATCH-009` avec la quantité `1` (inclus pour ne pas être libéré).
+
+```bash
+curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
+  "line_items": [
+    {
+      "external_id": 500,
+      "inventory_batches": [
+        {
+          "variant_id": 201,
+          "location_id": 10,
+          "batch_number": "BATCH-001",
+          "quantity": 2
+        },
+        {
+          "variant_id": 202,
+          "location_id": 10,
+          "expires": "2027-06-30",
+          "quantity": 1
+        },
+        {
+          "variant_id": 203,
+          "location_id": 10,
+          "batch_number": "BATCH-009",
+          "quantity": 1
+        }
+      ]
+    }
+  ]
+}' "https://apps.screenstaring.com/ed/api/orders/1234"
+```
+
+Après la requête, tous les composants du bundle ont leurs attributions complètes de lots :
+
+| Composant | Identifiant de variante | Lot attribué | Date d'expiration | Quantité attribuée |
+| --- | --- | --- | --- | --- |
+| Produit A | `201` | `BATCH-001` | `2027-01-01` | 2 |
+| Produit B | `202` | `BATCH-002` | `2027-06-30` | 1 |
+| Produit C | `203` | `BATCH-009` | `2027-02-01` | 1 |
+
+**Réponse (200 OK) :**
+
+```json
+{
+  "id": 1234,
+  "external_id": 1234,
+  "name": "#1001",
+  "created_at": "2026-11-20T14:30:00Z",
+  "updated_at": "2026-11-20T14:30:00Z",
+  "line_items": [
+    {
+      "id": 101,
+      "external_id": 500,
+      "quantity": 1,
+      "created_at": "2026-11-20T14:30:00Z",
+      "updated_at": "2026-11-20T14:30:00Z",
+      "inventory": {
+        "id": 788,
+        "sku": "BUNDLE-SKU",
+        "barcode": "0123456789000",
+        "variant_id": 200
+      },
+      "inventory_batches": [
+        {
+          "id": 1,
+          "batch_number": "BATCH-001",
+          "quantity": 2,
+          "variant_id": 201,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-01-01"
+        },
+        {
+          "id": 2,
+          "batch_number": "BATCH-002",
+          "quantity": 1,
+          "variant_id": 202,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-06-30"
+        },
+        {
+          "id": 3,
+          "batch_number": "BATCH-009",
+          "quantity": 1,
+          "variant_id": 203,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-02-01"
+        }
+      ]
+    }
+  ]
+}
+```
+
+### PATCH `/api/orders/:id/line_items/:line_item_id`
+
+Mettre à jour tous les lots d'inventaire attribués pour une ligne de commande spécifique. Les lots actuellement attribués à la ligne de commande qui ne sont pas inclus dans la requête sont libérés. Définir la `quantity` d'un lot à `0` le libère également. Pour libérer tous les lots de la ligne de commande, fournissez un tableau vide `[]` pour `inventory_batches`.
+
+Les mêmes règles de correspondance de lots, de validation atomique et de vérification interne des quantités décrites dans [Mise à jour des lots d'inventaire](#mise-à-jour-des-lots-dinventaire) s'appliquent.
+
+Notez que les produits basés sur des matières premières et les bundles imbriqués ne sont pas pris en charge pour l'attribution de lots.
+
+**Paramètres d'URL :**
+
+-   `:id` - L'identifiant de la commande (obligatoire). Notez que les noms de commande (par ex. `#1001`) ne sont pas pris en charge.
+-   `:line_item_id` - L'identifiant de l'application Product Expiration Dates pour la ligne de commande (obligatoire)
+
+**Paramètres de la requête :**
+
+Le corps de la requête est un objet JSON avec :
+
+-   `inventory_batches` - Tableau d'objets lot représentant l'ensemble complet des lots attribués à la ligne de commande. Pour libérer tous les lots de la ligne de commande, fournissez un tableau vide `[]` (obligatoire). Chaque objet lot accepte :
+    -   `location_id` - Identifiant d'emplacement de l'application Product Expiration Dates (obligatoire)
+    -   `batch_number` - Numéro de lot (obligatoire si `expires` n'est pas fourni)
+    -   `expires` - Date d'expiration, **doit être une chaîne au format YYYY-MM-DD** (obligatoire si `batch_number` n'est pas fourni)
+    -   `quantity` - Quantité attribuée à la ligne de commande à partir de ce lot ; doit être un entier non négatif (obligatoire)
+    -   `variant_id` - Identifiant de variante Shopify du composant du bundle (obligatoire pour les lignes de commande de bundle ; facultatif pour les lignes de commande standard, mais s'il est fourni, il doit correspondre à l'identifiant de variante de la ligne)
+
+**Exemple avec curl :**
+
+```bash
+curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
+  "inventory_batches": [
+    {
+      "location_id": 10,
+      "batch_number": "BATCH-001",
+      "quantity": 2
+    }
+  ]
+}' "https://apps.screenstaring.com/ed/api/orders/123456789/line_items/101"
+```
+
+**Réponse (200 OK) :**
+
+```json
+{
+  "id": 123456789,
+  "external_id": 123456789,
+  "name": "#1001",
+  "created_at": "2026-11-20T14:30:00Z",
+  "updated_at": "2026-11-20T14:30:00Z",
+  "line_items": [
+    {
+      "id": 101,
+      "external_id": 987654321,
+      "quantity": 2,
+      "created_at": "2026-11-20T14:30:00Z",
+      "updated_at": "2026-11-20T14:30:00Z",
+      "inventory": {
+        "id": 789,
+        "sku": "PRODUCT-SKU",
+        "barcode": "0123456789012",
+        "variant_id": 456789
+      },
+      "inventory_batches": [
+        {
+          "id": 1,
+          "batch_number": "BATCH-001",
+          "quantity": 2,
+          "variant_id": 456789,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}
+```
+
+#### Définition des lots pour un bundle :
+
+Pour attribuer des lots aux composants d'une ligne de commande de bundle, incluez le `variant_id` de chaque composant dans les entrées de `inventory_batches`. Voir l'exemple [Définition des lots pour un bundle](#setting-batches-for-a-bundle) sous `PATCH /api/orders/:id`.
+
+## Exemples de réponses d'erreur
+
+Lors de la mise à jour des commandes et des lignes de commande, toutes les modifications sont validées avant tout enregistrement. Si une validation échoue, aucune modification n'est enregistrée et l'API renvoie `422 Unprocessable Entity` avec le détail de l'erreur indiquant quelle ligne de commande et quel lot ont causé le problème.
+
+Ci-dessous, nous présentons quelques exemples d'erreurs courantes.
+
+### Quantité insuffisante dans le lot
+
+Lorsque la quantité demandée dépasse l'inventaire disponible du lot :
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): batch 0: quantity 5 is more than the batch's available quantity 2"
+  ]
+}
+```
+
+Si plusieurs entrées de lignes de commande dans la requête allouent à partir du même lot et que leur quantité demandée cumulée dépasse l'inventaire disponible du lot :
+
+```json
+{
+  "errors": [
+    "Entry 1 (external_id 987654322): batch 0: quantity 8 is more than the batch's available quantity 2"
+  ]
+}
+```
+
+Si la quantité disponible a été réclamée simultanément par une autre requête lors de l'enregistrement :
+
+```json
+{
+  "errors": [
+    "batch no longer has enough available quantity"
+  ]
+}
+```
+
+### Plusieurs lots correspondent
+
+Lorsque plusieurs lots correspondent aux critères spécifiés (par exemple, si seul `expires` est fourni et que plusieurs lots à cet emplacement partagent la même date d'expiration) :
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): batch 0: more than one batch matches"
+  ]
+}
+```
+
+### Lot en double dans la ligne de commande
+
+Lorsque le même lot est répertorié plus d'une fois pour une même ligne de commande :
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): batch 1: duplicate of batch 0: the batch is given more than once"
+  ]
+}
+```
+
+### La quantité totale dépasse la quantité de la ligne de commande
+
+Lorsque la quantité totale attribuée sur tous les lots dépasse la quantité commandée pour la ligne de commande :
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): total assigned quantity 5 is more than the line item quantity 2"
+  ]
+}
+```
+
+Pour les lignes de commande de bundle, lorsque la quantité totale attribuée pour un composant dépasse `line_item.quantity * component_ratio` :
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): total assigned quantity 3 for variant_id 456789 is more than the allowed quantity 2"
+  ]
+}
+```
+
+### Erreurs de composants de bundle
+
+Lorsqu'un lot pour une ligne de commande de bundle ne comporte pas de `variant_id` :
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): batch 0: variant_id is required for bundle components"
+  ]
+}
+```
+
+Lorsqu'un lot fournit un `variant_id` qui n'appartient pas au bundle :
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): batch 0: variant_id 999999 is not a component of this bundle"
+  ]
+}
+```
+
+### Trop de lignes de commande dans la commande
+
+Lorsque le nombre d'entrées de lignes de commande soumises dépasse le nombre total de lignes de commande existant dans la commande (`422 Unprocessable Entity`) :
+
+```json
+{
+  "errors": [
+    "too many line items: order has 1"
+  ]
+}
+```
+
+Lorsque la requête dépasse la taille maximale de charge utile autorisée de 500 lignes de commande (`400 Bad Request`) :
+
+```json
+{
+  "errors": [
+    "line_items cannot have more than 500 items"
+  ]
+}
+```
+
+### Entrée de ligne de commande en double
+
+Lorsqu'une ligne de commande est soumise plus d'une fois dans la même requête (`422 Unprocessable Entity`) :
+
+```json
+{
+  "errors": [
+    "Entry 1 (id 101): duplicate of entry 0: the line item is given more than once"
+  ]
+}
+```
 
 ---
