@@ -1,0 +1,481 @@
+---
+description: "Verwalten Sie Chargenzuweisungen zu Bestellungen programmatisch mit der Product Expiration Dates API: Abfrage von Bestellungen und Zuweisen oder Aktualisieren von Chargen für Bestellpositionen."
+sidebar_position: 2
+---
+
+# Bestellungen
+
+## Attribute
+
+-   `id` - ID der Product Expiration Dates App für die Bestellung (wird auch für Bestellpositionen, Chargenzuweisungen und Standorte verwendet)
+-   `external_id` - Shopify-ID für Bestellungen, Bestellpositionen oder Standorte
+-   `name` - Shopify-Bestellname (z. B. `#1001`)
+-   `created_at` - Zeitstempel der Erstellung der Bestellung
+-   `updated_at` - Zeitstempel der letzten Aktualisierung der Bestellung
+-   `line_items` - Die Bestellpositionen der Bestellung. Jede Bestellposition enthält ihre ID der Product Expiration Dates App (`id`), die Shopify-Bestellpositions-ID (`external_id`), die bestellte Menge (`quantity`), Zeitstempel (`created_at`, `updated_at`), Bestandsdetails zum Produkt/zur Variante (`inventory`) sowie die zugewiesenen Bestandschargen (`inventory_batches`)
+-   `inventory_batches` - Die einer Bestellposition zugewiesenen Bestandschargen. Jede Charge enthält die Zuweisungs-ID (`id`), die Chargennummer (`batch_number`), die zugewiesene Menge (`quantity`), das Ablaufdatum (`expires`), die Shopify-Komponenten-/Varianten-ID (`variant_id`), Zeitstempel (`created_at`, `updated_at`) und Standortdetails (`location`)
+
+## Bestandschargen aktualisieren
+
+### Chargenabgleich und Validierung
+
+Jede Charge in `inventory_batches` wird anhand ihrer `location_id` in Kombination mit `batch_number`, `expires` oder beidem abgeglichen:
+
+-   **Fehlende Charge**: Wenn eine Charge nicht mit einer vorhandenen Charge im Bestand des Produkts oder einer bestehenden Zuweisung für die Bestellposition übereinstimmt, schlägt die Anfrage mit dem Fehler `batch not found` fehl.
+-   **Mehrere übereinstimmende Chargen**: Wenn mehr als eine Charge die angegebenen Kriterien erfüllt (wenn beispielsweise nur `expires` angegeben ist und mehrere Chargen an diesem Standort dasselbe Ablaufdatum haben), schlägt die Anfrage mit dem Fehler `more than one batch matches` fehl.
+-   **Doppelte Chargen**: Eine Charge darf für dieselbe Bestellposition (oder für dieselbe Komponente in einer Bundle-Bestellposition) nicht mehrfach aufgeführt werden.
+-   **Datumsformat**: Sofern angegeben, muss `expires` eine Zeichenkette im Format `YYYY-MM-DD` sein.
+-   **Atomare Validierung**: Wenn mehrere Bestellpositionen oder Chargen übermittelt werden, werden alle Einträge validiert, bevor Änderungen gespeichert werden. Wenn eine Charge die Validierung nicht besteht (z. B. wenn sie nicht gefunden wird, mehreren Chargen entspricht oder den verfügbaren Bestand überschreitet), werden **keine Änderungen** an der Bestellung oder ihren Bestellpositionen vorgenommen, und die API gibt `422 Unprocessable Entity` mit Angabe des Eintrags und Chargenindexes zurück, die den Fehler verursacht haben.
+
+### Mengenprüfungen
+
+Die API führt mehrere interne Mengenprüfungen durch:
+
+-   **Nicht-negative Ganzzahlen**: Jede Chargenmenge `quantity` muss eine nicht-negative ganze Zahl (`>= 0`) sein. Gleitkommazahlen, boolesche Werte und negative Zahlen werden abgelehnt. Das Setzen einer Chargen-`quantity` auf `0` (oder das Weglassen einer zuvor zugewiesenen Charge) gibt diese frei.
+-   **Gesamtmenge der Bestellposition**: Bei Standardprodukten darf die Summe der Mengen aller zugewiesenen Chargen für eine Bestellposition die bestellte Menge der Position nicht überschreiten.
+-   **Verfügbarer Chargenbestand**: Für jede Charge darf die zugewiesene Menge den verfügbaren Bestand der Charge an diesem Standort (zuzüglich einer bereits aus dieser Charge zugewiesenen Menge für diese Bestellposition) nicht überschreiten.
+-   **Kumulativer Verbrauch über Bestellpositionen hinweg**: Wenn mehrere Bestellpositionen in einer Anfrage Mengen derselben Bestandscharge zuweisen, erfasst die API den kumulativen Verbrauch über alle übermittelten Einträge hinweg. Die insgesamt angeforderte Menge darf den verfügbaren Bestand der Charge nicht überschreiten. Beachten Sie, dass Chargenfreigaben in der Anfrage neuen Zuweisungen innerhalb derselben Anfrage nicht gutgeschrieben werden, da die Reihenfolge der Vorgänge nicht garantiert ist.
+
+### Bundle-Produkte
+
+Einige Bundle-Apps erstellen Bestellpositionen unter Verwendung der gebündelten Produkte, während andere sie unter Verwendung des Bundle-Produkts selbst erstellen. Wenn Ihre App sie unter Verwendung des Bundle-Produkts selbst erstellt, müssen Sie bei der Zuweisung von Chargen die entsprechende Bundle-Komponente angeben. Siehe *Zielgerichtete Komponentenauswahl* unten.
+
+-   **Zielgerichtete Komponentenauswahl**: Jedes Chargenobjekt in `inventory_batches` für eine Bundle-Bestellposition muss `variant_id` enthalten, um die Komponentenvariante zu identifizieren.
+-   **Mengenbegrenzungen**: Komponentenmengen werden anhand von `line_item.quantity * component_ratio` validiert (wobei `component_ratio` die im Bundle konfigurierte Menge dieser Komponente ist).
+-   **Freigabe von Komponentenchargen**: Zuvor zugewiesene Komponentenchargen, die nicht in der Anfrage enthalten sind, werden freigegeben. Die Angabe eines leeren Arrays (`"inventory_batches": []`) gibt alle Chargenzuweisungen für alle Komponenten dieser Bundle-Bestellposition frei.
+-   **Standardprodukte**: Bei Standard-Bestellpositionen (keine Bundles) ist `variant_id` in einem Chargenobjekt optional; falls angegeben, muss sie mit der Varianten-ID der Bestellposition übereinstimmen.
+-   **Nicht unterstützte Produkte**: Materialbasierte Produkte und verschachtelte Bundles werden für die Chargenzuweisung nicht unterstützt.
+
+## API-Endpunkte
+
+### GET `/api/orders`
+
+Kürzlich eingegangene Bestellungen und deren zugewiesene Bestandschargen abrufen oder Bestellungen nach Bestell-ID/-Name, Varianten-SKU oder Barcode filtern. Beim Abrufen kürzlicher Bestellungen ohne Filterung nach SKU oder Barcode werden bis zu 10 Bestellungen pro Seite aus den letzten 60 Tagen zurückgegeben, sortiert nach den neuesten zuerst. Beim Filtern nach `sku` oder `barcode` werden Bestellungen über den gesamten Zeitraum zurückgegeben (nicht auf die letzten 60 Tage beschränkt). Alle zu einer passenden Bestellung gehörenden Bestellpositionen sind in der Antwort enthalten.
+
+**Abfrageparameter:**
+
+-   `id` - Shopify-Bestell-ID oder Bestellname (z. B. `#1001` oder `1001`) (optional)
+-   `sku` - Varianten-SKU, nach der Bestellungen gefiltert werden sollen (optional)
+-   `barcode` - Varianten-Barcode, nach dem Bestellungen gefiltert werden sollen (optional)
+-   `cursor` - Paginierungs-Cursor aus `next_cursor` einer vorherigen Antwort (optional). Ein opaker Cursor-String; wird ein ungültiger Cursor angegeben, wird `400 Bad Request` zurückgegeben.
+
+In einer Anfrage darf nur einer der Parameter `id`, `sku` oder `barcode` angegeben werden. Werden mehrere Filterparameter angegeben, wird `400 Bad Request` zurückgegeben.
+
+Wenn keine Bestellungen den angegebenen Filterkriterien (`id`, `sku` oder `barcode`) entsprechen oder wenn beim Abrufen aktueller Bestellungen ohne Filterkriterien keine Bestellungen innerhalb der letzten 60 Tage vorliegen, wird `200 OK` mit einer leeren Liste (`"orders": []`) zurückgegeben.
+
+**Beispiele mit curl:**
+
+Kürzliche Bestellungen abrufen:
+
+```bash
+curl -H "X-API-Key: YOUR_API_KEY" https://apps.screenstaring.com/ed/api/orders
+```
+
+Bestellungen abfragen, die einer SKU entsprechen:
+
+```bash
+curl -H "X-API-Key: YOUR_API_KEY" "https://apps.screenstaring.com/ed/api/orders?sku=PRODUCT-SKU"
+```
+
+Bestellungen abfragen, die einem Barcode entsprechen:
+
+```bash
+curl -H "X-API-Key: YOUR_API_KEY" "https://apps.screenstaring.com/ed/api/orders?barcode=0123456789012"
+```
+
+**Antwort (200 OK):**
+
+```json
+{
+  "orders": [
+    {
+      "id": 123456789,
+      "external_id": 123456789,
+      "name": "#1001",
+      "created_at": "2026-11-20T14:30:00Z",
+      "updated_at": "2026-11-20T14:30:00Z",
+      "line_items": [
+        {
+          "id": 101,
+          "external_id": 987654321,
+          "quantity": 2,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "inventory": {
+            "id": 789,
+            "sku": "PRODUCT-SKU",
+            "barcode": "0123456789012",
+            "variant_id": 456789
+          },
+          "inventory_batches": [
+            {
+              "id": 1,
+              "batch_number": "BATCH-001",
+              "quantity": 2,
+              "variant_id": 456789,
+              "created_at": "2026-11-20T14:30:00Z",
+              "updated_at": "2026-11-20T14:30:00Z",
+              "location": {
+                "id": 10,
+                "external_id": "123456",
+                "name": "Main Warehouse"
+              },
+              "expires": "2027-01-01"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "next_cursor": "MTAy"
+}
+```
+
+### PATCH `/api/orders/:id`
+
+Bestandschargen für eine oder mehrere Bestellpositionen in einer Bestellung zuweisen oder aktualisieren. Bestellpositionen, die nicht in der Anfrage enthalten sind, bleiben unverändert. Bei Bestellpositionen, die in der Anfrage enthalten sind, stellt `inventory_batches` die vollständige Menge der zugewiesenen Chargen dar; zuvor zugewiesene Chargen, die nicht in der Anfrage enthalten sind, werden freigegeben.
+
+Beachten Sie, dass materialbasierte Produkte und verschachtelte Bundles für die Chargenzuweisung nicht unterstützt werden.
+
+**URL-Parameter:**
+
+-   `:id` - Die Bestell-ID (erforderlich). Beachten Sie, dass Bestellnamen (z. B. `#1001`) nicht unterstützt werden.
+
+**Anforderungsparameter:**
+
+Der Anforderungstext ist ein JSON-Objekt mit:
+
+-   `line_items` - Ein nicht leeres Array von zu aktualisierenden Bestellpositionsobjekten (erforderlich; bis zu 500 Einträge). Jedes Objekt akzeptiert:
+    -   `id` - ID der Product Expiration Dates App für die Bestellposition (erforderlich, wenn `external_id` nicht angegeben wird)
+    -   `external_id` - Shopify-Bestellpositions-ID (erforderlich, wenn `id` nicht angegeben wird)
+    -   `inventory_batches` - Array von Chargenobjekten, die den vollständigen Satz von der Bestellposition zugewiesenen Chargen darstellen. Um alle Chargen von der Bestellposition freizugeben, übergeben Sie ein leeres Array `[]` (erforderlich). Jedes Chargenobjekt akzeptiert:
+        -   `location_id` - Standort-ID der Product Expiration Dates App (erforderlich)
+        -   `batch_number` - Chargennummer (erforderlich, wenn `expires` nicht angegeben wird)
+        -   `expires` - Ablaufdatum, **muss eine Zeichenkette im Format YYYY-MM-DD sein** (erforderlich, wenn `batch_number` nicht angegeben wird)
+        -   `quantity` - Der Bestellposition aus dieser Charge zugewiesene Menge; muss eine nicht-negative ganze Zahl sein (erforderlich)
+        -   `variant_id` - Shopify-Varianten-ID der Bundle-Komponente (erforderlich für Bundle-Bestellpositionen; optional für Standard-Bestellpositionen, muss jedoch bei Angabe mit der Varianten-ID der Bestellposition übereinstimmen)
+
+Werden mehrere Kennungen für eine Bestellposition übergeben (`id`, `external_id`), müssen alle angegebenen Kennungen mit der Bestellposition übereinstimmen.
+
+**Beispiele mit curl:**
+
+Chargen einer Standard-Bestellposition zuweisen:
+
+```bash
+curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
+  "line_items": [
+    {
+      "external_id": 987654321,
+      "inventory_batches": [
+        {
+          "location_id": 10,
+          "batch_number": "BATCH-001",
+          "quantity": 2
+        }
+      ]
+    }
+  ]
+}' "https://apps.screenstaring.com/ed/api/orders/123456789"
+```
+
+Chargen den Komponenten einer Bundle-Bestellposition zuweisen:
+
+```bash
+curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
+  "line_items": [
+    {
+      "external_id": 987654321,
+      "inventory_batches": [
+        {
+          "variant_id": 456789,
+          "location_id": 10,
+          "batch_number": "BATCH-001",
+          "quantity": 2
+        },
+        {
+          "variant_id": 456790,
+          "location_id": 10,
+          "expires": "2027-06-30",
+          "quantity": 1
+        }
+      ]
+    }
+  ]
+}' "https://apps.screenstaring.com/ed/api/orders/123456789"
+```
+
+**Antwort (200 OK):**
+
+```json
+{
+  "id": 123456789,
+  "external_id": 123456789,
+  "name": "#1001",
+  "created_at": "2026-11-20T14:30:00Z",
+  "updated_at": "2026-11-20T14:30:00Z",
+  "line_items": [
+    {
+      "id": 101,
+      "external_id": 987654321,
+      "quantity": 2,
+      "created_at": "2026-11-20T14:30:00Z",
+      "updated_at": "2026-11-20T14:30:00Z",
+      "inventory": {
+        "id": 789,
+        "sku": "PRODUCT-SKU",
+        "barcode": "0123456789012",
+        "variant_id": 456789
+      },
+      "inventory_batches": [
+        {
+          "id": 1,
+          "batch_number": "BATCH-001",
+          "quantity": 2,
+          "variant_id": 456789,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}
+```
+
+### PATCH `/api/orders/:id/line_items/:line_item_id`
+
+Alle zugewiesenen Bestandschargen für eine bestimmte Bestellposition in einer Bestellung aktualisieren. Derzeit der Bestellposition zugewiesene Chargen, die nicht in der Anfrage enthalten sind, werden freigegeben. Das Setzen einer Chargen-`quantity` auf `0` gibt diese ebenfalls frei. Um alle Chargen von der Bestellposition freizugeben, übergeben Sie ein leeres Array `[]` für `inventory_batches`.
+
+Es gelten dieselben Regeln für den Chargenabgleich, die atomare Validierung und die internen Mengenprüfungen wie unter [Bestandschargen aktualisieren](#bestandschargen-aktualisieren) beschrieben.
+
+Beachten Sie, dass materialbasierte Produkte und verschachtelte Bundles für die Chargenzuweisung nicht unterstützt werden.
+
+**URL-Parameter:**
+
+-   `:id` - Die Bestell-ID (erforderlich). Beachten Sie, dass Bestellnamen (z. B. `#1001`) nicht unterstützt werden.
+-   `:line_item_id` - Die ID der Product Expiration Dates App für die Bestellposition (erforderlich)
+
+**Anforderungsparameter:**
+
+Der Anforderungstext ist ein JSON-Objekt mit:
+
+-   `inventory_batches` - Array von Chargenobjekten, die den vollständigen Satz von der Bestellposition zugewiesenen Chargen darstellen. Um alle Chargen von der Bestellposition freizugeben, übergeben Sie ein leeres Array `[]` (erforderlich). Jedes Chargenobjekt akzeptiert:
+    -   `location_id` - Standort-ID der Product Expiration Dates App (erforderlich)
+    -   `batch_number` - Chargennummer (erforderlich, wenn `expires` nicht angegeben wird)
+    -   `expires` - Ablaufdatum, **muss eine Zeichenkette im Format YYYY-MM-DD sein** (erforderlich, wenn `batch_number` nicht angegeben wird)
+    -   `quantity` - Der Bestellposition aus dieser Charge zugewiesene Menge; muss eine nicht-negative ganze Zahl sein (erforderlich)
+    -   `variant_id` - Shopify-Varianten-ID der Bundle-Komponente (erforderlich für Bundle-Bestellpositionen; optional für Standard-Bestellpositionen, muss jedoch bei Angabe mit der Varianten-ID der Bestellposition übereinstimmen)
+
+**Beispiel mit curl:**
+
+```bash
+curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
+  "inventory_batches": [
+    {
+      "location_id": 10,
+      "batch_number": "BATCH-001",
+      "quantity": 2
+    }
+  ]
+}' "https://apps.screenstaring.com/ed/api/orders/123456789/line_items/101"
+```
+
+**Antwort (200 OK):**
+
+```json
+{
+  "id": 123456789,
+  "external_id": 123456789,
+  "name": "#1001",
+  "created_at": "2026-11-20T14:30:00Z",
+  "updated_at": "2026-11-20T14:30:00Z",
+  "line_items": [
+    {
+      "id": 101,
+      "external_id": 987654321,
+      "quantity": 2,
+      "created_at": "2026-11-20T14:30:00Z",
+      "updated_at": "2026-11-20T14:30:00Z",
+      "inventory": {
+        "id": 789,
+        "sku": "PRODUCT-SKU",
+        "barcode": "0123456789012",
+        "variant_id": 456789
+      },
+      "inventory_batches": [
+        {
+          "id": 1,
+          "batch_number": "BATCH-001",
+          "quantity": 2,
+          "variant_id": 456789,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}
+```
+
+## Beispielhafte Fehlerantworten
+
+Beim Aktualisieren von Bestellungen und Bestellpositionen werden alle Änderungen vor dem Speichern validiert. Schlägt eine Validierung fehl, werden keine Änderungen vorgenommen und die API gibt `422 Unprocessable Entity` mit Fehlerdetails zurück, die beschreiben, welcher Bestellpositionseintrag und welche Charge das Problem verursacht haben.
+
+Nachfolgend zeigen wir einige Beispiele für häufige Fehler.
+
+### Nicht genügend Menge in der Charge
+
+Wenn die angeforderte Menge den verfügbaren Bestand der Charge überschreitet:
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): batch 0: quantity 5 is more than the batch's available quantity 2"
+  ]
+}
+```
+
+Wenn mehrere Bestellpositionseinträge in der Anfrage Mengen aus derselben Charge zuweisen und ihre kumulierte angeforderte Menge den verfügbaren Bestand der Charge überschreitet:
+
+```json
+{
+  "errors": [
+    "Entry 1 (external_id 987654322): batch 0: quantity 8 is more than the batch's available quantity 2"
+  ]
+}
+```
+
+Wenn die verfügbare Menge während des Speicherns gleichzeitig durch eine andere Anfrage beansprucht wurde:
+
+```json
+{
+  "errors": [
+    "batch no longer has enough available quantity"
+  ]
+}
+```
+
+### Mehrere Chargen stimmen überein
+
+Wenn mehr als eine Charge die angegebenen Kriterien erfüllt (wenn beispielsweise nur `expires` angegeben ist und mehrere Chargen an diesem Standort dasselbe Ablaufdatum haben):
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): batch 0: more than one batch matches"
+  ]
+}
+```
+
+### Doppelte Charge in der Bestellposition
+
+Wenn dieselbe Charge für eine Bestellposition mehr als einmal aufgeführt ist:
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): batch 1: duplicate of batch 0: the batch is given more than once"
+  ]
+}
+```
+
+### Gesamtmenge überschreitet Menge der Bestellposition
+
+Wenn die insgesamt zugewiesene Menge über alle Chargen hinweg die bestellte Menge der Bestellposition überschreitet:
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): total assigned quantity 5 is more than the line item quantity 2"
+  ]
+}
+```
+
+Bei Bundle-Bestellpositionen, wenn die insgesamt zugewiesene Menge für eine Komponente `line_item.quantity * component_ratio` überschreitet:
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): total assigned quantity 3 for variant_id 456789 is more than the allowed quantity 2"
+  ]
+}
+```
+
+### Fehler bei Bundle-Komponenten
+
+Wenn bei einer Charge für eine Bundle-Bestellposition die `variant_id` fehlt:
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): batch 0: variant_id is required for bundle components"
+  ]
+}
+```
+
+Wenn eine Charge eine `variant_id` angibt, die nicht zum Bundle gehört:
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): batch 0: variant_id 999999 is not a component of this bundle"
+  ]
+}
+```
+
+### Zu viele Bestellpositionen in der Bestellung
+
+Wenn die Anzahl der übermittelten Bestellpositionseinträge die Gesamtzahl der in der Bestellung vorhandenen Bestellpositionen überschreitet (`422 Unprocessable Entity`):
+
+```json
+{
+  "errors": [
+    "too many line items: order has 1"
+  ]
+}
+```
+
+Wenn die Anfrage die maximal zulässige Nutzlastgröße von 500 Bestellpositionen überschreitet (`400 Bad Request`):
+
+```json
+{
+  "errors": [
+    "line_items cannot have more than 500 items"
+  ]
+}
+```
+
+### Ungültiger Cursor
+
+Wenn ein ungültiger oder fehlerhafter Paginierungs-Cursor an `GET /api/orders` übergeben wird (`400 Bad Request`):
+
+```json
+{
+  "errors": [
+    "invalid cursor"
+  ]
+}
+```
+
+### Doppelter Bestellpositionseintrag
+
+Wenn eine Bestellposition in derselben Anfrage mehr als einmal übermittelt wird (`422 Unprocessable Entity`):
+
+```json
+{
+  "errors": [
+    "Entry 1 (id 101): duplicate of entry 0: the line item is given more than once"
+  ]
+}
+```

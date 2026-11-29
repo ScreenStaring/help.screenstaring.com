@@ -1,0 +1,35 @@
+---
+description: "通过 Product Expiration Dates API 以编程方式管理库存批次及订单批次分配。"
+sidebar_position: 20
+---
+
+import Link from '@site/src/components/ProductExpirationDates/Link';
+
+# API 集成
+
+***API 集成仅在<Link path="/charges/recurring/new">白金版套餐</Link>下提供***
+
+Product Expiration Dates 应用提供了 API，允许您以编程方式管理库存批次以及订单批次分配。
+
+所有 API 请求均使用您店铺的 API 密钥进行身份验证。您可以在<Link path="/settings">设置页面的“常规”选项卡</Link>中找到您的 API 密钥。在发送每个请求时，请在 `X-API-Key` 请求标头中附带该密钥。
+
+## 基础 URL
+
+所有 API 端点均基于：`https://apps.screenstaring.com/ed`
+
+## 端点
+
+- [库存批次](/docs/product-expiration-dates/api-integration/inventory-batches) - 查询、创建、更新和删除产品或多属性的库存批次。
+- [订单](/docs/product-expiration-dates/api-integration/orders) - 查询订单以及为订单明细项分配或更新库存批次。
+
+## 错误响应
+
+API 返回相应的 HTTP 状态码和错误信息：
+
+| 状态码 | 说明 | 示例响应 |
+| --- | --- | --- |
+| `400` | Bad Request - 缺少参数、参数无效或冲突，或 JSON 格式错误 | `{"errors": ["only one of id, sku, or barcode may be given"]}` |
+| `401` | Unauthorized - API 密钥无效或缺失 | `{"errors": ["Missing credentials"]}` |
+| `403` | Forbidden - 账户已暂停、试用期已过或套餐不支持 API 访问 | `{"errors": ["API access not available for your subscription"]}` |
+| `404` | Not Found - 未找到产品、多属性、地点、订单、明细项或库存批次 | `{"errors": ["Order not found"]}` |
+| `422` | Unprocessable Entity - 验证错误 | `{"errors": ["Quantity must be greater than 0"]}` |

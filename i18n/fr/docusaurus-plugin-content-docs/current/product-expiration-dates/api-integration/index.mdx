@@ -1,0 +1,35 @@
+---
+description: "Gérez les lots d'inventaire et les attributions de lots aux commandes par programmation avec l'API Product Expiration Dates."
+sidebar_position: 20
+---
+
+import Link from '@site/src/components/ProductExpirationDates/Link';
+
+# Intégration de l'API
+
+***L'intégration de l'API n'est disponible qu'avec le <Link path="/charges/recurring/new">forfait Platinum</Link>***
+
+L'application Product Expiration Dates fournit une API qui permet de gérer les lots d'inventaire et les attributions de lots aux commandes par programmation.
+
+Les requêtes API sont authentifiées à l'aide de la clé API de votre boutique. Vous trouverez votre clé API dans <Link path="/settings">l'onglet Général de la page des paramètres</Link>. Incluez votre clé API dans l'en-tête `X-API-Key` de chaque requête.
+
+## URL de base
+
+Tous les points de terminaison de l'API sont relatifs à : `https://apps.screenstaring.com/ed`
+
+## Points de terminaison
+
+- [Lots d'inventaire](/docs/product-expiration-dates/api-integration/inventory-batches) – Récupérer, créer, mettre à jour et supprimer des lots d'inventaire pour des produits ou des variantes.
+- [Commandes](/docs/product-expiration-dates/api-integration/orders) – Récupérer des commandes et attribuer ou mettre à jour les lots d'inventaire pour les lignes de commande.
+
+## Réponses d'erreur
+
+L'API renvoie les codes d'état HTTP et les messages d'erreur appropriés :
+
+| Code d'état | Description | Exemple de réponse |
+| --- | --- | --- |
+| `400` | Requête incorrecte – Paramètres manquants, non valides ou contradictoires, ou JSON malformé | `{"errors": ["only one of id, sku, or barcode may be given"]}` |
+| `401` | Non autorisé – Clé API non valide ou manquante | `{"errors": ["Missing credentials"]}` |
+| `403` | Interdit – Compte suspendu, période d'essai expirée ou forfait n'autorisant pas l'accès à l'API | `{"errors": ["API access not available for your subscription"]}` |
+| `404` | Non trouvé – Produit, variante, emplacement, commande, ligne de commande ou lot d'inventaire introuvable | `{"errors": ["Order not found"]}` |
+| `422` | Entité non traitable – Erreurs de validation | `{"errors": ["Quantity must be greater than 0"]}` |

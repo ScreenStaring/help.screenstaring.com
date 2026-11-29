@@ -1,23 +1,11 @@
 ---
 description: "Gérez vos lots d'inventaire par programmation avec l'API de Product Expiration Dates : authentification par clé, points de terminaison et exemples de requêtes."
-sidebar_position: 20
+sidebar_position: 1
 ---
 
-import Link from '@site/src/components/ProductExpirationDates/Link';
-
-# Intégration de l'API
-
-***L'intégration de l'API n'est disponible qu'avec le <Link path="/charges/recurring/new">forfait Platinum</Link>***
-
-L'application Product Expiration Dates fournit une API qui permet de gérer les lots d'inventaire par programmation.
-
-Les requêtes API sont authentifiées à l'aide de la clé API de votre boutique. Vous trouverez votre clé API dans <Link path="/settings">l'onglet Général de la page des paramètres</Link>. Incluez votre clé API dans l'en-tête `X-API-Key` de chaque requête.
+# Lots d'inventaire
 
 Les requêtes vous demandent de préciser un identifiant de produit ou de variante. Cela peut être : `sku`, `barcode`, `variant_id` ou l'ID de l'application Product Expiration Dates.
-
-## URL de base
-
-Tous les points de terminaison de l'API sont relatifs à : `https://apps.screenstaring.com/ed`
 
 ### GET `/api/inventories/expiration_dates`
 
@@ -229,15 +217,3 @@ curl -X DELETE -H "X-API-Key: YOUR_API_KEY" https://apps.screenstaring.com/ed/ap
   }
 }
 ```
-
-## Réponses d'erreur
-
-L'API renvoie les codes de statut HTTP et les messages d'erreur appropriés :
-
-| Code de statut | Description | Exemple de réponse |
-| --- | --- | --- |
-| `400` | Bad Request - Paramètres manquants ou invalides | `{"errors": ["param is missing or the value is empty: id"]}` |
-| `401` | Unauthorized - Clé API invalide ou manquante | `{"errors": ["Shop not found"]}` |
-| `403` | Forbidden - Le forfait ne permet pas l'accès à l'API | `{"errors": ["API access not available for your subscription"]}` |
-| `404` | Not Found - Produit, variante, emplacement ou lot d'inventaire introuvable | `{"errors": ["Inventory batch not found"]}` |
-| `422` | Unprocessable Entity - Erreurs de validation | `{"errors": ["Quantity must be greater than 0"]}` |

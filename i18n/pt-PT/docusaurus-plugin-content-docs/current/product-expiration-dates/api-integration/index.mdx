@@ -1,0 +1,35 @@
+---
+description: "Gerencie lotes de estoque e atribuições de lotes a pedidos de forma programática com a API do Product Expiration Dates."
+sidebar_position: 20
+---
+
+import Link from '@site/src/components/ProductExpirationDates/Link';
+
+# Integração via API
+
+***A integração via API está disponível apenas no <Link path="/charges/recurring/new">Plano Platinum</Link>***
+
+O aplicativo Product Expiration Dates fornece uma API que permite gerenciar lotes de estoque e atribuições de lotes a pedidos de forma programática.
+
+As requisições à API são autenticadas usando a chave de API da sua loja. Você pode encontrar sua chave de API na <Link path="/settings">aba General da página de configurações</Link>. Inclua sua chave de API no cabeçalho `X-API-Key` em cada requisição.
+
+## URL Base
+
+Todos os endpoints da API são relativos a: `https://apps.screenstaring.com/ed`
+
+## Endpoints
+
+- [Lotes de estoque](/docs/product-expiration-dates/api-integration/inventory-batches) - Recupere, crie, atualize e exclua lotes de estoque para produtos ou variantes.
+- [Pedidos](/docs/product-expiration-dates/api-integration/orders) - Recupere pedidos e atribua ou atualize lotes de estoque para itens de pedido.
+
+## Respostas de Erro
+
+A API retorna códigos de status HTTP e mensagens de erro apropriados:
+
+| Código de Status | Descrição | Exemplo de Resposta |
+| --- | --- | --- |
+| `400` | Bad Request - Parâmetros ausentes, inválidos ou conflitantes, ou JSON malformado | `{"errors": ["only one of id, sku, or barcode may be given"]}` |
+| `401` | Unauthorized - Chave de API inválida ou ausente | `{"errors": ["Missing credentials"]}` |
+| `403` | Forbidden - Conta suspensa, período de avaliação expirado ou plano não permite acesso à API | `{"errors": ["API access not available for your subscription"]}` |
+| `404` | Not Found - Produto, variante, local, pedido, item de pedido ou lote de estoque não encontrado | `{"errors": ["Order not found"]}` |
+| `422` | Unprocessable Entity - Erros de validação | `{"errors": ["Quantity must be greater than 0"]}` |

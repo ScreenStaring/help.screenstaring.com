@@ -1,23 +1,11 @@
 ---
 description: "Administra lotes de inventario mediante programación con la API de Product Expiration Dates: consulta o define fechas y cantidades por SKU o código de barras."
-sidebar_position: 20
+sidebar_position: 1
 ---
 
-import Link from '@site/src/components/ProductExpirationDates/Link';
-
-# Integración con la API
-
-***La integración con la API solo está disponible con el <Link path="/charges/recurring/new">Plan Platinum</Link>***
-
-La aplicación Product Expiration Dates proporciona una API que permite administrar lotes de inventario mediante programación.
-
-Las solicitudes a la API se autentican con la clave de API de tu tienda. Puedes encontrar tu clave de API en la <Link path="/settings">pestaña General de la página de configuración</Link>. Incluye tu clave de API en el encabezado `X-API-Key` en cada solicitud.
+# Lotes de inventario
 
 Las solicitudes requieren que especifiques un identificador de producto o variante. Puede ser: `sku`, `barcode`, `variant_id` o el ID de la aplicación Product Expiration Dates.
-
-## URL base
-
-Todos los endpoints de la API son relativos a: `https://apps.screenstaring.com/ed`
 
 ### GET `/api/inventories/expiration_dates`
 
@@ -229,15 +217,3 @@ curl -X DELETE -H "X-API-Key: YOUR_API_KEY" https://apps.screenstaring.com/ed/ap
   }
 }
 ```
-
-## Respuestas de error
-
-La API devuelve los códigos de estado HTTP y los mensajes de error correspondientes:
-
-| Código de estado | Descripción | Respuesta de ejemplo |
-| --- | --- | --- |
-| `400` | Bad Request - Faltan parámetros o no son válidos | `{"errors": ["param is missing or the value is empty: id"]}` |
-| `401` | Unauthorized - Clave de API no válida o faltante | `{"errors": ["Shop not found"]}` |
-| `403` | Forbidden - El plan no permite el acceso a la API | `{"errors": ["API access not available for your subscription"]}` |
-| `404` | Not Found - Producto, variante, ubicación o lote de inventario no encontrados | `{"errors": ["Inventory batch not found"]}` |
-| `422` | Unprocessable Entity - Errores de validación | `{"errors": ["Quantity must be greater than 0"]}` |

@@ -1,0 +1,481 @@
+---
+description: "通过 Product Expiration Dates API 以编程方式管理订单批次分配：查询订单以及为订单明细项分配或更新批次。"
+sidebar_position: 2
+---
+
+# 订单
+
+## 属性
+
+-   `id` - 订单在 Product Expiration Dates 应用中的 ID（同样用于明细项、批次分配以及地点）
+-   `external_id` - 订单、明细项或地点的 Shopify ID
+-   `name` - Shopify 订单名称（例如 `#1001`）
+-   `created_at` - 订单创建时间戳
+-   `updated_at` - 订单最后更新时间戳
+-   `line_items` - 订单中的明细项。每个明细项包括其在 Product Expiration Dates 应用中的 ID（`id`）、Shopify 明细项 ID（`external_id`）、订购数量（`quantity`）、时间戳（`created_at`、`updated_at`）、产品/多属性库存详情（`inventory`）以及分配的库存批次（`inventory_batches`）
+-   `inventory_batches` - 分配给订单明细项的库存批次。每个批次包括分配 ID（`id`）、批次号（`batch_number`）、分配数量（`quantity`）、到期日（`expires`）、Shopify 组件/多属性 ID（`variant_id`）、时间戳（`created_at`、`updated_at`）以及地点详情（`location`）
+
+## 更新库存批次
+
+### 批次匹配与验证
+
+`inventory_batches` 中的每个批次均通过其 `location_id` 结合 `batch_number`、`expires` 或两者来进行匹配：
+
+-   **未找到批次**：如果某个批次与产品库存中的现有批次或明细项上的现有分配均不匹配，请求将失败并返回 `batch not found` 错误。
+-   **多个批次匹配**：如果有多个批次符合指定条件（例如，仅提供了 `expires`，且该地点下的多个批次具有相同的到期日），请求将失败并返回 `more than one batch matches` 错误。
+-   **重复批次**：同一明细项（或捆绑明细项中的同一组件）不能多次列出同一批次。
+-   **日期格式**：如果提供 `expires`，必须是格式为 `YYYY-MM-DD` 的字符串。
+-   **原子验证**：当提交多个明细项或批次时，所有条目都会在保存任何更改之前进行验证。如果任何批次验证失败（例如未找到、匹配到多个批次或超过可用库存），订单或其任何明细项**均不会做任何更改**，API 将返回 `422 Unprocessable Entity` 并指明导致失败的条目和批次索引。
+
+### 数量检查
+
+API 在内部执行多项数量验证：
+
+-   **非负整数**：每个批次的 `quantity` 必须是非负整数（`>= 0`）。浮点数、布尔值和负数将被拒绝。将批次的 `quantity` 设置为 `0`（或省略先前分配的批次）将释放该批次。
+-   **明细项总数量**：对于标准产品，明细项所有已分配批次的数量总和不能超过该明细项的订购数量。
+-   **批次可用库存**：对于每个批次，分配的数量不能超过该批次在该地点的可用库存（加上该明细项已从该批次分配的任何数量）。
+-   **跨明细项累计消耗**：当请求中的多个明细项从同一库存批次分配时，API 会跟踪所有已提交条目的累计消耗量。跨条目请求的总数量不能超过该批次的可用库存。请注意，请求中的批次释放不会计入同一请求中新分配的额度，因为操作顺序无法保证。
+
+### 捆绑产品（Bundles）
+
+某些捆绑销售应用使用捆绑子产品创建订单明细项，而另一些应用则使用捆绑产品本身创建明细项。如果您的应用使用捆绑产品本身创建明细项，则在分配批次时必须针对相应的捆绑组件产品。请参阅下文的*指定组件*。
+
+-   **指定组件**：捆绑明细项的 `inventory_batches` 中的每个批次对象必须包含标识组件多属性的 `variant_id`。
+-   **数量限制**：组件数量将根据 `line_item.quantity * component_ratio` 进行验证（其中 `component_ratio` 是该组件在捆绑包中配置的数量）。
+-   **释放组件批次**：请求中未包含的先前分配的组件批次将被释放。提供空数组（`"inventory_batches": []`）将释放该捆绑明细项所有组件上的所有批次分配。
+-   **标准产品**：对于标准（非捆绑）明细项，批次对象中的 `variant_id` 是可选的；如果提供，必须与该明细项的多属性 ID 匹配。
+-   **不支持的产品**：原料型产品和嵌套捆绑包不支持批次分配。
+
+## API 端点
+
+### GET `/api/orders`
+
+获取最近的订单及其分配的库存批次，或通过订单 ID/名称、多属性 SKU 或条码筛选订单。在不按 SKU 或条码筛选的情况下获取最近订单时，将返回过去 60 天内每页最多 10 个订单，按最新顺序排列。按 `sku` 或 `barcode` 筛选时，将返回所有时间的订单（不受过去 60 天的限制）。响应中包含每个匹配订单下的所有明细项。
+
+**查询参数：**
+
+-   `id` - Shopify 订单 ID 或订单名称（例如 `#1001` 或 `1001`）（可选）
+-   `sku` - 用于筛选订单的多属性 SKU（可选）
+-   `barcode` - 用于筛选订单的多属性条码（可选）
+-   `cursor` - 上次响应中 `next_cursor` 返回的分页游标（可选）。不透明的游标字符串；如果提供了无效的游标，将返回 `400 Bad Request`。
+
+每次请求中只能提供 `id`、`sku` 或 `barcode` 中的一个。如果指定了多个筛选参数，将返回 `400 Bad Request`。
+
+如果没有订单符合指定的筛选条件（`id`、`sku` 或 `barcode`），或者在未指定筛选条件查询最近订单且过去 60 天内不存在订单时，将返回 `200 OK` 及空列表（`"orders": []`）。
+
+**使用 curl 的示例：**
+
+获取最近订单：
+
+```bash
+curl -H "X-API-Key: YOUR_API_KEY" https://apps.screenstaring.com/ed/api/orders
+```
+
+查询匹配 SKU 的订单：
+
+```bash
+curl -H "X-API-Key: YOUR_API_KEY" "https://apps.screenstaring.com/ed/api/orders?sku=PRODUCT-SKU"
+```
+
+查询匹配条码的订单：
+
+```bash
+curl -H "X-API-Key: YOUR_API_KEY" "https://apps.screenstaring.com/ed/api/orders?barcode=0123456789012"
+```
+
+**响应 (200 OK):**
+
+```json
+{
+  "orders": [
+    {
+      "id": 123456789,
+      "external_id": 123456789,
+      "name": "#1001",
+      "created_at": "2026-11-20T14:30:00Z",
+      "updated_at": "2026-11-20T14:30:00Z",
+      "line_items": [
+        {
+          "id": 101,
+          "external_id": 987654321,
+          "quantity": 2,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "inventory": {
+            "id": 789,
+            "sku": "PRODUCT-SKU",
+            "barcode": "0123456789012",
+            "variant_id": 456789
+          },
+          "inventory_batches": [
+            {
+              "id": 1,
+              "batch_number": "BATCH-001",
+              "quantity": 2,
+              "variant_id": 456789,
+              "created_at": "2026-11-20T14:30:00Z",
+              "updated_at": "2026-11-20T14:30:00Z",
+              "location": {
+                "id": 10,
+                "external_id": "123456",
+                "name": "Main Warehouse"
+              },
+              "expires": "2027-01-01"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "next_cursor": "MTAy"
+}
+```
+
+### PATCH `/api/orders/:id`
+
+为订单中的一个或多个明细项分配或更新库存批次。请求中未包含的明细项保持不变。对于请求中包含的明细项，`inventory_batches` 代表分配的完整批次集合；请求中未包含的先前分配批次都将被释放。
+
+请注意，原料型产品和嵌套捆绑包不支持批次分配。
+
+**URL 参数：**
+
+-   `:id` - 订单 ID（必填）。请注意，不支持订单名称（例如 `#1001`）。
+
+**请求参数：**
+
+请求正文为 JSON 对象，包含：
+
+-   `line_items` - 要更新的明细项对象的非空数组（必填；最多 500 项）。每个对象支持：
+    -   `id` - 订单明细项在 Product Expiration Dates 应用中的 ID（若未提供 `external_id` 则必填）
+    -   `external_id` - Shopify 明细项 ID（若未提供 `id` 则必填）
+    -   `inventory_batches` - 代表分配给该明细项的完整批次集合的批次对象数组。若要释放该明细项的所有批次，请提供空数组 `[]`（必填）。每个批次对象支持：
+        -   `location_id` - Product Expiration Dates 应用地点 ID（必填）
+        -   `batch_number` - 批次号（若未提供 `expires` 则必填）
+        -   `expires` - 到期日，**必须是格式为 YYYY-MM-DD 的字符串**（若未提供 `batch_number` 则必填）
+        -   `quantity` - 从该批次分配给明细项的数量；必须是非负整数（必填）
+        -   `variant_id` - 捆绑组件的 Shopify 多属性 ID（捆绑明细项必填；标准明细项可选，但若提供则必须与明细项的多属性 ID 匹配）
+
+如果提供了多个明细项标识符（`id`、`external_id`），所有提供的标识符必须与该明细项匹配。
+
+**使用 curl 的示例：**
+
+为标准明细项分配批次：
+
+```bash
+curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
+  "line_items": [
+    {
+      "external_id": 987654321,
+      "inventory_batches": [
+        {
+          "location_id": 10,
+          "batch_number": "BATCH-001",
+          "quantity": 2
+        }
+      ]
+    }
+  ]
+}' "https://apps.screenstaring.com/ed/api/orders/123456789"
+```
+
+为捆绑明细项的组件分配批次：
+
+```bash
+curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
+  "line_items": [
+    {
+      "external_id": 987654321,
+      "inventory_batches": [
+        {
+          "variant_id": 456789,
+          "location_id": 10,
+          "batch_number": "BATCH-001",
+          "quantity": 2
+        },
+        {
+          "variant_id": 456790,
+          "location_id": 10,
+          "expires": "2027-06-30",
+          "quantity": 1
+        }
+      ]
+    }
+  ]
+}' "https://apps.screenstaring.com/ed/api/orders/123456789"
+```
+
+**响应 (200 OK):**
+
+```json
+{
+  "id": 123456789,
+  "external_id": 123456789,
+  "name": "#1001",
+  "created_at": "2026-11-20T14:30:00Z",
+  "updated_at": "2026-11-20T14:30:00Z",
+  "line_items": [
+    {
+      "id": 101,
+      "external_id": 987654321,
+      "quantity": 2,
+      "created_at": "2026-11-20T14:30:00Z",
+      "updated_at": "2026-11-20T14:30:00Z",
+      "inventory": {
+        "id": 789,
+        "sku": "PRODUCT-SKU",
+        "barcode": "0123456789012",
+        "variant_id": 456789
+      },
+      "inventory_batches": [
+        {
+          "id": 1,
+          "batch_number": "BATCH-001",
+          "quantity": 2,
+          "variant_id": 456789,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}
+```
+
+### PATCH `/api/orders/:id/line_items/:line_item_id`
+
+更新订单中特定明细项的所有已分配库存批次。当前分配给该明细项且未包含在请求中的批次将被释放。将批次 `quantity` 设置为 `0` 也会释放该批次。若要释放该明细项的所有批次，请为 `inventory_batches` 提供空数组 `[]`。
+
+同样适用[更新库存批次](#更新库存批次)中所述的批次匹配规则、原子验证以及内部数量检查。
+
+请注意，原料型产品和嵌套捆绑包不支持批次分配。
+
+**URL 参数：**
+
+-   `:id` - 订单 ID（必填）。请注意，不支持订单名称（例如 `#1001`）。
+-   `:line_item_id` - 订单明细项在 Product Expiration Dates 应用中的 ID（必填）
+
+**请求参数：**
+
+请求正文为 JSON 对象，包含：
+
+-   `inventory_batches` - 代表分配给该明细项的完整批次集合的批次对象数组。若要释放该明细项的所有批次，请提供空数组 `[]`（必填）。每个批次对象支持：
+    -   `location_id` - Product Expiration Dates 应用地点 ID（必填）
+    -   `batch_number` - 批次号（若未提供 `expires` 则必填）
+    -   `expires` - 到期日，**必须是格式为 YYYY-MM-DD 的字符串**（若未提供 `batch_number` 则必填）
+    -   `quantity` - 从该批次分配给明细项的数量；必须是非负整数（必填）
+    -   `variant_id` - 捆绑组件的 Shopify 多属性 ID（捆绑明细项必填；标准明细项可选，但若提供则必须与明细项的多属性 ID 匹配）
+
+**使用 curl 的示例：**
+
+```bash
+curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
+  "inventory_batches": [
+    {
+      "location_id": 10,
+      "batch_number": "BATCH-001",
+      "quantity": 2
+    }
+  ]
+}' "https://apps.screenstaring.com/ed/api/orders/123456789/line_items/101"
+```
+
+**响应 (200 OK):**
+
+```json
+{
+  "id": 123456789,
+  "external_id": 123456789,
+  "name": "#1001",
+  "created_at": "2026-11-20T14:30:00Z",
+  "updated_at": "2026-11-20T14:30:00Z",
+  "line_items": [
+    {
+      "id": 101,
+      "external_id": 987654321,
+      "quantity": 2,
+      "created_at": "2026-11-20T14:30:00Z",
+      "updated_at": "2026-11-20T14:30:00Z",
+      "inventory": {
+        "id": 789,
+        "sku": "PRODUCT-SKU",
+        "barcode": "0123456789012",
+        "variant_id": 456789
+      },
+      "inventory_batches": [
+        {
+          "id": 1,
+          "batch_number": "BATCH-001",
+          "quantity": 2,
+          "variant_id": 456789,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}
+```
+
+## 错误响应示例
+
+在更新订单和明细项时，所有更改在保存之前都会经过验证。如果任何验证失败，均不会做出任何更改，API 将返回 `422 Unprocessable Entity` 并提供错误详情，说明是哪个明细项条目和批次引发了问题。
+
+以下展示了一些常见错误的示例。
+
+### 批次数量不足
+
+当请求的数量超过批次的可用库存时：
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): batch 0: quantity 5 is more than the batch's available quantity 2"
+  ]
+}
+```
+
+如果请求中的多个明细项条目从同一批次分配，且它们的累计请求数量超过该批次的可用库存：
+
+```json
+{
+  "errors": [
+    "Entry 1 (external_id 987654322): batch 0: quantity 8 is more than the batch's available quantity 2"
+  ]
+}
+```
+
+如果在保存过程中可用数量被另一个请求并发占用：
+
+```json
+{
+  "errors": [
+    "batch no longer has enough available quantity"
+  ]
+}
+```
+
+### 多个批次匹配
+
+当有多个批次符合指定条件时（例如，仅提供了 `expires`，且该地点下的多个批次具有相同的到期日）：
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): batch 0: more than one batch matches"
+  ]
+}
+```
+
+### 明细项中批次重复
+
+当同一批次在明细项中被多次列出时：
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): batch 1: duplicate of batch 0: the batch is given more than once"
+  ]
+}
+```
+
+### 总数量超过明细项数量
+
+当所有批次分配的总数量超过明细项的订购数量时：
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): total assigned quantity 5 is more than the line item quantity 2"
+  ]
+}
+```
+
+对于捆绑明细项，当组件分配的总数量超过 `line_item.quantity * component_ratio` 时：
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): total assigned quantity 3 for variant_id 456789 is more than the allowed quantity 2"
+  ]
+}
+```
+
+### 捆绑组件错误
+
+当捆绑明细项的批次缺少 `variant_id` 时：
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): batch 0: variant_id is required for bundle components"
+  ]
+}
+```
+
+当批次提供的 `variant_id` 不属于该捆绑包时：
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): batch 0: variant_id 999999 is not a component of this bundle"
+  ]
+}
+```
+
+### 订单中的明细项过多
+
+当提交的明细项条目数超过订单中存在的明细项总数时（`422 Unprocessable Entity`）：
+
+```json
+{
+  "errors": [
+    "too many line items: order has 1"
+  ]
+}
+```
+
+当请求超过允许的最大有效负载大小 500 个明细项时（`400 Bad Request`）：
+
+```json
+{
+  "errors": [
+    "line_items cannot have more than 500 items"
+  ]
+}
+```
+
+### 无效游标
+
+将无效或格式错误的分页游标传递给 `GET /api/orders` 时（`400 Bad Request`）：
+
+```json
+{
+  "errors": [
+    "invalid cursor"
+  ]
+}
+```
+
+### 重复的明细项条目
+
+在同一请求中多次提交同一明细项时（`422 Unprocessable Entity`）：
+
+```json
+{
+  "errors": [
+    "Entry 1 (id 101): duplicate of entry 0: the line item is given more than once"
+  ]
+}
+```

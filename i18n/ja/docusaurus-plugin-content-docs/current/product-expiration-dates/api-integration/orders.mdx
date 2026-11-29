@@ -1,0 +1,481 @@
+---
+description: "Product Expiration Dates APIを使用してプログラムから注文のバッチ割り当てを管理：注文を照会し、注文明細品目のバッチを割り当てまたは更新します。"
+sidebar_position: 2
+---
+
+# 注文
+
+## 属性
+
+-   `id` - 注文のProduct Expiration DatesアプリID（明細品目、バッチ割り当て、ロケーションにも使用されます）
+-   `external_id` - 注文、明細品目、またはロケーションのShopify ID
+-   `name` - Shopifyの注文名（例：`#1001`）
+-   `created_at` - 注文が作成された日時のタイムスタンプ
+-   `updated_at` - 注文が最後に更新された日時のタイムスタンプ
+-   `line_items` - 注文の明細品目。各明細品目には、Product Expiration DatesアプリID（`id`）、Shopify明細品目ID（`external_id`）、注文数量（`quantity`）、タイムスタンプ（`created_at`、`updated_at`）、商品/バリエーションの在庫詳細（`inventory`）、および割り当てられた在庫バッチ（`inventory_batches`）が含まれます
+-   `inventory_batches` - 注文明細品目に割り当てられた在庫バッチ。各バッチには、割り当てID（`id`）、バッチ番号（`batch_number`）、割り当て数量（`quantity`）、有効期限（`expires`）、Shopifyコンポーネント/バリエーションID（`variant_id`）、タイムスタンプ（`created_at`、`updated_at`）、およびロケーション詳細（`location`）が含まれます
+
+## 在庫バッチの更新
+
+### バッチの一致とバリデーション
+
+`inventory_batches` 内の各バッチは、`location_id` と `batch_number`、`expires`、またはその両方の組み合わせを使用して照合されます：
+
+-   **一致するバッチがない場合**：バッチが商品の在庫内の既存バッチまたは明細品目の既存の割り当てと一致しない場合、リクエストは `batch not found` エラーで失敗します。
+-   **複数のバッチが一致する場合**：指定された条件に複数のバッチが一致する場合（例えば、`expires` のみが指定され、そのロケーションで複数のバッチが同じ有効期限を共有している場合）、リクエストは `more than one batch matches` エラーで失敗します。
+-   **重複バッチ**：同一の明細品目（またはバンドル明細品目の同一コンポーネント）に対して、同じバッチを複数回指定することはできません。
+-   **日付形式**：指定する場合、`expires` は `YYYY-MM-DD` 形式の文字列である必要があります。
+-   **アトミックなバリデーション**：複数の明細品目またはバッチが送信された場合、変更が保存される前にすべてのエントリが検証されます。いずれかのバッチのバリデーションに失敗した場合（例：見つからない、複数のバッチに一致する、または利用可能な在庫を超えるなど）、注文やその明細品目への変更は**一切行われず**、APIは失敗の原因となったエントリとバッチのインデックスを示す `422 Unprocessable Entity` を返します。
+
+### 数量チェック
+
+APIは内部でいくつかの数量バリデーションを実行します：
+
+-   **非負の整数**：各バッチの `quantity` は非負の整数（`>= 0`）である必要があります。浮動小数点数、ブール値、および負の数は拒否されます。バッチの `quantity` を `0` に設定する（または以前に割り当てられていたバッチを省略する）と、そのバッチの割り当てが解除されます。
+-   **明細品目の合計数量**：標準商品の場合、明細品目に割り当てられた全バッチの数量の合計は、その明細品目の注文数量を超えることはできません。
+-   **バッチの利用可能在庫**：各バッチについて、割り当て数量はそのロケーションにおけるバッチの利用可能な在庫（およびこの明細品目にそのバッチからすでに割り当てられている数量）を超えることはできません。
+-   **明細品目間の累積消費**：1つのリクエスト内の複数の明細品目が同一の在庫バッチから割り当てを行う場合、APIは送信されたすべてのエントリにわたって累積消費量を追跡します。エントリ全体で要求された合計数量は、そのバッチの利用可能な在庫を超えることはできません。なお、処理の順序は保証されないため、同一リクエスト内でのバッチ割り当て解除は、同一リクエスト内の新しい割り当て枠としては加算されません。
+
+### バンドル商品
+
+一部のバンドルアプリはバンドルされた商品を使用して注文明細品目を作成しますが、バンドル商品自体を使用して作成するアプリもあります。お使いのアプリがバンドル商品自体を使用して明細を作成している場合は、バッチを割り当てる際に適切なバンドルコンポーネント商品をターゲットにする必要があります。以下の*コンポーネントの指定*を参照してください。
+
+-   **コンポーネントの指定**：バンドル明細品目の `inventory_batches` 内の各バッチオブジェクトには、コンポーネントのバリエーションを特定する `variant_id` を含める必要があります。
+-   **数量制限**：コンポーネント数量は `line_item.quantity * component_ratio` に対して検証されます（`component_ratio` はバンドル内で設定されているそのコンポーネントの数量です）。
+-   **コンポーネントバッチの割り当て解除**：以前に割り当てられていたコンポーネントバッチのうち、リクエストに含まれていないものは解除されます。空の配列（`"inventory_batches": []`）を指定すると、そのバンドル明細品目の全コンポーネントにわたるすべてのバッチ割り当てが解除されます。
+-   **標準商品**：標準（非バンドル）明細品目の場合、バッチオブジェクトの `variant_id` は任意です。指定する場合は明細品目のバリエーションIDと一致する必要があります。
+-   **サポートされていない商品**：原材料ベースの商品およびネストされたバンドルは、バッチ割り当ての対象外です。
+
+## APIエンドポイント
+
+### GET `/api/orders`
+
+最近の注文とそれに割り当てられた在庫バッチを取得するか、注文ID/名前、バリエーションSKU、またはバーコードで注文を絞り込みます。SKUやバーコードで絞り込まずに最近の注文を取得する場合、過去60日以内の注文を1ページあたり最大10件、新しい順に返します。`sku` または `barcode` で絞り込む場合は、全期間の注文が返されます（過去60日間に限定されません）。一致した各注文に属するすべての明細品目がレスポンスに含まれます。
+
+**クエリパラメータ：**
+
+-   `id` - Shopify注文IDまたは注文名（例：`#1001` または `1001`）（任意）
+-   `sku` - 注文を絞り込むバリエーションSKU（任意）
+-   `barcode` - 注文を絞り込むバリエーションバーコード（任意）
+-   `cursor` - 前回のレスポンスの `next_cursor` から取得したページネーションカーソル（任意）。不透明なカーソル文字列です。無効なカーソルが指定された場合、`400 Bad Request` が返されます。
+
+1回のリクエストで指定できる絞り込みパラメータは、`id`、`sku`、`barcode` のいずれか1つのみです。複数のフィルターパラメータが指定された場合、`400 Bad Request` が返されます。
+
+指定された条件（`id`、`sku`、または `barcode`）に一致する注文がない場合、または絞り込み条件なしで最近の注文を取得する際に過去60日以内に注文が存在しない場合は、空のリスト（`"orders": []`）とともに `200 OK` が返されます。
+
+**curlを使用したリクエスト例：**
+
+最近の注文を取得：
+
+```bash
+curl -H "X-API-Key: YOUR_API_KEY" https://apps.screenstaring.com/ed/api/orders
+```
+
+SKUに一致する注文を照会：
+
+```bash
+curl -H "X-API-Key: YOUR_API_KEY" "https://apps.screenstaring.com/ed/api/orders?sku=PRODUCT-SKU"
+```
+
+バーコードに一致する注文を照会：
+
+```bash
+curl -H "X-API-Key: YOUR_API_KEY" "https://apps.screenstaring.com/ed/api/orders?barcode=0123456789012"
+```
+
+**レスポンス (200 OK):**
+
+```json
+{
+  "orders": [
+    {
+      "id": 123456789,
+      "external_id": 123456789,
+      "name": "#1001",
+      "created_at": "2026-11-20T14:30:00Z",
+      "updated_at": "2026-11-20T14:30:00Z",
+      "line_items": [
+        {
+          "id": 101,
+          "external_id": 987654321,
+          "quantity": 2,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "inventory": {
+            "id": 789,
+            "sku": "PRODUCT-SKU",
+            "barcode": "0123456789012",
+            "variant_id": 456789
+          },
+          "inventory_batches": [
+            {
+              "id": 1,
+              "batch_number": "BATCH-001",
+              "quantity": 2,
+              "variant_id": 456789,
+              "created_at": "2026-11-20T14:30:00Z",
+              "updated_at": "2026-11-20T14:30:00Z",
+              "location": {
+                "id": 10,
+                "external_id": "123456",
+                "name": "Main Warehouse"
+              },
+              "expires": "2027-01-01"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "next_cursor": "MTAy"
+}
+```
+
+### PATCH `/api/orders/:id`
+
+注文内の1つ以上の明細品目に対して在庫バッチを割り当てまたは更新します。リクエストに含まれていない明細品目は変更されません。リクエストに含まれる明細品目の場合、`inventory_batches` は割り当てられるバッチの完全なセットを表します。リクエストに含まれていない既存の割り当てバッチは解除されます。
+
+原材料ベースの商品およびネストされたバンドルは、バッチ割り当ての対象外ですのでご注意ください。
+
+**URLパラメータ：**
+
+-   `:id` - 注文ID（必須）。注文名（例：`#1001`）はサポートされていませんのでご注意ください。
+
+**リクエストパラメータ：**
+
+リクエストボディは以下のJSONオブジェクトです：
+
+-   `line_items` - 更新する明細品目オブジェクトの空でない配列（必須、最大500項目）。各オブジェクトで受け付ける項目：
+    -   `id` - 注文明細品目のProduct Expiration DatesアプリID（`external_id` を指定しない場合は必須）
+    -   `external_id` - Shopify明細品目ID（`id` を指定しない場合は必須）
+    -   `inventory_batches` - 明細品目に割り当てるバッチの完全なセットを表すバッチオブジェクトの配列。明細品目からすべてのバッチを解除するには、空の配列 `[]` を指定します（必須）。各バッチオブジェクトで受け付ける項目：
+        -   `location_id` - Product Expiration DatesアプリのロケーションID（必須）
+        -   `batch_number` - バッチ番号（`expires` を指定しない場合は必須）
+        -   `expires` - 有効期限、**YYYY-MM-DD形式の文字列である必要があります**（`batch_number` を指定しない場合は必須）
+        -   `quantity` - このバッチから明細品目に割り当てる数量。非負の整数である必要があります（必須）
+        -   `variant_id` - バンドルコンポーネントのShopifyバリエーションID（バンドル明細品目の場合は必須。標準明細品目の場合は任意ですが、指定する場合は明細品目のバリエーションIDと一致する必要があります）
+
+複数の明細品目識別子（`id`、`external_id`）を指定する場合、指定したすべての識別子がその明細品目と一致する必要があります。
+
+**curlを使用したリクエスト例：**
+
+標準明細品目にバッチを割り当てる：
+
+```bash
+curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
+  "line_items": [
+    {
+      "external_id": 987654321,
+      "inventory_batches": [
+        {
+          "location_id": 10,
+          "batch_number": "BATCH-001",
+          "quantity": 2
+        }
+      ]
+    }
+  ]
+}' "https://apps.screenstaring.com/ed/api/orders/123456789"
+```
+
+バンドル明細品目のコンポーネントにバッチを割り当てる：
+
+```bash
+curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
+  "line_items": [
+    {
+      "external_id": 987654321,
+      "inventory_batches": [
+        {
+          "variant_id": 456789,
+          "location_id": 10,
+          "batch_number": "BATCH-001",
+          "quantity": 2
+        },
+        {
+          "variant_id": 456790,
+          "location_id": 10,
+          "expires": "2027-06-30",
+          "quantity": 1
+        }
+      ]
+    }
+  ]
+}' "https://apps.screenstaring.com/ed/api/orders/123456789"
+```
+
+**レスポンス (200 OK):**
+
+```json
+{
+  "id": 123456789,
+  "external_id": 123456789,
+  "name": "#1001",
+  "created_at": "2026-11-20T14:30:00Z",
+  "updated_at": "2026-11-20T14:30:00Z",
+  "line_items": [
+    {
+      "id": 101,
+      "external_id": 987654321,
+      "quantity": 2,
+      "created_at": "2026-11-20T14:30:00Z",
+      "updated_at": "2026-11-20T14:30:00Z",
+      "inventory": {
+        "id": 789,
+        "sku": "PRODUCT-SKU",
+        "barcode": "0123456789012",
+        "variant_id": 456789
+      },
+      "inventory_batches": [
+        {
+          "id": 1,
+          "batch_number": "BATCH-001",
+          "quantity": 2,
+          "variant_id": 456789,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}
+```
+
+### PATCH `/api/orders/:id/line_items/:line_item_id`
+
+注文内の特定の明細品目に対して、割り当てられたすべての在庫バッチを更新します。現在明細品目に割り当てられているバッチのうち、リクエストに含まれていないものは解除されます。バッチの `quantity` を `0` に設定することでも解除されます。明細品目からすべてのバッチを解除するには、`inventory_batches` に空の配列 `[]` を指定します。
+
+[在庫バッチの更新](#在庫バッチの更新) で説明されているものと同じバッチ照合ルール、アトミックなバリデーション、および内部の数量チェックが適用されます。
+
+原材料ベースの商品およびネストされたバンドルは、バッチ割り当ての対象外ですのでご注意ください。
+
+**URLパラメータ：**
+
+-   `:id` - 注文ID（必須）。注文名（例：`#1001`）はサポートされていませんのでご注意ください。
+-   `:line_item_id` - 注文明細品目のProduct Expiration DatesアプリID（必須）
+
+**リクエストパラメータ：**
+
+リクエストボディは以下のJSONオブジェクトです：
+
+-   `inventory_batches` - 明細品目に割り当てるバッチの完全なセットを表すバッチオブジェクトの配列。明細品目からすべてのバッチを解除するには、空の配列 `[]` を指定します（必須）。各バッチオブジェクトで受け付ける項目：
+    -   `location_id` - Product Expiration DatesアプリのロケーションID（必須）
+    -   `batch_number` - バッチ番号（`expires` を指定しない場合は必須）
+    -   `expires` - 有効期限、**YYYY-MM-DD形式の文字列である必要があります**（`batch_number` を指定しない場合は必須）
+    -   `quantity` - このバッチから明細品目に割り当てる数量。非負の整数である必要があります（必須）
+    -   `variant_id` - バンドルコンポーネントのShopifyバリエーションID（バンドル明細品目の場合は必須。標準明細品目の場合は任意ですが、指定する場合は明細品目のバリエーションIDと一致する必要があります）
+
+**curlを使用したリクエスト例：**
+
+```bash
+curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
+  "inventory_batches": [
+    {
+      "location_id": 10,
+      "batch_number": "BATCH-001",
+      "quantity": 2
+    }
+  ]
+}' "https://apps.screenstaring.com/ed/api/orders/123456789/line_items/101"
+```
+
+**レスポンス (200 OK):**
+
+```json
+{
+  "id": 123456789,
+  "external_id": 123456789,
+  "name": "#1001",
+  "created_at": "2026-11-20T14:30:00Z",
+  "updated_at": "2026-11-20T14:30:00Z",
+  "line_items": [
+    {
+      "id": 101,
+      "external_id": 987654321,
+      "quantity": 2,
+      "created_at": "2026-11-20T14:30:00Z",
+      "updated_at": "2026-11-20T14:30:00Z",
+      "inventory": {
+        "id": 789,
+        "sku": "PRODUCT-SKU",
+        "barcode": "0123456789012",
+        "variant_id": 456789
+      },
+      "inventory_batches": [
+        {
+          "id": 1,
+          "batch_number": "BATCH-001",
+          "quantity": 2,
+          "variant_id": 456789,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}
+```
+
+## エラーレスポンスの例
+
+注文および明細品目を更新する際、変更が保存される前にすべての内容が検証されます。バリデーションに失敗した場合、変更は一切行われず、問題の原因となった明細品目エントリおよびバッチを説明する詳細情報とともに API は `422 Unprocessable Entity` を返します。
+
+以下に一般的なエラーの例を示します。
+
+### バッチの数量不足
+
+要求された数量がバッチの利用可能な在庫を超えている場合：
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): batch 0: quantity 5 is more than the batch's available quantity 2"
+  ]
+}
+```
+
+リクエスト内の複数の明細品目エントリが同一のバッチから割り当てを行い、それらの累積要求数量がバッチの利用可能な在庫を超える場合：
+
+```json
+{
+  "errors": [
+    "Entry 1 (external_id 987654322): batch 0: quantity 8 is more than the batch's available quantity 2"
+  ]
+}
+```
+
+保存中に別のリクエストによって利用可能数量が同時に取得された場合：
+
+```json
+{
+  "errors": [
+    "batch no longer has enough available quantity"
+  ]
+}
+```
+
+### 複数のバッチが一致
+
+指定された条件に複数のバッチが一致する場合（例えば、`expires` のみが指定され、そのロケーションで複数のバッチが同じ有効期限を共有している場合）：
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): batch 0: more than one batch matches"
+  ]
+}
+```
+
+### 明細品目内でのバッチの重複
+
+同一の明細品目に対して同じバッチが複数回指定されている場合：
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): batch 1: duplicate of batch 0: the batch is given more than once"
+  ]
+}
+```
+
+### 合計数量が明細品目の数量を超過
+
+すべてのバッチで割り当てられた合計数量が、明細品目の注文数量を超える場合：
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): total assigned quantity 5 is more than the line item quantity 2"
+  ]
+}
+```
+
+バンドル明細品目の場合、コンポーネントに割り当てられた合計数量が `line_item.quantity * component_ratio` を超える場合：
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): total assigned quantity 3 for variant_id 456789 is more than the allowed quantity 2"
+  ]
+}
+```
+
+### バンドルコンポーネントのエラー
+
+バンドル明細品目のバッチに `variant_id` が不足している場合：
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): batch 0: variant_id is required for bundle components"
+  ]
+}
+```
+
+バッチにバンドルに属さない `variant_id` が指定されている場合：
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): batch 0: variant_id 999999 is not a component of this bundle"
+  ]
+}
+```
+
+### 注文内の明細品目が多すぎる場合
+
+送信された明細品目エントリの数が、注文内に存在する明細品目の総数を超える場合（`422 Unprocessable Entity`）：
+
+```json
+{
+  "errors": [
+    "too many line items: order has 1"
+  ]
+}
+```
+
+リクエストが許可されている最大ペイロードサイズである500明細品目を超える場合（`400 Bad Request`）：
+
+```json
+{
+  "errors": [
+    "line_items cannot have more than 500 items"
+  ]
+}
+```
+
+### 無効なカーソル
+
+無効または不正なページネーションカーソルが `GET /api/orders` に渡された場合（`400 Bad Request`）：
+
+```json
+{
+  "errors": [
+    "invalid cursor"
+  ]
+}
+```
+
+### 重複した明細品目エントリ
+
+同一のリクエスト内で明細品目が複数回送信された場合（`422 Unprocessable Entity`）：
+
+```json
+{
+  "errors": [
+    "Entry 1 (id 101): duplicate of entry 0: the line item is given more than once"
+  ]
+}
+```

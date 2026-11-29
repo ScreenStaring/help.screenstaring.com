@@ -1,23 +1,11 @@
 ---
 description: "Verwalten Sie Bestandschargen programmatisch über die Product Expiration Dates API: Abfrage oder Festlegung von Ablaufdaten und Mengen nach SKU, Barcode oder Varianten-ID."
-sidebar_position: 20
+sidebar_position: 1
 ---
 
-import Link from '@site/src/components/ProductExpirationDates/Link';
-
-# API-Integration
-
-***Die API-Integration ist nur im <Link path="/charges/recurring/new">Platinum-Tarif</Link> verfügbar***
-
-Die Product Expiration Dates App bietet eine API, mit der Bestandschargen programmatisch verwaltet werden können.
-
-API-Anfragen werden über den API-Schlüssel Ihres Shops authentifiziert. Sie finden Ihren API-Schlüssel auf der <Link path="/settings">Registerkarte „Allgemeines“ der Einstellungsseite</Link>. Übergeben Sie Ihren API-Schlüssel bei jeder Anfrage im Header `X-API-Key`.
+# Bestandschargen
 
 Bei Anfragen muss eine Produkt- oder Variantenkennung angegeben werden: `sku`, `barcode`, `variant_id` oder die ID der Product Expiration Dates App.
-
-## Basis-URL
-
-Alle API-Endpunkte beziehen sich auf: `https://apps.screenstaring.com/ed`
 
 ### GET `/api/inventories/expiration_dates`
 
@@ -229,15 +217,3 @@ curl -X DELETE -H "X-API-Key: YOUR_API_KEY" https://apps.screenstaring.com/ed/ap
   }
 }
 ```
-
-## Fehlerantworten
-
-Die API gibt entsprechende HTTP-Statuscodes und Fehlermeldungen zurück:
-
-| Statuscode | Beschreibung | Beispielantwort |
-| --- | --- | --- |
-| `400` | Bad Request - Fehlende oder ungültige Parameter | `{"errors": ["param is missing or the value is empty: id"]}` |
-| `401` | Unauthorized - Ungültiger oder fehlender API-Schlüssel | `{"errors": ["Shop not found"]}` |
-| `403` | Forbidden - Tarif erlaubt keinen API-Zugriff | `{"errors": ["API access not available for your subscription"]}` |
-| `404` | Not Found - Produkt, Variante, Standort oder Bestandscharge nicht gefunden | `{"errors": ["Inventory batch not found"]}` |
-| `422` | Unprocessable Entity - Validierungsfehler | `{"errors": ["Quantity must be greater than 0"]}` |
