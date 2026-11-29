@@ -159,8 +159,6 @@ curl -H "X-API-Key: YOUR_API_KEY" "https://apps.screenstaring.com/ed/api/orders?
 
 **使用 curl 的示例：**
 
-为标准明细项分配批次：
-
 ```bash
 curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
   "line_items": [
@@ -171,32 +169,6 @@ curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -
           "location_id": 10,
           "batch_number": "BATCH-001",
           "quantity": 2
-        }
-      ]
-    }
-  ]
-}' "https://apps.screenstaring.com/ed/api/orders/123456789"
-```
-
-为捆绑明细项的组件分配批次：
-
-```bash
-curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
-  "line_items": [
-    {
-      "external_id": 987654321,
-      "inventory_batches": [
-        {
-          "variant_id": 456789,
-          "location_id": 10,
-          "batch_number": "BATCH-001",
-          "quantity": 2
-        },
-        {
-          "variant_id": 456790,
-          "location_id": 10,
-          "expires": "2027-06-30",
-          "quantity": 1
         }
       ]
     }
@@ -240,6 +212,139 @@ curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -
             "name": "Main Warehouse"
           },
           "expires": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}
+```
+
+#### 为捆绑产品设置批次： {/* #setting-batches-for-a-bundle */}
+
+例如，考虑配置了以下组件的 **My Bundle**（`variant_id: 200`）：
+
+| 组件 | 多属性 ID | 捆绑数量 |
+| --- | --- | --- |
+| 产品 A | `201` | 2 |
+| 产品 B | `202` | 1 |
+| 产品 C | `203` | 1 |
+
+在订单 `#1001`（`id: 1234`）中，1x **My Bundle** 的明细项（`external_id: 500`）当前在 Main Warehouse（`location_id: 10`）具有以下组件批次分配。请注意，**产品 A** 缺少一个批次分配——即使捆绑产品包含 2 件，当前也仅分配了 1 件：
+
+| 组件 | 多属性 ID | 分配的批次 | 到期日 | 分配数量 |
+| --- | --- | --- | --- | --- |
+| 产品 A | `201` | `BATCH-001` | `2027-01-01` | 1 *(1 件未分配)* |
+| 产品 B | `202` | `BATCH-005` | `2027-03-15` | 1 |
+| 产品 C | `203` | `BATCH-009` | `2027-02-01` | 1 |
+
+以下请求通过使用每个组件的 `variant_id` 来更新捆绑明细项的批次分配：
+
+-   更新 **产品 A**（`variant_id: 201`），从 `BATCH-001`（按 `batch_number` 匹配）分配数量 `2`，补齐缺失的单元。
+-   将 **产品 B**（`variant_id: 202`）从 `BATCH-005` 重新分配至到期日为 `2027-06-30` 的批次（`BATCH-002`，按 `expires` 匹配），数量为 `1`。
+-   保持 **产品 C**（`variant_id: 203`）分配至 `BATCH-009`，数量为 `1`（包含在请求中以防止被释放）。
+
+```bash
+curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
+  "line_items": [
+    {
+      "external_id": 500,
+      "inventory_batches": [
+        {
+          "variant_id": 201,
+          "location_id": 10,
+          "batch_number": "BATCH-001",
+          "quantity": 2
+        },
+        {
+          "variant_id": 202,
+          "location_id": 10,
+          "expires": "2027-06-30",
+          "quantity": 1
+        },
+        {
+          "variant_id": 203,
+          "location_id": 10,
+          "batch_number": "BATCH-009",
+          "quantity": 1
+        }
+      ]
+    }
+  ]
+}' "https://apps.screenstaring.com/ed/api/orders/1234"
+```
+
+请求完成后，所有捆绑组件均具有完整的批次分配：
+
+| 组件 | 多属性 ID | 分配的批次 | 到期日 | 分配数量 |
+| --- | --- | --- | --- | --- |
+| 产品 A | `201` | `BATCH-001` | `2027-01-01` | 2 |
+| 产品 B | `202` | `BATCH-002` | `2027-06-30` | 1 |
+| 产品 C | `203` | `BATCH-009` | `2027-02-01` | 1 |
+
+**响应 (200 OK):**
+
+```json
+{
+  "id": 1234,
+  "external_id": 1234,
+  "name": "#1001",
+  "created_at": "2026-11-20T14:30:00Z",
+  "updated_at": "2026-11-20T14:30:00Z",
+  "line_items": [
+    {
+      "id": 101,
+      "external_id": 500,
+      "quantity": 1,
+      "created_at": "2026-11-20T14:30:00Z",
+      "updated_at": "2026-11-20T14:30:00Z",
+      "inventory": {
+        "id": 788,
+        "sku": "BUNDLE-SKU",
+        "barcode": "0123456789000",
+        "variant_id": 200
+      },
+      "inventory_batches": [
+        {
+          "id": 1,
+          "batch_number": "BATCH-001",
+          "quantity": 2,
+          "variant_id": 201,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-01-01"
+        },
+        {
+          "id": 2,
+          "batch_number": "BATCH-002",
+          "quantity": 1,
+          "variant_id": 202,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-06-30"
+        },
+        {
+          "id": 3,
+          "batch_number": "BATCH-009",
+          "quantity": 1,
+          "variant_id": 203,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-02-01"
         }
       ]
     }
@@ -327,6 +432,10 @@ curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -
   ]
 }
 ```
+
+#### 为捆绑产品设置批次： {/* #line-item-setting-batches-for-a-bundle */}
+
+要为捆绑明细项的组件分配批次，请在 `inventory_batches` 条目中包含每个组件的 `variant_id`。请参阅 `PATCH /api/orders/:id` 下的[为捆绑产品设置批次](#setting-batches-for-a-bundle)示例。
 
 ## 错误响应示例
 
@@ -452,18 +561,6 @@ curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -
 {
   "errors": [
     "line_items cannot have more than 500 items"
-  ]
-}
-```
-
-### 无效游标
-
-将无效或格式错误的分页游标传递给 `GET /api/orders` 时（`400 Bad Request`）：
-
-```json
-{
-  "errors": [
-    "invalid cursor"
   ]
 }
 ```

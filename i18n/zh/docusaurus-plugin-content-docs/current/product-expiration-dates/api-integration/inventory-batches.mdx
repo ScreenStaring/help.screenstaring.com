@@ -5,11 +5,20 @@ sidebar_position: 1
 
 # 库存批次
 
-请求必须指定产品或多属性的唯一标识符。可使用的标识符包括：`sku`、`barcode`、`variant_id`，或 Product Expiration Dates 应用内部的产品 ID。
+## 属性
+
+-   `id` - 库存批次在 Product Expiration Dates 应用中的 ID（同样用于地点和库存）
+-   `expires` - `YYYY-MM-DD` 格式的到期日
+-   `quantity` - 批次中的可用数量
+-   `batch_number` - 批次号
+-   `location` - 存放该批次的地点。包含其在 Product Expiration Dates 应用中的 ID（`id`）、Shopify 地点 ID（`external_id`）以及地点名称（`name`）
+-   `inventory` - 产品/多属性库存详情。包含其在 Product Expiration Dates 应用中的 ID（`id`）、SKU（`sku`）、条码（`barcode`）、Shopify 多属性 ID（`variant_id`）以及 Shopify 产品 ID（`product_id`）
+
+## API 端点
 
 ### GET `/api/inventories/expiration_dates`
 
-获取指定产品或多属性的库存批次。您可以通过 SKU、条码或 Shopify 多属性 ID 进行查询。
+查询产品或多属性的库存批次。请求必须包含产品或多属性标识符：`sku`、`barcode` 或 `variant_id`。
 
 **查询参数：**
 
@@ -69,7 +78,7 @@ curl -H "X-API-Key: YOUR_API_KEY" https://apps.screenstaring.com/ed/api/inventor
 
 ### POST `/api/inventories/expiration_dates`
 
-创建或更新库存批次。系统会根据 SKU/条码结合以下任一条件进行匹配更新：a) 到期日与地点，或 b) 批次号与地点。如果不匹配任何现有批次，则会创建新批次。
+创建或更新库存批次。请求必须包含产品或多属性标识符（`sku`、`barcode` 或 `variant_id`）。系统会根据 SKU/条码结合以下任一条件进行匹配更新：a) 到期日与地点，或 b) 批次号与地点。如果不匹配任何现有批次，则会创建新批次。
 
 **请求体参数：**
 

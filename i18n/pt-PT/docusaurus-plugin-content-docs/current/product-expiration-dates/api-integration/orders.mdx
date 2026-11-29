@@ -157,9 +157,7 @@ O corpo da requisição é um objeto JSON com:
 
 Se múltiplos identificadores de item de pedido forem fornecidos (`id`, `external_id`), todos os identificadores fornecidos têm de corresponder ao item de pedido.
 
-**Exemplos com curl:**
-
-Atribuir lotes a um item de pedido padrão:
+**Exemplo com curl:**
 
 ```bash
 curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
@@ -171,32 +169,6 @@ curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -
           "location_id": 10,
           "batch_number": "BATCH-001",
           "quantity": 2
-        }
-      ]
-    }
-  ]
-}' "https://apps.screenstaring.com/ed/api/orders/123456789"
-```
-
-Atribuir lotes a componentes de um item de pedido de kit:
-
-```bash
-curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
-  "line_items": [
-    {
-      "external_id": 987654321,
-      "inventory_batches": [
-        {
-          "variant_id": 456789,
-          "location_id": 10,
-          "batch_number": "BATCH-001",
-          "quantity": 2
-        },
-        {
-          "variant_id": 456790,
-          "location_id": 10,
-          "expires": "2027-06-30",
-          "quantity": 1
         }
       ]
     }
@@ -240,6 +212,139 @@ curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -
             "name": "Main Warehouse"
           },
           "expires": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}
+```
+
+#### Definição de Lotes para um Kit: {/* #setting-batches-for-a-bundle */}
+
+Por exemplo, considere **Meu Kit** (`variant_id: 200`), configurado com os seguintes componentes:
+
+| Componente | ID da Variante | Quantidade no Kit |
+| --- | --- | --- |
+| Produto A | `201` | 2 |
+| Produto B | `202` | 1 |
+| Produto C | `203` | 1 |
+
+No pedido `#1001` (`id: 1234`), um item de pedido (`external_id: 500`) de 1x **Meu Kit** tem atualmente as seguintes atribuições de lotes de componentes no Main Warehouse (`location_id: 10`). Note que o **Produto A** está com uma atribuição de lote em falta — apenas 1 está atribuído, embora o kit contenha 2:
+
+| Componente | ID da Variante | Lote Atribuído | Data de Validade | Quantidade Atribuída |
+| --- | --- | --- | --- | --- |
+| Produto A | `201` | `BATCH-001` | `2027-01-01` | 1 *(1 não atribuído)* |
+| Produto B | `202` | `BATCH-005` | `2027-03-15` | 1 |
+| Produto C | `203` | `BATCH-009` | `2027-02-01` | 1 |
+
+A seguinte requisição atualiza as atribuições de lotes do item de pedido de kit direcionando cada componente pelo seu `variant_id`:
+
+-   Atualiza o **Produto A** (`variant_id: 201`) para atribuir a quantidade `2` de `BATCH-001` (correspondido por `batch_number`), cobrindo a unidade em falta.
+-   Reatribui o **Produto B** (`variant_id: 202`) de `BATCH-005` para o lote que vence em `2027-06-30` (`BATCH-002`) com a quantidade `1` (correspondido por `expires`).
+-   Mantém o **Produto C** (`variant_id: 203`) atribuído a `BATCH-009` com a quantidade `1` (incluído para que não seja libertado).
+
+```bash
+curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
+  "line_items": [
+    {
+      "external_id": 500,
+      "inventory_batches": [
+        {
+          "variant_id": 201,
+          "location_id": 10,
+          "batch_number": "BATCH-001",
+          "quantity": 2
+        },
+        {
+          "variant_id": 202,
+          "location_id": 10,
+          "expires": "2027-06-30",
+          "quantity": 1
+        },
+        {
+          "variant_id": 203,
+          "location_id": 10,
+          "batch_number": "BATCH-009",
+          "quantity": 1
+        }
+      ]
+    }
+  ]
+}' "https://apps.screenstaring.com/ed/api/orders/1234"
+```
+
+Após a requisição, todos os componentes do kit terão as suas atribuições de lotes completas:
+
+| Componente | ID da Variante | Lote Atribuído | Data de Validade | Quantidade Atribuída |
+| --- | --- | --- | --- | --- |
+| Produto A | `201` | `BATCH-001` | `2027-01-01` | 2 |
+| Produto B | `202` | `BATCH-002` | `2027-06-30` | 1 |
+| Produto C | `203` | `BATCH-009` | `2027-02-01` | 1 |
+
+**Resposta (200 OK):**
+
+```json
+{
+  "id": 1234,
+  "external_id": 1234,
+  "name": "#1001",
+  "created_at": "2026-11-20T14:30:00Z",
+  "updated_at": "2026-11-20T14:30:00Z",
+  "line_items": [
+    {
+      "id": 101,
+      "external_id": 500,
+      "quantity": 1,
+      "created_at": "2026-11-20T14:30:00Z",
+      "updated_at": "2026-11-20T14:30:00Z",
+      "inventory": {
+        "id": 788,
+        "sku": "BUNDLE-SKU",
+        "barcode": "0123456789000",
+        "variant_id": 200
+      },
+      "inventory_batches": [
+        {
+          "id": 1,
+          "batch_number": "BATCH-001",
+          "quantity": 2,
+          "variant_id": 201,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-01-01"
+        },
+        {
+          "id": 2,
+          "batch_number": "BATCH-002",
+          "quantity": 1,
+          "variant_id": 202,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-06-30"
+        },
+        {
+          "id": 3,
+          "batch_number": "BATCH-009",
+          "quantity": 1,
+          "variant_id": 203,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-02-01"
         }
       ]
     }
@@ -327,6 +432,10 @@ curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -
   ]
 }
 ```
+
+#### Definição de Lotes para um Kit: {/* #line-item-setting-batches-for-a-bundle */}
+
+Para atribuir lotes a componentes de um item de pedido de kit, inclua o `variant_id` de cada componente nas entradas de `inventory_batches`. Consulte o exemplo [Definição de Lotes para um Kit](#setting-batches-for-a-bundle) em `PATCH /api/orders/:id`.
 
 ## Exemplos de Respostas de Erro
 
@@ -452,18 +561,6 @@ Quando a requisição excede o tamanho máximo de payload permitido de 500 itens
 {
   "errors": [
     "line_items cannot have more than 500 items"
-  ]
-}
-```
-
-### Cursor Inválido
-
-Quando um cursor de paginação inválido ou malformado é passado para `GET /api/orders` (`400 Bad Request`):
-
-```json
-{
-  "errors": [
-    "invalid cursor"
   ]
 }
 ```

@@ -157,9 +157,7 @@ El cuerpo de la solicitud es un objeto JSON con:
 
 Si se proporcionan varios identificadores de línea de pedido (`id`, `external_id`), todos los identificadores proporcionados deben coincidir con la línea de pedido.
 
-**Ejemplos usando curl:**
-
-Asignar lotes a una línea de pedido estándar:
+**Ejemplo usando curl:**
 
 ```bash
 curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
@@ -171,32 +169,6 @@ curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -
           "location_id": 10,
           "batch_number": "BATCH-001",
           "quantity": 2
-        }
-      ]
-    }
-  ]
-}' "https://apps.screenstaring.com/ed/api/orders/123456789"
-```
-
-Asignar lotes a los componentes de una línea de pedido de paquete:
-
-```bash
-curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
-  "line_items": [
-    {
-      "external_id": 987654321,
-      "inventory_batches": [
-        {
-          "variant_id": 456789,
-          "location_id": 10,
-          "batch_number": "BATCH-001",
-          "quantity": 2
-        },
-        {
-          "variant_id": 456790,
-          "location_id": 10,
-          "expires": "2027-06-30",
-          "quantity": 1
         }
       ]
     }
@@ -240,6 +212,139 @@ curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -
             "name": "Main Warehouse"
           },
           "expires": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}
+```
+
+#### Asignación de lotes para un paquete: {/* #setting-batches-for-a-bundle */}
+
+Por ejemplo, considera **Mi paquete** (`variant_id: 200`), configurado con los siguientes componentes:
+
+| Componente | ID de variante | Cantidad empaquetada |
+| --- | --- | --- |
+| Producto A | `201` | 2 |
+| Producto B | `202` | 1 |
+| Producto C | `203` | 1 |
+
+En el pedido `#1001` (`id: 1234`), una línea de pedido (`external_id: 500`) para 1x **Mi paquete** tiene actualmente las siguientes asignaciones de lotes de componentes en Main Warehouse (`location_id: 10`). Ten en cuenta que a **Producto A** le falta una asignación de lote: solo tiene 1 asignado aunque el paquete contiene 2:
+
+| Componente | ID de variante | Lote asignado | Fecha de vencimiento | Cantidad asignada |
+| --- | --- | --- | --- | --- |
+| Producto A | `201` | `BATCH-001` | `2027-01-01` | 1 *(1 no asignado)* |
+| Producto B | `202` | `BATCH-005` | `2027-03-15` | 1 |
+| Producto C | `203` | `BATCH-009` | `2027-02-01` | 1 |
+
+La siguiente solicitud actualiza las asignaciones de lotes de la línea de pedido del paquete especificando cada componente con su `variant_id`:
+
+-   Actualiza **Producto A** (`variant_id: 201`) para asignar la cantidad `2` de `BATCH-001` (coincidente por `batch_number`), cubriendo la unidad faltante.
+-   Reasigna **Producto B** (`variant_id: 202`) de `BATCH-005` al lote que vence el `2027-06-30` (`BATCH-002`) con una cantidad de `1` (coincidente por `expires`).
+-   Mantiene **Producto C** (`variant_id: 203`) asignado a `BATCH-009` con una cantidad de `1` (incluido para no ser liberado).
+
+```bash
+curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
+  "line_items": [
+    {
+      "external_id": 500,
+      "inventory_batches": [
+        {
+          "variant_id": 201,
+          "location_id": 10,
+          "batch_number": "BATCH-001",
+          "quantity": 2
+        },
+        {
+          "variant_id": 202,
+          "location_id": 10,
+          "expires": "2027-06-30",
+          "quantity": 1
+        },
+        {
+          "variant_id": 203,
+          "location_id": 10,
+          "batch_number": "BATCH-009",
+          "quantity": 1
+        }
+      ]
+    }
+  ]
+}' "https://apps.screenstaring.com/ed/api/orders/1234"
+```
+
+Después de la solicitud, todos los componentes del paquete tienen sus asignaciones de lotes completas:
+
+| Componente | ID de variante | Lote asignado | Fecha de vencimiento | Cantidad asignada |
+| --- | --- | --- | --- | --- |
+| Producto A | `201` | `BATCH-001` | `2027-01-01` | 2 |
+| Producto B | `202` | `BATCH-002` | `2027-06-30` | 1 |
+| Producto C | `203` | `BATCH-009` | `2027-02-01` | 1 |
+
+**Respuesta (200 OK):**
+
+```json
+{
+  "id": 1234,
+  "external_id": 1234,
+  "name": "#1001",
+  "created_at": "2026-11-20T14:30:00Z",
+  "updated_at": "2026-11-20T14:30:00Z",
+  "line_items": [
+    {
+      "id": 101,
+      "external_id": 500,
+      "quantity": 1,
+      "created_at": "2026-11-20T14:30:00Z",
+      "updated_at": "2026-11-20T14:30:00Z",
+      "inventory": {
+        "id": 788,
+        "sku": "BUNDLE-SKU",
+        "barcode": "0123456789000",
+        "variant_id": 200
+      },
+      "inventory_batches": [
+        {
+          "id": 1,
+          "batch_number": "BATCH-001",
+          "quantity": 2,
+          "variant_id": 201,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-01-01"
+        },
+        {
+          "id": 2,
+          "batch_number": "BATCH-002",
+          "quantity": 1,
+          "variant_id": 202,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-06-30"
+        },
+        {
+          "id": 3,
+          "batch_number": "BATCH-009",
+          "quantity": 1,
+          "variant_id": 203,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-02-01"
         }
       ]
     }
@@ -327,6 +432,10 @@ curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -
   ]
 }
 ```
+
+#### Asignación de lotes para un paquete: {/* #line-item-setting-batches-for-a-bundle */}
+
+Para asignar lotes a los componentes de una línea de pedido de un paquete, incluye el `variant_id` de cada componente en las entradas de `inventory_batches`. Consulta el ejemplo [Asignación de lotes para un paquete](#setting-batches-for-a-bundle) en `PATCH /api/orders/:id`.
 
 ## Ejemplos de respuestas de error
 
@@ -452,18 +561,6 @@ Cuando la solicitud supera el tamaño máximo de carga útil permitido de 500 l�
 {
   "errors": [
     "line_items cannot have more than 500 items"
-  ]
-}
-```
-
-### Cursor no válido
-
-Cuando se pasa un cursor de paginación no válido o malformado a `GET /api/orders` (`400 Bad Request`):
-
-```json
-{
-  "errors": [
-    "invalid cursor"
   ]
 }
 ```

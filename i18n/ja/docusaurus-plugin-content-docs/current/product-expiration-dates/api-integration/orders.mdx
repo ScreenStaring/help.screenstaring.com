@@ -159,8 +159,6 @@ curl -H "X-API-Key: YOUR_API_KEY" "https://apps.screenstaring.com/ed/api/orders?
 
 **curlを使用したリクエスト例：**
 
-標準明細品目にバッチを割り当てる：
-
 ```bash
 curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
   "line_items": [
@@ -171,32 +169,6 @@ curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -
           "location_id": 10,
           "batch_number": "BATCH-001",
           "quantity": 2
-        }
-      ]
-    }
-  ]
-}' "https://apps.screenstaring.com/ed/api/orders/123456789"
-```
-
-バンドル明細品目のコンポーネントにバッチを割り当てる：
-
-```bash
-curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
-  "line_items": [
-    {
-      "external_id": 987654321,
-      "inventory_batches": [
-        {
-          "variant_id": 456789,
-          "location_id": 10,
-          "batch_number": "BATCH-001",
-          "quantity": 2
-        },
-        {
-          "variant_id": 456790,
-          "location_id": 10,
-          "expires": "2027-06-30",
-          "quantity": 1
         }
       ]
     }
@@ -240,6 +212,139 @@ curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -
             "name": "Main Warehouse"
           },
           "expires": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}
+```
+
+#### バンドルのバッチを設定する： {/* #setting-batches-for-a-bundle */}
+
+例えば、以下のコンポーネントで構成される **My Bundle**（`variant_id: 200`）を考えます：
+
+| コンポーネント | バリエーションID | バンドル数量 |
+| --- | --- | --- |
+| 商品A | `201` | 2 |
+| 商品B | `202` | 1 |
+| 商品C | `203` | 1 |
+
+注文 `#1001`（`id: 1234`）において、1x **My Bundle** の明細品目（`external_id: 500`）には現在、Main Warehouse（`location_id: 10`）で以下のコンポーネントバッチが割り当てられています。**商品A** にはバッチ割り当てが不足している点にご注意ください。バンドルには2点含まれていますが、1点しか割り当てられていません：
+
+| コンポーネント | バリエーションID | 割り当てられたバッチ | 有効期限 | 割り当て数量 |
+| --- | --- | --- | --- | --- |
+| 商品A | `201` | `BATCH-001` | `2027-01-01` | 1 *(未割り当て 1)* |
+| 商品B | `202` | `BATCH-005` | `2027-03-15` | 1 |
+| 商品C | `203` | `BATCH-009` | `2027-02-01` | 1 |
+
+以下のリクエストは、各コンポーネントの `variant_id` を指定してバンドル明細品目のバッチ割り当てを更新します：
+
+-   **商品A**（`variant_id: 201`）を更新して、`BATCH-001`（`batch_number` で一致）から数量 `2` を割り当て、不足していたユニットを補充します。
+-   **商品B**（`variant_id: 202`）を `BATCH-005` から `2027-06-30` に期限切れとなるバッチ（`BATCH-002`、`expires` で一致）に数量 `1` で再割り当てします。
+-   **商品C**（`variant_id: 203`）は `BATCH-009` に数量 `1` で割り当てられたまま維持します（解放されないようにリクエストに含めています）。
+
+```bash
+curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
+  "line_items": [
+    {
+      "external_id": 500,
+      "inventory_batches": [
+        {
+          "variant_id": 201,
+          "location_id": 10,
+          "batch_number": "BATCH-001",
+          "quantity": 2
+        },
+        {
+          "variant_id": 202,
+          "location_id": 10,
+          "expires": "2027-06-30",
+          "quantity": 1
+        },
+        {
+          "variant_id": 203,
+          "location_id": 10,
+          "batch_number": "BATCH-009",
+          "quantity": 1
+        }
+      ]
+    }
+  ]
+}' "https://apps.screenstaring.com/ed/api/orders/1234"
+```
+
+リクエスト後、すべてのバンドルコンポーネントに完全なバッチ割り当てが適用されます：
+
+| コンポーネント | バリエーションID | 割り当てられたバッチ | 有効期限 | 割り当て数量 |
+| --- | --- | --- | --- | --- |
+| 商品A | `201` | `BATCH-001` | `2027-01-01` | 2 |
+| 商品B | `202` | `BATCH-002` | `2027-06-30` | 1 |
+| 商品C | `203` | `BATCH-009` | `2027-02-01` | 1 |
+
+**レスポンス (200 OK):**
+
+```json
+{
+  "id": 1234,
+  "external_id": 1234,
+  "name": "#1001",
+  "created_at": "2026-11-20T14:30:00Z",
+  "updated_at": "2026-11-20T14:30:00Z",
+  "line_items": [
+    {
+      "id": 101,
+      "external_id": 500,
+      "quantity": 1,
+      "created_at": "2026-11-20T14:30:00Z",
+      "updated_at": "2026-11-20T14:30:00Z",
+      "inventory": {
+        "id": 788,
+        "sku": "BUNDLE-SKU",
+        "barcode": "0123456789000",
+        "variant_id": 200
+      },
+      "inventory_batches": [
+        {
+          "id": 1,
+          "batch_number": "BATCH-001",
+          "quantity": 2,
+          "variant_id": 201,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-01-01"
+        },
+        {
+          "id": 2,
+          "batch_number": "BATCH-002",
+          "quantity": 1,
+          "variant_id": 202,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-06-30"
+        },
+        {
+          "id": 3,
+          "batch_number": "BATCH-009",
+          "quantity": 1,
+          "variant_id": 203,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-02-01"
         }
       ]
     }
@@ -327,6 +432,10 @@ curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -
   ]
 }
 ```
+
+#### バンドルのバッチを設定する： {/* #line-item-setting-batches-for-a-bundle */}
+
+バンドル明細品目のコンポーネントにバッチを割り当てるには、`inventory_batches` エントリに各コンポーネントの `variant_id` を含めます。`PATCH /api/orders/:id` の[バンドルのバッチを設定する](#setting-batches-for-a-bundle)の例を参照してください。
 
 ## エラーレスポンスの例
 
@@ -452,18 +561,6 @@ curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -
 {
   "errors": [
     "line_items cannot have more than 500 items"
-  ]
-}
-```
-
-### 無効なカーソル
-
-無効または不正なページネーションカーソルが `GET /api/orders` に渡された場合（`400 Bad Request`）：
-
-```json
-{
-  "errors": [
-    "invalid cursor"
   ]
 }
 ```

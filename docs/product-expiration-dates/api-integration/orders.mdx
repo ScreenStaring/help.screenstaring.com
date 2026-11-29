@@ -157,9 +157,7 @@ The request body is a JSON object with:
 
 If multiple line item identifiers are provided (`id`, `external_id`), all provided identifiers must match the line item.
 
-**Examples using curl:**
-
-Assign batches to a standard line item:
+**Example using curl:**
 
 ```bash
 curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
@@ -171,32 +169,6 @@ curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -
           "location_id": 10,
           "batch_number": "BATCH-001",
           "quantity": 2
-        }
-      ]
-    }
-  ]
-}' "https://apps.screenstaring.com/ed/api/orders/123456789"
-```
-
-Assign batches to components of a bundle line item:
-
-```bash
-curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
-  "line_items": [
-    {
-      "external_id": 987654321,
-      "inventory_batches": [
-        {
-          "variant_id": 456789,
-          "location_id": 10,
-          "batch_number": "BATCH-001",
-          "quantity": 2
-        },
-        {
-          "variant_id": 456790,
-          "location_id": 10,
-          "expires": "2027-06-30",
-          "quantity": 1
         }
       ]
     }
@@ -240,6 +212,139 @@ curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -
             "name": "Main Warehouse"
           },
           "expires": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}
+```
+
+#### Setting Batches for a Bundle: {/* #setting-batches-for-a-bundle */}
+
+For example, consider **My Bundle** (`variant_id: 200`), configured with the following components:
+
+| Component | Variant ID | Bundled Quantity |
+| --- | --- | --- |
+| Product A | `201` | 2 |
+| Product B | `202` | 1 |
+| Product C | `203` | 1 |
+
+In order `#1001` (`id: 1234`), a line item (`external_id: 500`) for 1x **My Bundle** currently has the following component batch assignments at Main Warehouse (`location_id: 10`). Note that **Product A** is missing a batch assignment—only 1 is assigned even though the bundle contains 2:
+
+| Component | Variant ID | Assigned Batch | Expiration Date | Assigned Quantity |
+| --- | --- | --- | --- | --- |
+| Product A | `201` | `BATCH-001` | `2027-01-01` | 1 *(1 unassigned)* |
+| Product B | `202` | `BATCH-005` | `2027-03-15` | 1 |
+| Product C | `203` | `BATCH-009` | `2027-02-01` | 1 |
+
+The following request updates the bundle line item's batch assignments by targeting each component with its `variant_id`:
+
+-   Updates **Product A** (`variant_id: 201`) to assign quantity `2` from `BATCH-001` (matched by `batch_number`), covering the missing unit.
+-   Reassigns **Product B** (`variant_id: 202`) from `BATCH-005` to the batch expiring `2027-06-30` (`BATCH-002`) with quantity `1` (matched by `expires`).
+-   Keeps **Product C** (`variant_id: 203`) assigned to `BATCH-009` with quantity `1` (included so it is not released).
+
+```bash
+curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
+  "line_items": [
+    {
+      "external_id": 500,
+      "inventory_batches": [
+        {
+          "variant_id": 201,
+          "location_id": 10,
+          "batch_number": "BATCH-001",
+          "quantity": 2
+        },
+        {
+          "variant_id": 202,
+          "location_id": 10,
+          "expires": "2027-06-30",
+          "quantity": 1
+        },
+        {
+          "variant_id": 203,
+          "location_id": 10,
+          "batch_number": "BATCH-009",
+          "quantity": 1
+        }
+      ]
+    }
+  ]
+}' "https://apps.screenstaring.com/ed/api/orders/1234"
+```
+
+After the request, all bundle components have their full batch assignments:
+
+| Component | Variant ID | Assigned Batch | Expiration Date | Assigned Quantity |
+| --- | --- | --- | --- | --- |
+| Product A | `201` | `BATCH-001` | `2027-01-01` | 2 |
+| Product B | `202` | `BATCH-002` | `2027-06-30` | 1 |
+| Product C | `203` | `BATCH-009` | `2027-02-01` | 1 |
+
+**Response (200 OK):**
+
+```json
+{
+  "id": 1234,
+  "external_id": 1234,
+  "name": "#1001",
+  "created_at": "2026-11-20T14:30:00Z",
+  "updated_at": "2026-11-20T14:30:00Z",
+  "line_items": [
+    {
+      "id": 101,
+      "external_id": 500,
+      "quantity": 1,
+      "created_at": "2026-11-20T14:30:00Z",
+      "updated_at": "2026-11-20T14:30:00Z",
+      "inventory": {
+        "id": 788,
+        "sku": "BUNDLE-SKU",
+        "barcode": "0123456789000",
+        "variant_id": 200
+      },
+      "inventory_batches": [
+        {
+          "id": 1,
+          "batch_number": "BATCH-001",
+          "quantity": 2,
+          "variant_id": 201,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-01-01"
+        },
+        {
+          "id": 2,
+          "batch_number": "BATCH-002",
+          "quantity": 1,
+          "variant_id": 202,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-06-30"
+        },
+        {
+          "id": 3,
+          "batch_number": "BATCH-009",
+          "quantity": 1,
+          "variant_id": 203,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-02-01"
         }
       ]
     }
@@ -327,6 +432,10 @@ curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -
   ]
 }
 ```
+
+#### Setting Batches for a Bundle: {/* #line-item-setting-batches-for-a-bundle */}
+
+To assign batches to components of a bundle line item, include each component's `variant_id` in the `inventory_batches` entries. See the [Setting Batches for a Bundle](#setting-batches-for-a-bundle) example under `PATCH /api/orders/:id`.
 
 ## Example Error Responses
 
@@ -452,18 +561,6 @@ When the request exceeds the maximum allowed payload size of 500 line items (`40
 {
   "errors": [
     "line_items cannot have more than 500 items"
-  ]
-}
-```
-
-### Invalid Cursor
-
-When an invalid or malformed pagination cursor is passed to `GET /api/orders` (`400 Bad Request`):
-
-```json
-{
-  "errors": [
-    "invalid cursor"
   ]
 }
 ```

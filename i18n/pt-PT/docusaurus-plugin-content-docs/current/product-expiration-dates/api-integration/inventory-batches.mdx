@@ -5,11 +5,20 @@ sidebar_position: 1
 
 # Lotes de estoque
 
-As requisições exigem que você especifique um identificador de produto ou variante. Isso pode ser: `sku`, `barcode`, `variant_id` ou o ID do aplicativo Product Expiration Dates.
+## Atributos
+
+-   `id` - ID da aplicação Product Expiration Dates para o lote de estoque (também utilizado para localizações e estoques)
+-   `expires` - Data de validade no formato `YYYY-MM-DD`
+-   `quantity` - Quantidade disponível no lote
+-   `batch_number` - Número de lote
+-   `location` - A localização onde o lote está armazenado. Inclui o seu ID da aplicação Product Expiration Dates (`id`), ID da localização na Shopify (`external_id`) e nome da localização (`name`)
+-   `inventory` - Os detalhes de estoque do produto/variante. Inclui o seu ID da aplicação Product Expiration Dates (`id`), SKU (`sku`), código de barras (`barcode`), ID da variante na Shopify (`variant_id`) e ID do produto na Shopify (`product_id`)
+
+## Endpoints da API
 
 ### GET `/api/inventories/expiration_dates`
 
-Recupera os lotes de estoque de um produto ou variante. Você pode consultar por SKU, código de barras ou ID da variante na Shopify
+Recupere lotes de estoque para um produto ou variante. As requisições exigem um identificador de produto ou variante: `sku`, `barcode` ou `variant_id`.
 
 **Parâmetros de Consulta:**
 
@@ -69,7 +78,7 @@ curl -H "X-API-Key: YOUR_API_KEY" https://apps.screenstaring.com/ed/api/inventor
 
 ### POST `/api/inventories/expiration_dates`
 
-Cria ou atualiza um lote de estoque. As atualizações são baseadas no SKU/código de barras combinado com: a) data de validade e local ou b) número do lote e local. Caso contrário, um novo lote é criado.
+Cria ou atualiza um lote de estoque. As requisições exigem um identificador de produto ou variante (`sku`, `barcode` ou `variant_id`). As atualizações são baseadas no SKU/código de barras combinado com: a) data de validade e local ou b) número do lote e local. Caso contrário, um novo lote é criado.
 
 **Parâmetros da Requisição:**
 

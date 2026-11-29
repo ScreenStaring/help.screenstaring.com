@@ -5,11 +5,20 @@ sidebar_position: 1
 
 # Bestandschargen
 
-Bei Anfragen muss eine Produkt- oder Variantenkennung angegeben werden: `sku`, `barcode`, `variant_id` oder die ID der Product Expiration Dates App.
+## Attribute
+
+-   `id` - ID der Product Expiration Dates App für die Bestandscharge (wird auch für Standorte und Bestände verwendet)
+-   `expires` - Ablaufdatum im Format `YYYY-MM-DD`
+-   `quantity` - In der Charge verfügbare Menge
+-   `batch_number` - Chargennummer
+-   `location` - Der Standort, an dem die Charge gelagert wird. Enthält ihre ID der Product Expiration Dates App (`id`), die Shopify-Standort-ID (`external_id`) und den Standortnamen (`name`)
+-   `inventory` - Die Bestandsdetails zum Produkt/zur Variante. Enthält ihre ID der Product Expiration Dates App (`id`), SKU (`sku`), Barcode (`barcode`), Shopify-Varianten-ID (`variant_id`) und Shopify-Produkt-ID (`product_id`)
+
+## API-Endpunkte
 
 ### GET `/api/inventories/expiration_dates`
 
-Bestandschargen für ein Produkt oder eine Variante abrufen. Sie können nach SKU, Barcode oder Shopify-Varianten-ID filtern.
+Bestandschargen für ein Produkt oder eine Variante abrufen. Anfragen erfordern eine Produkt- oder Variantenkennung: `sku`, `barcode` oder `variant_id`.
 
 **Abfrageparameter (Query Parameters):**
 
@@ -69,7 +78,7 @@ curl -H "X-API-Key: YOUR_API_KEY" https://apps.screenstaring.com/ed/api/inventor
 
 ### POST `/api/inventories/expiration_dates`
 
-Erstellen oder Aktualisieren einer Bestandscharge. Aktualisierungen erfolgen anhand von SKU/Barcode in Kombination mit entweder: a) Ablaufdatum und Standort oder b) Chargennummer und Standort. Andernfalls wird eine neue Charge angelegt.
+Erstellen oder Aktualisieren einer Bestandscharge. Anfragen erfordern eine Produkt- oder Variantenkennung (`sku`, `barcode` oder `variant_id`). Aktualisierungen erfolgen anhand von SKU/Barcode in Kombination mit entweder: a) Ablaufdatum und Standort oder b) Chargennummer und Standort. Andernfalls wird eine neue Charge angelegt.
 
 **Anfrageparameter (Request Parameters):**
 

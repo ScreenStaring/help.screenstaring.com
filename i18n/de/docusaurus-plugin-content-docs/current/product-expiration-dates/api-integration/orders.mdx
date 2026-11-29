@@ -157,9 +157,7 @@ Der Anforderungstext ist ein JSON-Objekt mit:
 
 Werden mehrere Kennungen für eine Bestellposition übergeben (`id`, `external_id`), müssen alle angegebenen Kennungen mit der Bestellposition übereinstimmen.
 
-**Beispiele mit curl:**
-
-Chargen einer Standard-Bestellposition zuweisen:
+**Beispiel mit curl:**
 
 ```bash
 curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
@@ -171,32 +169,6 @@ curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -
           "location_id": 10,
           "batch_number": "BATCH-001",
           "quantity": 2
-        }
-      ]
-    }
-  ]
-}' "https://apps.screenstaring.com/ed/api/orders/123456789"
-```
-
-Chargen den Komponenten einer Bundle-Bestellposition zuweisen:
-
-```bash
-curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
-  "line_items": [
-    {
-      "external_id": 987654321,
-      "inventory_batches": [
-        {
-          "variant_id": 456789,
-          "location_id": 10,
-          "batch_number": "BATCH-001",
-          "quantity": 2
-        },
-        {
-          "variant_id": 456790,
-          "location_id": 10,
-          "expires": "2027-06-30",
-          "quantity": 1
         }
       ]
     }
@@ -240,6 +212,139 @@ curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -
             "name": "Main Warehouse"
           },
           "expires": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}
+```
+
+#### Chargen für ein Bundle festlegen: {/* #setting-batches-for-a-bundle */}
+
+Nehmen wir beispielsweise **Mein Bundle** (`variant_id: 200`), das mit den folgenden Komponenten konfiguriert ist:
+
+| Komponente | Varianten-ID | Gebündelte Menge |
+| --- | --- | --- |
+| Produkt A | `201` | 2 |
+| Produkt B | `202` | 1 |
+| Produkt C | `203` | 1 |
+
+In der Bestellung `#1001` (`id: 1234`) hat eine Bestellposition (`external_id: 500`) für 1x **Mein Bundle** derzeit die folgenden Chargenzuweisungen der Komponenten am Hauptlager (`location_id: 10`). Beachten Sie, dass für **Produkt A** eine Chargenzuweisung fehlt – es ist nur 1 zugewiesen, obwohl das Bundle 2 enthält:
+
+| Komponente | Varianten-ID | Zugewiesene Charge | Ablaufdatum | Zugewiesene Menge |
+| --- | --- | --- | --- | --- |
+| Produkt A | `201` | `BATCH-001` | `2027-01-01` | 1 *(1 nicht zugewiesen)* |
+| Produkt B | `202` | `BATCH-005` | `2027-03-15` | 1 |
+| Produkt C | `203` | `BATCH-009` | `2027-02-01` | 1 |
+
+Die folgende Anfrage aktualisiert die Chargenzuweisungen der Bundle-Bestellposition, indem jede Komponente über ihre `variant_id` gezielt angesprochen wird:
+
+-   Aktualisiert **Produkt A** (`variant_id: 201`), um die Menge `2` aus `BATCH-001` zuzuweisen (abgeglichen über `batch_number`), wodurch die fehlende Einheit abgedeckt wird.
+-   Weist **Produkt B** (`variant_id: 202`) von `BATCH-005` auf die am `2027-06-30` ablaufende Charge (`BATCH-002`) mit der Menge `1` um (abgeglichen über `expires`).
+-   Behält die Zuweisung von **Produkt C** (`variant_id: 203`) zu `BATCH-009` mit der Menge `1` bei (enthalten, damit sie nicht freigegeben wird).
+
+```bash
+curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
+  "line_items": [
+    {
+      "external_id": 500,
+      "inventory_batches": [
+        {
+          "variant_id": 201,
+          "location_id": 10,
+          "batch_number": "BATCH-001",
+          "quantity": 2
+        },
+        {
+          "variant_id": 202,
+          "location_id": 10,
+          "expires": "2027-06-30",
+          "quantity": 1
+        },
+        {
+          "variant_id": 203,
+          "location_id": 10,
+          "batch_number": "BATCH-009",
+          "quantity": 1
+        }
+      ]
+    }
+  ]
+}' "https://apps.screenstaring.com/ed/api/orders/1234"
+```
+
+Nach der Anfrage verfügen alle Bundle-Komponenten über ihre vollständigen Chargenzuweisungen:
+
+| Komponente | Varianten-ID | Zugewiesene Charge | Ablaufdatum | Zugewiesene Menge |
+| --- | --- | --- | --- | --- |
+| Produkt A | `201` | `BATCH-001` | `2027-01-01` | 2 |
+| Produkt B | `202` | `BATCH-002` | `2027-06-30` | 1 |
+| Produkt C | `203` | `BATCH-009` | `2027-02-01` | 1 |
+
+**Antwort (200 OK):**
+
+```json
+{
+  "id": 1234,
+  "external_id": 1234,
+  "name": "#1001",
+  "created_at": "2026-11-20T14:30:00Z",
+  "updated_at": "2026-11-20T14:30:00Z",
+  "line_items": [
+    {
+      "id": 101,
+      "external_id": 500,
+      "quantity": 1,
+      "created_at": "2026-11-20T14:30:00Z",
+      "updated_at": "2026-11-20T14:30:00Z",
+      "inventory": {
+        "id": 788,
+        "sku": "BUNDLE-SKU",
+        "barcode": "0123456789000",
+        "variant_id": 200
+      },
+      "inventory_batches": [
+        {
+          "id": 1,
+          "batch_number": "BATCH-001",
+          "quantity": 2,
+          "variant_id": 201,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-01-01"
+        },
+        {
+          "id": 2,
+          "batch_number": "BATCH-002",
+          "quantity": 1,
+          "variant_id": 202,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-06-30"
+        },
+        {
+          "id": 3,
+          "batch_number": "BATCH-009",
+          "quantity": 1,
+          "variant_id": 203,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-02-01"
         }
       ]
     }
@@ -327,6 +432,10 @@ curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -
   ]
 }
 ```
+
+#### Chargen für ein Bundle festlegen: {/* #line-item-setting-batches-for-a-bundle */}
+
+Um Komponenten einer Bundle-Bestellposition Chargen zuzuweisen, geben Sie die `variant_id` der jeweiligen Komponente in den Einträgen von `inventory_batches` an. Siehe das Beispiel [Chargen für ein Bundle festlegen](#setting-batches-for-a-bundle) unter `PATCH /api/orders/:id`.
 
 ## Beispielhafte Fehlerantworten
 
@@ -452,18 +561,6 @@ Wenn die Anfrage die maximal zulässige Nutzlastgröße von 500 Bestellpositione
 {
   "errors": [
     "line_items cannot have more than 500 items"
-  ]
-}
-```
-
-### Ungültiger Cursor
-
-Wenn ein ungültiger oder fehlerhafter Paginierungs-Cursor an `GET /api/orders` übergeben wird (`400 Bad Request`):
-
-```json
-{
-  "errors": [
-    "invalid cursor"
   ]
 }
 ```

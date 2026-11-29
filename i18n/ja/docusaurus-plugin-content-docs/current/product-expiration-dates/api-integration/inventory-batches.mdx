@@ -5,11 +5,20 @@ sidebar_position: 1
 
 # 在庫バッチ
 
-リクエストには、商品またはバリエーションの識別子を指定する必要があります。これには `sku`、`barcode`、`variant_id`、またはProduct Expiration DatesアプリのIDを使用できます。
+## 属性
+
+-   `id` - 在庫バッチのProduct Expiration DatesアプリID（ロケーションおよび在庫にも使用されます）
+-   `expires` - `YYYY-MM-DD` 形式の有効期限
+-   `quantity` - バッチ内の利用可能数量
+-   `batch_number` - バッチ番号
+-   `location` - バッチが保管されているロケーション。Product Expiration DatesアプリID（`id`）、ShopifyロケーションID（`external_id`）、およびロケーション名（`name`）が含まれます
+-   `inventory` - 商品/バリエーションの在庫詳細。Product Expiration DatesアプリID（`id`）、SKU（`sku`）、バーコード（`barcode`）、ShopifyバリエーションID（`variant_id`）、およびShopify商品ID（`product_id`）が含まれます
+
+## APIエンドポイント
 
 ### GET `/api/inventories/expiration_dates`
 
-商品またはバリエーションの在庫バッチを取得します。SKU、バーコード、またはShopifyバリエーションIDで検索できます。
+商品またはバリエーションの在庫バッチを取得します。リクエストには商品またはバリエーションの識別子（`sku`、`barcode`、または `variant_id`）が必要です。
 
 **クエリパラメーター：**
 
@@ -69,7 +78,7 @@ curl -H "X-API-Key: YOUR_API_KEY" https://apps.screenstaring.com/ed/api/inventor
 
 ### POST `/api/inventories/expiration_dates`
 
-在庫バッチを作成または更新します。更新は、SKU/バーコードと以下のいずれかの組み合わせに基づいて行われます：a) 有効期限とロケーション、または b) バッチ番号とロケーション。それ以外の場合は、新しいバッチが作成されます。
+在庫バッチを作成または更新します。リクエストには商品またはバリエーションの識別子（`sku`、`barcode`、または `variant_id`）が必要です。更新は、SKU/バーコードと以下のいずれかの組み合わせに基づいて行われます：a) 有効期限とロケーション、または b) バッチ番号とロケーション。それ以外の場合は、新しいバッチが作成されます。
 
 **リクエストパラメーター：**
 

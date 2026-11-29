@@ -5,11 +5,20 @@ sidebar_position: 1
 
 # Inventory Batches
 
-Requests require you to specify a product or variant identifier. This can be: `sku`, `barcode`, `variant_id`, or Product Expiration Date app ID.
+## Attributes
+
+-   `id` - Product Expiration Dates app ID for the inventory batch (also used for locations and inventories)
+-   `expires` - Expiration date in `YYYY-MM-DD` format
+-   `quantity` - Quantity available in the batch
+-   `batch_number` - Batch number
+-   `location` - The location where the batch is stored. Includes its Product Expiration Dates app ID (`id`), Shopify location ID (`external_id`), and location name (`name`)
+-   `inventory` - The product/variant inventory details. Includes its Product Expiration Dates app ID (`id`), SKU (`sku`), barcode (`barcode`), Shopify variant ID (`variant_id`), and Shopify product ID (`product_id`)
+
+## API Endpoints
 
 ### GET `/api/inventories/expiration_dates`
 
-Retrieve inventory batches for a product or variant. You can query by SKU, barcode, or Shopify variant ID
+Retrieve inventory batches for a product or variant. Requests require a product or variant identifier: `sku`, `barcode`, or `variant_id`.
 
 **Query Parameters:**
 
@@ -69,7 +78,7 @@ curl -H "X-API-Key: YOUR_API_KEY" https://apps.screenstaring.com/ed/api/inventor
 
 ### POST `/api/inventories/expiration_dates`
 
-Create or update an inventory batch. Updates are based on the SKU/barcode combined with either: a) expiration date and location or b) batch number and location. Otherwise, a new batch is created.
+Create or update an inventory batch. Requests require a product or variant identifier (`sku`, `barcode`, or `variant_id`). Updates are based on the SKU/barcode combined with either: a) expiration date and location or b) batch number and location. Otherwise, a new batch is created.
 
 **Request Parameters:**
 

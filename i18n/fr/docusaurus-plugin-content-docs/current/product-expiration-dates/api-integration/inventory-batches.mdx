@@ -5,11 +5,20 @@ sidebar_position: 1
 
 # Lots d'inventaire
 
-Les requêtes vous demandent de préciser un identifiant de produit ou de variante. Cela peut être : `sku`, `barcode`, `variant_id` ou l'ID de l'application Product Expiration Dates.
+## Attributs
+
+-   `id` - Identifiant de l'application Product Expiration Dates pour le lot d'inventaire (également utilisé pour les emplacements et les inventaires)
+-   `expires` - Date d'expiration au format `YYYY-MM-DD`
+-   `quantity` - Quantité disponible dans le lot
+-   `batch_number` - Numéro de lot
+-   `location` - L'emplacement où le lot est stocké. Comprend son identifiant d'application Product Expiration Dates (`id`), son identifiant d'emplacement Shopify (`external_id`) et le nom de l'emplacement (`name`)
+-   `inventory` - Les détails d'inventaire du produit/de la variante. Comprend son identifiant d'application Product Expiration Dates (`id`), son SKU (`sku`), son code-barres (`barcode`), son identifiant de variante Shopify (`variant_id`) et son identifiant de produit Shopify (`product_id`)
+
+## Points de terminaison de l'API
 
 ### GET `/api/inventories/expiration_dates`
 
-Récupère les lots d'inventaire d'un produit ou d'une variante. Vous pouvez interroger par SKU, code-barres ou ID de variante Shopify
+Récupérer des lots d'inventaire pour un produit ou une variante. Les requêtes nécessitent un identifiant de produit ou de variante : `sku`, `barcode` ou `variant_id`.
 
 **Paramètres de requête :**
 
@@ -69,7 +78,7 @@ curl -H "X-API-Key: YOUR_API_KEY" https://apps.screenstaring.com/ed/api/inventor
 
 ### POST `/api/inventories/expiration_dates`
 
-Crée ou met à jour un lot d'inventaire. Les mises à jour sont basées sur le SKU/le code-barres combiné à : a) la date d'expiration et l'emplacement ou b) le numéro de lot et l'emplacement. Sinon, un nouveau lot est créé.
+Crée ou met à jour un lot d'inventaire. Les requêtes nécessitent un identifiant de produit ou de variante (`sku`, `barcode` ou `variant_id`). Les mises à jour sont basées sur le SKU/le code-barres combiné à : a) la date d'expiration et l'emplacement ou b) le numéro de lot et l'emplacement. Sinon, un nouveau lot est créé.
 
 **Paramètres de la requête :**
 

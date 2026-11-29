@@ -5,11 +5,20 @@ sidebar_position: 1
 
 # Lotes de inventario
 
-Las solicitudes requieren que especifiques un identificador de producto o variante. Puede ser: `sku`, `barcode`, `variant_id` o el ID de la aplicación Product Expiration Dates.
+## Atributos
+
+-   `id`: ID de la aplicación Product Expiration Dates para el lote de inventario (también se usa para ubicaciones e inventarios)
+-   `expires`: fecha de vencimiento en formato `YYYY-MM-DD`
+-   `quantity`: cantidad disponible en el lote
+-   `batch_number`: número de lote
+-   `location`: la ubicación donde se almacena el lote. Incluye su ID de la aplicación Product Expiration Dates (`id`), el ID de ubicación de Shopify (`external_id`) y el nombre de la ubicación (`name`)
+-   `inventory`: los detalles de inventario del producto/variante. Incluye su ID de la aplicación Product Expiration Dates (`id`), SKU (`sku`), código de barras (`barcode`), ID de variante de Shopify (`variant_id`) e ID de producto de Shopify (`product_id`)
+
+## Endpoints de la API
 
 ### GET `/api/inventories/expiration_dates`
 
-Recupera los lotes de inventario de un producto o una variante. Puedes consultar por SKU, código de barras o ID de variante de Shopify
+Recupera lotes de inventario para un producto o variante. Las solicitudes requieren un identificador de producto o variante: `sku`, `barcode` o `variant_id`.
 
 **Parámetros de consulta:**
 
@@ -69,7 +78,7 @@ curl -H "X-API-Key: YOUR_API_KEY" https://apps.screenstaring.com/ed/api/inventor
 
 ### POST `/api/inventories/expiration_dates`
 
-Crea o actualiza un lote de inventario. Las actualizaciones se basan en el SKU o el código de barras combinado con: a) la fecha de vencimiento y la ubicación o b) el número de lote y la ubicación. De lo contrario, se crea un nuevo lote.
+Crea o actualiza un lote de inventario. Las solicitudes requieren un identificador de producto o variante (`sku`, `barcode` o `variant_id`). Las actualizaciones se basan en el SKU o el código de barras combinado con: a) la fecha de vencimiento y la ubicación o b) el número de lote y la ubicación. De lo contrario, se crea un nuevo lote.
 
 **Parámetros de la solicitud:**
 
