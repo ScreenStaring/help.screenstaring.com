@@ -1,0 +1,55 @@
+---
+description: "Domain per DNS-Einträgen verifizieren, um Bewertungsanfrage-E-Mails über Ihre eigene Adresse zu senden und die Zustellbarkeit zu verbessern."
+sidebar_position: 9
+---
+
+import Link from '@site/src/components/ItsGot/Link';
+
+# Domain-Verifizierung für Bewertungsanfrage-E-Mails
+
+
+Um E-Mails mit Bewertungsanfragen über Ihre eigene E-Mail-Adresse und Domain zu versenden, müssen Sie zunächst bestätigen, dass Ihnen die Domain gehört.
+Durch die Verifizierung Ihrer Domain sehen Empfänger, dass eine E-Mail direkt von Ihnen stammt, und E-Mail-Anbieter stufen sie mit höherer Wahrscheinlichkeit als vertrauenswürdig ein.
+Dies verbessert die Zustellbarkeit und erhöht die Chance, dass Ihre Nachrichten im Posteingang landen, statt als Spam markiert zu werden.
+Die folgenden Screenshots zeigen den Unterschied zwischen E-Mails ohne und mit verifizierter Domain.
+
+**Ohne verifizierte Domain**
+
+<img src="/itsgot/images/review-request-reply-to.png" width="500" alt="E-Mail ohne verifizierte Domain" />
+
+Beachten Sie, dass als Absenderadresse (*From*) die Adresse der App verwendet wird und die E-Mail-Adresse Ihrer Website lediglich als Antwortadresse (*Reply-to*) dient.
+
+**Mit verifizierter Domain**
+
+<img src="/itsgot/images/review-request-custom-domain.png" width="500" alt="E-Mail mit verifizierter Domain" />
+
+Mit einer verifizierten Domain können Sie Ihre eigene Adresse direkt im Feld *From* (Absender) verwenden, sodass keine separate *Reply-to*-Adresse mehr erforderlich ist.
+
+Die Verifizierung der E-Mail-Domain erfolgt durch das Hinzufügen von DNS-Einträgen zur Konfiguration Ihrer Website, mit denen unsere Versand-Infrastruktur autorisiert wird.
+Sobald die Domain verifiziert ist, wird das Feld *From email* (Absender-E-Mail) auf der <Link path="/app/reviews/email/edit">Einstellungsseite für Bewertungsanfrage-E-Mails</Link> freigeschaltet.
+
+## Ihre Domain verifizieren
+
+1. Öffnen Sie die <Link path="/app/reviews/email/edit">Einstellungsseite für Bewertungsanfrage-E-Mails</Link>
+2. Klicken Sie neben dem Feld *From email* auf die Schaltfläche <kbd>Verify</kbd> (Verifizieren)
+3. Geben Sie Ihre Versand-Domain ein (z. B. `mail.example.com`) und klicken Sie auf <kbd>Register domain</kbd> (Domain registrieren).
+4. Dadurch werden mehrere DNS-Einträge generiert, die in den DNS-Einstellungen Ihrer Domain hinterlegt werden müssen.
+   Sie können die Einträge einsehen, indem Sie auf der <Link path="/app/reviews/email/edit">E-Mail-Konfigurationsseite</Link> auf die Schaltfläche <kbd>Verify domain</kbd> (Domain verifizieren) klicken.
+5. Fügen Sie die zuvor generierten Einträge zur DNS-Konfiguration Ihrer Website hinzu.
+   Weitere Hinweise finden Sie unter [Einträge zur DNS-Konfiguration Ihrer Website hinzufügen](#adding-dns-records).
+6. Sobald die Einträge hinzugefügt wurden, klicken Sie auf der <Link path="/app/reviews/email/edit#verification">Verifizierungsseite</Link> auf die Schaltfläche <kbd>Records Added</kbd> (Einträge hinzugefügt)
+7. Warten Sie, bis die DNS-Änderungen übernommen wurden und die Verifizierung abgeschlossen ist. Dies kann bis zu 24 Stunden dauern.
+   Nach erfolgreicher Verifizierung wird das Feld *From* aktiviert und Sie können eine eigene Absenderadresse festlegen.
+8. Den Status der Verifizierung können Sie jederzeit auf der <Link path="/app/reviews/email/edit">Einstellungsseite für Bewertungsanfrage-E-Mails</Link> verfolgen
+
+## Einträge zur DNS-Konfiguration Ihrer Website hinzufügen {/* #adding-dns-records */}
+
+Die Domain-Authentifizierung basiert auf einigen wenigen DNS-Einträgen, die nachweisen, dass Sie die Kontrolle über die Domain haben, von der aus Sie senden.
+Fügen Sie diese Einträge im Verwaltungsbereich Ihres DNS-Anbieters hinzu und lassen Sie diese App währenddessen in einem anderen Browser-Tab geöffnet – Sie werden Werte zwischen beiden Ansichten hin- und herkopieren.
+
+Da die Benutzeroberfläche bei jedem DNS-Anbieter etwas anders aussieht, stimmen die hier genannten Feldbezeichnungen möglicherweise nicht exakt mit Ihrer Ansicht überein.
+Falls Sie die DNS-Einstellungen in Ihrem Unternehmen normalerweise nicht selbst verwalten, ziehen Sie die zuständige Person hinzu – Ihr IT-Team oder Ihr Hosting-Anbieter kann diese Einträge in der Regel innerhalb weniger Minuten einrichten.
+
+Warten Sie nach dem Hinzufügen einige Minuten, bis die Änderungen wirksam werden, und klicken Sie anschließend auf der <Link path="/app/reviews/email/edit">Einstellungsseite für Bewertungsanfrage-E-Mails</Link> auf <kbd>Verify records</kbd> (Einträge prüfen).
+
+Sobald die App bestätigt, dass die Einträge korrekt hinterlegt sind, klicken Sie auf <kbd>Done</kbd> (Fertig), um die Einrichtung abzuschließen.

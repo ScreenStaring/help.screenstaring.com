@@ -1,0 +1,28 @@
+---
+description: "通过宽度、字体、颜色、边框及自定义 CSS 设置修改标签设计，支持设为全站默认值或按单个标签、营养素及数据行配置。"
+sidebar_position: 2
+---
+
+import Link from '@site/src/components/ItsGot/Link';
+
+# 修改标签设计
+
+样式设置可在以下 2 个层级生效：
+
+1. 应用于所有新标签的全站默认设置
+2. 针对特定标签的单独设置
+
+全站默认设置可在<Link path="/settings/edit#label-display-settings">账户设置页面</Link>中进行配置。
+
+针对特定标签的数值可在创建或编辑标签时，通过<Link path="/nutrition_facts/new#label-display-settings">标签显示设置（Label Display Settings）区域</Link>进行配置。
+这些设置分为以下几部分：
+
+1. **General（常规）** - 应用于标签整体的基础设置，如宽度、字号等。
+2. **Nutrition Panel（营养成分面板）** - 专门应用于面板的设置，如边框大小、颜色、粗细等。
+3. **Custom CSS（自定义 CSS）** - 包含在所有新标签中的网站专属 CSS 样式。
+
+配料、警示信息等文本字段的颜色与外观设计，可直接在该字段内部进行修改。
+
+您还可以按营养成分面板中的单行数据配置样式设置，包括更改某项营养素的缩进、加粗文本，以及添加指向网站其他产品或页面的链接。如需配置某一行数据的样式，请在选择或输入数值后点击 *Display settings*（显示设置）链接：
+
+<img src="/itsgot/images/product-labels-new-display-settings-link.png" width="500" alt="显示设置链接" />

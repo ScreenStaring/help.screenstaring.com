@@ -1,0 +1,27 @@
+---
+description: "Nutrition Facts や Supplement Facts ラベル上の栄養素や栄養補助成分を任意のWebページへのリンクに設定し、同じ画面または新しいタブで開きます。"
+sidebar_position: 3
+---
+
+import Link from '@site/src/components/ItsGot/Link';
+
+# ラベルの栄養素からWebページへリンクする
+
+ご契約プランに<Link path="/app/plans">Premiumプランの機能</Link>が含まれている場合、ラベル上の栄養素や栄養補助成分を任意のWebページへのリンクにすることができます。
+
+リンクを作成する手順は以下のとおりです。
+
+1. 商品ラベルを<Link path="/nutrition_facts/new">新規作成</Link>するか、既存のラベルを編集します
+2. <Link path="/nutrition_facts/new#nutrients">「栄養素（Nutrients）」</Link>または<Link path="/nutrition_facts/new?label_format=supplement_vertical#dietary-ingredients">「栄養補助成分（Dietary Ingredients）」</Link>セクションで値を追加または編集します
+3. 値を入力すると、「表示設定（Display settings）」リンクが表示されます：
+
+   <img src="/itsgot/images/product-labels-new-display-settings-link.png" width="500" alt="表示設定リンク" />
+
+4. リンクをクリックして「表示設定（Display Settings）」ダイアログを開きます。「リンク（Link）」セクションのURLフィールドにリンク先のページを入力します。
+5. デフォルトではリンクは同じページで開きます。「新しいウィンドウ／タブで開く（Open in new window/tab）」を選択すると、新しいウィンドウまたはタブで開くように設定できます。
+6. <kbd>「Save（保存）」</kbd>または<kbd>「Update（更新）」</kbd>をクリックして保存します
+7. これで、サイト上にラベルが表示された際、その栄養素または栄養補助成分から指定したURLへのリンクが表示されます：
+
+   <img src="/itsgot/images/product-labels-nutrient-linked.png" width="500" alt="ラベル上でリンクが設定された栄養素" />
+
+リンクの色を変更する方法については、[ラベルのデザインの変更](/docs/itsgot/display-settings)セクションをご覧ください。

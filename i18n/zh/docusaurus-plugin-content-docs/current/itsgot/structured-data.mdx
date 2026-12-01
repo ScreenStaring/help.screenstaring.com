@@ -1,0 +1,65 @@
+---
+description: "将 Schema.org 营养成分信息添加为 Shopify 多属性元字段，并在产品页面输出 JSON-LD 结构化数据以提升 SEO 表现。"
+sidebar_position: 8
+---
+
+import Link from '@site/src/components/ItsGot/Link';
+import StructuredDataAppEmbedLink from '@site/src/components/ItsGot/StructuredDataAppEmbedLink';
+
+# 使用结构化数据提升 SEO 和 AIO
+
+结构化数据可为您的商店页面提供产品背景信息，让搜索引擎和 AI 助手能够即时识别价格、库存和产品属性等关键细节。
+这有助于搜索平台在搜索结果中展示醒目的富媒体搜索结果（Rich Snippets），并在 AI 回答中准确引用您的产品，从而提升搜索曝光度和点击率。
+
+It's Got 可以将营养成分数据作为产品结构化数据的一部分输出。如果您使用了我们的产品评价功能，评价数据也会一并输出。
+
+## Shopify
+
+Shopify 用户必须在其模版中<StructuredDataAppEmbedLink>启用“Structured Data for SEO”应用嵌入</StructuredDataAppEmbedLink>。启用后，应用的产品和多属性结构化数据将自动输出到产品页面中。
+
+### 产品标识符 {/* #product-identifiers */}
+
+标识符用于将不同的结构化数据片段相互关联。
+如果您的 Shopify 模版已包含现有的产品结构化数据，应用输出的营养成分信息和/或评价信息通常会自动与其关联。
+如果未能自动关联，则需要手动指定要使用的标识符。
+
+您可以使用 Google 的[富媒体搜索结果测试（Rich Result Test）](https://search.google.com/test/rich-results)来判断是否需要显式指定标识符：
+
+1. 前往[富媒体搜索结果测试](https://search.google.com/test/rich-results)
+1. 输入某个产品页面的 URL
+1. 点击“测试”（Test）
+
+如果您看到同一产品被列出了不止一次：
+
+<div>
+  <img src="/itsgot/images/rich-text-results-different-id.jpg" width="700" alt="Google 富媒体搜索结果测试显示不同的 JSON-LD 标识符"/>
+</div>
+
+则说明您需要在应用中[配置产品标识符](#setting-a-default-product-identifier)。
+
+### 设置默认产品标识符 {/* #setting-a-default-product-identifier */}
+
+仅当您的模版未使用 [Shopify 默认的产品/多属性标识符](#product-identifiers)时，才需要设置产品标识符。
+
+要在应用中设置产品标识符，请先查看您的模版当前使用的是什么标识符：
+
+1. 前往 [Google 富媒体搜索结果测试](https://search.google.com/test/rich-results)
+1. 输入某个产品页面的 URL
+1. 点击“测试”（Test）
+1. 在结果页面中点击产品名称。如果未直接看到产品名称，可能需要先点击“商家商品摘要”或“商品摘要”（Product snippets）
+1. 在产品名称下方找到“id”条目：
+   <div>
+     <img src="/itsgot/images/rich-text-results-id.jpg" width="700" alt="Google 富媒体搜索结果测试中的 JSON-LD 标识符"/>
+   </div>
+1. 在此示例中，标识符为 `#product-ID`（其中 `ID` 为 Shopify 产品 ID）。您可以忽略域名部分（`https://example.com`）。
+1. 前往<Link path="/settings/edit#structured_data">设置页面的“Structured Data”（结构化数据）区域</Link>
+1. 在 *Product identifier*（产品标识符）字段中输入：`#product-{{product_id}}`
+1. 点击“Save”（保存）
+
+现在，应用生成的结构化数据将与您模版现有的输出保持一致。
+
+对于多属性，您可以重复上述步骤，但请注意此时不要使用富媒体搜索结果测试中的第一个“id”条目，而应使用“hasVariant”下方的“id”条目：
+
+<div>
+  <img src="/itsgot/images/rich-text-results-variant-id.jpg" width="700" alt="Google 富媒体搜索结果测试中的 JSON-LD 多属性标识符"/>
+</div>

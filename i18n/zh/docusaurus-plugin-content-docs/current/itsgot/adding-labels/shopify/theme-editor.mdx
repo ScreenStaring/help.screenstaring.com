@@ -1,0 +1,74 @@
+---
+description: "无需编写代码，即可在 Shopify 模版编辑器中通过应用分块或元字段动态源，将营养成分标签添加到产品模版中。"
+sidebar_position: 1
+---
+
+import ShopifyCurrentTheme from '@site/src/components/ShopifyCurrentTheme';
+
+# Shopify 模版编辑器
+
+使用 [Shopify 模版编辑器](https://help.shopify.com/zh-CN/manual/online-store/themes/customizing-themes/theme-editor/using-the-theme-editor#access-the-theme-editor)（自定义模版），您可以将标签[作为分区或分块](https://help.shopify.com/zh-CN/manual/online-store/themes/customizing-themes/theme-editor/using-the-theme-editor#sections-and-blocks)添加到产品模版中，或者[通过元字段](https://help.shopify.com/zh-CN/manual/custom-data/metafields/displaying-metafields-on-your-online-store#theme-editor-metafields)（动态源）将其连接到现有分区或分块。
+
+## 将标签作为分块添加
+
+1. 在模版编辑器中<ShopifyCurrentTheme>打开您的模版</ShopifyCurrentTheme>
+1. 在模版编辑器中，选择您希望添加标签的产品模版：
+
+   <img src="/itsgot/shopify/images/nf-theme-editor-select-template.jpg" width="500" alt="选择产品模版" />
+
+1. 在产品模版中选择期望的展示位置。将鼠标悬停在目标插入区域即可：
+
+   <img src="/itsgot/shopify/images/nf-theme-editor-add-block-button.jpg" height="500" alt="添加分块按钮" />
+
+1. 点击“添加分块”按钮，并在“应用”区域中选择 *Nutrition Facts*：
+
+   <img src="/itsgot/shopify/images/nf-theme-editor-add-block-app.jpg" height="500" alt="添加 Nutrition Facts 应用分块按钮" />
+
+1. 这将在所选模版中添加一个 *Nutrition Facts* 分块：
+
+   <img src="/itsgot/shopify/images/nf-theme-editor-block-added.jpg" height="500" alt="配置 Nutrition Facts 应用分块" />
+
+1. 点击 *Nutrition Facts* 分块可访问更多配置选项
+1. 点击 <kbd>保存</kbd>
+
+现在，产品标签就会显示在您的网站上了。
+
+## 通过元字段添加标签
+
+此方法仅在目标分区或分块支持动态源时可用。
+
+1. 在模版编辑器中<ShopifyCurrentTheme>打开您的模版</ShopifyCurrentTheme>
+1. 在模版编辑器中找到您希望添加标签的分区或分块并点击。在此示例中，我们将其添加到“文本”分块中：
+
+   <img src="/itsgot/shopify/images/nf-theme-editor-dynamic-source-select-block.jpg" width="500" alt="选择分区或分块" />
+
+1. 在“文本”分块的配置面板中，点击 <kbd>连接动态源</kbd> 按钮：
+
+   <img src="/itsgot/shopify/images/nf-theme-editor-dynamic-source-button.jpg" width="500" alt="连接动态源按钮" />
+
+1. 确保已选中产品模版的数据源：
+
+   <img src="/itsgot/shopify/images/nf-theme-editor-dynamic-source-heading.jpg" width="500" alt="动态源区域" />
+
+   如果未选中，请点击当前选中的标题并将数据源切换为产品模版：
+
+   <img src="/itsgot/shopify/images/nf-theme-editor-dynamic-source-categories.jpg" width="500" alt="动态源类别" />
+
+1. 在动态源列表中搜索并选择 *Nutrition Facts app label embed code*：
+
+   <img src="/itsgot/shopify/images/nf-theme-editor-dynamic-source-label-embed-code.jpg" width="500" alt="Nutrition Facts 标签动态源" />
+
+1. 选中后，您将在关联字段中看到该数据源：
+
+   <img src="/itsgot/shopify/images/nf-theme-editor-dynamic-source-label-embed-code-selected.jpg" width="500" alt="已选择 Nutrition Facts 标签动态源" />
+
+1. 点击 <kbd>保存</kbd>
+
+现在，产品标签就会显示在您的网站上了。
+
+## 其他位置
+
+如果您希望将标签添加到产品模版以外的区域，或网站上的其他任意位置，请尝试以下方法之一：
+
+- [Liquid 代码片段](/docs/itsgot/adding-labels/shopify/liquid-snippet)
+- [标签嵌入代码](/docs/itsgot/adding-labels/embed-code)

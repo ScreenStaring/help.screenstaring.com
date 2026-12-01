@@ -1,0 +1,65 @@
+---
+description: "将 It's Got 的 Liquid 代码片段添加到 Shopify 模版，并通过自定义 Liquid 分块渲染，使产品标签自动显示在产品页面上。"
+sidebar_position: 3
+---
+
+import ShopifyLink from '@theme/ShopifyAdminLink';
+import ShopifyCurrentTheme from '@site/src/components/ShopifyCurrentTheme';
+
+# 通过向模版添加 Liquid 代码片段自动显示标签
+
+:::info
+向 Shopify 网站添加产品标签的最佳方式是[通过 Shopify 模版编辑器](./theme-editor.mdx)。
+本文说明仅适用于模版编辑器无法满足需求的特殊场景。
+:::
+
+此操作分为两步：1）将我们的 Liquid 代码片段添加到您的模版中；2）在您希望展示标签的位置渲染该代码片段。
+
+## 向模版中添加我们的代码片段 {/* #adding-labels-liquid-snippet-theme */}
+
+1. <ShopifyLink href={(shopify) => shopify.toString()}>前往 Shopify 后台</ShopifyLink>
+2. [打开模版代码编辑器](https://shopify.dev/docs/storefronts/themes/tools/code-editor#accessing-the-code-editor)
+3. [添加新的模版文件](https://shopify.dev/docs/storefronts/themes/tools/code-editor#adding-theme-files)
+   - 点击 *snippets*（代码片段）目录
+   - 点击 <kbd>添加新的代码片段</kbd>
+   - 文件名输入 `itsgot-product-label-embed-code.liquid`
+   - 点击 <kbd>完成</kbd>
+4. 编辑器中将打开一个名为 `snippets/itsgot-product-label-embed-code.liquid` 的新空白标签页
+5. 复制[我们的 Liquid 代码片段](/itsgot/images/itsgot-product-label-embed-code.txt)中的代码，并粘贴到该标签页中
+6. 点击 <kbd>保存</kbd>
+7. 再次点击[添加新的模版文件](https://shopify.dev/docs/storefronts/themes/tools/code-editor#adding-theme-files)
+   - 点击 *snippets*（代码片段）目录
+   - 点击 <kbd>添加新的代码片段</kbd>
+   - 文件名输入 `itsgot-product-label.liquid`
+   - 点击 <kbd>完成</kbd>
+8. 编辑器中将打开一个名为 `snippets/itsgot-product-label.liquid` 的新空白标签页
+9. 复制[我们的 Liquid 代码片段](/itsgot/images/itsgot-product-label.txt)中的代码，并粘贴到该标签页中
+10. 点击 <kbd>保存</kbd>
+
+## 展示产品标签
+
+[向模版中添加我们的代码片段](#adding-labels-liquid-snippet-theme)后，下一步是在您希望显示标签的位置进行渲染。此操作可在 Shopify 后台通过自定义模版页面完成。
+
+1. 在模版编辑器中<ShopifyCurrentTheme>打开您的模版</ShopifyCurrentTheme>
+1. 在模版编辑器中依次选择“产品” > “默认产品”（或您希望配置的其他模版）
+1. 如果您希望将标签添加到现有分区中，请点击该分区内的“添加分块”按钮并选择“自定义 Liquid”；若无该选项，可选择“HTML”（注意所选“HTML”分块需支持 Liquid 语法）：
+
+   <img src="/itsgot/shopify/images/add-liquid-block.png" width="500" alt="添加自定义 Liquid 分块" />
+
+1. 如果您希望将标签添加到新分区中，请点击 <kbd>添加分区</kbd> 按钮，并根据模版提供的选项选择“自定义 Liquid”或“HTML”：
+
+   <img src="/itsgot/shopify/images/add-liquid-section.png" width="500" alt="添加自定义 Liquid 分区" />
+
+1. 如果您的模版既没有“自定义 Liquid”也没有“HTML”选项，则必须手动在模版代码中渲染该代码片段。
+   该操作可通过[模版代码编辑器](https://shopify.dev/docs/themes/tools/code-editor)完成。
+   如果您需要协助，请[联系支持团队](https://screenstaring.com/#contact)。
+1. 点击您刚刚添加的“自定义 Liquid”分块或分区
+1. 在“自定义 Liquid”（或类似名称）文本框中粘贴以下代码：
+
+   `{% render "itsgot-product-label", product: product %}`
+
+   <img src="/itsgot/shopify/images/custom-liquid-block-contents.png" width="500" alt="自定义 Liquid 分块内容" />
+
+1. 点击 <kbd>保存</kbd>
+
+完成设置后，现有及今后新增的标签都将自动显示在产品页面上。

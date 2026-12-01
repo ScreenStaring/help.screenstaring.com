@@ -1,0 +1,65 @@
+---
+description: "Schema.org-Nährwertinformationen als Shopify-Varianten-Metafelder hinzufügen und strukturierte JSON-LD-Daten auf Produktseiten für SEO ausgeben."
+sidebar_position: 8
+---
+
+import Link from '@site/src/components/ItsGot/Link';
+import StructuredDataAppEmbedLink from '@site/src/components/ItsGot/StructuredDataAppEmbedLink';
+
+# Strukturierte Daten für verbessertes SEO und AIO nutzen
+
+Strukturierte Daten stellen auf den Seiten Ihres Shops Hintergrundinformationen zu Produkten bereit, damit Suchmaschinen und KI-Assistenten wichtige Details wie Preise, Lagerbestand und Produkteigenschaften sofort erfassen können.
+Dies hilft Suchplattformen dabei, auffällige Rich Snippets in den Suchergebnissen anzuzeigen und Ihre Produkte präzise in KI-Antworten zu zitieren – was zu höherer Sichtbarkeit und besseren Klickraten führt.
+
+It's Got kann Nährwertdaten als Teil der strukturierten Daten Ihres Produkts ausgeben. Wenn Sie unsere Funktion für Produktbewertungen nutzen, werden die Bewertungsdaten ebenfalls ausgegeben.
+
+## Shopify
+
+Shopify-Nutzer müssen in ihrem Theme <StructuredDataAppEmbedLink>die App-Einbettung „Structured Data for SEO“ aktivieren</StructuredDataAppEmbedLink>. Sobald diese aktiviert ist, werden die strukturierten Produkt- und Variantendaten der App automatisch auf den Produktseiten ausgegeben.
+
+### Produktkennungen {/* #product-identifiers */}
+
+Über Kennungen (*Identifiers*) werden Snippets strukturierter Daten miteinander verknüpft.
+Wenn Ihr Shopify-Theme bereits strukturierte Produktdaten enthält, sollten die von der App ausgegebenen Nährwert- und/oder Bewertungsinformationen automatisch damit verknüpft werden.
+Ist dies nicht der Fall, müssen Sie die zu verwendende Kennung festlegen.
+
+Mit dem [Test für Rich-Suchergebnisse](https://search.google.com/test/rich-results) von Google können Sie prüfen, ob Sie ausdrücklich eine Kennung angeben müssen:
+
+1. Öffnen Sie den [Test für Rich-Suchergebnisse](https://search.google.com/test/rich-results)
+1. Geben Sie die URL einer Produktseite ein
+1. Klicken Sie auf „URL testen“ („Test“)
+
+Wenn Ihr Produkt mehrfach aufgeführt wird:
+
+<div>
+  <img src="/itsgot/images/rich-text-results-different-id.jpg" width="700" alt="Google-Test für Rich-Suchergebnisse mit unterschiedlichen JSON-LD-Kennungen"/>
+</div>
+
+müssen Sie [die Produktkennung in der App konfigurieren](#setting-a-default-product-identifier).
+
+### Standard-Produktkennung festlegen {/* #setting-a-default-product-identifier */}
+
+Das Festlegen einer Produktkennung ist nur erforderlich, wenn Sie nicht [die Standard-Produkt-/Variantenkennung von Shopify](#product-identifiers) verwenden.
+
+Um eine Produktkennung in der App festzulegen, müssen Sie zunächst ermitteln, welche Kennung Ihr Theme aktuell verwendet:
+
+1. Öffnen Sie den [Test für Rich-Suchergebnisse von Google](https://search.google.com/test/rich-results)
+1. Geben Sie die URL einer Produktseite ein
+1. Klicken Sie auf „URL testen“ („Test“)
+1. Klicken Sie auf der Ergebnisseite auf den Namen des Produkts. Falls Sie den Namen Ihres Produkts nicht sofort sehen, müssen Sie möglicherweise zuerst auf „Produkt-Snippets“ („Product snippets“) klicken
+1. Suchen Sie unter dem Produktnamen den Eintrag „id“:
+   <div>
+     <img src="/itsgot/images/rich-text-results-id.jpg" width="700" alt="JSON-LD-Kennung im Google-Test für Rich-Suchergebnisse"/>
+   </div>
+1. Hier lautet Ihre Kennung `#product-ID`, wobei `ID` die Shopify-Produkt-ID ist. Den Domain-Teil (`https://example.com`) können Sie ignorieren.
+1. Wechseln Sie zum <Link path="/settings/edit#structured_data">Bereich „Structured Data“ auf der Einstellungsseite</Link>
+1. Geben Sie im Feld *Product identifier* (Produktkennung) Folgendes ein: `#product-{{product_id}}`
+1. Klicken Sie auf „Save“ (Speichern)
+
+Nun stimmen die von der App generierten strukturierten Daten mit der vorhandenen Ausgabe Ihres Themes überein.
+
+Für Varianten können Sie diese Schritte wiederholen. Verwenden Sie in diesem Fall jedoch nicht den ersten Eintrag „id“ im Test für Rich-Suchergebnisse, sondern den Eintrag unter „hasVariant“:
+
+<div>
+  <img src="/itsgot/images/rich-text-results-variant-id.jpg" width="700" alt="JSON-LD-Variantenkennung im Google-Test für Rich-Suchergebnisse"/>
+</div>

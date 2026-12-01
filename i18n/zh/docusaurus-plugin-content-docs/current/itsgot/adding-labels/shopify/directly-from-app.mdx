@@ -1,0 +1,36 @@
+---
+description: "通过自动插入或自定义 CSS、XPath 选择器位置，将营养成分或膳食补充剂标签添加到 Shopify 产品描述的顶部、底部或指定位置。"
+sidebar_position: 2
+---
+
+import Link from '@site/src/components/ItsGot/Link';
+
+# “添加到产品描述”按钮
+
+营养成分标签可以添加到产品描述的顶部、底部或自定义位置。
+您可以在<Link path="/settings/edit">账户设置页面</Link>将其中一项设为默认值。
+
+当产品描述包含选项卡（Tabs）或折叠面板（Accordion），且您希望将标签添加到特定面板中时，通常会使用自定义位置（详情请参阅下文说明）。
+
+将标签添加到产品描述的步骤如下：
+
+1. <Link path="/nutrition_facts/new">创建产品标签</Link>。如果该产品已存在，请在<Link path="/nutrition_facts">我的标签（My Labels）</Link>页面中找到该产品并点击产品名称。
+
+2. 在产品页面中找到 *Add to Product's Description*（添加到产品描述）区域
+3. 选择您希望添加标签的位置：顶部（top）、底部（bottom）或自定义（custom）：
+
+   <img src="/itsgot/shopify/images/nf-edit-add-to-product.jpg" alt="添加到产品描述" />
+
+   自定义位置的值必须是 [CSS 或 XPath 选择器](https://www.awesome-testing.com/2017/05/how-to-find-test-cssselector-using.html)。
+
+4. 点击 <kbd>Add</kbd>（添加）按钮
+
+标签随即会被插入到您的产品描述中。标签最多可能需要 1 分钟才会显示在产品页面上。
+
+:::warning
+
+在 Shopify 后台编辑产品描述时，请注意不要误删标签的嵌入代码。
+
+:::
+
+您也可以在[批量导入产品](/docs/itsgot/importing-products)时将标签添加到产品描述中。

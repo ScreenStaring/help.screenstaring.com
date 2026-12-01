@@ -1,0 +1,74 @@
+---
+description: "コード不要で、Shopifyテーマエディタのアプリブロックまたはメタフィールドの動的ソースを使用して商品テンプレートに栄養成分表示ラベルを追加します。"
+sidebar_position: 1
+---
+
+import ShopifyCurrentTheme from '@site/src/components/ShopifyCurrentTheme';
+
+# Shopifyテーマエディタ
+
+[Shopifyテーマエディタ](https://help.shopify.com/ja/manual/online-store/themes/customizing-themes/theme-editor/using-the-theme-editor#access-the-theme-editor)（テーマのカスタマイズ）を使用すると、商品テンプレートにラベルを[セクションまたはブロックとして](https://help.shopify.com/ja/manual/online-store/themes/customizing-themes/theme-editor/using-the-theme-editor#sections-and-blocks)追加したり、[メタフィールド（動的ソース）を介して](https://help.shopify.com/ja/manual/custom-data/metafields/displaying-metafields-on-your-online-store#theme-editor-metafields)既存のセクションやブロックに接続したりできます。
+
+## ブロックとしてラベルを追加する
+
+1. テーマエディタで<ShopifyCurrentTheme>テーマを開きます</ShopifyCurrentTheme>
+1. テーマエディタで、ラベルを追加したい商品テンプレートを選択します：
+
+   <img src="/itsgot/shopify/images/nf-theme-editor-select-template.jpg" width="500" alt="商品テンプレートを選択" />
+
+1. 商品テンプレート内で追加したい場所を選択します。挿入したいエリアにカーソルを合わせることで選択できます：
+
+   <img src="/itsgot/shopify/images/nf-theme-editor-add-block-button.jpg" height="500" alt="ブロック追加ボタン" />
+
+1. ブロック追加ボタンをクリックし、「アプリ」セクションから「Nutrition Facts」を選択します：
+
+   <img src="/itsgot/shopify/images/nf-theme-editor-add-block-app.jpg" height="500" alt="Nutrition Factsアプリブロック追加ボタン" />
+
+1. 選択したテンプレートに「Nutrition Facts」ブロックが追加されます：
+
+   <img src="/itsgot/shopify/images/nf-theme-editor-block-added.jpg" height="500" alt="Nutrition Factsアプリブロックの設定" />
+
+1. 「Nutrition Facts」ブロックをクリックして、詳細設定オプションを開きます
+1. <kbd>「保存」</kbd>をクリックします
+
+これで、サイト上に商品ラベルが表示されるようになります。
+
+## メタフィールドを介してラベルを追加する
+
+この方法は、対象のセクションまたはブロックが動的ソースをサポートしている場合にのみ機能します。
+
+1. テーマエディタで<ShopifyCurrentTheme>テーマを開きます</ShopifyCurrentTheme>
+1. テーマエディタで、ラベルを追加したいセクションまたはブロックを見つけてクリックします。この例では「テキスト」ブロックに追加します：
+
+   <img src="/itsgot/shopify/images/nf-theme-editor-dynamic-source-select-block.jpg" width="500" alt="セクションまたはブロックの選択" />
+
+1. 「テキスト」ブロックの設定内で、<kbd>「動的ソースを接続」</kbd>ボタンをクリックします：
+
+   <img src="/itsgot/shopify/images/nf-theme-editor-dynamic-source-button.jpg" width="500" alt="動的ソースボタン" />
+
+1. 商品テンプレートのソースが選択されていることを確認します：
+
+   <img src="/itsgot/shopify/images/nf-theme-editor-dynamic-source-heading.jpg" width="500" alt="動的ソースセクション" />
+
+   選択されていない場合は、現在選択されている見出しをクリックし、ソースを商品テンプレートに変更します：
+
+   <img src="/itsgot/shopify/images/nf-theme-editor-dynamic-source-categories.jpg" width="500" alt="動的ソースのカテゴリ" />
+
+1. 動的ソースの一覧から「Nutrition Facts app label embed code」を検索して選択します：
+
+   <img src="/itsgot/shopify/images/nf-theme-editor-dynamic-source-label-embed-code.jpg" width="500" alt="栄養成分表示ラベルの動的ソース" />
+
+1. 選択すると、対象のフィールドにソースとして表示されます：
+
+   <img src="/itsgot/shopify/images/nf-theme-editor-dynamic-source-label-embed-code-selected.jpg" width="500" alt="栄養成分表示ラベルの選択完了" />
+
+1. <kbd>「保存」</kbd>をクリックします
+
+これで、サイト上に商品ラベルが表示されるようになります。
+
+## その他の場所への追加
+
+商品テンプレート以外の場所やサイト内の他のページにラベルを追加したい場合は、以下のいずれかの方法をお試しください。
+
+- [Liquidスニペット](/docs/itsgot/adding-labels/shopify/liquid-snippet)
+- [ラベル埋め込みコード](/docs/itsgot/adding-labels/embed-code)

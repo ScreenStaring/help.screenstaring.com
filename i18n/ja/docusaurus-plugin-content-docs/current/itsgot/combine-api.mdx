@@ -1,0 +1,98 @@
+---
+description: "各ミールコンポーネントの栄養情報を1回入力するだけで、選択されたバリエーションを Combine API で合算し、1つの栄養成分表示ラベルを生成します。"
+sidebar_position: 7
+---
+
+import Link from '@site/src/components/ItsGot/Link';
+
+# ミールコンポーネントを組み合わせてラベルを生成する
+
+惣菜・宅配食サイトやレストランのサイトを運営している場合、各ミールコンポーネント（料理の構成要素）の栄養情報を一度だけ登録し、顧客の選択内容に応じたラベルを表示したいケースがよくあります。たとえば、タンパク質と炭水化物を組み合わせて提供するメニューで、顧客が「チキン」と「ライス」を選択した場合はチキンとライスの栄養素を合算したラベルを、「チキン」と「ベイクドポテト」を選択した場合はチキンとベイクドポテトの栄養素を合算したラベルを生成するといった使い方です。
+
+これは以下の手順で実現できます。
+
+1. [Shopify商品と関連付けないラベルを作成する](#combine-api-create-component-label)
+2. [親となるShopify商品のラベルを作成する](#combine-api-create-product-label)
+3. [サイトに Combine API コードを追加する](#combine-api-add-code)
+
+## Shopify商品と関連付けないラベルの作成 {/* #combine-api-create-component-label */}
+
+ミールコンポーネントを使用できるようにするには、「Shopify商品と関連付けない（Not associated with a Shopify product）」にチェックを入れてラベルを作成する必要があります：
+
+<img src="/itsgot/shopify/images/combine-api-not-associated-with-product.jpg" alt="Shopify商品と関連付けない設定" />
+
+「名前（Name）」には、*Sweet Potato Fries (Large)* のように、サイト上に表示されるミールコンポーネント名と**完全に一致する**名前を入力します。
+その後、栄養情報を入力してラベルを保存します。
+
+## 親となるShopify商品のラベル作成 {/* #combine-api-create-product-label */}
+
+親商品がバンドルや器（例：*10日間ランチプラン* など、それ自体に栄養データを含まないもの）である場合、このステップはスキップできます。
+親商品自体も1つの料理やミールコンポーネントである場合は、その商品の栄養情報も入力する必要があります。
+
+この場合は、「Shopify商品と関連付けない（Not associated with a Shopify product）」にチェックを入れないでください。代わりに、商品名の最初の数文字を入力してリストから対象の商品を選択し、栄養情報を入力して保存します。
+
+## サイトへの Combine API コードの追加 {/* #combine-api-add-code */}
+
+アプリに栄養情報を入力したら、顧客の選択内容に応じてラベルを取得・挿入するためのコードをサイトに追加する必要があります。
+このコードでは、選択されたバリエーションを取得し、It's Got の Combine API に渡します。これには以下の2つのステップが含まれます。
+
+### 1. Combine API とスニペットを読み込む
+
+スニペットは<Link path="/settings/edit#combine-api-snippet">設定ページ</Link>で確認できます。このスニペットを配置した場所にラベルが表示されます。サイト内のどこにでも挿入可能です。[こちらの例](/docs/itsgot/adding-labels/embed-code)も参考にしてください。
+
+### 2. 選択されたバリエーションを取得して Combine API を呼び出す
+
+これにより、選択されたバリエーションに基づくラベルが、上記ステップ1で追加したスニペット内に読み込まれます。
+選択されたバリエーションを取得する方法はお使いのテーマによって異なり、すべてのテーマに共通する単一の方法はありません。
+まずは[以下の使用例](#combine-api-example)をお試しいただき、サポートが必要な場合は[サポートまでお問い合わせ](https://screenstaring.com/#contact)ください。
+
+Combine API では、以下の JavaScript 呼び出しを行います。
+
+`ItsGot.combine(components, options)`
+
+| 引数 | 説明 |
+| ----------- | ----------- |
+| `components` | ラベルを生成するミールコンポーネント名を含む文字列の配列。これらの値は現在選択されているバリエーションから取得します。 |
+| `options`   | 任意。以下のプロパティを含むオブジェクトを指定できます： |
+|             | `format` - レンダリングするラベルのフォーマット。デフォルトは `us:2016:nutrition_facts:emblems` です。その他にサポートされているフォーマット：`ca:legacy:nutrition_facts:vertical`、`de:eu:nutrition_facts:vertical`、`dk:eu:nutrition_facts:vertical`、`se:eu:nutrition_facts:vertical`、`uk:eu:nutrition_facts:vertical`、`us:2016:nutrition_facts:tabular`、`us:2016:nutrition_facts:vertical`、`us:legacy:nutrition_facts:vertical`、`us:legacy:supplement_facts:vertical_columns`、`us:legacy:supplement_facts:vertical`、`us:2016:supplement_facts:vertical_columns`、`us:2016:supplement_facts:vertical` |
+|             | `only` - 表示する栄養素の配列。指定すると、指定した栄養素（例：`sodium`、`calories`）の栄養価のみが表示されます。`us:2016:nutrition_facts:emblems` フォーマットでのみ有効です。 |
+
+### Combine API の使用例 {/* #combine-api-example */}
+
+ラベルを表示したい場所の商品説明、または適切な Liquid ファイルに以下のコードを追加します（アカウント専用のスニペットは<Link path="/settings/edit#combine-api-snippet">設定ページ</Link>で確認できます）：
+
+```html
+<script async="async" src="//itsgot.com/embed.js"></script>
+<div data-itsgot-user="YOUR_ID" data-itsgot-combine></div>
+```
+
+次に、商品テンプレート（または類似の Liquid テンプレート）に以下のコードを追加します：
+
+```html
+<script>
+  document.addEventListener('DOMContentLoaded', _ => {
+    // ====================
+    // 注意: getSelectedVariants() は一例であり、すべての Shopify テーマで動作するわけではありません。
+    // 選択されたバリエーションの取得方法はテーマによって異なります。
+    // ====================
+    function getSelectedVariants() {
+      return document.querySelectorAll('[class^=single-option-selector]');
+    }
+
+    function showLabel() {
+      const components = [];
+
+      getSelectedVariants().forEach(element => {
+        if(element.value) components.push(element.value);
+      });
+
+      ItsGot.combineLabels(components, {
+        format: 'us:2016:nutrition_facts:emblems',
+        only: ['calories', 'protein', 'total carbohydrate', 'total fat', 'dietary fiber', 'total sugars']
+      });
+    }
+
+    getSelectedVariants().forEach(element => element.addEventListener('change', showLabel));
+  });
+</script>
+```

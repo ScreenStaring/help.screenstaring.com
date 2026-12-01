@@ -1,0 +1,65 @@
+---
+description: "It's Got の Liquid スニペットを Shopify テーマに追加し、カスタム Liquid ブロックでレンダリングして商品ページにラベルを自動表示します。"
+sidebar_position: 3
+---
+
+import ShopifyLink from '@theme/ShopifyAdminLink';
+import ShopifyCurrentTheme from '@site/src/components/ShopifyCurrentTheme';
+
+# テーマへのLiquidスニペット追加による自動表示
+
+:::info
+Shopifyサイトに商品ラベルを追加する最も推奨される方法は、[Shopifyテーマエディタを使用する方法](./theme-editor.mdx)です。
+ここに記載されている手順は、テーマエディタでは対応できない特殊なケースのみを対象としています。
+:::
+
+設定は2つのステップで行います。1）当社のLiquidコードスニペットをテーマに追加し、2）ラベルを表示したい場所でそのスニペットをレンダリングします。
+
+## テーマへのスニペットの追加 {/* #adding-labels-liquid-snippet-theme */}
+
+1. <ShopifyLink href={(shopify) => shopify.toString()}>Shopify管理画面を開きます</ShopifyLink>
+2. [テーマのコードエディタを開きます](https://shopify.dev/docs/storefronts/themes/tools/code-editor#accessing-the-code-editor)
+3. [新しいテーマファイルを追加します](https://shopify.dev/docs/storefronts/themes/tools/code-editor#adding-theme-files)
+   - 「snippets」ディレクトリをクリックします
+   - <kbd>「新しいスニペットを追加」</kbd>をクリックします
+   - ファイル名に `itsgot-product-label-embed-code.liquid` と入力します
+   - <kbd>「完了」</kbd>をクリックします
+4. エディタ内で `snippets/itsgot-product-label-embed-code.liquid` という名前の新しい空のタブが開きます
+5. [当社のLiquidスニペット](/itsgot/images/itsgot-product-label-embed-code.txt)からコードをコピーし、そのタブに貼り付けます
+6. <kbd>「保存」</kbd>をクリックします
+7. もう一度[新しいテーマファイルを追加](https://shopify.dev/docs/storefronts/themes/tools/code-editor#adding-theme-files)をクリックします
+   - 「snippets」ディレクトリをクリックします
+   - <kbd>「新しいスニペットを追加」</kbd>をクリックします
+   - ファイル名に `itsgot-product-label.liquid` と入力します
+   - <kbd>「完了」</kbd>をクリックします
+8. エディタ内で `snippets/itsgot-product-label.liquid` という名前の新しい空のタブが開きます
+9. [当社のLiquidスニペット](/itsgot/images/itsgot-product-label.txt)からコードをコピーし、そのタブに貼り付けます
+10. <kbd>「保存」</kbd>をクリックします
+
+## 商品ラベルの表示
+
+[テーマにスニペットを追加](#adding-labels-liquid-snippet-theme)したら、次はラベルを表示したい場所でスニペットをレンダリングします。これはShopify管理画面のテーマカスタマイズページから行えます。
+
+1. テーマエディタで<ShopifyCurrentTheme>テーマを開きます</ShopifyCurrentTheme>
+1. テーマエディタで「商品」から「デフォルトの商品」（または目的のテンプレート）を選択します
+1. 既存のセクションにラベルを追加したい場合は、そのセクション内のブロック追加ボタンをクリックし、「カスタムLiquid」（利用できない場合は「HTML」）を選択します（※「HTML」ブロックがLiquidをサポートしている必要があります）：
+
+   <img src="/itsgot/shopify/images/add-liquid-block.png" width="500" alt="カスタムLiquidブロックを追加" />
+
+1. 新しいセクションにラベルを追加したい場合は、<kbd>「セクションを追加」</kbd>ボタンをクリックし、お使いのテーマで提供されている「カスタムLiquid」または「HTML」を選択します：
+
+   <img src="/itsgot/shopify/images/add-liquid-section.png" width="500" alt="カスタムLiquidセクションを追加" />
+
+1. お使いのテーマに「カスタムLiquid」も「HTML」オプションもない場合は、テーマ内でスニペットを手動でレンダリングする必要があります。
+   これは[テーマコードエディタ](https://shopify.dev/docs/themes/tools/code-editor)から行えます。
+   サポートが必要な場合は、[サポートまでお問い合わせ](https://screenstaring.com/#contact)ください。
+1. 追加した「カスタムLiquid」ブロックまたはセクションをクリックします
+1. 「カスタムLiquid」（または類似の項目）フィールドに以下のコードを貼り付けます：
+
+   `{% render "itsgot-product-label", product: product %}`
+
+   <img src="/itsgot/shopify/images/custom-liquid-block-contents.png" width="500" alt="カスタムLiquidブロックの内容" />
+
+1. <kbd>「保存」</kbd>をクリックします
+
+これで、現在のラベルおよび今後作成するラベルが商品ページに自動的に表示されるようになります。

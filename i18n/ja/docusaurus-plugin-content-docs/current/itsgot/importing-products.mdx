@@ -1,0 +1,51 @@
+---
+description: "CSVファイルを使用して商品と栄養データを一括インポートします。カスタム栄養素、摂取基準値に対する割合（%）、複数の摂取量単位にも対応しています。"
+sidebar_position: 5
+---
+
+import Link from '@site/src/components/ItsGot/Link';
+
+# 商品の一括インポート
+
+商品を一括インポートする手順は以下のとおりです。
+
+1. [当社のCSVテンプレートをダウンロード](/itsgot/images/product-import-template.csv)します
+2. 商品データと栄養データを入力します
+3. <Link path="/products/import/new">商品インポート（Product Import）</Link>ページに移動し、CSVファイルをアップロードします
+4. サンプルのスプレッドシートにはすべての栄養素が含まれているわけではない点にご注意ください。詳しくは[スプレッドシートへの栄養素の追加](#adding-nutrients-to-the-spreadsheet)をご覧ください。
+
+CSVテンプレートでは、以下の列に値を入力する必要があります。
+
+- **Label Format（ラベルフォーマット）**
+  以下のいずれかを指定してください：
+
+  - `ca:legacy:nutrition_facts:vertical`
+  - `de:eu:nutrition_facts:vertical`
+  - `dk:eu:nutrition_facts:vertical`
+  - `se:eu:nutrition_facts:vertical`
+  - `uk:eu:nutrition_facts:vertical`
+  - `us:2016:nutrition_facts:tabular`
+  - `us:2016:nutrition_facts:vertical`
+  - `us:2016:nutrition_facts:emblems`
+  - `us:legacy:nutrition_facts:vertical`
+  - `us:legacy:supplement_facts:vertical_columns`
+  - `us:legacy:supplement_facts:vertical`
+  - `us:2016:supplement_facts:vertical_columns`
+  - `us:2016:supplement_facts:vertical`
+
+- **商品識別子の列**
+  Product ID / Variant ID または SKU のいずれかを指定する必要があります。これらは、一致するShopify商品と関連付けるために使用されます。
+
+## スプレッドシートへの栄養素の追加 {/* #adding-nutrients-to-the-spreadsheet */}
+
+あらゆる栄養素をインポートできます。たとえば、Omega 3 を 1000mg の量でインポートするには、`Omega 3` 列を追加し、対象商品の行に `1000mg` と入力します。
+摂取基準値に対する割合（%）も指定したい場合は、`Omega 3 %` 列を追加します：
+
+<img src="/itsgot/images/extra-nutrient-column-product-import-template.jpg" height="150" alt="インポートテンプレートに追加された栄養素列" />
+
+## 複数の摂取量単位がある栄養データ
+
+同じ商品に対して複数セットの栄養データを区切るには、`Comments` 列を使用します。
+たとえば、「1食あたり（Per serving）」と「100gあたり（Per 100g）」の栄養データがある場合は、`Comments` 列を使って各データセットを区切ります：
+
+<img src="/itsgot/images/per-serving-product-import-template.jpg" height="150" alt="インポートテンプレートでの複数摂取量データの指定" />

@@ -1,10 +1,10 @@
 {
   "version.label": {
-    "message": "Next",
+    "message": "最新",
     "description": "The label for version current"
   },
   "sidebar.itsgotSidebar.category.Adding Nutrition Labels to Your Site": {
-    "message": "Adding Nutrition Labels to Your Site",
+    "message": "サイトへの栄養成分表示ラベルの追加",
     "description": "The label for category 'Adding Nutrition Labels to Your Site' in sidebar 'itsgotSidebar'"
   },
   "sidebar.itsgotSidebar.category.Shopify": {
@@ -12,15 +12,15 @@
     "description": "The label for category 'Shopify' in sidebar 'itsgotSidebar'"
   },
   "sidebar.itsgotSidebar.category.Setting a Label's Width": {
-    "message": "Setting a Label's Width",
+    "message": "ラベルの幅の設定",
     "description": "The label for category 'Setting a Label's Width' in sidebar 'itsgotSidebar'"
   },
   "sidebar.itsgotSidebar.category.Modifying a Label's Design": {
-    "message": "Modifying a Label's Design",
+    "message": "ラベルのデザインの変更",
     "description": "The label for category 'Modifying a Label's Design' in sidebar 'itsgotSidebar'"
   },
   "sidebar.itsgotSidebar.category.Nutrients, Ingredients, and Other Text": {
-    "message": "Nutrients, Ingredients, and Other Text",
+    "message": "栄養素、原材料名、その他のテキスト",
     "description": "The label for category 'Nutrients, Ingredients, and Other Text' in sidebar 'itsgotSidebar'"
   },
   "sidebar.productExpirationDatesSidebar.category.Adding Expiration Data to Products": {

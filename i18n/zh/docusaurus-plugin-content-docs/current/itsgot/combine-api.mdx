@@ -1,0 +1,99 @@
+---
+description: "通过餐品组件构建营养成分标签：只需录入一次各组件的营养数据，即可使用 Combine API 将所选多属性合并为一个标签。"
+sidebar_position: 7
+---
+
+import Link from '@site/src/components/ItsGot/Link';
+
+# 组合餐品组件生成标签
+
+
+如果您运营的是预制餐或餐饮类网站，通常希望只需录入一次各个餐品组件的营养数据，随后根据顾客的搭配选择动态展示营养成分标签。例如，如果您提供“蛋白质 + 碳水化合物”的自选套餐，就会希望根据顾客分别挑选的菜品实时生成标签：如果顾客选择了鸡肉和米饭，标签需显示鸡肉与米饭合并后的营养成分；如果选择了鸡肉和烤土豆，标签则需显示鸡肉与烤土豆合并后的营养成分，以此类推。
+
+这可以通过以下步骤实现：
+
+1. [创建未关联 Shopify 产品的标签](#combine-api-create-component-label)
+2. [为父级 Shopify 产品创建标签](#combine-api-create-product-label)
+3. [向网站添加 Combine API 代码](#combine-api-add-code)
+
+## 创建未关联 Shopify 产品的标签 {/* #combine-api-create-component-label */}
+
+要使用餐品组件功能，您必须在创建标签时勾选 *Not associated with a Shopify product*（不与 Shopify 产品关联）：
+
+<img src="/itsgot/shopify/images/combine-api-not-associated-with-product.jpg" alt="不与 Shopify 产品关联" />
+
+在 *Name*（名称）字段中，**完全一致**地输入该餐品组件在您网站上显示的名称，例如 *Sweet Potato Fries (Large)*。
+随后录入营养成分信息并保存标签。
+
+## 为父级 Shopify 产品创建标签 {/* #combine-api-create-product-label */}
+
+如果父级产品只是一个组合套餐或容器，本身不包含独立的营养成分数据（例如 *10 day lunch plan*“10 日午餐计划”），您可以跳过此步骤。
+如果父级产品本身也是一道菜品或餐品组件，则同样需要为其录入营养成分信息。
+
+在此情况下，请**不要**勾选 *Not associated with a Shopify product*（不与 Shopify 产品关联），而是输入产品名称的前几个字符，从下拉列表中选择该产品，录入营养成分信息并保存。
+
+## 向网站添加 Combine API 代码 {/* #combine-api-add-code */}
+
+将营养成分信息录入应用后，您需要在网站中添加代码，以便根据顾客的选择获取并插入合并后的标签。
+该代码需要读取当前选中的多属性，并将其传递给 It's Got Combine API。这包含以下两个步骤：
+
+### 1. 加载 Combine API 与代码片段
+
+该代码片段可在<Link path="/settings/edit#combine-api-snippet">设置页面</Link>中找到。代码片段放置的位置即为标签最终展示的位置，它可以插入到网站的任意页面中。具体插入方式可参考[此示例](/docs/itsgot/adding-labels/embed-code)。
+
+### 2. 获取所选多属性并调用 Combine API
+
+此步骤会根据顾客选中的多属性加载合并后的标签，并渲染到第 1 步添加的代码片段位置中。
+如何获取当前选中的多属性取决于您所使用的模版，并不存在通用的固定方案。
+您可以[联系支持团队](https://screenstaring.com/#contact)获取指导，但建议先尝试[下方示例](#combine-api-example)。
+
+调用 Combine API 需要执行以下 JavaScript 方法：
+
+`ItsGot.combine(components, options)`
+
+| 参数        | 说明 |
+| ----------- | ---- |
+| `components` | 包含用于构建标签的餐品组件名称的字符串数组。这些值来自当前选中的多属性。 |
+| `options`   | 可选。可包含以下属性的配置对象： |
+|             | `format` - 要渲染的标签格式。默认值为 `us:2016:nutrition_facts:emblems`。其他支持的格式包括：`ca:legacy:nutrition_facts:vertical`、`de:eu:nutrition_facts:vertical`、`dk:eu:nutrition_facts:vertical`、`se:eu:nutrition_facts:vertical`、`uk:eu:nutrition_facts:vertical`、`us:2016:nutrition_facts:tabular`、`us:2016:nutrition_facts:vertical`、`us:legacy:nutrition_facts:vertical`、`us:legacy:supplement_facts:vertical_columns`、`us:legacy:supplement_facts:vertical`、`us:2016:supplement_facts:vertical_columns` 以及 `us:2016:supplement_facts:vertical` |
+|             | `only` - 要显示的营养素数组。指定后，仅展示所提供营养素的数值，例如 `sodium`、`calories`。仅对 `us:2016:nutrition_facts:emblems` 格式有效。 |
+
+### Combine API 示例 {/* #combine-api-example */}
+
+将以下代码添加到产品描述中，或添加到相应 Liquid 文件中您希望显示标签的位置（请注意，您账户专属的代码片段可在<Link path="/settings/edit#combine-api-snippet">设置页面</Link>获取）：
+
+```html
+<script async="async" src="//itsgot.com/embed.js"></script>
+<div data-itsgot-user="YOUR_ID" data-itsgot-combine></div>
+```
+
+然后，将以下代码添加到产品（或类似页面）的 Liquid 模版中：
+
+```html
+<script>
+  document.addEventListener('DOMContentLoaded', _ => {
+    // ====================
+    // NOTICE: getSelectedVariants() is an example and will not work with all Shopify themes.
+    // How to get the selected variants is dependent on your theme. There is no one-size-fits-all solution.
+    // ====================
+    function getSelectedVariants() {
+      return document.querySelectorAll('[class^=single-option-selector]');
+    }
+
+    function showLabel() {
+      const components = [];
+
+      getSelectedVariants().forEach(element => {
+        if(element.value) components.push(element.value);
+      });
+
+      ItsGot.combineLabels(components, {
+        format: 'us:2016:nutrition_facts:emblems',
+        only: ['calories', 'protein', 'total carbohydrate', 'total fat', 'dietary fiber', 'total sugars']
+      });
+    }
+
+    getSelectedVariants().forEach(element => element.addEventListener('change', showLabel));
+  });
+</script>
+```

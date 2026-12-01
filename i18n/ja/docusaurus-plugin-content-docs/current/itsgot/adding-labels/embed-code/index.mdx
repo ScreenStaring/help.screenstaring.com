@@ -1,0 +1,51 @@
+---
+description: "ラベルの埋め込みコードをコピーし、任意のShopifyページ、ブログ記事、コレクション、または商品に貼り付けて、栄養成分表示ラベルを希望の場所に表示します。"
+sidebar_position: 2
+---
+
+import Link from '@site/src/components/ItsGot/Link';
+
+# ラベル埋め込みコード
+
+ラベル埋め込みコードは、サイト上の任意のページにラベルを追加できるHTMLスニペットです。
+
+埋め込みコードを使用してラベルを追加する手順は以下のとおりです。
+
+1. <Link path="/nutrition_facts/new">商品ラベルを作成します</Link>。
+   商品がすでに存在する場合は、<Link path="/nutrition_facts">マイラベル（My Labels）</Link>ページから対象の商品を探し、商品名をクリックします。
+
+2. <kbd>「Copy Code（コードをコピー）」</kbd>ボタンをクリックして、埋め込みコードをクリップボードにコピーします。これにより、後の手順でサイトにコードを貼り付けることができます：
+
+   <img src="/itsgot/shopify/images/nf-edit-embed-code.jpg" alt="埋め込みコードをコピー" />
+
+3. スニペットを追加する場所を選択します。以下のスクリーンショットでは「ブログ記事」と「ページ」を使用していますが、この手順は「コレクション」や「商品」にも同様に適用できます：
+
+   <img src="/itsgot/shopify/images/shopify-select-page.jpg" alt="Shopify管理画面でページを選択" />
+
+4. ラベルを追加したい既存のブログ記事（またはページ、コレクション、商品）を選択します。
+   ブログ記事がまだ存在しない場合は、新しく追加します：
+
+   <img src="/itsgot/shopify/images/shopify-select-entry.jpg" alt="ブログ記事を選択" />
+
+5. コンテンツエリア内で商品ラベルを表示したい場所を決めます。埋め込みコードを挿入する際はHTMLモードに切り替えるため、後で置き換えられる目印のテキストを入れておくと便利です。
+   この例では *REPLACE ME* というテキストを追加しています：
+
+   <img src="/itsgot/shopify/images/shopify-blog-replace-me.jpg" alt="REPLACE MEの目印テキストを挿入" />
+
+6. ボタンをクリックしてHTMLモードで編集します：
+
+   <img src="/itsgot/shopify/images/shopify-blog-select-html.jpg" alt="HTMLモードを選択" />
+
+7. コンテンツエリアにHTMLコードが表示されます：
+
+   <img src="/itsgot/shopify/images/shopify-blog-edit-html.jpg" alt="HTMLモードのコンテンツエリア" />
+
+8. *REPLACE ME* のテキストを削除し、手順2でコピーした埋め込みコードを貼り付けます：
+
+   <img src="/itsgot/shopify/images/shopify-blog-insert-snippet.jpg" alt="埋め込みコードを貼り付け" />
+
+9. 最後に、<kbd>「保存」</kbd>ボタンをクリックして完了です：
+
+   <img src="/itsgot/shopify/images/shopify-blog-save-snippet.jpg" alt="ブログ記事を保存" />
+
+これで、商品のラベルがブログ記事の一部として表示されます。

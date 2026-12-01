@@ -84,14 +84,50 @@ const LOCALES = {
     fullTextSummary:
       'Todas as páginas de documentación en un solo archivo, para asistentes de IA y lectura sin conexión.',
   },
+  de: {
+    prefix: '/de',
+    docsDir: 'i18n/de/docusaurus-plugin-content-docs/current',
+    description:
+      "Dokumentation und Support für die Shopify-Apps von ScreenStaring: It's Got (Nährwert- und Nahrungsergänzungsmittel-Etiketten) und Product Expiration Dates (Mindesthaltbarkeitsdaten, Chargennummern und Bestandsverwaltung für verderbliche Produkte).",
+    otherLanguagesTitle: 'Weitere Sprachen',
+    supportTitle: 'Support',
+    fullTextLink: 'Vollständiger Dokumentationstext',
+    fullTextSummary:
+      'Alle Dokumentationsseiten in einer einzigen Datei, für KI-Assistenten und zum Offline-Lesen.',
+  },
+  ja: {
+    prefix: '/ja',
+    docsDir: 'i18n/ja/docusaurus-plugin-content-docs/current',
+    description:
+      "ScreenStaringのShopifyアプリ「It's Got」（栄養成分表示・サプリメントラベル）および「Product Expiration Dates」（賞味・消費期限、バッチ番号、生鮮在庫管理）のドキュメントとサポート。",
+    otherLanguagesTitle: 'その他の言語',
+    supportTitle: 'サポート',
+    fullTextLink: 'ドキュメント全文',
+    fullTextSummary:
+      'AIアシスタントおよびオフライン閲覧向けに、すべてのドキュメントページを1つのファイルにまとめたものです。',
+  },
+  zh: {
+    prefix: '/zh',
+    docsDir: 'i18n/zh/docusaurus-plugin-content-docs/current',
+    description:
+      "ScreenStaring 旗下 Shopify 应用文档与支持：It's Got（营养成分与膳食补充剂标签）和 Product Expiration Dates（到期日、批次号及易腐产品库存管理）。",
+    otherLanguagesTitle: '其他语言',
+    supportTitle: '支持',
+    fullTextLink: '完整文档文本',
+    fullTextSummary:
+      '将所有文档页面汇总于单个文件中，便于 AI 助手读取与离线阅读。',
+  },
 };
 
 const LOCALE_NAMES = {
+  de: 'Deutsch',
   en: 'English',
   es: 'Español',
   fr: 'Français',
+  ja: '日本語',
   'pt-BR': 'Português (Brasil)',
   'pt-PT': 'Português (Portugal)',
+  zh: '简体中文',
 };
 
 // --- Markdown / front matter helpers -----------------------------------------

@@ -1,0 +1,52 @@
+---
+description: "通过 CSV 文件批量导入产品及其营养成分数据，支持自定义营养素、参考摄入量百分比以及同一产品的多份食用份量数据。"
+sidebar_position: 5
+---
+
+import Link from '@site/src/components/ItsGot/Link';
+
+# 批量导入产品
+
+
+批量导入产品的步骤如下：
+
+1. [下载我们的 CSV 模版](/itsgot/images/product-import-template.csv)
+2. 填入您的产品和营养成分数据
+3. 前往<Link path="/products/import/new">产品导入（Product Import）</Link>页面并上传 CSV 文件
+4. 请注意，示例电子表格并未列出所有可用的营养素，详情请参阅[向电子表格中添加营养素](#adding-nutrients-to-the-spreadsheet)
+
+CSV 模版要求填写以下列的数据：
+
+- **Label Format**（标签格式）
+  必须为以下值之一：
+
+  - `ca:legacy:nutrition_facts:vertical`
+  - `de:eu:nutrition_facts:vertical`
+  - `dk:eu:nutrition_facts:vertical`
+  - `se:eu:nutrition_facts:vertical`
+  - `uk:eu:nutrition_facts:vertical`
+  - `us:2016:nutrition_facts:tabular`
+  - `us:2016:nutrition_facts:vertical`
+  - `us:2016:nutrition_facts:emblems`
+  - `us:legacy:nutrition_facts:vertical`
+  - `us:legacy:supplement_facts:vertical_columns`
+  - `us:legacy:supplement_facts:vertical`
+  - `us:2016:supplement_facts:vertical_columns`
+  - `us:2016:supplement_facts:vertical`
+
+- **产品标识符列**
+  必须提供以下列之一：`Product ID` / `Variant ID`（产品 ID / 多属性 ID）或 `SKU`。系统将使用这些标识符把导入的数据与对应的 Shopify 产品进行关联。
+
+## 向电子表格中添加营养素 {/* #adding-nutrients-to-the-spreadsheet */}
+
+您可以导入任意营养素。例如，要导入含量为 1000mg 的 Omega 3，只需新增一列 *Omega 3*，并在对应产品行中填入 *1000mg*。
+如果您还希望指定参考摄入量百分比，可再添加一列 *Omega 3 %*：
+
+<img src="/itsgot/images/extra-nutrient-column-product-import-template.jpg" height="150" alt="导入模版中的额外营养素列" />
+
+## 包含多份食用份量的营养成分数据
+
+使用 *Comments*（备注）列来分隔同一产品的多组营养成分数据。
+例如，如果您同时拥有“每份（*Per serving*）”和“每 100 克（*Per 100g*）”的营养成分数据，可以使用 *Comments* 列对每组数据进行分隔：
+
+<img src="/itsgot/images/per-serving-product-import-template.jpg" height="150" alt="导入模版中的多份食用份量数据" />

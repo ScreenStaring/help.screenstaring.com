@@ -1,0 +1,36 @@
+---
+description: "栄養成分表示ラベルや Supplement Facts ラベルを、Shopify商品の説明欄の上部、下部、またはカスタムCSS・XPathセレクタで指定した場所に自動追加します。"
+sidebar_position: 2
+---
+
+import Link from '@site/src/components/ItsGot/Link';
+
+# 「商品説明に追加」ボタン
+
+栄養成分表示ラベルは、商品説明の上部、下部、またはカスタム位置に追加できます。
+これらのいずれかを<Link path="/settings/edit">アカウントの設定ページ</Link>からデフォルトとして設定できます。
+
+カスタム位置は、主に商品説明にタブやアコーディオンが含まれており、特定のパネル内にラベルを追加したい場合に使用します（詳細は以下の手順をご覧ください）。
+
+商品説明にラベルを追加する手順は以下のとおりです。
+
+1. <Link path="/nutrition_facts/new">商品ラベルを作成します</Link>。商品がすでに存在する場合は、<Link path="/nutrition_facts">マイラベル（My Labels）</Link>ページから対象の商品を探し、商品名をクリックします。
+
+2. 商品ページで「商品説明に追加（Add to Product's Description）」セクションを見つけます。
+3. ラベルを追加する場所（上部、下部、またはカスタム）を選択します：
+
+   <img src="/itsgot/shopify/images/nf-edit-add-to-product.jpg" alt="商品説明に追加" />
+
+   カスタム位置の値には、[CSSセレクタまたはXPathセレクタ](https://www.awesome-testing.com/2017/05/how-to-find-test-cssselector-using.html)を指定する必要があります。
+
+4. <kbd>「Add（追加）」</kbd>ボタンをクリックします。
+
+ラベルが商品説明に挿入されます。商品ページにラベルが表示されるまで最大1分かかる場合があります。
+
+:::warning
+
+Shopify管理画面で商品説明を編集する際は、誤ってラベルの埋め込みコードを削除しないようご注意ください。
+
+:::
+
+[商品を一括インポート](/docs/itsgot/importing-products)する際にも、商品説明にラベルを追加できます。

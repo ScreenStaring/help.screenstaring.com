@@ -1,0 +1,65 @@
+---
+description: "Schema.org の栄養情報を追加し、商品ページに JSON-LD 構造化データを出力して SEO と AIO を改善します。"
+sidebar_position: 8
+---
+
+import Link from '@site/src/components/ItsGot/Link';
+import StructuredDataAppEmbedLink from '@site/src/components/ItsGot/StructuredDataAppEmbedLink';
+
+# 構造化データを使用したSEOとAIOの改善
+
+構造化データは、価格、在庫状況、商品属性などの重要な詳細情報を検索エンジンやAIアシスタントが即座に理解できるよう、ストアのページに商品の背景情報を提供します。
+これにより、検索結果で目を引くリッチスニペットが表示されたり、AIの回答内で商品が正確に引用されたりしやすくなり、検索での視認性とクリック率の向上につながります。
+
+It's Got は、商品の構造化データの一部として栄養データを出力できます。商品レビュー機能をご利用の場合は、レビューデータもあわせて出力されます。
+
+## Shopify
+
+Shopifyをご利用の場合は、テーマ内で<StructuredDataAppEmbedLink>「Structured Data for SEO」アプリ埋め込みを有効化</StructuredDataAppEmbedLink>する必要があります。有効化すると、アプリの商品およびバリエーションの構造化データが商品ページに自動的に出力されます。
+
+### 商品識別子 {/* #product-identifiers */}
+
+識別子は、構造化データスニペット同士を関連付けるために使用されます。
+お使いのShopifyテーマに既存の商品構造化データが含まれている場合、アプリが出力する栄養情報やレビュー情報は自動的にそれにリンクされるはずです。
+自動的にリンクされない場合は、使用する識別子を定義する必要があります。
+
+識別子を明示的に指定する必要があるかどうかは、Googleの[リッチリザルト テスト](https://search.google.com/test/rich-results)を使用して確認できます。
+
+1. [リッチリザルト テスト](https://search.google.com/test/rich-results)にアクセスします
+1. 商品ページのURLを入力します
+1. 「テスト」をクリックします
+
+以下のように同じ商品が複数回リストされている場合：
+
+<div>
+  <img src="/itsgot/images/rich-text-results-different-id.jpg" width="700" alt="異なるJSON-LD識別子が表示されたGoogleリッチリザルトテスト"/>
+</div>
+
+[アプリ内で商品識別子を設定](#setting-a-default-product-identifier)する必要があります。
+
+### デフォルトの商品識別子の設定 {/* #setting-a-default-product-identifier */}
+
+商品識別子の設定が必要になるのは、[Shopifyのデフォルトの商品／バリエーション識別子](#product-identifiers)を使用していない場合のみです。
+
+アプリ内で商品識別子を設定するには、まずお使いのテーマが現在どの識別子を使用しているかを確認する必要があります。
+
+1. [Googleのリッチリザルト テスト](https://search.google.com/test/rich-results)にアクセスします
+1. 商品ページのURLを入力します
+1. 「テスト」をクリックします
+1. 結果ページで商品名をクリックします。商品名が表示されない場合は、先に「商品スニペット」をクリックする必要がある場合があります
+1. 商品名の下にある「id」項目を見つけます：
+   <div>
+     <img src="/itsgot/images/rich-text-results-id.jpg" width="700" alt="GoogleリッチリザルトテストのJSON-LD識別子"/>
+   </div>
+1. この例では、識別子は `#product-ID`（`ID` はShopify商品ID）となっています。ドメイン部分（`https://example.com`）は無視して構いません。
+1. <Link path="/settings/edit#structured_data">設定ページの「構造化データ（Structured Data）」セクション</Link>に移動します
+1. 「商品識別子（Product identifier）」フィールドに `#product-{{product_id}}` と入力します
+1. 「Save（保存）」をクリックします
+
+これで、アプリが生成する構造化データがお使いのテーマの既存の出力と一致するようになります。
+
+バリエーションについても同様の手順で設定できますが、リッチリザルト テストの最初の「id」項目ではなく、「hasVariant」の下にある「id」を使用してください：
+
+<div>
+  <img src="/itsgot/images/rich-text-results-variant-id.jpg" width="700" alt="GoogleリッチリザルトテストのJSON-LDバリエーション識別子"/>
+</div>

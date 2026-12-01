@@ -1,0 +1,186 @@
+---
+description: "Produkte und Nährwertdaten über die API von It's Got per SKU, Barcode oder Shopify-ID abrufen und Etiketten als PNG, JPG, PDF oder HTML exportieren."
+sidebar_position: 10
+---
+
+import Link from '@site/src/components/ItsGot/Link';
+
+# API-Integration
+
+
+**Die API-Integration ist nur im <Link path="/app/plans">Premium-Tarif</Link> verfügbar.**
+
+API-Anfragen werden über Ihren API-Schlüssel authentifiziert.
+Übergeben Sie Ihren API-Schlüssel bei jeder Anfrage im Header `X-API-Key`.
+Wenden Sie sich an den Support, um Ihren Schlüssel zu erhalten.
+
+## Basis-URL
+
+Alle API-Endpunkte sind relativ zu: `https://itsgot.com`
+
+## Seitennummerierung (Pagination)
+
+Bei Endpunkten, die Seitennummerierung unterstützen, befinden sich die URLs für die nächste und vorherige Seite im HTTP-Header `Link`.
+
+## Produkte abrufen
+
+### GET /api/products
+
+**Abfrageparameter (Query Parameters):**
+
+- `sku` – Die SKU der Variante (optional)
+- `barcode` – Der Barcode der Variante (optional)
+- `external_product_id` – Shopify-Produkt-ID (optional)
+- `external_variant_id` – Shopify-Varianten-ID (optional)
+- `page` – Abzurufende Seite (optional)
+- `per_page` – Anzahl der zurückgegebenen Produkte pro Seite; zulässige Werte sind `10`, `25`, `50`, `100` (optional, Standardwert ist 10)
+
+**Beispiel mit curl:**
+
+```bash
+curl -H 'X-API-Key: ***' 'https://itsgot.com/api/products?sku=JARFOOD'
+```
+
+**Antwort (200 OK):**
+
+```json
+[
+  {
+    "id": 1,
+    "name": "Jar of Food",
+    "rating": 0.0,
+    "external_product_id": 123123123,
+    "variants": [
+      {
+        "name": "Spicy",
+        "size": null,
+        "servings_per_container": "1",
+        "serving_size": null,
+        "ingredients": null,
+        "barcode": "834325",
+        "external_variant_id": 789789789,
+        "warnings": null,
+        "instructions": null,
+        "claims": null,
+        "sku": "JARFOOD",
+        "origin_countries": null,
+        "allergens": null,
+        "created_at": "2026-07-30T13:32:38Z",
+        "updated_at": "2026-07-30T13:36:08Z",
+        "kosher": false,
+        "halal": false,
+        "glatt_kosher": true,
+        "organic": false,
+        "dairy": false,
+        "parve": true,
+        "vegan": true,
+        "vegetarian": true,
+        "gmos": null,
+        "gluten": null,
+        "wheat": null,
+        "preservatives": null,
+        "artificial_colors": null,
+        "artificial_flavors": null,
+        "casein": null,
+        "egg": null,
+        "soy": null,
+        "shellfish": null,
+        "tree_nuts": null,
+        "peanuts": null,
+        "fish": null,
+        "seeds": null,
+        "milk": null,
+        "nitrates": null,
+        "nitrites": null,
+        "sesame": null,
+        "coconut": null,
+        "rbst": null,
+        "rbgh": null,
+        "celery": null,
+        "translations": {},
+        "nutrition": [
+          {
+            "id": 1,
+            "calories": 28,
+            "calories_from_fat": null,
+            "calories_from_saturated_fat": null,
+            "comments": "Per 100g",
+            "number": 1,
+            "kilojoules": 114,
+            "created_at": "2026-08-04T18:48:07Z",
+            "updated_at": "2026-08-04T18:48:07Z",
+            "data": [
+              {
+                "id": 1,
+                "percent_allowance": null,
+                "comments": null,
+                "components": null,
+                "quantity": {
+                  "value": "1",
+                  "unit": "mg"
+                },
+                "type": "nutrient",
+                "source": {
+                  "id": 10,
+                  "name": "Iron",
+                  "translations": []
+                },
+                "created_at": "2026-08-04T18:48:07Z",
+                "updated_at": "2026-08-04T18:48:07Z"
+              },
+              {
+                "id": 2,
+                "percent_allowance": null,
+                "comments": null,
+                "components": null,
+                "quantity": {
+                  "value": "2",
+                  "unit": "g"
+                },
+                "type": "nutrient",
+                "source": {
+                  "id": 8,
+                  "name": "Protein",
+                  "translations": []
+                },
+                "created_at": "2026-08-04T18:48:07Z",
+                "updated_at": "2026-08-04T18:48:07Z"
+              }
+            ]
+          }
+        ],
+        "labels": [
+          {
+            "id": 10,
+            "format": "au_nutrition_facts_vertical",
+            "locale": "en-AU",
+            "target_device": null
+          }
+        ]
+      }
+    ]
+  }
+]
+```
+
+## Etikett in ein angegebenes Format exportieren
+
+### GET /api/products/PRODUCT_ID/labels/LABEL_ID/export.FORMAT
+
+**Erforderliche Parameter:**
+
+- `PRODUCT_ID` – Produkt-ID des Etiketts, das Sie exportieren möchten
+- `LABEL_ID` – ID des Etiketts, das Sie exportieren möchten
+- `FORMAT` – Exportformat. Zulässige Werte sind `png`, `jpg`, `pdf` oder `html`
+
+**Optionale Abfrageparameter:**
+
+- `width` – Nur für Bilder. Exportiert das Etikett in der angegebenen Breite. Standardwert ist die doppelte Breite des Etiketts (`width x 2`).
+- `height` – Nur für Bilder. Exportiert das Etikett in der angegebenen Höhe. Standardmäßig wird das Seitenverhältnis beibehalten und die Höhe anhand der angegebenen Breite berechnet.
+- `background_color` – Nur für Bilder. Zu verwendende Hintergrundfarbe, falls die Größe des Etiketts geändert wird und das ursprüngliche Seitenverhältnis nicht mehr erhalten bleibt
+
+**Beispiel mit curl:**
+
+```bash
+curl -H 'X-API-Key: ***' 'https://itsgot.com/api/products/123/labels/789/export.jpg' > product.jpg
+```

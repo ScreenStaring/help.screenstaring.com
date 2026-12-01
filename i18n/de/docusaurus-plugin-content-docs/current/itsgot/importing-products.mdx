@@ -1,0 +1,52 @@
+---
+description: "Produkte und Nährwertdaten gesammelt per CSV-Datei importieren, einschließlich benutzerdefinierter Nährstoffe, Prozentangaben und mehrerer Portionen."
+sidebar_position: 5
+---
+
+import Link from '@site/src/components/ItsGot/Link';
+
+# Produkte gesammelt importieren
+
+
+So importieren Sie Ihre Produkte gesammelt:
+
+1. [Laden Sie unsere CSV-Vorlage herunter](/itsgot/images/product-import-template.csv)
+2. Tragen Sie Ihre Produkt- und Nährwertdaten ein
+3. Rufen Sie die Seite <Link path="/products/import/new">Produktimport</Link> auf und laden Sie Ihre CSV-Datei hoch
+4. Beachten Sie, dass die Beispieltabelle nicht alle möglichen Nährstoffe enthält; siehe [Nährstoffe zur Tabelle hinzufügen](#adding-nutrients-to-the-spreadsheet)
+
+Die CSV-Vorlage erfordert Werte für die folgenden Spalten:
+
+- **Label Format** (Etikettenformat)
+  Muss einer der folgenden Werte sein:
+
+  - `ca:legacy:nutrition_facts:vertical`
+  - `de:eu:nutrition_facts:vertical`
+  - `dk:eu:nutrition_facts:vertical`
+  - `se:eu:nutrition_facts:vertical`
+  - `uk:eu:nutrition_facts:vertical`
+  - `us:2016:nutrition_facts:tabular`
+  - `us:2016:nutrition_facts:vertical`
+  - `us:2016:nutrition_facts:emblems`
+  - `us:legacy:nutrition_facts:vertical`
+  - `us:legacy:supplement_facts:vertical_columns`
+  - `us:legacy:supplement_facts:vertical`
+  - `us:2016:supplement_facts:vertical_columns`
+  - `us:2016:supplement_facts:vertical`
+
+- **Eine Produktkennungsspalte**
+  Muss eine der folgenden Angaben sein: Product ID/Variant ID oder SKU. Anhand dieser Angaben wird das Produkt einem passenden Shopify-Produkt zugeordnet.
+
+## Nährstoffe zur Tabelle hinzufügen {/* #adding-nutrients-to-the-spreadsheet */}
+
+Es kann jeder beliebige Nährstoff importiert werden. Um beispielsweise Omega 3 mit einer Menge von 1000 mg zu importieren, fügen Sie eine Spalte *Omega 3* hinzu und tragen in der Zeile des betreffenden Produkts den Wert *1000mg* ein.
+Wenn Sie zusätzlich eine prozentuale Referenzmenge angeben möchten, fügen Sie eine Spalte *Omega 3 %* hinzu:
+
+<img src="/itsgot/images/extra-nutrient-column-product-import-template.jpg" height="150" alt="Zusätzliche Nährstoffspalte in der Importvorlage" />
+
+## Nährwertdaten mit mehreren Portionen
+
+Verwenden Sie eine Spalte *Comments* (Kommentare), um mehrere Nährwertdatensätze für dasselbe Produkt voneinander zu trennen.
+Wenn Sie beispielsweise Nährwertdaten *Per serving* (Pro Portion) und *Per 100g* (Pro 100 g) haben, grenzen Sie die einzelnen Datensätze mithilfe von *Comments*-Spalten voneinander ab:
+
+<img src="/itsgot/images/per-serving-product-import-template.jpg" height="150" alt="Mehrere Portionen in der Importvorlage" />

@@ -1,0 +1,100 @@
+---
+description: "Nährwertetikett aus Mahlzeitenkomponenten erstellen: Nährwerte einmalig eingeben und ausgewählte Varianten über die Combine API zusammenführen."
+sidebar_position: 7
+---
+
+import Link from '@site/src/components/ItsGot/Link';
+
+# Mahlzeitenkomponenten zu einem Etikett kombinieren
+
+
+Wenn Sie einen Shop für Fertiggerichte oder eine Gastronomie-Website betreiben, möchten Sie Ihre Mahlzeitenkomponenten in der Regel nur einmal erfassen und anschließend ein Etikett anzeigen, das auf der individuellen Auswahl des Kunden basiert. Wenn Sie beispielsweise eine Proteinquelle zusammen mit einer Kohlenhydratbeilage anbieten, soll das Etikett anhand der jeweiligen Auswahl generiert werden: Wählt der Kunde Hähnchen und Reis, muss das Etikett die kombinierten Nährwerte für Hähnchen und Reis enthalten. Wählt er Hähnchen und Ofenkartoffel, muss das Etikett die kombinierten Nährwerte für Hähnchen und Ofenkartoffel ausweisen usw.
+
+Dies lässt sich in folgenden Schritten umsetzen:
+
+1. [Etiketten erstellen, die keinem Shopify-Produkt zugeordnet sind](#combine-api-create-component-label)
+2. [Etikett für das übergeordnete Shopify-Produkt erstellen](#combine-api-create-product-label)
+3. [Combine-API-Code zu Ihrer Website hinzufügen](#combine-api-add-code)
+
+## Etiketten erstellen, die keinem Shopify-Produkt zugeordnet sind {/* #combine-api-create-component-label */}
+
+Um Mahlzeitenkomponenten nutzen zu können, müssen Sie ein Etikett erstellen, bei dem das Kontrollkästchen *Not associated with a Shopify product* (Keinem Shopify-Produkt zugeordnet) aktiviert ist:
+
+<img src="/itsgot/shopify/images/combine-api-not-associated-with-product.jpg" alt="Keinem Shopify-Produkt zugeordnet" />
+
+Geben Sie unter *Name* die Bezeichnung der Mahlzeitenkomponente *genau so* ein, wie sie auf Ihrer Website erscheint – z. B. *Sweet Potato Fries (Large)*.
+Erfassen Sie anschließend die Nährwertangaben und speichern Sie das Etikett.
+
+## Etikett für das übergeordnete Shopify-Produkt erstellen {/* #combine-api-create-product-label */}
+
+Wenn es sich bei dem Produkt um ein Paket oder einen Behälter ohne eigene Nährwertdaten handelt – z. B. *10-Tage-Mittagsplan* –, können Sie diesen Abschnitt überspringen.
+Handelt es sich bei dem Produkt hingegen selbst um ein Gericht oder eine Mahlzeitenkomponente, müssen Sie auch dafür Nährwertangaben hinterlegen.
+
+Aktivieren Sie in diesem Fall *nicht* die Option *Not associated with a Shopify product*. Geben Sie stattdessen die ersten Zeichen des Produktnamens ein, wählen Sie das Produkt aus der Liste aus, tragen Sie die Nährwertangaben ein und speichern Sie.
+
+## Combine-API-Code zu Ihrer Website hinzufügen {/* #combine-api-add-code */}
+
+Nachdem Sie die Nährwertangaben in der App erfasst haben, müssen Sie Ihrer Website Code hinzufügen, der das Etikett anhand der Auswahl des Kunden abruft und einfügt.
+Dieser Code ermittelt die ausgewählten Varianten und übergibt sie an die Combine API von It's Got. Dies umfasst zwei Schritte:
+
+### 1. Combine API und Snippet laden
+
+Das Snippet finden Sie auf der <Link path="/settings/edit#combine-api-snippet">Einstellungsseite</Link>. An der Stelle, an der dieses Snippet platziert wird, erscheint das Etikett. Es kann an jeder beliebigen Stelle Ihrer Website eingefügt werden. Sehen Sie sich dazu [dieses Beispiel](/docs/itsgot/adding-labels/embed-code) an.
+
+### 2. Ausgewählte Varianten abrufen und die Combine API aufrufen
+
+Hierdurch wird das Etikett basierend auf den ausgewählten Varianten in das in Schritt 1 hinzugefügte Snippet geladen.
+Wie die ausgewählten Varianten ermittelt werden, hängt von Ihrem Theme ab. Es gibt keine allgemeingültige Einheitslösung.
+Sie können sich gerne zur Unterstützung [an den Support wenden](https://screenstaring.com/#contact), probieren Sie jedoch zunächst das [unten stehende Beispiel](#combine-api-example) aus.
+
+Die Combine API erfordert den folgenden JavaScript-Aufruf:
+
+`ItsGot.combine(components, options)`
+
+| Argument     | Beschreibung |
+| ------------ | ------------ |
+| `components` | Ein Array aus Strings mit den Mahlzeitenkomponenten, für die das Etikett erstellt werden soll. Diese Werte stammen aus den aktuell ausgewählten Varianten. |
+| `options`    | Optional. Ein Objekt, das die folgenden Eigenschaften enthalten kann: |
+|              | `format` – Format des zu rendernden Etiketts. Standardwert ist `us:2016:nutrition_facts:emblems`. Weitere unterstützte Formate sind: `ca:legacy:nutrition_facts:vertical`, `de:eu:nutrition_facts:vertical`, `dk:eu:nutrition_facts:vertical`, `se:eu:nutrition_facts:vertical`, `uk:eu:nutrition_facts:vertical`, `us:2016:nutrition_facts:tabular`, `us:2016:nutrition_facts:vertical`, `us:legacy:nutrition_facts:vertical`, `us:legacy:supplement_facts:vertical_columns`, `us:legacy:supplement_facts:vertical`, `us:2016:supplement_facts:vertical_columns` und `us:2016:supplement_facts:vertical` |
+|              | `only` – Ein Array der anzuzeigenden Nährstoffe. Wenn angegeben, werden ausschließlich Nährwerte für die genannten Nährstoffe angezeigt, z. B. `sodium`, `calories`. Nur gültig für das Format `us:2016:nutrition_facts:emblems`. |
+
+### Beispiel für die Combine API {/* #combine-api-example */}
+
+Fügen Sie diesen Code in die Produktbeschreibung oder in die entsprechende Liquid-Datei an der Stelle ein, an der das Etikett erscheinen soll
+(beachten Sie, dass Sie das Snippet für Ihr Konto auf der <Link path="/settings/edit#combine-api-snippet">Einstellungsseite</Link> finden):
+
+```html
+<script async="async" src="//itsgot.com/embed.js"></script>
+<div data-itsgot-user="YOUR_ID" data-itsgot-combine></div>
+```
+
+Fügen Sie anschließend folgenden Code zur Produkt-Liquid-Vorlage (oder einer entsprechenden Vorlage) hinzu:
+
+```html
+<script>
+  document.addEventListener('DOMContentLoaded', _ => {
+    // ====================
+    // HINWEIS: getSelectedVariants() ist ein Beispiel und funktioniert nicht mit allen Shopify-Themes.
+    // Wie die ausgewählten Varianten ermittelt werden, hängt von Ihrem Theme ab. Es gibt keine Einheitslösung.
+    // ====================
+    function getSelectedVariants() {
+      return document.querySelectorAll('[class^=single-option-selector]');
+    }
+
+    function showLabel() {
+      const components = [];
+
+      getSelectedVariants().forEach(element => {
+        if(element.value) components.push(element.value);
+      });
+
+      ItsGot.combineLabels(components, {
+        format: 'us:2016:nutrition_facts:emblems',
+        only: ['calories', 'protein', 'total carbohydrate', 'total fat', 'dietary fiber', 'total sugars']
+      });
+    }
+
+    getSelectedVariants().forEach(element => element.addEventListener('change', showLabel));
+  });
+</script>
+```

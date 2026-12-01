@@ -1,0 +1,28 @@
+---
+description: "幅、フォント、色、枠線、カスタムCSSを使ってラベルのデザインを変更します。サイト全体のデフォルトとしても、ラベルや栄養素・行単位でも設定可能です。"
+sidebar_position: 2
+---
+
+import Link from '@site/src/components/ItsGot/Link';
+
+# ラベルのデザインの変更
+
+デザイン設定は以下の2つのレベルで適用されます。
+
+1. 新しく作成するすべてのラベルに適用されるサイト全体のデフォルト設定
+2. ラベル個別の設定値
+
+サイト全体のデフォルト設定は、<Link path="/settings/edit#label-display-settings">アカウントの設定ページ</Link>で構成できます。
+
+ラベル個別の設定値は、ラベルの作成または編集時に<Link path="/nutrition_facts/new#label-display-settings">「ラベル表示設定（Label Display Settings）」セクション</Link>で設定できます。
+これらの設定は以下の3つに分かれています。
+
+1. **一般（General）** - 幅やフォントサイズなど、ラベル全体に適用される基本設定
+2. **栄養成分パネル（Nutrition Panel）** - 枠線のサイズ、色、太さなど、パネル部分に特化した設定
+3. **カスタムCSS（Custom CSS）** - 新しいすべてのラベルに含めるサイト固有のCSS
+
+原材料名や警告文などのテキストフィールドの色やデザインは、各フィールド内のエディタから直接変更できます。
+
+また、栄養成分パネル内の行ごとにも設定を行えます。これには、栄養素のインデント変更、テキストの太字化、サイト内の他の商品やページへのリンク追加などが含まれます。行ごとの設定を行うには、値を入力または選択した後に表示される「表示設定（Display settings）」リンクをクリックします：
+
+<img src="/itsgot/images/product-labels-new-display-settings-link.png" width="500" alt="表示設定リンク" />

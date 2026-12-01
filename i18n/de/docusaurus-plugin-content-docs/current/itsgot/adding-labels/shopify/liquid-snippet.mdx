@@ -1,0 +1,65 @@
+---
+description: "Das Liquid-Snippet von It's Got zu einem Shopify-Theme hinzufügen und per Custom-Liquid-Block automatisch auf Produktseiten anzeigen."
+sidebar_position: 3
+---
+
+import ShopifyLink from '@theme/ShopifyAdminLink';
+import ShopifyCurrentTheme from '@site/src/components/ShopifyCurrentTheme';
+
+# Automatisch durch Hinzufügen unseres Liquid-Snippets zu Ihrem Theme
+
+:::info
+Der beste Weg, Produktetiketten zu Ihrer Shopify-Website hinzuzufügen, ist [über den Shopify-Theme-Editor](./theme-editor.mdx).
+Die hier beschriebene Anleitung ist nur für Fälle gedacht, die sich nicht über den Theme-Editor lösen lassen.
+:::
+
+Dies erfolgt in zwei Schritten: 1) Fügen Sie unser Liquid-Code-Snippet zu Ihrem Theme hinzu und 2) rendern Sie das Snippet an der Stelle, an der das Etikett angezeigt werden soll.
+
+## Hinzufügen unseres Snippets zu Ihrem Theme {/* #adding-labels-liquid-snippet-theme */}
+
+1. <ShopifyLink href={(shopify) => shopify.toString()}>Rufen Sie den Shopify-Adminbereich auf</ShopifyLink>
+2. [Öffnen Sie den Code-Editor Ihres Themes](https://shopify.dev/docs/storefronts/themes/tools/code-editor#accessing-the-code-editor)
+3. [Fügen Sie eine neue Theme-Datei hinzu](https://shopify.dev/docs/storefronts/themes/tools/code-editor#adding-theme-files)
+   - Klicken Sie auf das Verzeichnis *snippets*
+   - Klicken Sie auf <kbd>Neues Snippet hinzufügen</kbd>
+   - Verwenden Sie als Dateinamen `itsgot-product-label-embed-code.liquid`
+   - Klicken Sie auf <kbd>Fertig</kbd>
+4. Dadurch wird im Editor ein neuer leerer Tab namens `snippets/itsgot-product-label-embed-code.liquid` geöffnet
+5. Kopieren Sie den Code aus [unserem Liquid-Snippet](/itsgot/images/itsgot-product-label-embed-code.txt) und fügen Sie ihn in den Tab ein
+6. Klicken Sie auf <kbd>Speichern</kbd>
+7. Klicken Sie erneut auf [Neue Theme-Datei hinzufügen](https://shopify.dev/docs/storefronts/themes/tools/code-editor#adding-theme-files)
+   - Klicken Sie auf das Verzeichnis *snippets*
+   - Klicken Sie auf <kbd>Neues Snippet hinzufügen</kbd>
+   - Verwenden Sie als Dateinamen `itsgot-product-label.liquid`
+   - Klicken Sie auf <kbd>Fertig</kbd>
+8. Dadurch wird im Editor ein neuer leerer Tab namens `snippets/itsgot-product-label.liquid` geöffnet
+9. Kopieren Sie den Code aus [unserem Liquid-Snippet](/itsgot/images/itsgot-product-label.txt) und fügen Sie ihn in den Tab ein
+10. Klicken Sie auf <kbd>Speichern</kbd>
+
+## Anzeigen des Produktetiketts
+
+Nachdem Sie [unser Snippet zu Ihrem Theme hinzugefügt](#adding-labels-liquid-snippet-theme) haben, besteht der nächste Schritt darin, es an der Stelle zu rendern, an der das Etikett angezeigt werden soll. Dies kann über den Shopify-Adminbereich auf der Seite zur Theme-Anpassung erfolgen.
+
+1. <ShopifyCurrentTheme>Öffnen Sie Ihr Theme</ShopifyCurrentTheme> im Theme-Editor
+1. Wählen Sie im Theme-Editor *Produkte* und dann *Standardprodukt* (oder die gewünschte Vorlage) aus
+1. Wenn Sie das Etikett zu einem bestehenden Abschnitt hinzufügen möchten, klicken Sie innerhalb dieses Abschnitts auf die Schaltfläche zum Hinzufügen eines Blocks und wählen Sie *Benutzerdefiniertes Liquid* (*Custom liquid*) oder, falls nicht verfügbar, *HTML* (beachten Sie, dass der *HTML*-Block Liquid unterstützen muss):
+
+   <img src="/itsgot/shopify/images/add-liquid-block.png" width="500" alt="Block für benutzerdefiniertes Liquid hinzufügen" />
+
+1. Wenn Sie das Etikett zu einem neuen Abschnitt hinzufügen möchten, klicken Sie auf die Schaltfläche <kbd>Abschnitt hinzufügen</kbd> und wählen Sie *Benutzerdefiniertes Liquid* oder *HTML* – je nachdem, was Ihr Theme bereitstellt:
+
+   <img src="/itsgot/shopify/images/add-liquid-section.png" width="500" alt="Abschnitt für benutzerdefiniertes Liquid hinzufügen" />
+
+1. Falls Ihr Theme weder die Option *Benutzerdefiniertes Liquid* noch *HTML* anbietet, müssen Sie das Snippet manuell in Ihrem Theme rendern.
+   Dies kann über [den Theme-Code-Editor](https://shopify.dev/docs/themes/tools/code-editor) erfolgen.
+   Wenn Sie Unterstützung benötigen, [wenden Sie sich bitte an den Support](https://screenstaring.com/#contact).
+1. Klicken Sie auf den soeben hinzugefügten Block oder Abschnitt *Benutzerdefiniertes Liquid*
+1. Fügen Sie in das Feld *Benutzerdefiniertes Liquid* (oder ein entsprechendes Feld) den folgenden Code ein:
+
+   `{% render "itsgot-product-label", product: product %}`
+
+   <img src="/itsgot/shopify/images/custom-liquid-block-contents.png" width="500" alt="Inhalt des Blocks für benutzerdefiniertes Liquid" />
+
+1. Klicken Sie auf <kbd>Speichern</kbd>
+
+Nun werden aktuelle und zukünftige Etiketten automatisch auf der Produktseite angezeigt.

@@ -1,0 +1,79 @@
+---
+description: "Nährwertetiketten im Shopify-Theme-Editor ohne Code als App-Block oder über ein Metafeld (dynamische Quelle) zu Produktvorlagen hinzufügen."
+sidebar_position: 1
+---
+
+import ShopifyCurrentTheme from '@site/src/components/ShopifyCurrentTheme';
+
+# Shopify-Theme-Editor
+
+Mithilfe des [Shopify-Theme-Editors](https://help.shopify.com/de/manual/online-store/themes/customizing-themes/theme-editor/using-the-theme-editor#access-the-theme-editor)
+(Theme-Anpassung) können Sie Etiketten
+[als Abschnitt oder Block](https://help.shopify.com/de/manual/online-store/themes/customizing-themes/theme-editor/using-the-theme-editor#sections-and-blocks)
+zu einer Produktvorlage hinzufügen oder sie
+[über ein Metafeld](https://help.shopify.com/de/manual/custom-data/metafields/displaying-metafields-on-your-online-store#theme-editor-metafields)
+(dynamische Quelle) mit einem bestehenden Abschnitt oder Block verknüpfen.
+
+## Etikett als Block hinzufügen
+
+1. <ShopifyCurrentTheme>Öffnen Sie Ihr Theme</ShopifyCurrentTheme> im Theme-Editor
+1. Wählen Sie im Theme-Editor die Produktvorlage aus, zu der Sie Etiketten hinzufügen möchten:
+
+   <img src="/itsgot/shopify/images/nf-theme-editor-select-template.jpg" width="500" alt="Produktvorlage auswählen" />
+
+1. Wählen Sie die gewünschte Stelle innerhalb der Produktvorlage aus. Bewegen Sie dazu den Mauszeiger über den gewünschten Einfügebereich:
+
+   <img src="/itsgot/shopify/images/nf-theme-editor-add-block-button.jpg" height="500" alt="Schaltfläche zum Hinzufügen eines Blocks" />
+
+1. Klicken Sie auf die Schaltfläche zum Hinzufügen eines Blocks und wählen Sie im Bereich „Apps“ den Eintrag *Nutrition Facts*:
+
+   <img src="/itsgot/shopify/images/nf-theme-editor-add-block-app.jpg" height="500" alt="Schaltfläche zum Hinzufügen des App-Blocks Nutrition Facts" />
+
+1. Dadurch wird der ausgewählten Vorlage ein Block *Nutrition Facts* hinzugefügt:
+
+   <img src="/itsgot/shopify/images/nf-theme-editor-block-added.jpg" height="500" alt="App-Block Nutrition Facts konfigurieren" />
+
+1. Klicken Sie auf den Block *Nutrition Facts*, um auf zusätzliche Konfigurationsoptionen zuzugreifen
+1. Klicken Sie auf <kbd>Speichern</kbd>
+
+Produktetiketten werden nun auf Ihrer Website angezeigt.
+
+## Etikett über ein Metafeld hinzufügen
+
+Dies funktioniert nur, wenn der Zielabschnitt oder -block dynamische Quellen unterstützt.
+
+1. <ShopifyCurrentTheme>Öffnen Sie Ihr Theme</ShopifyCurrentTheme> im Theme-Editor
+1. Suchen Sie im Theme-Editor den Abschnitt oder Block, zu dem Sie Etiketten hinzufügen möchten, und klicken Sie darauf. In diesem Beispiel fügen wir sie zu einem Block *Text* hinzu:
+
+   <img src="/itsgot/shopify/images/nf-theme-editor-dynamic-source-select-block.jpg" width="500" alt="Auswahl des Abschnitts oder Blocks" />
+
+1. Klicken Sie innerhalb der Konfiguration des Blocks *Text* auf die Schaltfläche <kbd>Dynamische Quelle verbinden</kbd>:
+
+   <img src="/itsgot/shopify/images/nf-theme-editor-dynamic-source-button.jpg" width="500" alt="Schaltfläche für dynamische Quelle" />
+
+1. Stellen Sie sicher, dass die Quellen der Produktvorlage ausgewählt sind:
+
+   <img src="/itsgot/shopify/images/nf-theme-editor-dynamic-source-heading.jpg" width="500" alt="Bereich für dynamische Quellen" />
+
+   Falls sie nicht ausgewählt sind, klicken Sie auf die aktuell ausgewählte Überschrift und ändern Sie die Quelle auf die Produktvorlage
+
+   <img src="/itsgot/shopify/images/nf-theme-editor-dynamic-source-categories.jpg" width="500" alt="Kategorien für dynamische Quellen" />
+
+1. Suchen Sie in der Liste der dynamischen Quellen nach *Nutrition Facts app label embed code* und wählen Sie diesen Eintrag aus:
+
+   <img src="/itsgot/shopify/images/nf-theme-editor-dynamic-source-label-embed-code.jpg" width="500" alt="Dynamische Quelle für Nutrition-Facts-Etikett" />
+
+1. Nach der Auswahl wird der Eintrag als Quelle im zugehörigen Feld angezeigt:
+
+   <img src="/itsgot/shopify/images/nf-theme-editor-dynamic-source-label-embed-code-selected.jpg" width="500" alt="Nutrition-Facts-Etikett ausgewählt" />
+
+1. Klicken Sie auf <kbd>Speichern</kbd>
+
+Produktetiketten werden nun auf Ihrer Website angezeigt.
+
+## An anderen Stellen
+
+Wenn Sie Etiketten an einer Stelle außerhalb der Produktvorlage oder an einem beliebigen anderen Ort auf Ihrer Website hinzufügen möchten, nutzen Sie eine der folgenden Möglichkeiten:
+
+- [Liquid-Snippet](/docs/itsgot/adding-labels/shopify/liquid-snippet)
+- [Etiketten-Einbettungscode](/docs/itsgot/adding-labels/embed-code)

@@ -1,10 +1,10 @@
 {
   "version.label": {
-    "message": "Next",
+    "message": "当前版本",
     "description": "The label for version current"
   },
   "sidebar.itsgotSidebar.category.Adding Nutrition Labels to Your Site": {
-    "message": "Adding Nutrition Labels to Your Site",
+    "message": "向网站添加营养成分标签",
     "description": "The label for category 'Adding Nutrition Labels to Your Site' in sidebar 'itsgotSidebar'"
   },
   "sidebar.itsgotSidebar.category.Shopify": {
@@ -12,15 +12,15 @@
     "description": "The label for category 'Shopify' in sidebar 'itsgotSidebar'"
   },
   "sidebar.itsgotSidebar.category.Setting a Label's Width": {
-    "message": "Setting a Label's Width",
+    "message": "设置标签宽度",
     "description": "The label for category 'Setting a Label's Width' in sidebar 'itsgotSidebar'"
   },
   "sidebar.itsgotSidebar.category.Modifying a Label's Design": {
-    "message": "Modifying a Label's Design",
+    "message": "修改标签设计",
     "description": "The label for category 'Modifying a Label's Design' in sidebar 'itsgotSidebar'"
   },
   "sidebar.itsgotSidebar.category.Nutrients, Ingredients, and Other Text": {
-    "message": "Nutrients, Ingredients, and Other Text",
+    "message": "营养素、配料及其他文本",
     "description": "The label for category 'Nutrients, Ingredients, and Other Text' in sidebar 'itsgotSidebar'"
   },
   "sidebar.productExpirationDatesSidebar.category.Adding Expiration Data to Products": {

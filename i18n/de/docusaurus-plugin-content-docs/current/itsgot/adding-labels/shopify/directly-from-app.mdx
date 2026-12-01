@@ -1,0 +1,36 @@
+---
+description: "Nährwert- oder Nahrungsergänzungsetikett automatisch oben, unten oder per CSS-/XPath-Selektor in eine Shopify-Produktbeschreibung einfügen."
+sidebar_position: 2
+---
+
+import Link from '@site/src/components/ItsGot/Link';
+
+# Schaltfläche „Zur Produktbeschreibung hinzufügen“
+
+Ein Nährwertetikett kann oben, unten oder an einer benutzerdefinierten Position in der Beschreibung Ihres Produkts hinzugefügt werden.
+Sie können eine dieser Optionen auf der <Link path="/settings/edit">Einstellungsseite Ihres Kontos</Link> als Standard festlegen.
+
+Eine benutzerdefinierte Position wird in der Regel verwendet, wenn die Beschreibung Tabs oder ein Akkordeon enthält und das Etikett einem bestimmten Bereich hinzugefügt werden soll (weitere Informationen finden Sie in der Anleitung unten).
+
+So fügen Sie ein Etikett zur Produktbeschreibung hinzu:
+
+1. <Link path="/nutrition_facts/new">Erstellen Sie ein Produktetikett</Link>. Falls das Produkt bereits vorhanden ist, suchen Sie es auf der Seite <Link path="/nutrition_facts">Meine Etiketten</Link> und klicken Sie auf den Namen des Produkts.
+
+2. Suchen Sie auf der Produktseite den Bereich *Add to Product's Description* (Zur Produktbeschreibung hinzufügen)
+3. Wählen Sie aus, wo das Etikett hinzugefügt werden soll: oben (*top*), unten (*bottom*) oder benutzerdefiniert (*custom*):
+
+   <img src="/itsgot/shopify/images/nf-edit-add-to-product.jpg" alt="Zur Produktbeschreibung hinzufügen" />
+
+   Der Wert für die benutzerdefinierte Position muss [ein CSS- oder XPath-Selektor](https://www.awesome-testing.com/2017/05/how-to-find-test-cssselector-using.html) sein.
+
+4. Klicken Sie auf die Schaltfläche <kbd>Add</kbd> (Hinzufügen)
+
+Das Etikett wird in die Beschreibung Ihres Produkts eingefügt. Es kann bis zu einer Minute dauern, bis das Etikett auf der Produktseite erscheint.
+
+:::warning
+
+Achten Sie beim Bearbeiten der Produktbeschreibung im Shopify-Adminbereich darauf, den Einbettungscode des Etiketts nicht versehentlich zu entfernen
+
+:::
+
+Sie können Etiketten auch dann zu Ihren Produktbeschreibungen hinzufügen, wenn Sie [Produkte gesammelt importieren](/docs/itsgot/importing-products).

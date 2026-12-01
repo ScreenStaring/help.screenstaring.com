@@ -1,0 +1,185 @@
+---
+description: "It's Got API を使用して、SKU、バーコード、または Shopify ID で商品と栄養データを取得し、ラベルを PNG、JPG、PDF、HTML 形式でエクスポートします。"
+sidebar_position: 10
+---
+
+import Link from '@site/src/components/ItsGot/Link';
+
+# API連携
+
+**API連携は<Link path="/app/plans">Premiumプラン</Link>でのみご利用いただけます。**
+
+APIリクエストはAPIキーを使用して認証されます。
+各リクエストの `X-API-Key` ヘッダーにAPIキーを含めてください。
+APIキーを取得するには、サポートまでお問い合わせください。
+
+## ベースURL
+
+すべてのAPIエンドポイントは以下を基準としています：`https://itsgot.com`
+
+## ページネーション
+
+ページネーションをサポートするエンドポイントでは、次のページおよび前のページのURLがHTTPの `Link` ヘッダーに含まれます。
+
+## 商品の取得
+
+### GET /api/products
+
+**クエリパラメータ：**
+
+- `sku` - バリエーションのSKU（任意）
+- `barcode` - バリエーションのバーコード（任意）
+- `external_product_id` - Shopify商品ID（任意）
+- `external_variant_id` - ShopifyバリエーションID（任意）
+- `page` - 取得するページ番号（任意）
+- `per_page` - 1ページあたりに返される商品数。`10`、`25`、`50`、`100` のいずれかを指定する必要があります（任意、デフォルトは10）
+
+**curl を使用した例：**
+
+```bash
+curl -H 'X-API-Key: ***' 'https://itsgot.com/api/products?sku=JARFOOD'
+```
+
+**レスポンス（200 OK）：**
+
+```json
+[
+  {
+    "id": 1,
+    "name": "Jar of Food",
+    "rating": 0.0,
+    "external_product_id": 123123123,
+    "variants": [
+      {
+        "name": "Spicy",
+        "size": null,
+        "servings_per_container": "1",
+        "serving_size": null,
+        "ingredients": null,
+        "barcode": "834325",
+        "external_variant_id": 789789789,
+        "warnings": null,
+        "instructions": null,
+        "claims": null,
+        "sku": "JARFOOD",
+        "origin_countries": null,
+        "allergens": null,
+        "created_at": "2026-07-30T13:32:38Z",
+        "updated_at": "2026-07-30T13:36:08Z",
+        "kosher": false,
+        "halal": false,
+        "glatt_kosher": true,
+        "organic": false,
+        "dairy": false,
+        "parve": true,
+        "vegan": true,
+        "vegetarian": true,
+        "gmos": null,
+        "gluten": null,
+        "wheat": null,
+        "preservatives": null,
+        "artificial_colors": null,
+        "artificial_flavors": null,
+        "casein": null,
+        "egg": null,
+        "soy": null,
+        "shellfish": null,
+        "tree_nuts": null,
+        "peanuts": null,
+        "fish": null,
+        "seeds": null,
+        "milk": null,
+        "nitrates": null,
+        "nitrites": null,
+        "sesame": null,
+        "coconut": null,
+        "rbst": null,
+        "rbgh": null,
+        "celery": null,
+        "translations": {},
+        "nutrition": [
+          {
+            "id": 1,
+            "calories": 28,
+            "calories_from_fat": null,
+            "calories_from_saturated_fat": null,
+            "comments": "Per 100g",
+            "number": 1,
+            "kilojoules": 114,
+            "created_at": "2026-08-04T18:48:07Z",
+            "updated_at": "2026-08-04T18:48:07Z",
+            "data": [
+              {
+                "id": 1,
+                "percent_allowance": null,
+                "comments": null,
+                "components": null,
+                "quantity": {
+                  "value": "1",
+                  "unit": "mg"
+                },
+                "type": "nutrient",
+                "source": {
+                  "id": 10,
+                  "name": "Iron",
+                  "translations": []
+                },
+                "created_at": "2026-08-04T18:48:07Z",
+                "updated_at": "2026-08-04T18:48:07Z"
+              },
+              {
+                "id": 2,
+                "percent_allowance": null,
+                "comments": null,
+                "components": null,
+                "quantity": {
+                  "value": "2",
+                  "unit": "g"
+                },
+                "type": "nutrient",
+                "source": {
+                  "id": 8,
+                  "name": "Protein",
+                  "translations": []
+                },
+                "created_at": "2026-08-04T18:48:07Z",
+                "updated_at": "2026-08-04T18:48:07Z"
+              }
+            ]
+          }
+        ],
+        "labels": [
+          {
+            "id": 10,
+            "format": "au_nutrition_facts_vertical",
+            "locale": "en-AU",
+            "target_device": null
+          }
+        ]
+      }
+    ]
+  }
+]
+```
+
+## 指定したフォーマットへのラベルのエクスポート
+
+### GET /api/products/PRODUCT_ID/labels/LABEL_ID/export.FORMAT
+
+**必須パラメータ：**
+
+- `PRODUCT_ID` - エクスポートしたいラベルの商品ID
+- `LABEL_ID` - エクスポートしたいラベルのID
+- `FORMAT` - エクスポートするフォーマット。`png`、`jpg`、`pdf`、`html` のいずれか
+
+**任意のクエリパラメータ：**
+
+- `width` - 画像のみ。指定した幅でラベルをエクスポートします。デフォルトはラベルの幅 × 2 です。
+- `height` - 画像のみ。指定した高さでラベルをエクスポートします。デフォルトではアスペクト比が維持され、指定された幅に基づいて高さが決定されます。
+- `background_color` - 画像のみ。ラベルがリサイズされてアスペクト比が維持されなくなった場合に使用する背景色。
+
+**curl を使用した例：**
+
+```bash
+curl -H 'X-API-Key: ***' 'https://itsgot.com/api/products/123/labels/789/export.jpg' > product.jpg
+```
