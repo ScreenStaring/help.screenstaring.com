@@ -1,0 +1,3004 @@
+# ScreenStaring Documentation
+
+> ScreenStaring 旗下 Shopify 应用文档与支持：It's Got（营养成分与膳食补充剂标签）和 Product Expiration Dates（到期日、批次号及易腐产品库存管理）。
+
+Documentation language: 简体中文. Source: https://help.screenstaring.com/zh/docs/
+
+---
+
+# It's Got: The Food Database
+
+## It's Got 用户指南
+
+Source: https://help.screenstaring.com/zh/docs/itsgot/
+
+[It's Got](https://apps.shopify.com/nutrition-facts?utm_source=screenstaring-documention&utm_medium=web&utm_campaign=app-link) 用于管理产品营养成分数据，可帮助您向网站添加膳食补充剂、药品、宠物食品及营养信息面板。
+系统支持按多个国家/地区和语言的通行标准格式生成标签。
+
+- [向网站添加营养成分标签](https://help.screenstaring.com/zh/docs/itsgot/adding-labels)
+- [设置标签宽度](https://help.screenstaring.com/zh/docs/itsgot/label-width)
+- [修改标签设计](https://help.screenstaring.com/zh/docs/itsgot/display-settings)
+- [从标签营养素链接到网页](https://help.screenstaring.com/zh/docs/itsgot/display-settings-links)
+- [翻译标签文本](https://help.screenstaring.com/zh/docs/itsgot/translations)
+- [批量导入产品](https://help.screenstaring.com/zh/docs/itsgot/importing-products)
+- [创建多语言标签](https://help.screenstaring.com/zh/docs/itsgot/multi-language)
+- [组合餐品组件生成标签](https://help.screenstaring.com/zh/docs/itsgot/combine-api)
+- [使用结构化数据提升 SEO](https://help.screenstaring.com/zh/docs/itsgot/structured-data)
+- [评价请求邮件域名验证](https://help.screenstaring.com/zh/docs/itsgot/review-request-email)
+- [API 集成](https://help.screenstaring.com/zh/docs/itsgot/api-integration)
+- [卸载应用](https://help.screenstaring.com/zh/docs/itsgot/uninstalling)
+- [常见问题解答](https://help.screenstaring.com/zh/docs/itsgot/faq)
+- [更新日志](https://help.screenstaring.com/zh/docs/itsgot/changelog)
+
+---
+
+## 向网站添加营养成分标签
+
+Source: https://help.screenstaring.com/zh/docs/itsgot/adding-labels/
+
+您可以通过多种方式向网站添加营养成分标签。
+
+## Shopify
+
+如果您使用的是 Shopify，请安装我们的 [Nutrition Facts Shopify 应用](https://apps.shopify.com/nutrition-facts?utm_source=screenstaring-documention&utm_medium=web&utm_campaign=app-link)。
+
+大多数 Shopify 用户推荐使用 Shopify 模版编辑器来添加营养成分标签。
+
+- [Shopify 模版编辑器](https://help.screenstaring.com/zh/docs/itsgot/adding-labels/shopify/theme-editor)
+- [“添加到产品描述”按钮](https://help.screenstaring.com/zh/docs/itsgot/adding-labels/shopify/directly-from-app)
+
+## 标签嵌入代码
+
+嵌入代码可用于在任意位置显示产品标签。
+
+- [标签嵌入代码](https://help.screenstaring.com/zh/docs/itsgot/adding-labels/embed-code)
+
+您也可以使用 [Combine API](https://help.screenstaring.com/zh/docs/itsgot/combine-api)。
+
+---
+
+## 标签嵌入代码
+
+Source: https://help.screenstaring.com/zh/docs/itsgot/adding-labels/embed-code/
+
+标签嵌入代码是一段 HTML 代码片段，可帮助您将标签添加到网站的任意页面中。
+
+使用嵌入代码添加标签的步骤如下：
+
+1. 创建产品标签。
+   如果该产品已存在，请在我的标签（My Labels）页面中找到该产品并点击产品名称。
+
+2. 点击 Copy Code（复制代码）按钮，将嵌入代码复制到剪贴板，以便在后续步骤中将其粘贴到您的网站：
+
+3. 选择您希望添加代码片段的位置。以下截图以“博客文章”和“页面”为例，但这些操作说明同样适用于“产品系列”和“产品”：
+
+4. 选择您希望添加标签的现有博客文章（或页面、产品系列、产品）。如果尚无博客文章，请新建一篇：
+
+5. 在内容编辑区域中找到您希望展示产品标签的位置。由于稍后需要切换到 HTML 模式插入嵌入代码，建议先在此处输入一段便于识别和替换的占位标记文本。在此示例中，我们添加了文本 *REPLACE ME*：
+
+6. 点击按钮切换到 HTML 编辑模式：
+
+7. 此时内容区域将显示 HTML 代码：
+
+8. 删除 *REPLACE ME* 文本，并粘贴在第 2 步中复制的嵌入代码：
+
+9. 点击 保存 按钮完成操作：
+
+现在，该产品的标签已添加到博客文章中。
+
+---
+
+## Shopify 模版编辑器
+
+Source: https://help.screenstaring.com/zh/docs/itsgot/adding-labels/shopify/theme-editor
+
+使用 [Shopify 模版编辑器](https://help.shopify.com/zh-CN/manual/online-store/themes/customizing-themes/theme-editor/using-the-theme-editor#access-the-theme-editor)（自定义模版），您可以将标签[作为分区或分块](https://help.shopify.com/zh-CN/manual/online-store/themes/customizing-themes/theme-editor/using-the-theme-editor#sections-and-blocks)添加到产品模版中，或者[通过元字段](https://help.shopify.com/zh-CN/manual/custom-data/metafields/displaying-metafields-on-your-online-store#theme-editor-metafields)（动态源）将其连接到现有分区或分块。
+
+## 将标签作为分块添加
+
+1. 在模版编辑器中打开您的模版
+1. 在模版编辑器中，选择您希望添加标签的产品模版：
+
+1. 在产品模版中选择期望的展示位置。将鼠标悬停在目标插入区域即可：
+
+1. 点击“添加分块”按钮，并在“应用”区域中选择 *Nutrition Facts*：
+
+1. 这将在所选模版中添加一个 *Nutrition Facts* 分块：
+
+1. 点击 *Nutrition Facts* 分块可访问更多配置选项
+1. 点击 保存
+
+现在，产品标签就会显示在您的网站上了。
+
+## 通过元字段添加标签
+
+此方法仅在目标分区或分块支持动态源时可用。
+
+1. 在模版编辑器中打开您的模版
+1. 在模版编辑器中找到您希望添加标签的分区或分块并点击。在此示例中，我们将其添加到“文本”分块中：
+
+1. 在“文本”分块的配置面板中，点击 连接动态源 按钮：
+
+1. 确保已选中产品模版的数据源：
+
+   如果未选中，请点击当前选中的标题并将数据源切换为产品模版：
+
+1. 在动态源列表中搜索并选择 *Nutrition Facts app label embed code*：
+
+1. 选中后，您将在关联字段中看到该数据源：
+
+1. 点击 保存
+
+现在，产品标签就会显示在您的网站上了。
+
+## 其他位置
+
+如果您希望将标签添加到产品模版以外的区域，或网站上的其他任意位置，请尝试以下方法之一：
+
+- [Liquid 代码片段](https://help.screenstaring.com/zh/docs/itsgot/adding-labels/shopify/liquid-snippet)
+- [标签嵌入代码](https://help.screenstaring.com/zh/docs/itsgot/adding-labels/embed-code)
+
+---
+
+## “添加到产品描述”按钮
+
+Source: https://help.screenstaring.com/zh/docs/itsgot/adding-labels/shopify/directly-from-app
+
+营养成分标签可以添加到产品描述的顶部、底部或自定义位置。
+您可以在账户设置页面将其中一项设为默认值。
+
+当产品描述包含选项卡（Tabs）或折叠面板（Accordion），且您希望将标签添加到特定面板中时，通常会使用自定义位置（详情请参阅下文说明）。
+
+将标签添加到产品描述的步骤如下：
+
+1. 创建产品标签。如果该产品已存在，请在我的标签（My Labels）页面中找到该产品并点击产品名称。
+
+2. 在产品页面中找到 *Add to Product's Description*（添加到产品描述）区域
+3. 选择您希望添加标签的位置：顶部（top）、底部（bottom）或自定义（custom）：
+
+   自定义位置的值必须是 [CSS 或 XPath 选择器](https://www.awesome-testing.com/2017/05/how-to-find-test-cssselector-using.html)。
+
+4. 点击 Add（添加）按钮
+
+标签随即会被插入到您的产品描述中。标签最多可能需要 1 分钟才会显示在产品页面上。
+
+在 Shopify 后台编辑产品描述时，请注意不要误删标签的嵌入代码。
+
+您也可以在[批量导入产品](https://help.screenstaring.com/zh/docs/itsgot/importing-products)时将标签添加到产品描述中。
+
+---
+
+## 通过向模版添加 Liquid 代码片段自动显示标签
+
+Source: https://help.screenstaring.com/zh/docs/itsgot/adding-labels/shopify/liquid-snippet
+
+向 Shopify 网站添加产品标签的最佳方式是[通过 Shopify 模版编辑器](./theme-editor.mdx)。
+本文说明仅适用于模版编辑器无法满足需求的特殊场景。
+
+此操作分为两步：1）将我们的 Liquid 代码片段添加到您的模版中；2）在您希望展示标签的位置渲染该代码片段。
+
+## 向模版中添加我们的代码片段
+
+1.  shopify.toString()}>前往 Shopify 后台
+2. [打开模版代码编辑器](https://shopify.dev/docs/storefronts/themes/tools/code-editor#accessing-the-code-editor)
+3. [添加新的模版文件](https://shopify.dev/docs/storefronts/themes/tools/code-editor#adding-theme-files)
+   - 点击 *snippets*（代码片段）目录
+   - 点击 添加新的代码片段
+   - 文件名输入 `itsgot-product-label-embed-code.liquid`
+   - 点击 完成
+4. 编辑器中将打开一个名为 `snippets/itsgot-product-label-embed-code.liquid` 的新空白标签页
+5. 复制[我们的 Liquid 代码片段](https://help.screenstaring.com/zh/itsgot/images/itsgot-product-label-embed-code.txt)中的代码，并粘贴到该标签页中
+6. 点击 保存
+7. 再次点击[添加新的模版文件](https://shopify.dev/docs/storefronts/themes/tools/code-editor#adding-theme-files)
+   - 点击 *snippets*（代码片段）目录
+   - 点击 添加新的代码片段
+   - 文件名输入 `itsgot-product-label.liquid`
+   - 点击 完成
+8. 编辑器中将打开一个名为 `snippets/itsgot-product-label.liquid` 的新空白标签页
+9. 复制[我们的 Liquid 代码片段](https://help.screenstaring.com/zh/itsgot/images/itsgot-product-label.txt)中的代码，并粘贴到该标签页中
+10. 点击 保存
+
+## 展示产品标签
+
+[向模版中添加我们的代码片段](#adding-labels-liquid-snippet-theme)后，下一步是在您希望显示标签的位置进行渲染。此操作可在 Shopify 后台通过自定义模版页面完成。
+
+1. 在模版编辑器中打开您的模版
+1. 在模版编辑器中依次选择“产品” > “默认产品”（或您希望配置的其他模版）
+1. 如果您希望将标签添加到现有分区中，请点击该分区内的“添加分块”按钮并选择“自定义 Liquid”；若无该选项，可选择“HTML”（注意所选“HTML”分块需支持 Liquid 语法）：
+
+1. 如果您希望将标签添加到新分区中，请点击 添加分区 按钮，并根据模版提供的选项选择“自定义 Liquid”或“HTML”：
+
+1. 如果您的模版既没有“自定义 Liquid”也没有“HTML”选项，则必须手动在模版代码中渲染该代码片段。
+   该操作可通过[模版代码编辑器](https://shopify.dev/docs/themes/tools/code-editor)完成。
+   如果您需要协助，请[联系支持团队](https://screenstaring.com/#contact)。
+1. 点击您刚刚添加的“自定义 Liquid”分块或分区
+1. 在“自定义 Liquid”（或类似名称）文本框中粘贴以下代码：
+
+   `{% render "itsgot-product-label", product: product %}`
+
+1. 点击 保存
+
+完成设置后，现有及今后新增的标签都将自动显示在产品页面上。
+
+---
+
+## 设置标签宽度
+
+Source: https://help.screenstaring.com/zh/docs/itsgot/label-width/
+
+标签的宽度可以设置为：
+
+- 固定像素值
+- 父 HTML 元素尺寸的百分比
+- 随用户设备变化（例如区分平板电脑与桌面端）
+
+固定宽度和百分比宽度均可通过标签的“Width”（宽度）字段进行设置，该字段位于“标签显示设置”（Label Display Settings）的“常规”（General）区域中。
+宽度字段由宽度数值及其单位组成：
+
+单位可以选择像素（`px`）或百分比（`%`）。
+
+您可以在账户设置页面配置默认宽度。
+
+各选项的详细说明请参阅以下页面：
+
+- [固定像素值](fixed-pixel-value.md)
+- [父 HTML 元素尺寸的百分比](percentage-of-its-parent-html-elements-size.md)
+- [随用户设备变化](vary-by-a-users-device.md)
+
+---
+
+## 固定像素值
+
+Source: https://help.screenstaring.com/zh/docs/itsgot/label-width/fixed-pixel-value
+
+在单位菜单中选择 `px`，即可将固定宽度设置为像素值。例如，要将标签设置为 400 像素宽：
+
+1. 找到目标产品并点击“Edit”（编辑）按钮
+1. 前往“Label Display Settings”（标签显示设置）区域
+1. 选择“General”（常规）
+1. 在“Width”（宽度）字段中填入所需的宽度，例如 `400`
+1. 在单位菜单中选择 `px`：
+
+1. 点击 Update（更新）
+
+如果未设置宽度，标签将使用您的默认设置。如果未设置默认值，则会使用所选标签格式的默认宽度（竖版格式为 400 像素，横表格式为 750 像素）。
+
+固定宽度会作为最大宽度生效。如果标签所处位置的可用空间小于标签宽度，标签会自动缩小以适应容器。标签宽度绝不会超出其嵌入区域的空间（例如手机上的窄栏）。
+
+如需使用基于容器动态调整的宽度，请[使用百分比宽度](percentage-of-its-parent-html-elements-size.md)。
+
+---
+
+## 父 HTML 元素尺寸的百分比
+
+Source: https://help.screenstaring.com/zh/docs/itsgot/label-width/percentage-of-its-parent-html-elements-size
+
+百分比宽度会使标签尺寸相对于其嵌入的元素（例如模版分块或产品页面的分栏）进行缩放。
+当该父元素的尺寸发生变化时，标签宽度也会随之调整。
+
+要让标签与所在元素保持等宽：
+
+1. 找到目标产品并点击“Edit”（编辑）按钮
+1. 前往“Label Display Settings”（标签显示设置）区域
+1. 选择“General”（常规）
+1. 在“Width”（宽度）字段中填入所需的百分比。大多数情况下可输入 `100`，使标签占满父元素的全部宽度
+1. 在单位菜单中选择 `%`：
+
+1. 点击 Update（更新）
+
+使用百分比宽度的标签仍然受其可用空间的限制。例如，放置在 300 像素宽分栏内的 `100%` 宽度标签，其实际宽度也将是 300 像素。
+
+---
+
+## 随用户设备变化
+
+Source: https://help.screenstaring.com/zh/docs/itsgot/label-width/vary-by-a-users-device
+
+系统可以根据访客所使用的设备展示不同的标签。当标签文本在平板电脑或手机上过小而难以阅读，或者设备屏幕无法容纳标签的完整宽度时，此功能尤为实用。
+
+每个标签都有一项 *Target device*（目标设备）设置。配置方法如下：
+
+1. 从产品页面前往其“Labels”（标签）页面
+1. 创建新标签或编辑现有标签
+1. 前往“Display”（显示）选项卡
+1. 在“Target device”（目标设备）菜单中选择设备类型：
+
+   - **Desktop（桌面端）** - 在宽度为 992 像素及以上的屏幕上显示
+   - **Tablet（平板电脑）** - 在宽度介于 577 至 991 像素之间的屏幕上显示
+   - **Mobile（移动端）** - 在宽度不超过 576 像素的屏幕上显示
+   - **Custom（自定义）** - 在“Min screen width”（最小屏幕宽度）和“Max screen width”（最大屏幕宽度）字段设定的宽度范围内显示
+   - **Everything（所有设备，默认）** - 在所有尺寸的屏幕上均显示
+
+1. 点击 Update（更新）
+
+如需为每种设备展示不同的标签（例如为桌面电脑创建一个标签，再为手机创建另一个标签），请分别为各设备创建标签并设置相应的 *Target device*（目标设备）。系统仅会展示适配访客当前屏幕的标签，其余标签将被跳过。
+每个标签的目标设备都会列在产品“Labels”（标签）页面的“Target Device”列中。
+
+系统判断依据的是设备的屏幕宽度，而非浏览器窗口的宽度。这意味着在同一台设备上，即使访客调整浏览器窗口大小，看到的始终是同一个标签。
+
+---
+
+## 修改标签设计
+
+Source: https://help.screenstaring.com/zh/docs/itsgot/display-settings/
+
+样式设置可在以下 2 个层级生效：
+
+1. 应用于所有新标签的全站默认设置
+2. 针对特定标签的单独设置
+
+全站默认设置可在账户设置页面中进行配置。
+
+针对特定标签的数值可在创建或编辑标签时，通过标签显示设置（Label Display Settings）区域进行配置。
+这些设置分为以下几部分：
+
+1. **General（常规）** - 应用于标签整体的基础设置，如宽度、字号等。
+2. **Nutrition Panel（营养成分面板）** - 专门应用于面板的设置，如边框大小、颜色、粗细等。
+3. **Custom CSS（自定义 CSS）** - 包含在所有新标签中的网站专属 CSS 样式。
+
+配料、警示信息等文本字段的颜色与外观设计，可直接在该字段内部进行修改。
+
+您还可以按营养成分面板中的单行数据配置样式设置，包括更改某项营养素的缩进、加粗文本，以及添加指向网站其他产品或页面的链接。如需配置某一行数据的样式，请在选择或输入数值后点击 *Display settings*（显示设置）链接：
+
+---
+
+## 边框、颜色与缩进
+
+Source: https://help.screenstaring.com/zh/docs/itsgot/display-settings/borders-colors-and-indentation
+
+您可以在账户设置页面中为这些选项设置默认值。
+
+## 设置文本颜色
+
+您可以在“Label Display Settings”（标签显示设置）区域中设置标签及其文本的颜色。此外，还可以为单个文本分块和单项营养素单独设置颜色。
+
+1. 找到目标产品并点击“Edit”（编辑）按钮
+1. 前往“Label Display Settings”（标签显示设置）区域
+1. 选择“General”（常规）
+1. 在“Text color”（文本颜色）字段中填入所需颜色的十六进制颜色代码：
+
+1. 点击 Update（更新）
+1. 标签上的所有文本都将更改为所选颜色
+
+### 文本分块
+
+1. 在产品编辑页面中前往目标文本分块
+1. 在该分块的“Format”（格式）菜单中选择“Text color”（文本颜色）
+1. 您可以选择预设颜色，也可以点击调色板图标指定自定义颜色：
+
+1. 点击 Update（更新）
+1. 该颜色仅应用于当前文本分块，不会影响标签的默认文本颜色：
+
+### 营养素
+
+使用营养素的显示设置可单独更改其颜色：
+
+1. 在“Display Settings”（显示设置）弹窗中找到“Style”（样式）区域
+1. 在“Text color”（文本颜色）字段中填入所需颜色的十六进制颜色代码
+1. 点击 Ok（确定）
+1. 点击 Update（更新）
+
+## 设置背景颜色
+
+默认情况下，标签背景为透明色，以便与您网站的背景自然融合。
+您可以在“Label Display Settings”（标签显示设置）区域中设置背景颜色。单个文本分块和单项营养素同样支持单独设置背景颜色。
+
+1. 找到目标产品并点击“Edit”（编辑）按钮
+1. 前往“Label Display Settings”（标签显示设置）区域
+1. 选择“General”（常规）
+1. 在“Background color”（背景颜色）字段中填入所需颜色的十六进制颜色代码
+   
+1. 点击 Update（更新）
+1. 整个标签的背景都将更改为所选颜色
+
+---
+
+## 面板标题
+
+Source: https://help.screenstaring.com/zh/docs/itsgot/display-settings/panel-heading
+
+面板标题是显示在标签顶部的标题文本，例如“Nutrition Facts”、“Supplement Facts”、“Drug Facts”或“Guaranteed Analysis”。
+
+您可以在账户设置页面中设置默认标题。
+
+标签标题可在“Label Display Settings”（标签显示设置）区域中进行设置：
+
+1. 找到目标产品并点击“Edit”（编辑）按钮
+1. 前往“Label Display Settings”（标签显示设置）区域
+1. 选择“Nutrition Panel”（营养成分面板）
+1. 在“Heading”（标题）字段中填入所需的文本
+   
+1. 点击 Update（更新）
+
+根据所选的标签格式，标题还支持使用 HTML 进行格式设置，例如 ``、`` 或调整字号大小。
+
+---
+
+## 营养素排序
+
+Source: https://help.screenstaring.com/zh/docs/itsgot/display-settings/nutrient-order
+
+您可以按任意顺序排列营养素，而不必使用所选标签格式的默认顺序：
+
+1. 找到目标产品并点击“Edit”（编辑）按钮
+1. 在标签编辑器中前往“Nutrients”（营养素）区域
+1. 勾选“Use customized order”（使用自定义顺序）
+1. 拖动数据行上的手柄图标（⋮⋮）向上或向下移动该行
+   
+1. 点击 Update（更新）
+
+此排序仅作用于当前标签，不会改变营养素在其他任何位置的显示顺序。
+
+“Tabular”（横表）标签格式不支持自定义排序。
+
+---
+
+## 字体
+
+Source: https://help.screenstaring.com/zh/docs/itsgot/display-settings/font
+
+标签可以使用专属字体，而不继承其嵌入页面的字体：
+
+您可以在账户设置页面中为这些选项设置默认值。
+
+1. 找到目标产品并点击“Edit”（编辑）按钮
+1. 前往“Label Display Settings”（标签显示设置）区域
+1. 选择“General”（常规）
+1. 在“Font URL”（字体 URL）字段中填入指向 CSS 字体定义的链接，例如 `https://fonts.googleapis.com/css2?family=Open+Sans`
+1. 在“Font family”（字体族）字段中填入字体的族名称，例如 `Open Sans`
+   
+1. 点击 Update（更新）
+
+该 URL 必须是可通过 HTML `link` 标签引入的 CSS 字体定义地址，而非字体文件本身的地址。
+
+---
+
+## 自定义 CSS
+
+Source: https://help.screenstaring.com/zh/docs/itsgot/display-settings/custom-css
+
+
+
+---
+
+## 营养素、配料及其他文本
+
+Source: https://help.screenstaring.com/zh/docs/itsgot/display-settings/nutrients-ingredients-and-other-text/
+
+显示设置并不局限于整个面板，营养素、配料及其他文本均可单独进行配置：
+
+- **营养素** - 面板中的每一行都有一个 *Display settings*（显示设置）链接，可在其中设置该行的缩进、字体、颜色及其他样式
+- **配料及其他文本** - 文本字段、警示信息和文本分块可直接在该字段内部使用“Format”（格式）菜单进行排版设置
+
+以下页面介绍的选项适用于这些区域：
+
+- [含量单位与百分比](quantity-unit-and-percentage.md)
+- [叶酸与合成叶酸](folate-folic-acid.md)
+- [氨基酸](amino-acids.md)
+
+---
+
+## 含量单位与百分比
+
+Source: https://help.screenstaring.com/zh/docs/itsgot/display-settings/nutrients-ingredients-and-other-text/quantity-unit-and-percentage
+
+默认情况下，营养素数值与单位或百分号之间不带空格，例如 `5g` 和 `10%`。您可以按需添加空格：
+
+您可以在账户设置页面中为这些选项设置默认值。
+
+1. 找到目标产品并点击“Edit”（编辑）按钮
+1. 前往“Label Display Settings”（标签显示设置）区域
+1. 选择“Nutrition Panel”（营养成分面板）
+1. 勾选“Add space between quantity and unit”（在含量与单位之间添加空格），即可显示为 `5 g`
+1. 勾选“Add space between value and percentage”（在数值与百分号之间添加空格），即可显示为 `10 %`
+   
+1. 点击 Update（更新）
+
+同一区域中的“Do not show daily value percentages”（不显示每日参考值百分比）选项可将百分比列从标签上完全移除。
+
+---
+
+## 叶酸与合成叶酸
+
+Source: https://help.screenstaring.com/zh/docs/itsgot/display-settings/nutrients-ingredients-and-other-text/folate-folic-acid
+
+当标签同时包含叶酸（Folate）与合成叶酸（Folic Acid）时，可将合成叶酸紧接显示在叶酸正下方：
+
+此选项适用于“US Nutrition Facts – Vertical”（美国竖版营养成分表）和“US Supplement Facts – Vertical”（美国竖版膳食补充剂成分表）标签格式。仅当标签中同时列出了叶酸和合成叶酸时，该选项才会生效。
+
+1. 找到目标产品并点击“Edit”（编辑）按钮
+1. 前往“Label Display Settings”（标签显示设置）区域
+1. 选择“Nutrition Panel”（营养成分面板）
+1. 勾选“Group folate and folic acid”（将叶酸与合成叶酸分组显示）
+   
+1. 点击 Update（更新）
+
+此排版方式遵循美国 FDA 关于叶酸与合成叶酸的标签标注指南。
+
+---
+
+## 氨基酸
+
+Source: https://help.screenstaring.com/zh/docs/itsgot/display-settings/nutrients-ingredients-and-other-text/amino-acids
+
+您可以将氨基酸从营养素列表中移出，放入面板底部的独立区域中展示：
+
+此选项仅适用于 Supplement Facts（膳食补充剂成分表）标签格式。您可以在账户设置页面中设置默认值。
+
+1. 找到目标产品并点击“Edit”（编辑）按钮
+1. 前往“Label Display Settings”（标签显示设置）区域
+1. 选择“Nutrition Panel”（营养成分面板）
+1. 勾选“Create separate section for amino acids”（为氨基酸创建独立区域）
+   
+1. 点击 Update（更新）
+
+该区域标题为“Amino Acids”，且仅在产品包含氨基酸成分时才会显示。
+
+---
+
+## 从标签营养素链接到网页
+
+Source: https://help.screenstaring.com/zh/docs/itsgot/display-settings-links
+
+如果您的订阅包含高级版套餐功能（Premium plan），您可以将标签上的营养素或膳食成分转换为指向任意指定网页的链接。
+
+创建链接的步骤如下：
+
+1. 创建或编辑现有产品标签
+2. 在营养素（Nutrients）或膳食成分（Dietary Ingredients）区域中，添加或编辑数值
+3. 输入数值后，您将看到一个 *Display settings*（显示设置）链接：
+
+4. 点击该链接打开 *Display Settings*（显示设置）对话框。在 *Link*（链接）区域的 URL 字段中输入您希望链接到的页面地址。
+5. 默认情况下，链接将在当前页面打开。如果您希望在新窗口/标签页中打开，请勾选 *Open in new window/tab*（在新窗口/标签页中打开）。
+6. 点击 Save（保存）或 Update（更新）进行保存
+7. 现在，当标签在您的网站上展示时，该营养素或膳食成分将显示为指向指定 URL 的链接：
+
+如需更改链接颜色，请参阅[修改标签设计](https://help.screenstaring.com/zh/docs/itsgot/display-settings)一节。
+
+---
+
+## 翻译标签文本
+
+Source: https://help.screenstaring.com/zh/docs/itsgot/translations
+
+您可以通过创建翻译条目（Translation）来更改标签文本。
+翻译功能可用于修改标签上的所有文本，而不仅限于不同语言之间的翻译。
+
+使用翻译功能需要先[设置标签的语言区域](https://help.screenstaring.com/zh/docs/itsgot/multi-language#multi-language-label-locale)。
+设置完成后，即可针对该语言区域创建匹配源文本的翻译条目，并将其替换为您自定义的文本。
+
+配料、警示信息等分块文本的翻译可在标签编辑页面的 *Translations*（翻译）区域中完成。
+详情请参阅[翻译配料及其他分块文本](https://help.screenstaring.com/zh/docs/itsgot/multi-language#multi-language-label-translations)。
+
+---
+
+## 批量导入产品
+
+Source: https://help.screenstaring.com/zh/docs/itsgot/importing-products
+
+批量导入产品的步骤如下：
+
+1. [下载我们的 CSV 模版](https://help.screenstaring.com/zh/itsgot/images/product-import-template.csv)
+2. 填入您的产品和营养成分数据
+3. 前往产品导入（Product Import）页面并上传 CSV 文件
+4. 请注意，示例电子表格并未列出所有可用的营养素，详情请参阅[向电子表格中添加营养素](#adding-nutrients-to-the-spreadsheet)
+
+CSV 模版要求填写以下列的数据：
+
+- **Label Format**（标签格式）
+  必须为以下值之一：
+
+  - `ca:legacy:nutrition_facts:vertical`
+  - `de:eu:nutrition_facts:vertical`
+  - `dk:eu:nutrition_facts:vertical`
+  - `se:eu:nutrition_facts:vertical`
+  - `uk:eu:nutrition_facts:vertical`
+  - `us:2016:nutrition_facts:tabular`
+  - `us:2016:nutrition_facts:vertical`
+  - `us:2016:nutrition_facts:emblems`
+  - `us:legacy:nutrition_facts:vertical`
+  - `us:legacy:supplement_facts:vertical_columns`
+  - `us:legacy:supplement_facts:vertical`
+  - `us:2016:supplement_facts:vertical_columns`
+  - `us:2016:supplement_facts:vertical`
+
+- **产品标识符列**
+  必须提供以下列之一：`Product ID` / `Variant ID`（产品 ID / 多属性 ID）或 `SKU`。系统将使用这些标识符把导入的数据与对应的 Shopify 产品进行关联。
+
+## 向电子表格中添加营养素
+
+您可以导入任意营养素。例如，要导入含量为 1000mg 的 Omega 3，只需新增一列 *Omega 3*，并在对应产品行中填入 *1000mg*。
+如果您还希望指定参考摄入量百分比，可再添加一列 *Omega 3 %*：
+
+## 包含多份食用份量的营养成分数据
+
+使用 *Comments*（备注）列来分隔同一产品的多组营养成分数据。
+例如，如果您同时拥有“每份（*Per serving*）”和“每 100 克（*Per 100g*）”的营养成分数据，可以使用 *Comments* 列对每组数据进行分隔：
+
+---
+
+## 创建多语言标签
+
+Source: https://help.screenstaring.com/zh/docs/itsgot/multi-language
+
+每个产品都可以拥有多个标签。每个标签都有各自独立的设置，包括其显示的语言。该设置即为标签的语言区域（Locale），由语言代码与国家/地区代码组合而成。
+例如，使用西班牙地区的西班牙语展示标签时，语言区域为 `es-ES`；使用墨西哥地区的西班牙语时，语言区域为 `es-MX`。
+默认情况下，标签会继承其所属格式的语言区域。例如，美国膳食补充剂成分标签（US Supplement Facts）默认的语言区域为美式英语 `en-US`。
+
+## 设置标签的语言区域
+
+以其他语言展示标签的第一步是更改其语言区域。
+
+1. 在应用的*产品*页面中选择 *Labels*（标签）：
+
+2. 为目标标签选择 *Edit*（编辑）：
+
+3. 在标签编辑页面中选择 *Translations*（翻译），界面将显示语言区域（Locale）字段：
+
+4. 选择所需的语言区域。如果没有看到您需要的语言区域，请[联系支持团队](https://screenstaring.com/#contact)，我们将为您添加。
+5. 点击 Update（更新）进行保存
+
+现在，您的标签将以所选语言区域的语言进行展示。
+标签的外观设计保持不变，但新的语言区域会带来以下变化：
+
+- 标签上的固定不可编辑文本（例如 *Per serving*）会自动切换为对应语言
+- 系统预定义的营养素名称会被自动翻译
+- 如果已为自定义营养素、配料等定义了翻译内容，它们也会以翻译后的文本显示（请参阅下文“翻译配料及其他分块文本”）
+
+接下来，我们来创建第 2 个标签，为其设置不同的语言区域并翻译为另一种语言。
+
+## 翻译配料及其他分块文本
+
+1. 在应用的*产品*页面中选择 *Labels*（标签）：
+
+2. 在标签列表页面中选择 *New Label*（新建标签）：
+
+3. 默认情况下，新标签的格式与现有标签一致。您可以根据需要更改格式。
+4. 选择 *Translations*（翻译），并在语言区域字段中选择所需的值：
+
+5. 您可以为配料、警示信息、脚注等内容添加译文。当以所选语言区域展示标签时，系统将使用这些译文，且不会影响原始标签上的文本。
+6. 点击 Update（更新）进行保存
+
+现在您便拥有了 2 个标签，各自具有独立的语言区域：
+
+## 在网站上启用翻译
+
+如果您使用的是 [Shopify 模版编辑器](https://help.screenstaring.com/zh/docs/itsgot/adding-labels/shopify/theme-editor)，可以在 *Translations*（翻译）区域下选择 *Enable*（启用）来开启多语言切换功能：
+
+如果您未使用 Shopify 模版编辑器，可以在嵌入代码的 `script` 标签中添加 `data-localize="true"` 属性。例如：
+
+```html
+<div data-itsgot-user="1234" data-itsgot-label="9999"></div>
+<script src="//itsgot.com/embed.js" data-localize="true" async></script>
+```
+
+默认情况下，访客将看到与页面 `html` 标签上 `lang` 属性相匹配的语言版本。此方式适用于大多数网站。
+如果您需要使用其他识别方式，请[联系支持团队](https://screenstaring.com/#contact)。
+
+---
+
+## 组合餐品组件生成标签
+
+Source: https://help.screenstaring.com/zh/docs/itsgot/combine-api
+
+如果您运营的是预制餐或餐饮类网站，通常希望只需录入一次各个餐品组件的营养数据，随后根据顾客的搭配选择动态展示营养成分标签。例如，如果您提供“蛋白质 + 碳水化合物”的自选套餐，就会希望根据顾客分别挑选的菜品实时生成标签：如果顾客选择了鸡肉和米饭，标签需显示鸡肉与米饭合并后的营养成分；如果选择了鸡肉和烤土豆，标签则需显示鸡肉与烤土豆合并后的营养成分，以此类推。
+
+这可以通过以下步骤实现：
+
+1. [创建未关联 Shopify 产品的标签](#combine-api-create-component-label)
+2. [为父级 Shopify 产品创建标签](#combine-api-create-product-label)
+3. [向网站添加 Combine API 代码](#combine-api-add-code)
+
+## 创建未关联 Shopify 产品的标签
+
+要使用餐品组件功能，您必须在创建标签时勾选 *Not associated with a Shopify product*（不与 Shopify 产品关联）：
+
+在 *Name*（名称）字段中，**完全一致**地输入该餐品组件在您网站上显示的名称，例如 *Sweet Potato Fries (Large)*。
+随后录入营养成分信息并保存标签。
+
+## 为父级 Shopify 产品创建标签
+
+如果父级产品只是一个组合套餐或容器，本身不包含独立的营养成分数据（例如 *10 day lunch plan*“10 日午餐计划”），您可以跳过此步骤。
+如果父级产品本身也是一道菜品或餐品组件，则同样需要为其录入营养成分信息。
+
+在此情况下，请**不要**勾选 *Not associated with a Shopify product*（不与 Shopify 产品关联），而是输入产品名称的前几个字符，从下拉列表中选择该产品，录入营养成分信息并保存。
+
+## 向网站添加 Combine API 代码
+
+将营养成分信息录入应用后，您需要在网站中添加代码，以便根据顾客的选择获取并插入合并后的标签。
+该代码需要读取当前选中的多属性，并将其传递给 It's Got Combine API。这包含以下两个步骤：
+
+### 1. 加载 Combine API 与代码片段
+
+该代码片段可在设置页面中找到。代码片段放置的位置即为标签最终展示的位置，它可以插入到网站的任意页面中。具体插入方式可参考[此示例](https://help.screenstaring.com/zh/docs/itsgot/adding-labels/embed-code)。
+
+### 2. 获取所选多属性并调用 Combine API
+
+此步骤会根据顾客选中的多属性加载合并后的标签，并渲染到第 1 步添加的代码片段位置中。
+如何获取当前选中的多属性取决于您所使用的模版，并不存在通用的固定方案。
+您可以[联系支持团队](https://screenstaring.com/#contact)获取指导，但建议先尝试[下方示例](#combine-api-example)。
+
+调用 Combine API 需要执行以下 JavaScript 方法：
+
+`ItsGot.combine(components, options)`
+
+| 参数        | 说明 |
+| ----------- | ---- |
+| `components` | 包含用于构建标签的餐品组件名称的字符串数组。这些值来自当前选中的多属性。 |
+| `options`   | 可选。可包含以下属性的配置对象： |
+|             | `format` - 要渲染的标签格式。默认值为 `us:2016:nutrition_facts:emblems`。其他支持的格式包括：`ca:legacy:nutrition_facts:vertical`、`de:eu:nutrition_facts:vertical`、`dk:eu:nutrition_facts:vertical`、`se:eu:nutrition_facts:vertical`、`uk:eu:nutrition_facts:vertical`、`us:2016:nutrition_facts:tabular`、`us:2016:nutrition_facts:vertical`、`us:legacy:nutrition_facts:vertical`、`us:legacy:supplement_facts:vertical_columns`、`us:legacy:supplement_facts:vertical`、`us:2016:supplement_facts:vertical_columns` 以及 `us:2016:supplement_facts:vertical` |
+|             | `only` - 要显示的营养素数组。指定后，仅展示所提供营养素的数值，例如 `sodium`、`calories`。仅对 `us:2016:nutrition_facts:emblems` 格式有效。 |
+
+### Combine API 示例
+
+将以下代码添加到产品描述中，或添加到相应 Liquid 文件中您希望显示标签的位置（请注意，您账户专属的代码片段可在设置页面获取）：
+
+```html
+<script async="async" src="//itsgot.com/embed.js"></script>
+<div data-itsgot-user="YOUR_ID" data-itsgot-combine></div>
+```
+
+然后，将以下代码添加到产品（或类似页面）的 Liquid 模版中：
+
+```html
+<script>
+  document.addEventListener('DOMContentLoaded', _ => {
+    // ====================
+    // NOTICE: getSelectedVariants() is an example and will not work with all Shopify themes.
+    // How to get the selected variants is dependent on your theme. There is no one-size-fits-all solution.
+    // ====================
+    function getSelectedVariants() {
+      return document.querySelectorAll('[class^=single-option-selector]');
+    }
+
+    function showLabel() {
+      const components = [];
+
+      getSelectedVariants().forEach(element => {
+        if(element.value) components.push(element.value);
+      });
+
+      ItsGot.combineLabels(components, {
+        format: 'us:2016:nutrition_facts:emblems',
+        only: ['calories', 'protein', 'total carbohydrate', 'total fat', 'dietary fiber', 'total sugars']
+      });
+    }
+
+    getSelectedVariants().forEach(element => element.addEventListener('change', showLabel));
+  });
+</script>
+```
+
+---
+
+## 使用结构化数据提升 SEO 和 AIO
+
+Source: https://help.screenstaring.com/zh/docs/itsgot/structured-data
+
+结构化数据可为您的商店页面提供产品背景信息，让搜索引擎和 AI 助手能够即时识别价格、库存和产品属性等关键细节。
+这有助于搜索平台在搜索结果中展示醒目的富媒体搜索结果（Rich Snippets），并在 AI 回答中准确引用您的产品，从而提升搜索曝光度和点击率。
+
+It's Got 可以将营养成分数据作为产品结构化数据的一部分输出。如果您使用了我们的产品评价功能，评价数据也会一并输出。
+
+## Shopify
+
+Shopify 用户必须在其模版中启用“Structured Data for SEO”应用嵌入。启用后，应用的产品和多属性结构化数据将自动输出到产品页面中。
+
+### 产品标识符
+
+标识符用于将不同的结构化数据片段相互关联。
+如果您的 Shopify 模版已包含现有的产品结构化数据，应用输出的营养成分信息和/或评价信息通常会自动与其关联。
+如果未能自动关联，则需要手动指定要使用的标识符。
+
+您可以使用 Google 的[富媒体搜索结果测试（Rich Result Test）](https://search.google.com/test/rich-results)来判断是否需要显式指定标识符：
+
+1. 前往[富媒体搜索结果测试](https://search.google.com/test/rich-results)
+1. 输入某个产品页面的 URL
+1. 点击“测试”（Test）
+
+如果您看到同一产品被列出了不止一次：
+
+则说明您需要在应用中[配置产品标识符](#setting-a-default-product-identifier)。
+
+### 设置默认产品标识符
+
+仅当您的模版未使用 [Shopify 默认的产品/多属性标识符](#product-identifiers)时，才需要设置产品标识符。
+
+要在应用中设置产品标识符，请先查看您的模版当前使用的是什么标识符：
+
+1. 前往 [Google 富媒体搜索结果测试](https://search.google.com/test/rich-results)
+1. 输入某个产品页面的 URL
+1. 点击“测试”（Test）
+1. 在结果页面中点击产品名称。如果未直接看到产品名称，可能需要先点击“商家商品摘要”或“商品摘要”（Product snippets）
+1. 在产品名称下方找到“id”条目：
+
+1. 在此示例中，标识符为 `#product-ID`（其中 `ID` 为 Shopify 产品 ID）。您可以忽略域名部分（`https://example.com`）。
+1. 前往设置页面的“Structured Data”（结构化数据）区域
+1. 在 *Product identifier*（产品标识符）字段中输入：`#product-{{product_id}}`
+1. 点击“Save”（保存）
+
+现在，应用生成的结构化数据将与您模版现有的输出保持一致。
+
+对于多属性，您可以重复上述步骤，但请注意此时不要使用富媒体搜索结果测试中的第一个“id”条目，而应使用“hasVariant”下方的“id”条目：
+
+---
+
+## 评价请求邮件域名验证
+
+Source: https://help.screenstaring.com/zh/docs/itsgot/review-request-email
+
+若要使用您自己的邮箱地址和域名发送评价请求邮件，您必须先验证自己对该域名的所有权。
+验证域名后，收件人能够看到邮件是直接由您发出的，邮件服务商也更倾向于信任该邮件。
+这有助于提高邮件送达率，让邮件更有可能进入收件箱，而非被标记为垃圾邮件。
+以下截图展示了未验证域名与已验证域名时邮件显示效果的差异。
+
+**未验证域名**
+
+请注意，此时发件人（*From*）地址使用的是应用的默认地址，而您网站的邮箱仅作为回复地址（*Reply-to*）。
+
+**已验证域名**
+
+使用已验证的域名后，即可在发件人（*From*）字段中直接使用您的自定义邮箱地址，无需再单独设置回复地址（*Reply-to*）。
+
+邮件域名验证是通过向您网站的 DNS 配置中添加授权我们发信基础设施的 DNS 记录来完成的。
+域名通过验证后，评价请求邮件设置页面上的 *From email*（发件人邮箱）字段将会启用。
+
+## 验证您的域名
+
+1. 前往评价请求邮件设置页面
+2. 点击 *From email*（发件人邮箱）字段旁的 Verify（验证）按钮
+3. 输入您的发信域名（例如 `mail.example.com`），然后点击 Register domain（注册域名）。
+4. 系统将生成若干条需要添加到您域名 DNS 设置中的 DNS 记录。
+   您可以通过点击邮件配置页面上的 Verify domain（验证域名）按钮查看这些记录。
+5. 将上一步生成的记录添加到您网站的 DNS 配置中。
+   详细说明请参阅[向网站 DNS 配置中添加记录](#adding-dns-records)。
+6. 添加完记录后，点击验证页面上的 Records Added（已添加记录）按钮
+7. 等待 DNS 变更生效并完成验证，这最多可能需要 24 小时。
+   验证通过后，*From*（发件人）邮箱字段将变为可用状态，您即可设置自定义发信地址。
+8. 您可以在评价请求邮件设置页面随时查看验证状态
+
+## 向网站 DNS 配置中添加记录
+
+域名身份验证依赖于几条用于证明您拥有发信域名控制权的 DNS 记录。
+请在您的 DNS 服务商控制面板中添加这些记录，同时在另一个浏览器标签页中保持本应用处于打开状态，以便在两边来回复制和粘贴对应的记录值。
+
+不同 DNS 服务商的管理界面略有差异，因此本文提及的字段名称可能与您实际看到的界面不完全一致。
+如果您平时不负责管理贵组织的 DNS 设置，请联络相关负责人协助处理——您的 IT 团队或域名托管服务商通常只需几分钟即可添加好这些记录。
+
+添加完成后，请等待几分钟让更改生效，然后在评价请求邮件设置页面中点击 Verify records（验证记录）。
+
+待应用确认记录已生效后，点击 Done（完成）即可结束配置。
+
+---
+
+## API 集成
+
+Source: https://help.screenstaring.com/zh/docs/itsgot/api-integration
+
+**API 集成功能仅在高级版套餐（Premium plan）下提供。**
+
+API 请求通过您的 API 密钥进行身份验证。
+请在每次请求中将您的 API 密钥包含在 `X-API-Key` 请求头中。
+请联系支持团队获取您的 API 密钥。
+
+## 基础 URL
+
+所有 API 端点均基于以下基础地址：`https://itsgot.com`
+
+## 分页
+
+对于支持分页的端点，下一页和上一页的 URL 可在 HTTP 响应头 `Link` 中获取。
+
+## 获取产品列表
+
+### GET /api/products
+
+**查询参数：**
+
+- `sku` - 多属性的 SKU（可选）
+- `barcode` - 多属性的条码（可选）
+- `external_product_id` - Shopify 产品 ID（可选）
+- `external_variant_id` - Shopify 多属性 ID（可选）
+- `page` - 要获取的页码（可选）
+- `per_page` - 每页返回的产品数量，必须为 `10`、`25`、`50`、`100` 之一（可选，默认值为 10）
+
+**curl 调用示例：**
+
+```bash
+curl -H 'X-API-Key: ***' 'https://itsgot.com/api/products?sku=JARFOOD'
+```
+
+**响应（200 OK）：**
+
+```json
+[
+  {
+    "id": 1,
+    "name": "Jar of Food",
+    "rating": 0.0,
+    "external_product_id": 123123123,
+    "variants": [
+      {
+        "name": "Spicy",
+        "size": null,
+        "servings_per_container": "1",
+        "serving_size": null,
+        "ingredients": null,
+        "barcode": "834325",
+        "external_variant_id": 789789789,
+        "warnings": null,
+        "instructions": null,
+        "claims": null,
+        "sku": "JARFOOD",
+        "origin_countries": null,
+        "allergens": null,
+        "created_at": "2026-07-30T13:32:38Z",
+        "updated_at": "2026-07-30T13:36:08Z",
+        "kosher": false,
+        "halal": false,
+        "glatt_kosher": true,
+        "organic": false,
+        "dairy": false,
+        "parve": true,
+        "vegan": true,
+        "vegetarian": true,
+        "gmos": null,
+        "gluten": null,
+        "wheat": null,
+        "preservatives": null,
+        "artificial_colors": null,
+        "artificial_flavors": null,
+        "casein": null,
+        "egg": null,
+        "soy": null,
+        "shellfish": null,
+        "tree_nuts": null,
+        "peanuts": null,
+        "fish": null,
+        "seeds": null,
+        "milk": null,
+        "nitrates": null,
+        "nitrites": null,
+        "sesame": null,
+        "coconut": null,
+        "rbst": null,
+        "rbgh": null,
+        "celery": null,
+        "translations": {},
+        "nutrition": [
+          {
+            "id": 1,
+            "calories": 28,
+            "calories_from_fat": null,
+            "calories_from_saturated_fat": null,
+            "comments": "Per 100g",
+            "number": 1,
+            "kilojoules": 114,
+            "created_at": "2026-08-04T18:48:07Z",
+            "updated_at": "2026-08-04T18:48:07Z",
+            "data": [
+              {
+                "id": 1,
+                "percent_allowance": null,
+                "comments": null,
+                "components": null,
+                "quantity": {
+                  "value": "1",
+                  "unit": "mg"
+                },
+                "type": "nutrient",
+                "source": {
+                  "id": 10,
+                  "name": "Iron",
+                  "translations": []
+                },
+                "created_at": "2026-08-04T18:48:07Z",
+                "updated_at": "2026-08-04T18:48:07Z"
+              },
+              {
+                "id": 2,
+                "percent_allowance": null,
+                "comments": null,
+                "components": null,
+                "quantity": {
+                  "value": "2",
+                  "unit": "g"
+                },
+                "type": "nutrient",
+                "source": {
+                  "id": 8,
+                  "name": "Protein",
+                  "translations": []
+                },
+                "created_at": "2026-08-04T18:48:07Z",
+                "updated_at": "2026-08-04T18:48:07Z"
+              }
+            ]
+          }
+        ],
+        "labels": [
+          {
+            "id": 10,
+            "format": "au_nutrition_facts_vertical",
+            "locale": "en-AU",
+            "target_device": null
+          }
+        ]
+      }
+    ]
+  }
+]
+```
+
+## 将标签导出为指定格式
+
+### GET /api/products/PRODUCT_ID/labels/LABEL_ID/export.FORMAT
+
+**必填路径参数：**
+
+- `PRODUCT_ID` - 要导出的标签所属的产品 ID
+- `LABEL_ID` - 要导出的标签 ID
+- `FORMAT` - 导出格式，可选值为 `png`、`jpg`、`pdf` 或 `html`
+
+**可选查询参数：**
+
+- `width` - 仅限图片格式。按指定宽度导出标签，默认值为标签宽度的 2 倍。
+- `height` - 仅限图片格式。按指定高度导出标签。默认保持原始宽高比，并根据指定宽度自动计算高度。
+- `background_color` - 仅限图片格式。当标签尺寸调整后不再保持原始宽高比时所使用的填充背景色。
+
+**curl 调用示例：**
+
+```bash
+curl -H 'X-API-Key: ***' 'https://itsgot.com/api/products/123/labels/789/export.jpg' > product.jpg
+```
+
+---
+
+## 常见问题解答
+
+Source: https://help.screenstaring.com/zh/docs/itsgot/faq
+
+在这里没有找到您的问题？请随时联系我们，我们很乐意为您提供帮助。
+
+## 没有适合我所在国家/地区格式或语言的标签
+
+请[联系我们的支持团队](https://screenstaring.com/#contact)，我们可以为您添加所需的翻译内容和/或标签格式。
+
+## 标签仅显示一部分或无法完全加载
+
+这通常是因为标签被插入到了选项卡（Tabs）、折叠面板（Accordion）或类似组件内部。大多数情况下，您可以通过在设置页面上配置 *Default insertion delay*（默认插入延迟）字段来解决此问题。
+
+合适的延迟时间因网站而异，但通常将其设置为 3.5 秒即可恢复正常。
+
+---
+
+## 卸载应用
+
+Source: https://help.screenstaring.com/zh/docs/itsgot/uninstalling
+
+在卸载应用之前，必须先移除现有的产品标签。
+这包括：
+
+1. 自动添加到产品描述中的标签
+2. 通过嵌入代码手动添加的标签
+
+## 自动添加到产品描述中的标签
+
+删除您的全部标签即可将这些自动插入的标签一并移除。操作步骤如下：
+
+1. 访问我的标签（My Labels）页面
+2. 对于每个自动添加的标签，点击其对应的 Delete（删除）按钮：
+
+如果您需要帮助，请联系我们的支持团队。
+
+## 通过嵌入代码手动添加的标签
+
+您手动添加到网站中的嵌入代码不会被自动移除，必须由您自行删除。
+如果您需要帮助，请联系我们的支持团队。
+
+---
+
+## 更新日志
+
+Source: https://help.screenstaring.com/zh/docs/itsgot/changelog
+
+It's Got 重要变更与新功能摘要。
+
+## 2026 年
+
+### 8 月 25 日
+
+- 支持向部分标签格式添加用户自定义文本分块
+- 支持更改标签营养素和膳食成分的背景颜色
+- 支持在富文本编辑器中添加胶囊标签样式文本（Text Pills）
+- 将富文本编辑器中的图片上传支持扩展至更多标签格式
+- 在 Shopify 模版编辑器扩展中新增以弹窗形式打开产品标签的选项
+
+### 8 月 12 日
+
+- 新增用于获取产品和营养成分数据的 API 端点
+- 新增将标签导出为多种格式的 API 端点
+- 支持在加拿大格式标签上包含产品名称
+- 支持美国和澳大利亚标签的“Servings per”选项
+
+### 8 月 5 日
+
+- 将营养素显示设置选项扩展至更多标签格式
+- 澳大利亚标签的过敏原、声明和警示信息输入字段改用富文本编辑器
+- 支持在富文本编辑器中插入链接
+- 支持在富文本编辑器中插入特殊字符和水平分隔线
+
+### 7 月 30 日
+
+- 在富文本编辑器中新增大写转换菜单项，可将所选文本转换为大写
+- 支持收集产品评价
+- 将用户自定义营养素排序功能扩展至大多数标签格式
+
+### 7 月 16 日
+
+- 为参考摄入量百分比及其他标签元素新增间距选项
+- 支持为配料和声明字段中的文本添加边框
+
+### 6 月 17 日
+
+- 支持将新的标签默认设置应用到现有标签
+- 支持设置全局面板字号和颜色默认值
+
+### 3 月 20 日
+
+- 支持在富文本编辑器中上传图片
+
+### 2 月 25 日
+
+- 将所有脚注输入框升级为富文本编辑器
+- 支持将营养素和膳食成分链接到网页
+- 支持修改膳食成分的外观样式
+- 支持为欧盟膳食补充剂标签（EU Supplement Facts）设置用户自定义标签标题
+- 支持设置营养成分面板的字号
+- 支持在营养成分标签（Nutrition Facts）中添加自定义营养素
+- 支持为 %DV / Daily Value（每日参考值）标题添加星号
+
+### 1 月 29 日
+
+- 支持更多营养成分面板样式设置：边框样式、边框颜色及内边距
+- 支持向大多数标签格式添加富文本标题
+
+## 2025 年
+
+### 12 月 11 日
+
+- 支持为美国、膳食补充剂、英国、澳大利亚和加拿大标签添加用户自定义脚注
+- 支持将叶酸与合成叶酸分组显示
+- 新增用于管理用户自定义营养素的界面
+
+### 10 月 8 日
+
+- 支持用户自定义膳食成分排列顺序
+- 支持为英国和澳大利亚标签添加用户自定义脚注
+- 支持批量导入产品标签翻译内容
+
+### 7 月 30 日
+
+- 支持用户自定义营养素排列顺序
+- 支持在 Shopify 模版扩展中指定用户自定义的多属性选择器
+
+### 5 月 22 日
+
+- 推出 Shopify 模版扩展，支持通过自定义模版将标签作为分块添加
+- 支持将产品标签导出为图片
+
+### 4 月 20 日
+
+- 支持按百分比设置产品标签宽度
+- 支持为英国和澳大利亚格式添加用户自定义营养素
+- 支持跨多种语言区域和标签格式翻译标签文本
+
+### 1 月 30 日
+
+- 支持在标签上显示产品名称
+
+## 2024 年
+
+### 12 月 31 日
+
+- 支持为产品标签样式配置默认设置
+- 使用富文本编辑器修改标签标题
+- 将美国标签上的份数（Servings）设为可选项
+
+...
+
+---
+
+# Product Expiration Dates
+
+## Product Expiration Dates 用户指南
+
+Source: https://help.screenstaring.com/zh/docs/product-expiration-dates/
+
+[Product Expiration Dates 应用](https://apps.shopify.com/expiration-dates?utm_source=screenstaring-documention&utm_medium=web&utm_campaign=app-link)是一款专为易腐产品打造的功能完备的库存管理系统，支持从入库到销售全程跟踪最佳销售期/到期日、批次号以及原材料。
+您可以以多种方式向消费者展示到期信息。系统支持 FEFO（先到期先出）、FIFO（先进先出）以及自定义库存管理方法。
+
+- [选择库存管理方法](https://help.screenstaring.com/zh/docs/product-expiration-dates/selecting-inventory-management-method)
+- [为产品添加到期数据](https://help.screenstaring.com/zh/docs/product-expiration-dates/adding-expiration-data)
+- [批量导入到期数据](https://help.screenstaring.com/zh/docs/product-expiration-dates/batch-import)
+- [更改日期和时间格式](https://help.screenstaring.com/zh/docs/product-expiration-dates/date-format)
+- [自动移除即将到期的库存批次](https://help.screenstaring.com/zh/docs/product-expiration-dates/removing-expiring-batches)
+- [邮件通知](https://help.screenstaring.com/zh/docs/product-expiration-dates/notifications)
+- [在网店中添加到期数据](https://help.screenstaring.com/zh/docs/product-expiration-dates/shopify-pages)
+- [对即将到期的产品打折销售](https://help.screenstaring.com/zh/docs/product-expiration-dates/discounts)
+- [根据所选国家/地区动态调整日期格式](https://help.screenstaring.com/zh/docs/product-expiration-dates/localizing-dates)
+- [订单库存批次的地点分配](https://help.screenstaring.com/zh/docs/product-expiration-dates/order-batch-location-assignment)
+- [库存转移](https://help.screenstaring.com/zh/docs/product-expiration-dates/inventory-transfers)
+- [库存推送](https://help.screenstaring.com/zh/docs/product-expiration-dates/inventory-push)
+- [通知、订单打印与装箱单](https://help.screenstaring.com/zh/docs/product-expiration-dates/notifications-and-packing-slip)
+- [Shopify POS（销售点）集成](https://help.screenstaring.com/zh/docs/product-expiration-dates/pos-integration)
+- [通过条码扫描枪录入](https://help.screenstaring.com/zh/docs/product-expiration-dates/barcode-scanner)
+- [在 Shopify 后台中查看订单到期日和批次号](https://help.screenstaring.com/zh/docs/product-expiration-dates/viewing-order-expiry-dates-and-batch-numbers)
+- [在多个店铺之间共享库存](https://help.screenstaring.com/zh/docs/product-expiration-dates/sharing-inventory)
+- [已停用产品](https://help.screenstaring.com/zh/docs/product-expiration-dates/disabled-products)
+- [到期数据元字段](https://help.screenstaring.com/zh/docs/product-expiration-dates/expiration-data-metafields)
+- [分配给订单的到期数据](https://help.screenstaring.com/zh/docs/product-expiration-dates/expiration-data-orders)
+- [API 集成](https://help.screenstaring.com/zh/docs/product-expiration-dates/api-integration)
+
+---
+
+## 选择库存管理方法
+
+Source: https://help.screenstaring.com/zh/docs/product-expiration-dates/selecting-inventory-management-method
+
+库存管理方法决定了如何将库存批次分配给订单。您可以在设置页面的“库存”选项卡中，通过“库存管理方法”字段进行选择。
+
+应用默认采用“先到期先出”(FEFO)，同时也支持多种其他方法。
+
+## 先到期先出（FEFO）
+
+无论何时入库，到期日或保质期最早的商品都将被优先安排销售或使用。
+
+适用场景：易腐商品、药品、食品以及任何具有严格到期限制、保质期为主要风险因素的库存。
+
+### 示例
+
+- 批次 A：入库日期 2026-01-10，到期日 2026-12-15
+- 批次 B：入库日期 2026-02-05，到期日 2026-05-20
+- 批次 C：入库日期 2026-03-01，到期日 2027-07-10
+
+在 FEFO 模式下，批次 B（到期日 2026-05-20）因到期日最早而会被最先选用。
+
+## 先进先出（FIFO）
+
+最先入库的库存商品最先被销售或使用。该方法遵循先入库的商品应当早于后入库商品出库的原则。
+
+适用场景：不易腐商品、具有逐渐淘汰或过时风险的产品，以及通过保持按时间顺序出库即可简化追踪并降低库存积压库龄风险的运营流程。
+
+### 示例
+
+- 批次 A：入库日期 2026-01-10，到期日 2026-06-15
+- 批次 B：入库日期 2026-02-05，到期日 2028-05-20
+- 批次 C：入库日期 2026-03-01，到期日 2027-07-10
+
+在 FIFO 模式下，批次 A（入库日期 2026-01-10）因入库时间最早而会被最先选用。
+
+## 自定义
+
+自定义库存管理方法可以根据您特有的业务规则来确定订单库存批次的分配方式。
+它可以结合 FIFO 与 FEFO，或是采用完全不同的分配逻辑。
+
+如需使用自定义方法，请[联系支持团队](https://screenstaring.com/#contact)。
+
+---
+
+## 为产品添加到期数据
+
+Source: https://help.screenstaring.com/zh/docs/product-expiration-dates/adding-expiration-data/
+
+您可以在产品的库存批次页面上为产品添加到期数据。此外，您还可以通过[批量导入到期数据](https://help.screenstaring.com/zh/docs/product-expiration-dates/batch-import)或[扫描产品条码](https://help.screenstaring.com/zh/docs/product-expiration-dates/barcode-scanner)来添加数据。系统支持提供以下 3 组数据：
+
+-   库存批次
+-   开封后使用期限数值
+-   产品折扣
+
+您可以点击[此处](https://youtu.be/vjLB_v1OHpw)观看功能介绍视频。
+
+## 库存批次
+
+库存批次是到期数据中最核心的部分。所填写的数值将被分配给订单、用于发送到期提醒通知，并决定何时对产品进行打折销售。
+您还可以[在您的网店中展示库存批次信息](https://help.screenstaring.com/zh/docs/product-expiration-dates/shopify-pages)，向顾客展示产品的最佳保质期和/或开封后使用建议。
+
+在创建批次之前，请务必先[选择您的库存管理方法](https://help.screenstaring.com/zh/docs/product-expiration-dates/selecting-inventory-management-method)。
+
+### 分配库存批次的时机
+
+“分配库存批次的时机”字段用于指定库存批次分配给订单的时间节点：是在客户下单创建订单时，还是在订单明细项发货时。系统默认在订单创建时进行分配。例如，如果您使用的是先到期先出 (FEFO) 库存管理方法，则最早到期的批次将被分配给新订单。有关如何配置所选地点的说明，请参阅[订单库存批次的地点分配](https://help.screenstaring.com/zh/docs/product-expiration-dates/order-batch-location-assignment)。
+
+### 到期日、批次号、数量与地点
+
+“到期日”是指定批次的过期日期。“数量”是可用库存数量（详情请参阅下文的*可售库存量与现有库存量*）。“地点”是该批次所在的 Shopify 地点。“批次号”是批次的编号，为选填项。您可以点击“数量”链接，查看该产品或多属性在 Shopify 中的可售数量：
+
+例如，产品 A 在 Shopify 中的 Warehouse 地点有 10 件库存。其中 6 件将于 2025 年到期，4 件将于 2024 年到期。在应用中录入的数据如下：
+
+-   到期日：`2025-01-01`，数量：`6`，地点：`Warehouse`
+-   到期日：`2024-11-21`，数量：`4`，地点：`Warehouse`
+
+### 发票号、批号、入库日期、生产日期、备注等
+
+每个库存批次还可以关联其他补充数据。您可以通过在“批次”选项卡上点击齿轮图标，启用这些字段的显示：
+
+勾选所需的字段，然后点击 保存 按钮。
+
+### 可售库存量与现有库存量
+
+如果您启用了库存推送功能，可以设置现有库存量 (On hand) 或可售库存量 (Available)。有关更多信息，请参阅[库存推送](https://help.screenstaring.com/zh/docs/product-expiration-dates/inventory-push)文档。
+
+### 配置发货地点
+
+请参阅[订单库存批次的地点分配](https://help.screenstaring.com/zh/docs/product-expiration-dates/order-batch-location-assignment)。
+
+### 下一步会发生什么？
+
+假设您使用的是先到期先出 (FEFO) 库存管理方法，已为产品录入了库存批次数据，并在“分配库存批次的时机”选项中选择了“订单创建时”。现在，每当该产品产生新订单时，应用将从分配给该订单的地点（针对店内订单）中分配最早到期的库存批次；如果订单未指定地点，应用将根据录入的所有数值分配最早到期的库存批次。如果某个订单明细项被重新入库、退款等，其最早到期的库存批次将被释放，并可供后续订单再次分配。
+
+您可以在应用的“订单”页面上查看已分配给订单的库存批次。
+
+您还可以[在您的网店中展示到期相关信息](https://help.screenstaring.com/zh/docs/product-expiration-dates/shopify-pages)，或[将其添加到装箱单或通知中](https://help.screenstaring.com/zh/docs/product-expiration-dates/notifications-and-packing-slip)。
+
+## 开封后使用期限数值
+
+这是可在您的网店中展示的补充信息。它代表制造商建议在产品开封后使用或消耗的时间期限。例如，您可以同时展示来自库存批次的 `最佳食用日期：2025年7月1日` 以及来自此处的 `开封后30天内使用`。
+
+## 产品折扣
+
+***产品折扣功能自高级版套餐起提供***
+
+我们建议使用[规则集](https://help.screenstaring.com/zh/docs/product-expiration-dates/discounts#rulesets)来创建产品折扣。
+借助规则集，您可以创建分阶段的阶梯折扣，而通过常规设置或“折扣”选项卡配置的传统折扣无法实现这一功能。
+
+针对特定产品的折扣可以在“折扣”选项卡中录入。当库存批次临近其到期日时，产品价格将按所设百分比进行折减。
+
+这些字段的默认值可以在折扣设置页面的“产品默认设置”区域中录入。向应用添加新产品时，此处录入的值将自动预填到“折扣”选项卡的相应字段中。
+
+如需配置适用于所有产品的全局折扣，请参阅[对即将到期的产品打折销售](https://help.screenstaring.com/zh/docs/product-expiration-dates/discounts)。
+
+---
+
+## 跟踪批次单位成本
+
+Source: https://help.screenstaring.com/zh/docs/product-expiration-dates/adding-expiration-data/batch-unit-cost
+
+Shopify 的“单位成本 (Cost per item)”字段为每个多属性仅保存一个固定成本。对其进行更新会抹去以不同进货价格采购的批次之间的差异。
+Product Expiration Dates 应用允许用户为每个批次录入独立的成本，从而精准跟踪历史进货成本记录。
+
+您可以通过“批次单位成本”字段为每次进货分配成本数值：
+
+1. 前往库存批次页面
+1. 在“批次”选项卡上点击齿轮图标：
+
+1. 此时将弹出一个包含其他可用字段的菜单
+1. 勾选“批次单位成本”
+1. 点击 保存
+
+现在，每次添加批次时都会显示“批次单位成本”字段。
+
+按照相同的步骤，您也可以在库存批次主页上展示批次单位成本。
+
+---
+
+## 为批次上传文档
+
+Source: https://help.screenstaring.com/zh/docs/product-expiration-dates/adding-expiration-data/uploading-documents-to-a-batch
+
+***基础版套餐不支持文档上传功能***
+
+将分析证书 (COA)、有机认证、保质期数据、安全/合规说明书等文件关联到产品的库存批次中。
+每个批次均支持添加多个文档。为批次上传的文档将自动与相关订单建立关联，并可在应用内的订单页面中直接查看。
+
+上传文档的步骤如下：
+
+1. 前往应用中的“库存批次”页面
+1. 找到需要上传文档的目标产品
+1. 在“批次”选项卡下，找到目标批次
+1. 点击“查看” > “文档”
+1. 点击“选择文件”并选取要上传的文档
+
+所选文档现已成功关联至该批次。
+
+## 向产品页面添加批次文档
+
+通过我们的 [Shopify 模版编辑器](https://help.shopify.com/zh-CN/manual/online-store/themes/customizing-themes/theme-editor/using-the-theme-editor#access-the-theme-editor)集成，可以将批次文档添加到产品页面并供用户访问。您可以借此添加[分区或分块](https://help.shopify.com/zh-CN/manual/online-store/themes/customizing-themes/theme-editor/using-the-theme-editor#sections-and-blocks)，以便用户查看指定产品可用的批次文档。
+
+仅展示具有公开可见性的文档。在应用中查看批次文档时，可以通过在“可见性”字段中选择“公开”来设置公开可见性。
+
+与不再可供购买的批次关联的文档将不会显示。
+
+向产品页面添加批次文档的步骤如下：
+
+1.  在 Shopify 模版编辑器中打开您的模版
+1.  在模版编辑器中选择产品模版：
+
+1.  在产品模版中选择期望的展示位置。将鼠标悬停在目标插入区域即可：
+
+1.  点击“添加分块”按钮，并在“应用”区域中选择“库存批次文档”：
+
+1.  这将在产品模版中添加一个库存批次文档分块：
+
+1.  点击该分块可访问其配置选项。请注意，在应用中查看批次文档时，可以通过“描述”字段添加文档描述。
+
+1.  点击 保存
+
+用户现在将能够查看与产品当前库存批次关联的文档。
+
+## 查看订单明细项关联的批次文档
+
+如需查看已分配给订单明细项的批次所关联的文档：
+
+1. 前往应用中的“订单”页面
+1. 找到要查看已上传文档的目标订单
+1. 点击进入该订单，找到相应的订单明细项
+1. 点击“操作” > “查看文档”
+1. 点击您要查看的文档名称
+
+---
+
+## 批量导入到期数据
+
+Source: https://help.screenstaring.com/zh/docs/product-expiration-dates/batch-import
+
+您可以使用我们的批量导入 CSV 模版一次性导入多个到期日和库存数量。示例文件可点击[此处](https://help.screenstaring.com/zh/product-expiration-dates/images/product-expiration-dates-import-template.csv)下载。
+
+“SKU”、“Expiration Date”（到期日）、“Quantity”（数量）和“Location Name”（地点名称）列为必填项。**到期日必须采用 `YYYY-MM-DD` 格式。**如果您希望使用“条码”而非“SKU”，可在批量导入页面中的“数据行识别依据”选项中选择“条码”。
+
+有关“Allocate Quantities to Orders When”（分配库存批次的时机）列的详细说明，请参阅[为产品添加到期数据](https://help.screenstaring.com/zh/docs/product-expiration-dates/adding-expiration-data)。
+
+CSV 文件必须采用 UTF-8 编码，并使用英文半角逗号（`,`）作为字段分隔符。
+
+文件准备就绪后，即可通过批量导入页面进行上传。
+
+---
+
+## 更改日期和时间格式
+
+Source: https://help.screenstaring.com/zh/docs/product-expiration-dates/date-format
+
+应用内显示的日期格式取决于您的语言区域设置。您可以在设置页面的“常规”选项卡中更改语言区域。默认情况下，应用会使用 Shopify 提供的语言区域。更改语言区域不会影响库存批次的到期日数据，仅改变其在界面上的展示格式。
+
+如需配置在您的网店前台展示的日期格式，请参阅[在网店中添加到期数据](https://help.screenstaring.com/zh/docs/product-expiration-dates/shopify-pages)。
+
+---
+
+## 自动移除即将到期的库存批次
+
+Source: https://help.screenstaring.com/zh/docs/product-expiration-dates/removing-expiring-batches
+
+根据到期日自动移除库存批次，可以通过在设置页面的“库存”选项卡中勾选“从 Shopify 中移除即将到期的库存”，或者在[规则集](https://help.screenstaring.com/zh/docs/product-expiration-dates/discounts#rulesets)中添加“移除库存批次”操作来实现。
+
+---
+
+## 邮件通知
+
+Source: https://help.screenstaring.com/zh/docs/product-expiration-dates/notifications
+
+系统支持配置在产品到达有效到期日之前发送邮件提醒通知。通知可以进行全局配置（适用于录入应用的所有到期日），也可以按产品系列或产品类型进行独立配置。
+
+## 启用步骤
+
+1.  在应用设置中前往“邮件通知”
+2.  在“通知接收邮箱”字段中，输入您希望接收通知的电子邮箱地址。多个邮箱地址可用逗号分隔。
+3.  在“您希望在产品到期前几天收到通知？”字段中，输入希望在产品到期前提前多少天收到通知。
+    例如，如果某款产品的到期日为 1 月 15 日且输入了 10，则系统将从 1 月 5 日开始向您发送该产品的提醒通知。
+4.  点击 更新 按钮保存设置
+
+通知每天发送一次。如果当前设定的到期时间范围内没有即将到期的产品，则不会发送通知邮件。
+
+如果您希望根据产品所属系列或产品类型接收通知，可以不在“您希望在产品到期前几天收到通知？”中填写全局天数，改为在“按产品系列”或“按产品类型”区域中为指定系列或类型单独设置天数。这些字段中仅会列出已录入应用的产品数据。
+
+## 停用步骤
+
+1.  在应用设置中前往“邮件通知”
+2.  清空“您希望在产品到期前几天收到通知？”字段中的数值。
+3.  如果您设置过产品系列或产品类型的专属通知，必须点击相应通知设置旁的红色 X 按钮将其删除
+4.  点击 更新 按钮保存设置
+
+完成后，系统将不再发送邮件通知。
+
+---
+
+## 在网店中添加到期数据
+
+Source: https://help.screenstaring.com/zh/docs/product-expiration-dates/shopify-pages
+
+您可以直接在网店前台访问和/或展示到期数据，包括到期日、对应批次数量以及开封后使用期限信息。展示这些信息最简便的方法是使用我们的 [Shopify 模版编辑器](https://help.shopify.com/zh-CN/manual/online-store/themes/customizing-themes/theme-editor/using-the-theme-editor#access-the-theme-editor) 集成，它可以将到期数据[作为分区或分块](https://help.shopify.com/zh-CN/manual/online-store/themes/customizing-themes/theme-editor/using-the-theme-editor#sections-and-blocks)直接添加到页面中。
+
+1.  在模版编辑器中打开您的模版
+1.  在模版编辑器中，选择您希望添加到期数据的页面模版：
+
+1.  在模版中选择期望的展示位置。将鼠标悬停在目标插入区域即可：
+
+1.  点击“添加分块”按钮，并在“应用”区域中选择“Expiration Data”：
+
+1.  这将在所选模版中添加一个 Expiration Data 分块：
+
+1.  点击 Expiration Data 分块可调整更多配置选项。对于包含多个多属性的产品，系统将展示当前选中多属性的到期数据。您还可以添加多个分块以满足不同的展示需求。例如，添加 1 个分块展示到期日，再添加 1 个分块展示开封后使用期限数据。
+1.  点击 保存
+
+## 向模版中添加代码片段
+
+**推荐优先通过[我们的 Shopify 模版集成功能](https://help.screenstaring.com/zh/docs/product-expiration-dates/shopify-pages)添加到期数据。只有在特定定制需求下，才需要显式手动添加代码片段。**
+
+1.   shopify.toString()}>前往 Shopify 后台
+2.  [打开模版代码编辑器](https://shopify.dev/docs/storefronts/themes/tools/code-editor#accessing-the-code-editor)
+3.  [添加新的模版文件](https://shopify.dev/docs/storefronts/themes/tools/code-editor#adding-theme-files)
+    -   点击“snippets”（代码片段）目录
+    -   点击“添加新的代码片段”
+    -   文件名输入 `ss-product-expiration-dates`
+    -   点击“完成”
+4.  编辑器中将打开一个名为 `snippets/ss-product-expiration-dates.liquid` 的新空白标签页
+5.  复制[我们的 Liquid 代码片段](https://help.screenstaring.com/zh/product-expiration-dates/images/ss-product-expiration-dates.txt)中的全部代码，并粘贴到该标签页中
+6.  点击 保存
+
+## 展示到期数据
+
+[将代码片段添加到模版](https://help.screenstaring.com/zh/docs/product-expiration-dates/shopify-pages#adding-liquid-snippet)后，下一步是在您希望显示到期数据的位置进行渲染。此操作可在 Shopify 后台通过模版自定义页面完成。
+
+1.  在模版编辑器中打开您的模版
+1.  在模版编辑器中依次选择“产品” > “默认产品”（或您希望配置的其他模版）
+1.  在“模版”区域点击“添加分块”
+1.  选择“自定义 Liquid”；若无该选项，可选择“HTML”（注意所选“HTML”分块需支持 Liquid 语法）
+
+-   如果您的模版既无“自定义 Liquid”也无“HTML”选项，则必须手动在模版代码中渲染该代码片段
+-   该操作可通过[模版代码编辑器](https://shopify.dev/docs/themes/tools/code-editor)完成
+-   如果您需要协助，请[联系支持团队](https://screenstaring.com/#contact)
+
+1.  添加完成后，您可以将该自定义 Liquid 分块拖动到希望展示到期数据的具体位置
+1.  点击刚添加的自定义 Liquid 分块
+1.  在“自定义 Liquid”（或类似名称）文本框中粘贴相应的渲染代码，示例请参阅下文的到期数据显示选项
+1.  点击 保存
+
+## 根据用户语言/地区展示到期日
+
+如果您的网店支持多语言，可以根据顾客当前选择的语言和/或地区动态调整到期日格式和提示文本。无需使用默认代码渲染到期日：
+
+```liquid
+{% render "ss-product-expiration-dates", product: product, prefix: "Best by:", format: "%B %d, %Y" %}
+```
+
+您可以使用以下代码检查当前选中的语言和/或地区，并以特定格式展示到期日与文本：
+
+```liquid
+{% assign locale = request.locale.iso_code %}
+{% assign lang = locale | split: "-" | first %}
+{% if lang == "es" %}
+  {% render "ss-product-expiration-dates", product: product, prefix: "Consúmase antes de:", format: "%d/%m/%Y" %}
+{% elsif lang == "de" %}
+  {% render "ss-product-expiration-dates", product: product, prefix: "Mindestens haltbar bis:", format: "%d.%m.%Y" %}
+{% else %}
+  {% render "ss-product-expiration-dates", product: product, prefix: "Best by:", format: "%B %d, %Y" %}
+{% endif %}
+```
+
+在上述代码中，如果语言为西班牙语（`"es"`），则显示文本 `"Consúmase antes de:"`，且日期采用 `DD/MM/YYYY` 格式；如果语言为德语（`"de"`），则文本和日期将以适合德语用户的格式展示；如果均不满足，则以适合英语用户的格式展示。
+
+如果您希望同时结合用户的语言**和**国家/地区来展示文本，可以添加针对 `locale` 变量的判断分支。在以下示例中，若用户位于西班牙，日期将采用 `YYYY/MM/DD` 格式；若位于其他西班牙语国家，则采用 `DD/MM/YYYY` 格式展示：
+
+```liquid
+{% assign locale = request.locale.iso_code %}
+{% assign lang = locale | split: "-" | first %}
+{% if locale == "es-ES" %}
+  {% render "ss-product-expiration-dates", product: product, prefix: "Consúmase antes de:", format: "%Y/%m/%d" %}
+{% elsif lang == "es" %}
+  {% render "ss-product-expiration-dates", product: product, prefix: "Consúmase antes de:", format: "%d/%m/%Y" %}
+{% elsif lang == "de" %}
+  {% render "ss-product-expiration-dates", product: product, prefix: "Mindestens haltbar bis:", format: "%d.%m.%Y" %}
+{% else %}
+  {% render "ss-product-expiration-dates", product: product, prefix: "Best by:", format: "%B %d, %Y" %}
+{% endif %}
+```
+
+---
+
+## 对即将到期的产品打折销售
+
+Source: https://help.screenstaring.com/zh/docs/product-expiration-dates/discounts
+
+当产品的某个库存批次进入设定的到期时间范围时，可以对其进行打折销售。配置折扣有两种方式：1) [传统方法](https://help.screenstaring.com/zh/docs/product-expiration-dates/discounts#legacy-discounts) 2) [规则集](https://help.screenstaring.com/zh/docs/product-expiration-dates/discounts#rulesets)。规则集是推荐的配置方式，它支持设置多阶段的阶梯折扣。例如：在到期前 100 天享受 9 折优惠（减价 10%），随后在到期前 5 天享受 7 折优惠（减价 30%）。
+
+请参阅下方关于每种方式的详细文档。
+
+## 规则集
+
+***规则集仅在白金版套餐下提供***
+
+规则集允许您定义一组应用于产品的条件，并在条件满足时执行相应的操作。规则集不仅可用于打折，还可用于添加或移除标签、更改产品标题等！来看一个具体示例。假设您希望按以下规则对产品进行打折：
+
+-   到期前 100 天：打 9 折（减价 10%）
+-   到期前 14 天：打 7 折（减价 30%）
+-   到期当天：打 5 折（减价 50%）
+-   到期后 5 天：移除已到期的批次
+
+只需创建一个包含 4 条规则的规则集即可实现此目的。每条规则将包含设定的条件（到期前 100 天、到期前 14 天等）以及操作（减价 10%、减价 30% 等）。当某条规则的条件被满足时，系统就会执行其关联的操作。
+
+**注意：**折扣百分比是基于应用打折时的产品现价计算的。如果您希望始终基于打折前的原价计算，则必须在每个阶段的“添加折扣”操作旁同时添加一个“移除折扣”操作。
+
+### 到期前 100 天：打 9 折（减价 10%）
+
+1.  前往规则集页面
+2.  点击“添加规则集”
+3.  在“新建规则集”页面中为规则集输入名称
+4.  点击 保存
+5.  页面将跳转至新规则集的详情页，您可以在此添加打折规则
+6.  点击“添加规则”
+7.  在“条件”字段中选择“库存批次到期前”
+8.  在“到期前天数”字段中输入 100
+9.  在下方的“操作”区域中，选择“添加折扣”
+10. 在“折扣百分比”字段中输入 10。如需将 Shopify 上的原价设为打折前的价格，请勾选“将常规售价用作原价 (Compare-at price)”
+11. 点击 保存
+12. 现在该规则集已有 1 条规则，接下来还需添加 3 条规则
+
+### 到期前 14 天：打 7 折（减价 30%）
+
+1.  在规则集的“编辑规则集”页面中，点击“添加规则”
+2.  在“条件”字段中选择“库存批次到期前”
+3.  在“到期前天数”字段中输入 14
+4.  在“操作”区域中，选择“添加折扣”
+5.  在“折扣百分比”字段中输入 30
+6.  点击 保存
+7.  现在该规则集已有 2 条规则，接下来还需添加 2 条规则
+
+### 到期当天：打 5 折（减价 50%）
+
+1.  在规则集的“编辑规则集”页面中，点击“添加规则”
+2.  在“条件”字段中选择“库存批次到期后”
+3.  在“到期后天数”字段中输入 0。这会将触发条件设定为产品到期当天
+4.  在“操作”区域中，选择“添加折扣”
+5.  在“折扣百分比”字段中输入 50
+6.  点击 保存
+7.  规则集已包含 3 条规则，还差最后 1 条！
+
+### 到期后 5 天：移除已到期的批次
+
+1.  在规则集的“编辑规则集”页面中，点击“添加规则”
+2.  在“条件”字段中选择“库存批次到期后”
+3.  在“到期后天数”字段中输入 5。这会将触发条件设定为产品到期后第 5 天
+4.  在“操作”区域中，选择“移除库存批次”
+5.  点击 保存
+
+最终配置完成的规则集如下图所示：
+
+该规则集将默认应用于店铺内的所有产品。您可以在创建规则时选择“匹配特定产品”条件，将其限制为特定产品或多属性。当即将到期的批次库存售罄后，规则集将被撤销，产品/多属性的价格将恢复至规则 1 匹配时的价格。
+
+除非勾选了“追溯应用”选项（见下文），**否则规则集中的规则必须严格按照定义的顺序依次匹配。**例如，只有在规则 1 和规则 2 先后匹配成功后，规则 3 才会触发匹配。
+
+## 追溯匹配
+
+在常规情况下，规则集必须从匹配第一条规则开始才能对库存批次生效。如果某个批次已经超过了第一条规则的时间节点（例如在添加该批次之后才创建了规则集），该规则集将永远不会对其生效。
+
+勾选“追溯应用”选项后，批次可以直接加入规则集并触发与其当前日期匹配的任何规则，同时系统会一次性执行之前所有规则的操作。以上文示例中的规则集为例：对于距离到期仅剩 10 天的产品，系统会在一次处理中同时执行规则 1 和规则 2 及其关联的操作；对于已过期 2 天的批次，即使规则 1 和规则 2 本身的时间条件已不再单独满足，系统也会同时执行规则 1、2、3。
+
+在此次初始追溯匹配完成后，后续各规则将按正常流程应用（即与未勾选“追溯应用”时的执行逻辑相同）。
+
+## 传统折扣方法
+
+***传统折扣功能仅在专业版套餐下提供***
+
+传统折扣可以按产品所属系列、产品类型或在单个产品上进行配置。折扣激活后将持续有效，直到所有即将到期的库存售完，或者适用的到期日被修改从而不再处于设定的打折时间范围内。
+
+**默认情况下，折扣将应用于该产品的所有可售数量。**例如，如果您共有 10 件产品且只有 3 件即将到期，提供折扣时顾客仍能以打折价格购买全部 **10** 件商品。这是由 Shopify 产品定价机制决定的。如果您希望仅对即将到期的数量提供折扣，我们有多种备选方案。请[联系支持团队](https://screenstaring.com/#contact)以讨论具体方案，并确定最适合您店铺的做法。
+
+折扣生效或价格恢复可能需要几分钟时间才能反映在您的网店前台。
+
+## 按单个产品启用
+
+1.  对于需要打折的产品，先将它的[到期日录入](https://help.screenstaring.com/zh/docs/product-expiration-dates/adding-expiration-data)应用
+2.  在应用内的产品页面上，点击“折扣”选项卡
+3.  在“折扣”选项卡中，勾选“当库存批次处于到期时间范围内时提供折扣”
+4.  在“折扣百分比”字段中，输入您希望对产品常规价格进行折减的百分比。
+    例如，如果产品售价为 50，在此输入 10，则折扣激活时该产品将以 45 的价格销售。
+5.  在“到期前打折天数”字段中，输入您希望在产品到期前几天激活折扣。
+    例如，如果产品的到期日为 1 月 15 日且输入了 10，则从 1 月 5 日开始该产品将自动享受折扣。
+6.  点击 保存 按钮
+
+## 按产品系列启用
+
+1.  对于需要打折的产品，先将它的[到期日录入](https://help.screenstaring.com/zh/docs/product-expiration-dates/adding-expiration-data)应用
+2.  在应用内的产品页面上，点击“折扣”选项卡
+3.  在“折扣”选项卡中，勾选“当库存批次处于到期时间范围内时提供折扣”
+4.  在“折扣百分比”字段中，输入您希望对产品常规价格进行折减的百分比。
+    例如，如果产品售价为 50，在此输入 10，则折扣激活时该产品将以 45 的价格销售。
+5.  “到期前打折天数”字段请留空。该数值将在后续配置产品系列时录入
+6.  点击 保存 按钮
+7.  在应用设置中前往“折扣”
+8.  找到“按产品系列”区域
+9.  在“标题”字段中，选择您要为其配置折扣的产品系列
+10. 在“到期前天数”字段中，输入该系列产品在到期前多少天触发折扣。这将决定何时激活折扣。
+    例如，如果产品到期日为 1 月 15 日且输入了 10，则折扣将从 1 月 5 日开始生效。
+11. 如需添加其他产品系列，点击“添加更多”链接
+12. 点击 更新 按钮
+
+## 按产品类型启用
+
+1.  对于需要打折的产品，先将它的[到期日录入](https://help.screenstaring.com/zh/docs/product-expiration-dates/adding-expiration-data)应用
+2.  在应用内的产品页面上，点击“折扣”选项卡
+3.  在“折扣”选项卡中，勾选“当库存批次处于到期时间范围内时提供折扣”
+4.  在“折扣百分比”字段中，输入您希望对产品常规价格进行折减的百分比。
+    例如，如果产品售价为 50，在此输入 10，则折扣激活时该产品将以 45 的价格销售。
+5.  “到期前打折天数”字段请留空。该数值将在后续配置产品类型时录入
+6.  点击 保存 按钮
+7.  在应用设置中前往“折扣”
+8.  找到“按产品类型”区域
+9.  在“产品类型”字段中，选择您要为其配置折扣的产品类型。列表仅显示已录入应用的产品类型
+10. 在“到期前天数”字段中，输入属于该产品类型的产品在到期前多少天触发折扣。这将决定何时激活折扣。
+    例如，如果产品到期日为 1 月 15 日且输入了 10，则折扣将从 1 月 5 日开始生效。
+11. 如需添加其他产品类型，点击“添加更多”链接
+12. 点击 更新 按钮
+
+---
+
+## 根据所选国家/地区动态调整日期格式
+
+Source: https://help.screenstaring.com/zh/docs/product-expiration-dates/localizing-dates
+
+到期日显示格式可以根据用户所选的国家/地区进行动态切换。具体取决于 Shopify 后台[模版内容编辑器](https://help.shopify.com/zh-CN/manual/online-store/themes/customizing-themes/language/change-wording#overview-of-the-language-editor)中配置的日期格式。
+
+如果您正在使用[我们的 Shopify 模版集成功能](https://help.screenstaring.com/zh/docs/product-expiration-dates/shopify-pages)，可以通过在“Date format”（日期格式）字段中选择“Custom”（自定义），并输入适配 Shopify 语言区域的日期格式名称来实现。例如，如果您要使用的格式名称为 `abbreviated_date`，可进行如下配置：
+
+Shopify 限制可使用的日期格式名称必须为以下之一：
+
+-   `abbreviated_date`
+-   `basic`
+-   `date`
+-   `date_at_time`
+-   `default`
+-   `on_date`
+-   `short`
+-   `long`
+
+虽然可以使用自定义格式名称，但它们无法直接在 Shopify 模版编辑器集成中使用。在此情况下，您必须[手动将代码片段添加到您的模版中](https://help.screenstaring.com/zh/docs/product-expiration-dates/shopify-pages#adding-liquid-snippet)，并通过 `{{ allocation.time | date: format: "your_format_name" }}` 明确指定格式名称。
+
+---
+
+## 订单库存批次的地点分配
+
+Source: https://help.screenstaring.com/zh/docs/product-expiration-dates/order-batch-location-assignment
+
+Product Expiration Dates 应用允许您自定义库存批次分配给订单的时间节点：既可以在客户下单创建订单时分配，也可以在订单明细项发货时分配。请参阅[为产品添加到期数据](https://help.screenstaring.com/zh/docs/product-expiration-dates/adding-expiration-data)。
+
+默认情况下，系统会在所有地点中将该产品最早到期的库存批次分配给订单明细项（即 FEFO：先到期先出管理策略）。如果传入的订单已指定地点（通常为 [Shopify POS（销售点）订单](https://help.screenstaring.com/zh/docs/product-expiration-dates/pos-integration)），则直接使用该指定地点。
+
+您可以在设置页面的“库存”选项卡中，将库存管理策略修改为“先进先出”(FIFO)。
+
+## Shopify 订单转单规则
+
+***Shopify 订单转单规则支持仅在专业版套餐及以上版本提供***
+
+如需根据 Shopify 订单转单规则所确定的地点来分配库存批次，请在设置页面的“库存”选项卡中，勾选“根据 Shopify 订单转单规则分配库存批次”。Shopify 订单转单可在  shopify.toString() + '/settings/shipping/order_routing'}>Shopify 后台中进行配置。
+
+## 从特定地点分配库存批次
+
+**如果您正在使用[发货地点优先级](https://help.shopify.com/zh-CN/manual/locations/setting-up-your-location-fulfillments#set-locations-for-order-fulfillment-priority)，请勿配置此项。**
+
+如果您在产品的[“分配库存批次的时机”](https://help.screenstaring.com/zh/docs/product-expiration-dates/adding-expiration-data)设置中选择了“订单创建时”，且在 Shopify 中拥有多个地点**但仅从其中一个地点发货**，则必须将“从此地点分配库存批次”字段设置为与您在 Shopify 中的默认发货地点一致。配置此项后，当产生未指定地点的订单时，Product Expiration Dates 应用将仅从该指定地点分配最早到期的批次。若未配置此项，应用将在所有地点之间分配最早到期的批次。
+
+请注意，Shopify 不会直接向第三方应用共享店铺的默认地点信息，因此必须在此显式手动设置。
+
+---
+
+## 库存转移
+
+Source: https://help.screenstaring.com/zh/docs/product-expiration-dates/inventory-transfers
+
+***库存转移支持仅在高级版与白金版套餐下提供***
+
+如需启用对 [Shopify 库存转移](https://help.shopify.com/zh-CN/manual/products/inventory/inventory-transfers) 的支持：
+
+-   前往设置页面的“库存”选项卡
+-   勾选“当发生 Shopify 库存转移时移动库存批次”
+-   点击“更新”
+
+启用后，每当在 Shopify 中发生库存转移时，转移数量所对应的库存批次将自动从调拨源地点移动到目的地点。批次数量将优先从最早到期的库存批次开始依次扣减转移。如果您需要采用不同的转移算法规则，请联系支持团队。
+
+---
+
+## 库存推送（同步）
+
+Source: https://help.screenstaring.com/zh/docs/product-expiration-dates/inventory-push
+
+***库存推送仅在专业版套餐及以上版本提供***
+
+库存推送功能让 Product Expiration Dates 应用成为您店铺库存的“唯一权威来源”，从而避免了您先在 Shopify 后台中录入库存，又要在应用中重复录入各到期日与数量明细的繁琐操作。
+
+启用库存推送后，您只需在 Product Expiration Dates 应用中[录入一次库存数量](https://help.screenstaring.com/zh/docs/product-expiration-dates/adding-expiration-data)，应用就会自动调整 Shopify 中的产品库存数量。当在应用中添加、更新或删除数量时，应用都会在 Shopify 中同步完成相应的调整。
+
+通过新订单或订单状态变更（退款、重新入库等）所引起的商品库存变化，属于 Product Expiration Dates 应用的默认自带功能。**此项基本功能无需订阅专业版套餐即可正常工作。**
+
+启用库存推送后，**必须仅在 Product Expiration Dates 应用中录入库存，切勿在 Shopify 后台中直接修改库存**。由于 Shopify 后台无法输入到期日和/或批次号，因此在 Shopify 后台中输入的新增数值无法被应用所识别。例如，如果您在 Product Expiration Dates 应用中为产品 A 录入了以下数据：
+
+-   到期日：`2021-11-10`，数量：`7`
+-   到期日：`2022-01-01`，数量：`12`
+
+这些数值将被推送到 Shopify，您将在 Shopify 后台中看到共计 19 件的**可售 (Available)** 库存量。如果您直接在 Shopify 后台中将其修改为 30，Product Expiration Dates 应用将无法得知新增的 11 件究竟对应哪个到期日：是 11 月 10 日、1 月 1 日，还是其他日期？正因如此，库存推送无法反向同步直接在 Shopify 后台中手动修改的库存数量。
+
+## 启用步骤
+
+1.  确保您已订阅专业版套餐或更高规格套餐
+1.  前往设置页面
+1.  勾选“将库存批次数量的修改推送到 Shopify”
+1.  如果您不想[同步捆绑产品](#bundles)，请取消勾选“根据组件的可用情况设置捆绑产品数量”
+1.  点击 更新 按钮保存设置
+
+请注意，若要将库存成功推送到 Shopify，各到期批次必须已分配具体的存放地点。
+
+## 可售库存量与现有库存量
+
+默认情况下，库存推送会在 Shopify 中设置“可售 (Available)”库存量。如果您订阅了高级版套餐，可以将其配置为设置“现有 (On hand)”库存量。此操作可在设置页面的“库存”选项卡中，勾选“设置现有库存量而非可售库存量”来完成。
+
+## 库存批次分配
+
+使用库存推送时，您无法将产品的[库存批次分配时机](https://help.screenstaring.com/zh/docs/product-expiration-dates/adding-expiration-data)设置为“订单商品发货时”，而只能设置为“订单创建时”。这是由 Shopify 管理库存数量的机制决定的：Shopify 会在客户下单创建订单时就分配并扣减库存。以下举例说明原因：
+
+如果您在应用中录入了 10 件库存，我们会将 Shopify 的可售数量设置为 10。当产生一笔购买 2 件的订单时，Shopify 会立即将可售数量扣减至 8，但此时应用内的数量仍保持为 10（因为需要等到商品发货才会扣减）。如果在发货之前您进入应用并录入了数量 12，应用就会直接将 Shopify 的可售数量覆盖更新为 12，这显然会导致库存数据错误。
+
+## 多属性
+
+当为包含多属性的产品启用库存推送时，该产品下任何尚未录入 Product Expiration Dates 应用的多属性，其在 Shopify 中的库存数量都将被自动置为 0。
+
+## 地点
+
+如果某款产品在某个地点没有录入任何库存批次，则该产品在该地点将被视为缺货，其数量将被置为 0。若要避免此情况，可在设置页面的“库存”选项卡中，从“要忽略的未配置地点”列表中选中该地点。该选项仅在启用库存推送时显示。
+
+## 捆绑产品
+
+对于捆绑产品，库存推送将根据其各个组成组件的库存量来自动计算并设置捆绑产品的可售数量。例如，已知以下单品：
+
+| 产品 | SKU | 可售库存 |
+| --- | --- | --- |
+| 产品 A | X123 | 5 |
+| 产品 B | Y456 | 10 |
+
+如果您使用这些单品创建了一个包含以下配置的捆绑产品：
+
+| 产品 | SKU | 捆绑包含数量 |
+| --- | --- | --- |
+| 产品 A | X123 | 1 |
+| 产品 B | Y456 | 3 |
+
+计算得出的库存结果如下：
+
+| 产品 | SKU | 可售库存 |
+| --- | --- | --- |
+| 我的捆绑产品 | B999 | 3 |
+| 产品 A | X123 | 5 |
+| 产品 B | Y456 | 10 |
+
+捆绑产品的库存量将被设定为根据其组件数量所能组成的最大可售套数。如果一位顾客购买了 6 件产品 B，库存将同步更新为：
+
+| 产品 | SKU | 可售库存 |
+| --- | --- | --- |
+| 我的捆绑产品 | B999 | 1 |
+| 产品 A | X123 | 5 |
+| 产品 B | Y456 | 4 |
+
+因为“我的捆绑产品”每套需要 3 件产品 B，而产品 B 此时仅剩 4 件可售库存，因此“我的捆绑产品”的可售库存将相应调整为 1。
+
+---
+
+## 通知、订单打印与装箱单
+
+Source: https://help.screenstaring.com/zh/docs/product-expiration-dates/notifications-and-packing-slip
+
+通过此功能，您可以将到期日和批次号添加到：
+
+-   [Shopify 通知](https://www.shopify.com/admin/settings/notifications)（默认不适用于订单确认邮件，因为该邮件在系统分配批次之前即已发出）
+-   [Order Printer](https://apps.shopify.com/order-printer) 和 [Shopify Order Printer](https://apps.shopify.com/shopify-order-printer)
+-   [Order Printer Pro](https://apps.shopify.com/order-printer-pro)
+-   [Multi-Label Barcodes App](https://apps.shopify.com/multi-label-barcodes)
+-   以及更多应用！
+
+开始之前，您必须先在设置页面中勾选“为第三方应用集成创建订单‘其他详细信息’条目”以启用订单属性功能。启用后，可在下方根据您使用的集成生成相应的代码片段。
+
+## 代码片段
+
+将生成的代码片段添加到您所用集成的相应 Liquid 模版中，放置在您希望展示到期数据的位置。该代码片段旨在与现有模版**协同工作**以显示到期数据，并非用于替换原有模版。
+
+如果您在列表中未找到您所使用的集成且需要协助，请联系支持团队。
+
+### 如果未列出您所使用的集成
+
+```liquid
+{% comment %}
+  Product Expiration Dates 应用代码：用于在通知、订单打印及装箱单中
+  展示产品的到期日及相关信息。
+
+  如果您希望在距离到期日临近指定天数前隐藏到期日，
+  可将下方的 expires_window_days 变量修改为所需的天数（而非留空）。
+  例如：
+
+    {% assign expires_window_days = 30 %}
+
+  如需协助，请联系支持团队：help@screenstaring.com
+{% endcomment %}
+
+{% assign expires_window_days = blank %}
+
+{% capture key %}Expiration Dates {{ line_item.sku }}{% endcapture %}
+{% if attributes[key] != blank %}
+    {% assign batches = attributes[key] | split: "|" %}
+    {% for batch in batches %}
+        {% assign batch_data = batch | split: "," %}
+        {% assign expires_date = batch_data[0] %}
+        {% assign expires_qty = batch_data[1] %}
+        {% assign expires_batch = batch_data[2] %}
+
+        {% assign now = "now" | date: "%s" %}
+        {% assign seconds_in_a_day = 86400 %}
+        {% assign expires_at = expires_date | date: "%s" | plus: seconds_in_day | minus: 1 %}
+        {% assign diff = expires_at | minus: now | divided_by: seconds_in_a_day %}
+        {% assign show_date = false %}
+
+        {% if expires_window_days == blank  %}
+          {% assign show_date = true %}
+        {% elsif diff >= 0 and diff < expires_window_days %}
+          {% assign show_date = true %}
+        {% endif %}
+
+        {% if show_date %}
+          {% comment %}
+            可通过将下方的 '%d/%m/%Y' 部分修改为所需的日期格式代码来调整日期格式。
+            请参阅：https://shopify.dev/api/liquid/filters#date
+            如需使用翻译后的本地化日期，请参阅：
+            https://shopify.dev/docs/storefronts/themes/architecture/locales/storefront-locale-files
+          {% endcomment %}
+          到期日:
+          {{ expires_date | date: "%d/%m/%Y" }}
+
+          {% comment %}
+            如果您不希望显示数量和批次名称，请删除以下内容
+          {% endcomment %}
+          ({{ expires_qty }})
+          {% if expires_batch != blank %}
+              {{ expires_batch }}
+          {% endif %}
+        {% endif %}
+    {% endfor %}
+{% endif %}
+```
+
+您可能需要将 `line_item` 或 `line` 变量调整为与您现有代码中一致的变量名。
+
+日期格式基于 [Liquid `date` 过滤器](https://shopify.dev/api/liquid/filters#date)。您可以通过修改 `"%d/%m/%Y"` 部分来使用所需的格式代码。格式代码清单请参阅 `date` 过滤器官方文档。如需使用翻译后的日期，可指定[模版语言区域文件中的日期格式](https://shopify.dev/docs/storefronts/themes/architecture/locales/storefront-locale-files)。例如，如果存在名为 `month_day_year` 的格式，您可以将代码片段中的：
+
+```liquid
+{{ expires_date | date: "%d/%m/%Y" }}
+```
+
+替换修改为：
+
+```liquid
+{{ expires_date | date: format: "month_day_year" }}
+```
+
+## 技术细节
+
+系统将为订单中的每个明细项添加一个订单属性。属性命名规则为 `"Expiration Dates [ID]"`，其中 `[ID]` 取决于您店铺的设置，可能是该明细项的 SKU、条码或 Shopify 多属性 ID。如果您的店铺使用了 SKU，则始终为 SKU；如果仅使用条码，则为条码等。
+
+属性的值是一个由逗号分隔的字符串，包含分配的到期日、数量和批次号：
+
+```
+2023-04-22,2,BATCH-NUMBER
+```
+
+如果单个明细项分配了多个批次，各批次记录将通过竖线字符（`|`）进行分隔：
+
+```
+2023-04-22,2,BATCH-NUMBER-1|2023-12-25,1,BATCH-NUMBER-2
+```
+
+---
+
+## Shopify POS（销售点）集成
+
+Source: https://help.screenstaring.com/zh/docs/product-expiration-dates/pos-integration
+
+***Shopify POS 集成仅在白金版套餐下提供***
+
+通过我们的 Shopify POS 集成，您可以在 Shopify POS 应用程序内直接为订单分配库存批次。安装时，只需将 Product Expiration Dates 应用添加为 POS 主屏幕上的快捷功能方块即可：
+
+1.  在 POS 主屏幕上，点击“添加功能方块”并选择“应用”：
+
+2.  在应用列表中选择“SS: Product Expiration Dates”：
+
+3.  在“为产品添加到期数据”旁点击“添加”：
+
+4.  此时 POS 主屏幕上将显示“SS: Product Expiration Dates”功能方块：
+
+5.  点击“保存”
+
+现在，当购物车中有商品时，您可以点击“SS: Product Expiration Dates”功能方块为其分配库存批次。系统展示的批次将来自该 POS 终端当前所在的地点。
+
+---
+
+## 通过条码扫描枪录入
+
+Source: https://help.screenstaring.com/zh/docs/product-expiration-dates/barcode-scanner
+
+无需手动输入产品名称、SKU 或条码进行搜索，只需直接扫描产品条码，即可大幅提升商品入库和库存批次分配的效率。
+开始使用前，请先安装 [Barcode Scanner 应用](https://apps.shopify.com/barcode-scanner-1?utm_source=screenstaring-documention&utm_medium=web&utm_campaign=app-link)。
+Barcode Scanner 应用必须在 [Shopify 移动应用](https://www.shopify.com/mobile)内部配合使用。
+
+---
+
+## 在 Shopify 后台中查看订单到期日和批次号
+
+Source: https://help.screenstaring.com/zh/docs/product-expiration-dates/viewing-order-expiry-dates-and-batch-numbers
+
+直接在 [Shopify 后台的订单页面](https://help.shopify.com/zh-CN/manual/orders/manage-orders#view-an-order)中，可以通过多种方式查看分配给该订单的批次号与到期日。
+
+## 后台分块
+
+在订单页面添加 Expiration Dates 分块的步骤如下：
+
+1.  在 [Shopify 后台](https://help.shopify.com/zh-CN/manual/orders/manage-orders#view-an-order)中打开目标订单
+2.  在订单页面滚动至底部，点击“添加分块”
+
+3.  在弹出菜单中选择“Expiration Dates”
+4.  页面将展示分配给该订单明细项的到期日（如果有）。请注意，仅有 2026 年 9 月 11 日**之后**创建的订单才会展示其到期日：
+
+5.  若要让该分块固定常驻显示在订单页面上，请点击图钉图标：
+
+## “其他详细信息”区域
+
+批次号也可以添加到订单页面的“其他详细信息”区域中：
+
+1.  在应用设置中前往“订单”选项卡
+1.  勾选“创建包含订单库存批次的订单‘其他详细信息’条目”
+1.  点击 更新 按钮保存设置
+
+此后，新订单的库存批次信息将自动添加到 Shopify 后台订单页面的“其他详细信息”区域中：
+
+其中包含以下信息：
+
+- `PB123`：明细项的 SKU
+- `B9001`：分配给该明细项的批次号
+- `(2)`：数量
+
+## 在应用中查看订单
+
+若要直接在应用内打开订单页面：
+
+1.  在 Shopify 后台中打开目标订单
+2.  在订单页面右上角点击“更多操作”
+3.  选择“Expiration Dates”
+
+---
+
+## 在多个店铺之间共享库存
+
+Source: https://help.screenstaring.com/zh/docs/product-expiration-dates/sharing-inventory
+
+如果您的库存同时供应多个店铺，可以将这些店铺进行关联。关联店铺后，多个店铺即可共享同一套到期数据。
+
+关联店铺的前提条件如下：
+
+-   在每个店铺中均安装该应用（试用期结束后，所有店铺均须具有有效订阅）
+-   在每个店铺中使用相同的商品 SKU（如果您愿意，也可以改用条码）
+-   如果使用了多地点管理，各店铺中的地点名称必须保持一致
+-   [联系支持团队](https://screenstaring.com/#contact)以建立店铺关联
+
+---
+
+## 已停用产品
+
+Source: https://help.screenstaring.com/zh/docs/product-expiration-dates/disabled-products
+
+如果某款产品在 Shopify 后台中被删除，但其已有分配了库存批次的订单，该产品在应用中将变为已停用状态。这样既可以防止其在后续订单中被继续处理，又能完整保留该产品的库存批次分配历史记录。如果某款产品在 Shopify 中被删除且从未分配过库存批次，它将直接从应用中被彻底删除。
+
+## 在多个店铺之间共享库存
+
+店铺间共享库存依赖唯一的 SKU 或条码来进行库存批次分配。如果应用内存在重复的产品记录，您可以停用不需要的产品以阻止其被处理。您只需在应用内的产品页面上点击 停用 按钮即可完成此操作。
+
+---
+
+## 到期数据元字段
+
+Source: https://help.screenstaring.com/zh/docs/product-expiration-dates/expiration-data-metafields
+
+另请参阅：***[通知、订单打印与装箱单](https://help.screenstaring.com/zh/docs/product-expiration-dates/notifications-and-packing-slip)***
+
+Product Expiration Dates 应用会在 `expiration_dates` 命名空间下为产品的多属性添加元字段。如果产品没有多属性，则使用默认多属性。
+
+**请勿在 Shopify 后台中使用 `expiration_dates` 命名空间及下列任何键添加元字段定义。** 这样做毫无必要，反而会导致应用无法正常工作。应用设置的元字段均为只读状态，无法通过 Shopify 后台直接修改。
+
+如果您需要将到期日导出到仅支持元字段集成（且不支持 JSON 元字段）的外部应用，请参阅 `soonest_expiring` 键。
+
+系统提供以下元字段：
+
+| 键 | 说明 |
+| --- | --- |
+| `allocations` | 分配给该多属性的到期日和数量数组。数组按到期日从早到晚升序排列，因此 `allocations[0]` 将返回最早到期批次的数据。 |
+| `allocations[N].time` | 到期日。格式为：`YYYY-MM-DDT00:00`。例如：`2025-01-22T00:00`。目前时间部分始终为 `00:00`。该数值可以使用 [Liquid `date` 过滤器](https://shopify.dev/api/liquid/filters#date) 进行格式化。 |
+| `allocations[N].quantity` | 剩余库存数量。 |
+| `allocations[N].batch_number` | 分配的批次号。 |
+| `allocations[N].location_id` | 分配的地点的 Shopify ID。 |
+| `use_within` | 包含开封后使用期限信息的对象。 |
+| `use_within.use_within_value` | 开封后使用期限数据的数值部分。例如，若设置为 `30 天`，此处将包含 `30`。 |
+| `use_within.use_within_unit` | 开封后使用期限数据的时间单位部分。例如，若设置为 `30 天`，此处将包含 `days`。 |
+| `use_within.use_within_value_in_days` | 折算为天数的开封后使用期限数值。例如，若设置为 `6 个月`，此处将包含 `180`。按每月 30 天计算：6 \* 30 = 180。 |
+| `bundled_inventory` | 包含捆绑内各产品及其到期数据/批次号的数组。仅当该产品为捆绑产品时才会设置。 |
+| `bundled_inventory[N].title` | 捆绑内产品的标题。 |
+| `bundled_inventory[N].allocations` | 分配给该多属性的到期日和数量数组。请参阅 `allocations[N]` 的文档说明。 |
+| `soonest_expiring` | 最早到期库存批次的字符串形式。若需将到期日导出至仅支持元字段集成的外部应用程序，此字段尤为实用。日期格式可在设置页面上配置。***仅在高级版套餐下提供*** |
+
+---
+
+## 分配给订单的到期数据
+
+Source: https://help.screenstaring.com/zh/docs/product-expiration-dates/expiration-data-orders
+
+分配给订单的到期数据可以作为订单属性公开给外部系统。由于 Shopify 不支持订单明细项级别的元字段，因此采用订单属性来实现。如需启用此属性，请在设置页面的“订单”选项卡中，勾选“创建包含订单库存批次的订单‘其他详细信息’条目”。
+
+在此选项启用之前创建的订单将不包含此属性。
+
+## 订单属性格式
+
+启用后，包含到期数据的订单中将自动添加名为 `Expiration Dates SKU` 的订单属性。其中 `SKU` 将替换为对应产品的实际 SKU 值。属性值的格式如下：`BATCH 1|BATCH 2|BATCH 3`。
+
+例如，如果您有一款 SKU 为 123 的产品，且为其分配了单个批次，则会生成一个名为 `Expiration Dates 123` 的属性，其值为：`2024-01-01,1,B123`。其中 `2024-01-01` 为分配的到期日，`1` 为分配的数量，`B123` 为批次号。
+
+如果该订单明细行分配了多个批次，它们都将被包含在内。例如，若 SKU 123 分配了 2 个批次，则其值为：`2024-01-01,1,B123|2024-11-21,2,X999`。其中 `2024-01-01` 是两个到期日之一，`1` 是其分配数量，`B123` 是其批次号；`2024-11-21` 是另一个到期日，`2` 是其分配数量，`X999` 是其批次号。
+
+如果批次号（或任何数值）为空，该值将被省略。以下是没有批次号的多批次示例：`2024-01-01,1,|2024-11-21,2,`
+
+## 解析属性值
+
+您可以使用任何编程语言通过 [Shopify Admin API](https://shopify.dev/docs/api/admin-graphql/unstable/queries/order) 获取订单属性并进行解析。以下是使用 Liquid 模版语言的解析示例：
+
+```liquid
+{% assign batches = order.attributes["Expiration Dates 123"] | split: "|" %}
+{% for batch in batches %}
+    {% assign batch_data = batch | split: "," %}
+    {% assign expires_date = batch_data[0] %}
+    {% assign expires_qty = batch_data[1] %}
+    {% assign expires_batch = batch_data[2] %}
+
+    到期日：{{ expires_date | date: "%d/%m/%Y" }} ({{ expires_qty }})
+    批次号：{{ expires_batch }}
+{% endfor %}
+```
+
+---
+
+## API 集成
+
+Source: https://help.screenstaring.com/zh/docs/product-expiration-dates/api-integration/
+
+***API 集成仅在白金版套餐下提供***
+
+Product Expiration Dates 应用提供了 API，允许您以编程方式管理库存批次以及订单批次分配。
+
+所有 API 请求均使用您店铺的 API 密钥进行身份验证。您可以在设置页面的“常规”选项卡中找到您的 API 密钥。在发送每个请求时，请在 `X-API-Key` 请求标头中附带该密钥。
+
+## 基础 URL
+
+所有 API 端点均基于：`https://apps.screenstaring.com/ed`
+
+## 资源
+
+- [库存批次](https://help.screenstaring.com/zh/docs/product-expiration-dates/api-integration/inventory-batches) - 查询、创建、更新和删除产品或多属性的库存批次。
+- [订单](https://help.screenstaring.com/zh/docs/product-expiration-dates/api-integration/orders) - 查询订单以及为订单明细项分配或更新库存批次。
+
+## 错误响应
+
+API 返回相应的 HTTP 状态码和错误信息：
+
+| 状态码 | 说明 | 示例响应 |
+| --- | --- | --- |
+| `400` | Bad Request - 缺少参数、参数无效或冲突，或 JSON 格式错误 | `{"errors": ["only one of id, sku, or barcode may be given"]}` |
+| `401` | Unauthorized - API 密钥无效或缺失 | `{"errors": ["Missing credentials"]}` |
+| `403` | Forbidden - 账户已暂停、试用期已过或套餐不支持 API 访问 | `{"errors": ["API access not available for your subscription"]}` |
+| `404` | Not Found - 未找到产品、多属性、地点、订单、明细项或库存批次 | `{"errors": ["Order not found"]}` |
+| `422` | Unprocessable Entity - 验证错误 | `{"errors": ["Quantity must be greater than 0"]}` |
+
+---
+
+## 库存批次
+
+Source: https://help.screenstaring.com/zh/docs/product-expiration-dates/api-integration/inventory-batches
+
+## 属性
+
+-   `id` - 库存批次在 Product Expiration Dates 应用中的 ID（同样用于地点和库存）
+-   `expires` - `YYYY-MM-DD` 格式的到期日
+-   `quantity` - 批次中的可用数量
+-   `batch_number` - 批次号
+-   `location` - 存放该批次的地点。包含其在 Product Expiration Dates 应用中的 ID（`id`）、Shopify 地点 ID（`external_id`）以及地点名称（`name`）
+-   `inventory` - 产品/多属性库存详情。包含其在 Product Expiration Dates 应用中的 ID（`id`）、SKU（`sku`）、条码（`barcode`）、Shopify 多属性 ID（`variant_id`）以及 Shopify 产品 ID（`product_id`）
+
+## API 端点
+
+### GET `/api/inventories/expiration_dates`
+
+查询产品或多属性的库存批次。请求必须包含产品或多属性标识符：`sku`、`barcode` 或 `variant_id`。
+
+**查询参数：**
+
+-   `sku` - 多属性的 SKU（选填）
+-   `barcode` - 多属性的条码（选填）
+-   `variant_id` - Shopify 多属性 ID；如果产品没有多属性，请使用默认多属性的 ID（选填）
+-   `external_location_id` - 按 Shopify 地点 ID 筛选结果（选填）
+
+**使用 curl 的请求示例：**
+
+```bash
+curl -H "X-API-Key: YOUR_API_KEY" https://apps.screenstaring.com/ed/api/inventories/expiration_dates?sku=PRODUCT-SKU
+```
+
+**响应结果（200 OK）：**
+
+```json
+[
+  {
+    "id": 1,
+    "expires": "2026-12-31",
+    "quantity": 10,
+    "batch_number": "BATCH-001",
+    "location": {
+      "id": 10,
+      "external_id": "123456",
+      "name": "Main Warehouse"
+    },
+    "inventory": {
+      "id": 789,
+      "sku": "PRODUCT-SKU",
+      "barcode": "0123456789012",
+      "variant_id": "456789",
+      "product_id": "123456"
+    }
+  },
+  {
+    "id": 2,
+    "expires": "2027-01-15",
+    "quantity": 20,
+    "batch_number": "BATCH-002",
+    "location": {
+      "id": 10,
+      "external_id": "123456",
+      "name": "Main Warehouse"
+    },
+    "inventory": {
+      "id": 789,
+      "sku": "PRODUCT-SKU",
+      "barcode": "0123456789012",
+      "variant_id": "456789",
+      "product_id": "123456"
+    }
+  }
+]
+```
+
+### POST `/api/inventories/expiration_dates`
+
+创建或更新库存批次。请求必须包含产品或多属性标识符（`sku`、`barcode` 或 `variant_id`）。系统会根据 SKU/条码结合以下任一条件进行匹配更新：a) 到期日与地点，或 b) 批次号与地点。如果不匹配任何现有批次，则会创建新批次。
+
+**请求体参数：**
+
+-   `sku` - 多属性的 SKU（选填）
+-   `barcode` - 多属性的条码（选填）
+-   `variant_id` - Shopify 多属性 ID；如果产品没有多属性，请使用默认多属性的 ID（选填）
+-   `expires` - 到期日，**必须采用 YYYY-MM-DD 格式**（必填）
+-   `quantity` - 可用数量（必填）
+-   `batch_number` - 批次号（选填）
+-   `external_location_id` - Shopify 地点 ID（若未提供 `location_id` 则必填）
+-   `location_id` - Product Expiration Dates 应用内部地点 ID（若未提供 `external_location_id` 则必填）
+-   `inventory_batch_assignment_event` - 何时向订单分配库存批次。仅在创建产品时有效。可选值为 `"order_placed"`（订单创建时）或 `"order_item_fulfilled"`（订单商品发货时）。如果您启用了[库存推送](https://help.screenstaring.com/zh/docs/product-expiration-dates/inventory-push)，该值将始终为 `"order_placed"`。
+-   `invoice_number` - 发票号（选填）
+-   `lot_number` - 批号（选填）
+-   `manufactured_at` - 生产日期，**必须采用 YYYY-MM-DD 格式**（选填）
+-   `received_at` - 入库日期，**必须采用 YYYY-MM-DD 格式**（选填）
+-   `comments` - 备注说明（选填）
+-   `batch_unit_cost` - 批次单位成本（选填）
+
+**使用 curl 的请求示例：**
+
+```bash
+curl -X POST -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
+    "sku": "PRODUCT-SKU",
+    "barcode": "0123456789012",
+    "expires": "2026-12-31",
+    "quantity": 10,
+    "batch_number": "BATCH-001",
+    "id": "9876",
+    "external_location_id": "123456"
+  }' "https://apps.screenstaring.com/ed/api/inventories/expiration_dates"
+```
+
+**响应结果（200 OK）：**
+
+```json
+{
+  "id": 1,
+  "expires": "2026-12-31",
+  "quantity": 10,
+  "batch_number": "BATCH-001",
+  "location": {
+    "id": "9876",
+    "external_id": "123456",
+    "name": "Main Warehouse"
+  },
+  "inventory": {
+    "id": 789,
+    "sku": "PRODUCT-SKU",
+    "barcode": "0123456789012",
+    "variant_id": "456789",
+    "product_id": "123456"
+  }
+}
+```
+
+### PATCH `/api/inventories/expiration_dates/:id`
+
+更新已有的库存批次。
+
+**URL 路径参数：**
+
+-   `:id` - 库存批次在 Product Expiration Dates 应用内部的 ID（必填）
+
+**请求体参数：**
+
+-   `expires` - 到期日，**必须采用 YYYY-MM-DD 格式**（选填）
+-   `quantity` - 可用数量（选填）
+-   `external_location_id` - Shopify 地点 ID（选填）
+-   `location_id` - Product Expiration Dates 应用内部地点 ID（选填）
+-   `batch_number` - 批次号（选填）
+-   `invoice_number` - 发票号（选填）
+-   `lot_number` - 批号（选填）
+-   `manufactured_at` - 生产日期，**必须采用 YYYY-MM-DD 格式**（选填）
+-   `received_at` - 入库日期，**必须采用 YYYY-MM-DD 格式**（选填）
+-   `comments` - 备注说明（选填）
+-   `batch_unit_cost` - 批次单位成本（选填）
+
+**使用 curl 的请求示例：**
+
+```bash
+curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
+  "expires": "2027-01-15",
+  "quantity": 20,
+  "batch_number": "BATCH-002"
+}' "https://apps.screenstaring.com/ed/api/inventories/expiration_dates/1"
+```
+
+**响应结果（200 OK）：**
+
+```json
+{
+  "id": 1,
+  "expires": "2027-01-15",
+  "quantity": 20,
+  "batch_number": "BATCH-002",
+  "location": {
+    "id": 10,
+    "external_id": "123456",
+    "name": "Main Warehouse"
+  },
+  "inventory": {
+    "id": 789,
+    "sku": "PRODUCT-SKU",
+    "barcode": "0123456789012",
+    "variant_id": "456789",
+    "product_id": "123456"
+  }
+}
+```
+
+### DELETE `/api/inventories/expiration_dates/:id`
+
+通过库存批次 ID 删除指定的批次记录。
+
+**URL 路径参数：**
+
+-   `:id` - 库存批次在 Product Expiration Dates 应用内部的 ID（必填）
+
+**使用 curl 的请求示例：**
+
+```bash
+curl -X DELETE -H "X-API-Key: YOUR_API_KEY" https://apps.screenstaring.com/ed/api/inventories/expiration_dates/1
+```
+
+**响应结果（200 OK）：**
+
+```json
+{
+  "id": 1,
+  "expires": "2026-12-31",
+  "quantity": 10,
+  "batch_number": "BATCH-001",
+  "location": {
+    "id": 10,
+    "external_id": "123456",
+    "name": "Main Warehouse"
+  },
+  "inventory": {
+    "id": 789,
+    "sku": "PRODUCT-SKU",
+    "barcode": "0123456789012",
+    "variant_id": "456789",
+    "product_id": "123456"
+  }
+}
+```
+
+---
+
+## 订单
+
+Source: https://help.screenstaring.com/zh/docs/product-expiration-dates/api-integration/orders
+
+## 属性
+
+-   `id` - 订单在 Product Expiration Dates 应用中的 ID（同样用于明细项、批次分配以及地点）
+-   `external_id` - 订单、明细项或地点的 Shopify ID
+-   `name` - Shopify 订单名称（例如 `#1001`）
+-   `created_at` - 订单创建时间戳
+-   `updated_at` - 订单最后更新时间戳
+-   `line_items` - 订单中的明细项。每个明细项包括其在 Product Expiration Dates 应用中的 ID（`id`）、Shopify 明细项 ID（`external_id`）、订购数量（`quantity`）、时间戳（`created_at`、`updated_at`）、产品/多属性库存详情（`inventory`）以及分配的库存批次（`inventory_batches`）
+-   `inventory_batches` - 分配给订单明细项的库存批次。每个批次包括分配 ID（`id`）、批次号（`batch_number`）、分配数量（`quantity`）、到期日（`expires`）、Shopify 组件/多属性 ID（`variant_id`）、时间戳（`created_at`、`updated_at`）以及地点详情（`location`）
+
+## 更新库存批次
+
+### 批次匹配与验证
+
+`inventory_batches` 中的每个批次均通过其 `location_id` 结合 `batch_number`、`expires` 或两者来进行匹配：
+
+-   **未找到批次**：如果某个批次与产品库存中的现有批次或明细项上的现有分配均不匹配，请求将失败并返回 `batch not found` 错误。
+-   **多个批次匹配**：如果有多个批次符合指定条件（例如，仅提供了 `expires`，且该地点下的多个批次具有相同的到期日），请求将失败并返回 `more than one batch matches` 错误。
+-   **重复批次**：同一明细项（或捆绑明细项中的同一组件）不能多次列出同一批次。
+-   **日期格式**：如果提供 `expires`，必须是格式为 `YYYY-MM-DD` 的字符串。
+-   **原子验证**：当提交多个明细项或批次时，所有条目都会在保存任何更改之前进行验证。如果任何批次验证失败（例如未找到、匹配到多个批次或超过可用库存），订单或其任何明细项**均不会做任何更改**，API 将返回 `422 Unprocessable Entity` 并指明导致失败的条目和批次索引。
+
+### 数量检查
+
+API 在内部执行多项数量验证：
+
+-   **非负整数**：每个批次的 `quantity` 必须是非负整数（`>= 0`）。浮点数、布尔值和负数将被拒绝。将批次的 `quantity` 设置为 `0`（或省略先前分配的批次）将释放该批次。
+-   **明细项总数量**：对于标准产品，明细项所有已分配批次的数量总和不能超过该明细项的订购数量。
+-   **批次可用库存**：对于每个批次，分配的数量不能超过该批次在该地点的可用库存（加上该明细项已从该批次分配的任何数量）。
+-   **跨明细项累计消耗**：当请求中的多个明细项从同一库存批次分配时，API 会跟踪所有已提交条目的累计消耗量。跨条目请求的总数量不能超过该批次的可用库存。请注意，请求中的批次释放不会计入同一请求中新分配的额度，因为操作顺序无法保证。
+
+### 捆绑产品（Bundles）
+
+某些捆绑销售应用使用捆绑子产品创建订单明细项，而另一些应用则使用捆绑产品本身创建明细项。如果您的应用使用捆绑产品本身创建明细项，则在分配批次时必须针对相应的捆绑组件产品。请参阅下文的*指定组件*。
+
+-   **指定组件**：捆绑明细项的 `inventory_batches` 中的每个批次对象必须包含标识组件多属性的 `variant_id`。
+-   **数量限制**：组件数量将根据 `line_item.quantity * component_ratio` 进行验证（其中 `component_ratio` 是该组件在捆绑包中配置的数量）。
+-   **释放组件批次**：请求中未包含的先前分配的组件批次将被释放。提供空数组（`"inventory_batches": []`）将释放该捆绑明细项所有组件上的所有批次分配。
+-   **标准产品**：对于标准（非捆绑）明细项，批次对象中的 `variant_id` 是可选的；如果提供，必须与该明细项的多属性 ID 匹配。
+-   **不支持的产品**：原料型产品和嵌套捆绑包不支持批次分配。
+
+## API 端点
+
+### GET `/api/orders`
+
+获取最近的订单及其分配的库存批次，或通过订单 ID/名称、多属性 SKU 或条码筛选订单。在不按 SKU 或条码筛选的情况下获取最近订单时，将返回过去 60 天内每页最多 10 个订单，按最新顺序排列。按 `sku` 或 `barcode` 筛选时，将返回所有时间的订单（不受过去 60 天的限制）。响应中包含每个匹配订单下的所有明细项。
+
+**查询参数：**
+
+-   `id` - Shopify 订单 ID 或订单名称（例如 `#1001` 或 `1001`）（可选）
+-   `sku` - 用于筛选订单的多属性 SKU（可选）
+-   `barcode` - 用于筛选订单的多属性条码（可选）
+-   `cursor` - 上次响应中 `next_cursor` 返回的分页游标（可选）。不透明的游标字符串；如果提供了无效的游标，将返回 `400 Bad Request`。
+
+每次请求中只能提供 `id`、`sku` 或 `barcode` 中的一个。如果指定了多个筛选参数，将返回 `400 Bad Request`。
+
+如果没有订单符合指定的筛选条件（`id`、`sku` 或 `barcode`），或者在未指定筛选条件查询最近订单且过去 60 天内不存在订单时，将返回 `200 OK` 及空列表（`"orders": []`）。
+
+**使用 curl 的示例：**
+
+获取最近订单：
+
+```bash
+curl -H "X-API-Key: YOUR_API_KEY" https://apps.screenstaring.com/ed/api/orders
+```
+
+查询匹配 SKU 的订单：
+
+```bash
+curl -H "X-API-Key: YOUR_API_KEY" "https://apps.screenstaring.com/ed/api/orders?sku=PRODUCT-SKU"
+```
+
+查询匹配条码的订单：
+
+```bash
+curl -H "X-API-Key: YOUR_API_KEY" "https://apps.screenstaring.com/ed/api/orders?barcode=0123456789012"
+```
+
+**响应 (200 OK):**
+
+```json
+{
+  "orders": [
+    {
+      "id": 123456789,
+      "external_id": 123456789,
+      "name": "#1001",
+      "created_at": "2026-11-20T14:30:00Z",
+      "updated_at": "2026-11-20T14:30:00Z",
+      "line_items": [
+        {
+          "id": 101,
+          "external_id": 987654321,
+          "quantity": 2,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "inventory": {
+            "id": 789,
+            "sku": "PRODUCT-SKU",
+            "barcode": "0123456789012",
+            "variant_id": 456789
+          },
+          "inventory_batches": [
+            {
+              "id": 1,
+              "batch_number": "BATCH-001",
+              "quantity": 2,
+              "variant_id": 456789,
+              "created_at": "2026-11-20T14:30:00Z",
+              "updated_at": "2026-11-20T14:30:00Z",
+              "location": {
+                "id": 10,
+                "external_id": "123456",
+                "name": "Main Warehouse"
+              },
+              "expires": "2027-01-01"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "next_cursor": "MTAy"
+}
+```
+
+### PATCH `/api/orders/:id`
+
+为订单中的一个或多个明细项分配或更新库存批次。请求中未包含的明细项保持不变。对于请求中包含的明细项，`inventory_batches` 代表分配的完整批次集合；请求中未包含的先前分配批次都将被释放。
+
+请注意，原料型产品和嵌套捆绑包不支持批次分配。
+
+**URL 参数：**
+
+-   `:id` - 订单 ID（必填）。请注意，不支持订单名称（例如 `#1001`）。
+
+**请求参数：**
+
+请求正文为 JSON 对象，包含：
+
+-   `line_items` - 要更新的明细项对象的非空数组（必填；最多 500 项）。每个对象支持：
+    -   `id` - 订单明细项在 Product Expiration Dates 应用中的 ID（若未提供 `external_id` 则必填）
+    -   `external_id` - Shopify 明细项 ID（若未提供 `id` 则必填）
+    -   `inventory_batches` - 代表分配给该明细项的完整批次集合的批次对象数组。若要释放该明细项的所有批次，请提供空数组 `[]`（必填）。每个批次对象支持：
+        -   `location_id` - Product Expiration Dates 应用地点 ID（必填）
+        -   `batch_number` - 批次号（若未提供 `expires` 则必填）
+        -   `expires` - 到期日，**必须是格式为 YYYY-MM-DD 的字符串**（若未提供 `batch_number` 则必填）
+        -   `quantity` - 从该批次分配给明细项的数量；必须是非负整数（必填）
+        -   `variant_id` - 捆绑组件的 Shopify 多属性 ID（捆绑明细项必填；标准明细项可选，但若提供则必须与明细项的多属性 ID 匹配）
+
+如果提供了多个明细项标识符（`id`、`external_id`），所有提供的标识符必须与该明细项匹配。
+
+**使用 curl 的示例：**
+
+```bash
+curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
+  "line_items": [
+    {
+      "external_id": 987654321,
+      "inventory_batches": [
+        {
+          "location_id": 10,
+          "batch_number": "BATCH-001",
+          "quantity": 2
+        }
+      ]
+    }
+  ]
+}' "https://apps.screenstaring.com/ed/api/orders/123456789"
+```
+
+**响应 (200 OK):**
+
+```json
+{
+  "id": 123456789,
+  "external_id": 123456789,
+  "name": "#1001",
+  "created_at": "2026-11-20T14:30:00Z",
+  "updated_at": "2026-11-20T14:30:00Z",
+  "line_items": [
+    {
+      "id": 101,
+      "external_id": 987654321,
+      "quantity": 2,
+      "created_at": "2026-11-20T14:30:00Z",
+      "updated_at": "2026-11-20T14:30:00Z",
+      "inventory": {
+        "id": 789,
+        "sku": "PRODUCT-SKU",
+        "barcode": "0123456789012",
+        "variant_id": 456789
+      },
+      "inventory_batches": [
+        {
+          "id": 1,
+          "batch_number": "BATCH-001",
+          "quantity": 2,
+          "variant_id": 456789,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}
+```
+
+#### 为捆绑产品设置批次：
+
+例如，考虑配置了以下组件的 **My Bundle**（`variant_id: 200`）：
+
+| 组件 | 多属性 ID | 捆绑数量 |
+| --- | --- | --- |
+| 产品 A | `201` | 2 |
+| 产品 B | `202` | 1 |
+| 产品 C | `203` | 1 |
+
+在订单 `#1001`（`id: 1234`）中，1x **My Bundle** 的明细项（`external_id: 500`）当前在 Main Warehouse（`location_id: 10`）具有以下组件批次分配。请注意，**产品 A** 缺少一个批次分配——即使捆绑产品包含 2 件，当前也仅分配了 1 件：
+
+| 组件 | 多属性 ID | 分配的批次 | 到期日 | 分配数量 |
+| --- | --- | --- | --- | --- |
+| 产品 A | `201` | `BATCH-001` | `2027-01-01` | 1 *(1 件未分配)* |
+| 产品 B | `202` | `BATCH-005` | `2027-03-15` | 1 |
+| 产品 C | `203` | `BATCH-009` | `2027-02-01` | 1 |
+
+以下请求通过使用每个组件的 `variant_id` 来更新捆绑明细项的批次分配：
+
+-   更新 **产品 A**（`variant_id: 201`），从 `BATCH-001`（按 `batch_number` 匹配）分配数量 `2`，补齐缺失的单元。
+-   将 **产品 B**（`variant_id: 202`）从 `BATCH-005` 重新分配至到期日为 `2027-06-30` 的批次（`BATCH-002`，按 `expires` 匹配），数量为 `1`。
+-   保持 **产品 C**（`variant_id: 203`）分配至 `BATCH-009`，数量为 `1`（包含在请求中以防止被释放）。
+
+```bash
+curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
+  "line_items": [
+    {
+      "external_id": 500,
+      "inventory_batches": [
+        {
+          "variant_id": 201,
+          "location_id": 10,
+          "batch_number": "BATCH-001",
+          "quantity": 2
+        },
+        {
+          "variant_id": 202,
+          "location_id": 10,
+          "expires": "2027-06-30",
+          "quantity": 1
+        },
+        {
+          "variant_id": 203,
+          "location_id": 10,
+          "batch_number": "BATCH-009",
+          "quantity": 1
+        }
+      ]
+    }
+  ]
+}' "https://apps.screenstaring.com/ed/api/orders/1234"
+```
+
+请求完成后，所有捆绑组件均具有完整的批次分配：
+
+| 组件 | 多属性 ID | 分配的批次 | 到期日 | 分配数量 |
+| --- | --- | --- | --- | --- |
+| 产品 A | `201` | `BATCH-001` | `2027-01-01` | 2 |
+| 产品 B | `202` | `BATCH-002` | `2027-06-30` | 1 |
+| 产品 C | `203` | `BATCH-009` | `2027-02-01` | 1 |
+
+**响应 (200 OK):**
+
+```json
+{
+  "id": 1234,
+  "external_id": 1234,
+  "name": "#1001",
+  "created_at": "2026-11-20T14:30:00Z",
+  "updated_at": "2026-11-20T14:30:00Z",
+  "line_items": [
+    {
+      "id": 101,
+      "external_id": 500,
+      "quantity": 1,
+      "created_at": "2026-11-20T14:30:00Z",
+      "updated_at": "2026-11-20T14:30:00Z",
+      "inventory": {
+        "id": 788,
+        "sku": "BUNDLE-SKU",
+        "barcode": "0123456789000",
+        "variant_id": 200
+      },
+      "inventory_batches": [
+        {
+          "id": 1,
+          "batch_number": "BATCH-001",
+          "quantity": 2,
+          "variant_id": 201,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-01-01"
+        },
+        {
+          "id": 2,
+          "batch_number": "BATCH-002",
+          "quantity": 1,
+          "variant_id": 202,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-06-30"
+        },
+        {
+          "id": 3,
+          "batch_number": "BATCH-009",
+          "quantity": 1,
+          "variant_id": 203,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-02-01"
+        }
+      ]
+    }
+  ]
+}
+```
+
+### PATCH `/api/orders/:id/line_items/:line_item_id`
+
+更新订单中特定明细项的所有已分配库存批次。当前分配给该明细项且未包含在请求中的批次将被释放。将批次 `quantity` 设置为 `0` 也会释放该批次。若要释放该明细项的所有批次，请为 `inventory_batches` 提供空数组 `[]`。
+
+同样适用[更新库存批次](#更新库存批次)中所述的批次匹配规则、原子验证以及内部数量检查。
+
+请注意，原料型产品和嵌套捆绑包不支持批次分配。
+
+**URL 参数：**
+
+-   `:id` - 订单 ID（必填）。请注意，不支持订单名称（例如 `#1001`）。
+-   `:line_item_id` - 订单明细项在 Product Expiration Dates 应用中的 ID（必填）
+
+**请求参数：**
+
+请求正文为 JSON 对象，包含：
+
+-   `inventory_batches` - 代表分配给该明细项的完整批次集合的批次对象数组。若要释放该明细项的所有批次，请提供空数组 `[]`（必填）。每个批次对象支持：
+    -   `location_id` - Product Expiration Dates 应用地点 ID（必填）
+    -   `batch_number` - 批次号（若未提供 `expires` 则必填）
+    -   `expires` - 到期日，**必须是格式为 YYYY-MM-DD 的字符串**（若未提供 `batch_number` 则必填）
+    -   `quantity` - 从该批次分配给明细项的数量；必须是非负整数（必填）
+    -   `variant_id` - 捆绑组件的 Shopify 多属性 ID（捆绑明细项必填；标准明细项可选，但若提供则必须与明细项的多属性 ID 匹配）
+
+**使用 curl 的示例：**
+
+```bash
+curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
+  "inventory_batches": [
+    {
+      "location_id": 10,
+      "batch_number": "BATCH-001",
+      "quantity": 2
+    }
+  ]
+}' "https://apps.screenstaring.com/ed/api/orders/123456789/line_items/101"
+```
+
+**响应 (200 OK):**
+
+```json
+{
+  "id": 123456789,
+  "external_id": 123456789,
+  "name": "#1001",
+  "created_at": "2026-11-20T14:30:00Z",
+  "updated_at": "2026-11-20T14:30:00Z",
+  "line_items": [
+    {
+      "id": 101,
+      "external_id": 987654321,
+      "quantity": 2,
+      "created_at": "2026-11-20T14:30:00Z",
+      "updated_at": "2026-11-20T14:30:00Z",
+      "inventory": {
+        "id": 789,
+        "sku": "PRODUCT-SKU",
+        "barcode": "0123456789012",
+        "variant_id": 456789
+      },
+      "inventory_batches": [
+        {
+          "id": 1,
+          "batch_number": "BATCH-001",
+          "quantity": 2,
+          "variant_id": 456789,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}
+```
+
+#### 为捆绑产品设置批次：
+
+要为捆绑明细项的组件分配批次，请在 `inventory_batches` 条目中包含每个组件的 `variant_id`。请参阅 `PATCH /api/orders/:id` 下的[为捆绑产品设置批次](#setting-batches-for-a-bundle)示例。
+
+## 错误响应示例
+
+在更新订单和明细项时，所有更改在保存之前都会经过验证。如果任何验证失败，均不会做出任何更改，API 将返回 `422 Unprocessable Entity` 并提供错误详情，说明是哪个明细项条目和批次引发了问题。
+
+以下展示了一些常见错误的示例。
+
+### 批次数量不足
+
+当请求的数量超过批次的可用库存时：
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): batch 0: quantity 5 is more than the batch's available quantity 2"
+  ]
+}
+```
+
+如果请求中的多个明细项条目从同一批次分配，且它们的累计请求数量超过该批次的可用库存：
+
+```json
+{
+  "errors": [
+    "Entry 1 (external_id 987654322): batch 0: quantity 8 is more than the batch's available quantity 2"
+  ]
+}
+```
+
+如果在保存过程中可用数量被另一个请求并发占用：
+
+```json
+{
+  "errors": [
+    "batch no longer has enough available quantity"
+  ]
+}
+```
+
+### 多个批次匹配
+
+当有多个批次符合指定条件时（例如，仅提供了 `expires`，且该地点下的多个批次具有相同的到期日）：
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): batch 0: more than one batch matches"
+  ]
+}
+```
+
+### 明细项中批次重复
+
+当同一批次在明细项中被多次列出时：
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): batch 1: duplicate of batch 0: the batch is given more than once"
+  ]
+}
+```
+
+### 总数量超过明细项数量
+
+当所有批次分配的总数量超过明细项的订购数量时：
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): total assigned quantity 5 is more than the line item quantity 2"
+  ]
+}
+```
+
+对于捆绑明细项，当组件分配的总数量超过 `line_item.quantity * component_ratio` 时：
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): total assigned quantity 3 for variant_id 456789 is more than the allowed quantity 2"
+  ]
+}
+```
+
+### 捆绑组件错误
+
+当捆绑明细项的批次缺少 `variant_id` 时：
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): batch 0: variant_id is required for bundle components"
+  ]
+}
+```
+
+当批次提供的 `variant_id` 不属于该捆绑包时：
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): batch 0: variant_id 999999 is not a component of this bundle"
+  ]
+}
+```
+
+### 订单中的明细项过多
+
+当提交的明细项条目数超过订单中存在的明细项总数时（`422 Unprocessable Entity`）：
+
+```json
+{
+  "errors": [
+    "too many line items: order has 1"
+  ]
+}
+```
+
+当请求超过允许的最大有效负载大小 500 个明细项时（`400 Bad Request`）：
+
+```json
+{
+  "errors": [
+    "line_items cannot have more than 500 items"
+  ]
+}
+```
+
+### 重复的明细项条目
+
+在同一请求中多次提交同一明细项时（`422 Unprocessable Entity`）：
+
+```json
+{
+  "errors": [
+    "Entry 1 (id 101): duplicate of entry 0: the line item is given more than once"
+  ]
+}
+```
+
+---

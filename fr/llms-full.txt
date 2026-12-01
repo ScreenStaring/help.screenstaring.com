@@ -184,7 +184,7 @@ Vous pouvez aussi ajouter des étiquettes aux descriptions de vos produits lors 
 
 Source: https://help.screenstaring.com/fr/docs/itsgot/adding-labels/shopify/liquid-snippet
 
-La meilleure façon d'ajouter des étiquettes de produits à votre site Shopify est [via l'éditeur de thème Shopify](theme-editor).
+La meilleure façon d'ajouter des étiquettes de produits à votre site Shopify est [via l'éditeur de thème Shopify](./theme-editor.mdx).
 Les instructions ci-dessous ne concernent que les cas que l'éditeur de thème ne peut pas gérer.
 
 Il s'agit d'un processus en deux étapes : 1) ajouter notre extrait de code Liquid à votre thème et 2) afficher l'extrait à l'endroit où vous souhaitez que l'étiquette apparaisse.

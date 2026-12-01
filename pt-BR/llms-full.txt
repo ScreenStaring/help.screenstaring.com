@@ -183,7 +183,7 @@ Você também pode adicionar às descrições dos seus produtos ao [importar pro
 
 Source: https://help.screenstaring.com/pt-BR/docs/itsgot/adding-labels/shopify/liquid-snippet
 
-A melhor maneira de adicionar rótulos de produtos ao seu site Shopify é [pelo editor de temas da Shopify](theme-editor).
+A melhor maneira de adicionar rótulos de produtos ao seu site Shopify é [pelo editor de temas da Shopify](./theme-editor.mdx).
 As instruções aqui são apenas para os casos que não podem ser tratados pelo editor de temas.
 
 Este é um processo de duas etapas: 1) adicionar nosso snippet de código Liquid ao seu tema e 2) renderizar o snippet no local onde você deseja que o rótulo seja exibido.

@@ -1,0 +1,81 @@
+# ScreenStaring Documentation
+
+> ScreenStaringのShopifyアプリ「It's Got」（栄養成分表示・サプリメントラベル）および「Product Expiration Dates」（賞味・消費期限、バッチ番号、生鮮在庫管理）のドキュメントとサポート。
+
+## It's Got: The Food Database
+
+- [It's Got ユーザーガイド](https://help.screenstaring.com/ja/docs/itsgot/): Shopify向け It's Got Nutrition Facts アプリの使い方。
+- [サイトへの栄養成分表示ラベルの追加](https://help.screenstaring.com/ja/docs/itsgot/adding-labels/): テーマエディタ、商品説明、または埋め込みコードを使用して、栄養成分表示ラベルや Supplement Facts パネルなどを Shopify ストアに追加する方法。
+- [ラベル埋め込みコード](https://help.screenstaring.com/ja/docs/itsgot/adding-labels/embed-code/): ラベルの埋め込みコードをコピーし、任意のShopifyページ、ブログ記事、コレクション、または商品に貼り付けて、栄養成分表示ラベルを希望の場所に表示します。
+- [Shopifyテーマエディタ](https://help.screenstaring.com/ja/docs/itsgot/adding-labels/shopify/theme-editor): コード不要で、Shopifyテーマエディタのアプリブロックまたはメタフィールドの動的ソースを使用して商品テンプレートに栄養成分表示ラベルを追加します。
+- [「商品説明に追加」ボタン](https://help.screenstaring.com/ja/docs/itsgot/adding-labels/shopify/directly-from-app): 栄養成分表示ラベルや Supplement Facts ラベルを、Shopify商品の説明欄の上部、下部、またはカスタムCSS・XPathセレクタで指定した場所に自動追加します。
+- [テーマへのLiquidスニペット追加による自動表示](https://help.screenstaring.com/ja/docs/itsgot/adding-labels/shopify/liquid-snippet): It's Got の Liquid スニペットを Shopify テーマに追加し、カスタム Liquid ブロックでレンダリングして商品ページにラベルを自動表示します。
+- [ラベルの幅の設定](https://help.screenstaring.com/ja/docs/itsgot/label-width/): 栄養成分表示ラベルの幅を固定ピクセル値や親要素に対するパーセンテージで設定したり、デスクトップ・タブレット・モバイル別に異なるラベルを表示したりできます。
+- [固定ピクセル値](https://help.screenstaring.com/ja/docs/itsgot/label-width/fixed-pixel-value): ラベルを400pxなどの固定ピクセル幅に設定します。最大幅として適用されるため、スマートフォンなどの狭いカラムからはみ出すことはありません。
+- [親HTML要素のサイズに対するパーセンテージ](https://help.screenstaring.com/ja/docs/itsgot/label-width/percentage-of-its-parent-html-elements-size): ラベルの幅を100%など親要素に対するパーセンテージで設定し、配置先のテーマブロックや商品ページのカラム幅に合わせて自動調整します。
+- [ユーザーのデバイスに応じた切り替え](https://help.screenstaring.com/ja/docs/itsgot/label-width/vary-by-a-users-device): デスクトップ、タブレット、モバイル、カスタム画面幅、またはすべての画面を対象にデバイス別で異なるラベルを表示し、どの画面でも読みやすく保ちます。
+- [ラベルのデザインの変更](https://help.screenstaring.com/ja/docs/itsgot/display-settings/): 幅、フォント、色、枠線、カスタムCSSを使ってラベルのデザインを変更します。サイト全体のデフォルトとしても、ラベルや栄養素・行単位でも設定可能です。
+- [枠線、色、およびインデント](https://help.screenstaring.com/ja/docs/itsgot/display-settings/borders-colors-and-indentation): 16進数カラーコードや定義済みカラーを使用して、栄養成分表示ラベル全体の文字色・背景色、および個別のテキストブロックや栄養素の色を設定します。
+- [パネル見出し](https://help.screenstaring.com/ja/docs/itsgot/display-settings/panel-heading): Nutrition Facts、Supplement Facts、Drug Facts、Guaranteed Analysis など、ラベル上部のパネル見出しを変更します。HTML書式も利用可能です。
+- [栄養素の並び順](https://help.screenstaring.com/ja/docs/itsgot/display-settings/nutrient-order): ラベルフォーマットの標準順序の代わりに、行をドラッグして任意の順序に並べ替えることで、栄養成分表示ラベル上の栄養素の表示順をカスタマイズします。
+- [フォント](https://help.screenstaring.com/ja/docs/itsgot/display-settings/font): CSSフォントURLとフォントファミリーを指定して栄養成分表示ラベルに独自のWebフォントを設定し、埋め込み先ページのフォントを継承しないようにします。
+- [カスタムCSS](https://help.screenstaring.com/ja/docs/itsgot/display-settings/custom-css): It's Got のラベル表示設定にカスタムCSSを追加して、Shopifyストア上の栄養成分表示ラベルや Supplement Facts ラベルのスタイルを細かく調整します。
+- [栄養素、原材料名、その他のテキスト](https://help.screenstaring.com/ja/docs/itsgot/display-settings/nutrients-ingredients-and-other-text/): ラベル上の個別の栄養素、原材料名、警告文、テキストブロックごとに、インデント、フォント、色、その他のスタイルオプションを設定します。
+- [数量の単位とパーセンテージ](https://help.screenstaring.com/ja/docs/itsgot/display-settings/nutrients-ingredients-and-other-text/quantity-unit-and-percentage): 栄養素の数量と単位の間や数値とパーセンテージの間にスペースを追加（例：5g を 5 g に変更）したり、1日あたりの摂取基準値（%DV）の列を非表示にしたりします。
+- [葉酸塩（Folate）と葉酸（Folic Acid）](https://help.screenstaring.com/ja/docs/itsgot/display-settings/nutrients-ingredients-and-other-text/folate-folic-acid): FDAの表示ガイダンスに従い、米国の縦型 Nutrition Facts および Supplement Facts ラベルで葉酸塩（Folate）のすぐ下に葉酸（Folic Acid）を表示します。
+- [アミノ酸](https://help.screenstaring.com/ja/docs/itsgot/display-settings/nutrients-ingredients-and-other-text/amino-acids): Supplement Facts ラベルでアミノ酸を通常の栄養素リストから分離し、パネル下部の独立した Amino Acids セクションに表示します。
+- [ラベルの栄養素からWebページへリンクする](https://help.screenstaring.com/ja/docs/itsgot/display-settings-links): Nutrition Facts や Supplement Facts ラベル上の栄養素や栄養補助成分を任意のWebページへのリンクに設定し、同じ画面または新しいタブで開きます。
+- [ラベルテキストの翻訳](https://help.screenstaring.com/ja/docs/itsgot/translations): ラベルのロケールに対する翻訳を作成することで、原材料名や警告文、その他のブロックテキストなど、栄養成分表示ラベル上のあらゆるテキストを変更します。
+- [商品の一括インポート](https://help.screenstaring.com/ja/docs/itsgot/importing-products): CSVファイルを使用して商品と栄養データを一括インポートします。カスタム栄養素、摂取基準値に対する割合（%）、複数の摂取量単位にも対応しています。
+- [複数言語でのラベル作成](https://help.screenstaring.com/ja/docs/itsgot/multi-language): 商品ごとに独自のロケールを持つ複数のラベルを作成し、ラベルテキストや原材料名を翻訳して、Shopifyサイト上で自動言語切り替えを有効にします。
+- [ミールコンポーネントを組み合わせてラベルを生成する](https://help.screenstaring.com/ja/docs/itsgot/combine-api): 各ミールコンポーネントの栄養情報を1回入力するだけで、選択されたバリエーションを Combine API で合算し、1つの栄養成分表示ラベルを生成します。
+- [構造化データを使用したSEOとAIOの改善](https://help.screenstaring.com/ja/docs/itsgot/structured-data): Schema.org の栄養情報を追加し、商品ページに JSON-LD 構造化データを出力して SEO と AIO を改善します。
+- [レビュー依頼メールのドメイン認証](https://help.screenstaring.com/ja/docs/itsgot/review-request-email): DNSレコードでドメインを認証し、独自のメールアドレスからレビュー依頼メールを送信して到達率を高め、迷惑メールフォルダへの振り分けを防ぎます。
+- [API連携](https://help.screenstaring.com/ja/docs/itsgot/api-integration): It's Got API を使用して、SKU、バーコード、または Shopify ID で商品と栄養データを取得し、ラベルを PNG、JPG、PDF、HTML 形式でエクスポートします。
+- [よくある質問](https://help.screenstaring.com/ja/docs/itsgot/faq): It's Got に関するよくある質問と回答：未対応のラベルフォーマットや言語のリクエスト方法、タブ内でラベルが一部しか表示されない問題の解決方法。
+- [アプリのアンインストール](https://help.screenstaring.com/ja/docs/itsgot/uninstalling): アンインストール前の It's Got ラベル削除手順：商品説明に自動追加されたラベルの削除と、手動で追加した埋め込みコードの削除について。
+- [更新履歴](https://help.screenstaring.com/ja/docs/itsgot/changelog): Shopify向け It's Got 栄養成分表示アプリの主な変更点や新機能を、最新のリリース日から順にご紹介します。
+
+## Product Expiration Dates
+
+- [Product Expiration Dates ユーザーガイド](https://help.screenstaring.com/ja/docs/product-expiration-dates/): Shopify向けProduct Expiration Datesアプリの使い方。
+- [在庫管理方法の選択](https://help.screenstaring.com/ja/docs/product-expiration-dates/selecting-inventory-management-method): Product Expiration Datesが注文に在庫バッチを割り当てる方法（FEFO、FIFO、またはカスタムの在庫管理方法）を選択します。
+- [商品への有効期限データの追加](https://help.screenstaring.com/ja/docs/product-expiration-dates/adding-expiration-data/): Shopify商品に有効期限データを追加：在庫バッチ、有効期限、数量、バッチ番号、ロケーション、使用期限、および割引。
+- [バッチ単価の追跡](https://help.screenstaring.com/ja/docs/product-expiration-dates/adding-expiration-data/batch-unit-cost): バッチ単価の追跡：在庫バッチごとに原価を入力し、Shopifyの単一の「商品ごとの費用」項目の問題を回避します
+- [バッチへのドキュメントのアップロード](https://help.screenstaring.com/ja/docs/product-expiration-dates/adding-expiration-data/uploading-documents-to-a-batch): 在庫バッチへのドキュメントのアップロード：PDFや画像などのファイルをアップロードして、分析証明書（COA）、オーガニック認証、賞味期限データ、安全性・規制関連シートを在庫バッチに関連付けます
+- [有効期限データの一括インポート](https://help.screenstaring.com/ja/docs/product-expiration-dates/batch-import): CSVファイルを使用して有効期限と数量を一括インポートします。必須の列はSKU、有効期限、数量、およびロケーション名で、日付はYYYY-MM-DD形式を使用します。
+- [日付・時刻の表示形式の変更](https://help.screenstaring.com/ja/docs/product-expiration-dates/date-format): 設定ページでロケールを設定し、アプリ内の有効期限の表示形式を変更します。これは表示形式のみを変更し、保存されているバッチの日付には影響しません。
+- [期限切れ間近の在庫バッチの自動削除](https://help.screenstaring.com/ja/docs/product-expiration-dates/removing-expiring-batches): 在庫設定またはルールセットのアクションを使用して、期限切れ間近の在庫バッチをShopifyから自動的に削除し、販売不能な在庫をストアに残さないようにします。
+- [メール通知](https://help.screenstaring.com/ja/docs/product-expiration-dates/notifications): 商品の有効期限が切れる前にメール通知を設定します。全体共通の日数を設定するか、商品のコレクション別または商品タイプ別のアラートを設定します。
+- [サイトへの有効期限データの追加](https://help.screenstaring.com/ja/docs/product-expiration-dates/shopify-pages): テーマエディタのアプリブロックやカスタムテーマ用のLiquidスニペットを使用して、ストアフロントに有効期限、数量、使用期限データを表示します。
+- [期限切れ間近の商品の割引販売](https://help.screenstaring.com/ja/docs/product-expiration-dates/discounts): 複数段階のルールセットまたは従来方式を使用して、有効期限が近づいた商品を割引します。商品別、コレクション別、または商品タイプ別に設定可能です。
+- [選択された国に応じた日付形式の切り替え](https://help.screenstaring.com/ja/docs/product-expiration-dates/localizing-dates): テーマでShopifyのロケール対応日付フォーマットを使用して、顧客が選択した言語や地域に合わせて有効期限の表示形式を切り替えます。
+- [注文への在庫バッチのロケーション割り当て](https://help.screenstaring.com/ja/docs/product-expiration-dates/order-batch-location-assignment): 注文への在庫バッチの割り当て方法を選択：全ロケーション対象のFEFOまたはFIFO、Shopify注文ルーティングルール、または特定のフルフィルメントロケーション。
+- [在庫振替](https://help.screenstaring.com/ja/docs/product-expiration-dates/inventory-transfers): 在庫の移動時にもバッチデータを正確に維持：Shopifyでの在庫移動（振替）により、有効期限が最も近いバッチが移動元ロケーションから移動先ロケーションへ自動的に移動します。
+- [在庫プッシュ（同期）](https://help.screenstaring.com/ja/docs/product-expiration-dates/inventory-push): Product Expiration Datesを信頼できる唯一の情報源に：アプリからShopifyへ利用可能数量または手元在庫数量としてバッチ数量をプッシュします（バンドルを含む）。
+- [通知、注文印刷、および納品書](https://help.screenstaring.com/ja/docs/product-expiration-dates/notifications-and-packing-slip): 既製のLiquidスニペットを使用して、注文確認メール、納品書、Order Printerテンプレートに有効期限とバッチ番号を追加します。
+- [Shopify POS（販売時点情報管理）連携](https://help.screenstaring.com/ja/docs/product-expiration-dates/pos-integration): Shopify POSタイルを使用して実店舗での販売時に在庫バッチを割り当て。会計時にPOSロケーションの在庫からバッチを選択できます。
+- [バーコードスキャナーによる入力](https://help.screenstaring.com/ja/docs/product-expiration-dates/barcode-scanner): Shopifyモバイルアプリで商品のバーコードをスキャンし、商品の検索や有効期限・在庫バッチの割り当てを入庫時に素早く行います。
+- [Shopifyでの注文有効期限およびバッチ番号の確認](https://help.screenstaring.com/ja/docs/product-expiration-dates/viewing-order-expiry-dates-and-batch-numbers): 注文ブロックまたは「追加の詳細」セクションを使用して、Shopify管理画面で注文に割り当てられた有効期限とバッチ番号を確認します。
+- [複数ストア間での在庫共有](https://help.screenstaring.com/ja/docs/product-expiration-dates/sharing-inventory): 複数のShopifyストアを連携させ、一致するSKUまたはバーコードと同一のロケーション名を使用して、1つの有効期限データセットを共有します。
+- [無効化された商品](https://help.screenstaring.com/ja/docs/product-expiration-dates/disabled-products): Shopifyで削除された商品は、無効化された商品としてバッチ履歴が保持されます。ストア間で在庫を共有する際、重複する商品を無効化して処理対象外に設定できます。
+- [有効期限データのメタフィールド](https://help.screenstaring.com/ja/docs/product-expiration-dates/expiration-data-metafields): expiration_dates名前空間の下に追加される有効期限メタフィールドのリファレンス。割り当て、使用期限、バンドル、最短有効期限を網羅しています。
+- [注文に割り当てられた有効期限データ](https://help.screenstaring.com/ja/docs/product-expiration-dates/expiration-data-orders): 注文明細品目に割り当てられた有効期限とバッチ番号をShopifyの注文属性として公開。プロパティのフォーマットとLiquidでの解析例を含みます。
+- [API連携](https://help.screenstaring.com/ja/docs/product-expiration-dates/api-integration/): Product Expiration Dates APIを使用して、プログラムから在庫バッチおよび注文のバッチ割り当てを管理します。
+- [在庫バッチ](https://help.screenstaring.com/ja/docs/product-expiration-dates/api-integration/inventory-batches): Product Expiration Dates APIを使用してプログラムで在庫バッチを管理：SKU、バーコード、またはバリエーションIDによって有効期限と数量を照会・設定します。
+- [注文](https://help.screenstaring.com/ja/docs/product-expiration-dates/api-integration/orders): Product Expiration Dates APIを使用してプログラムから注文のバッチ割り当てを管理：注文を照会し、注文明細品目のバッチを割り当てまたは更新します。
+
+## その他の言語
+
+- [Deutsch](https://help.screenstaring.com/de/llms.txt)
+- [English](https://help.screenstaring.com/llms.txt)
+- [Español](https://help.screenstaring.com/es/llms.txt)
+- [Français](https://help.screenstaring.com/fr/llms.txt)
+- [Português (Brasil)](https://help.screenstaring.com/pt-BR/llms.txt)
+- [Português (Portugal)](https://help.screenstaring.com/pt-PT/llms.txt)
+- [简体中文](https://help.screenstaring.com/zh/llms.txt)
+
+## サポート
+
+- [サポート](https://screenstaring.com/#contact)
+- [ドキュメント全文](https://help.screenstaring.com/ja/llms-full.txt): AIアシスタントおよびオフライン閲覧向けに、すべてのドキュメントページを1つのファイルにまとめたものです。

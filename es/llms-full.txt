@@ -185,7 +185,7 @@ También puedes agregar a las descripciones de tus productos cuando [importas pr
 
 Source: https://help.screenstaring.com/es/docs/itsgot/adding-labels/shopify/liquid-snippet
 
-La mejor forma de agregar etiquetas de productos a tu sitio de Shopify es [a través del editor de temas de Shopify](theme-editor).
+La mejor forma de agregar etiquetas de productos a tu sitio de Shopify es [a través del editor de temas de Shopify](./theme-editor.mdx).
 Las instrucciones que aparecen aquí son solo para los casos que el editor de temas no puede manejar.
 
 Este es un proceso de dos pasos: 1) agrega nuestro fragmento de código Liquid a tu tema y 2) renderiza el fragmento en la ubicación donde quieres que se muestre la etiqueta.

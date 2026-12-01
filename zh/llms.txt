@@ -1,0 +1,81 @@
+# ScreenStaring Documentation
+
+> ScreenStaring 旗下 Shopify 应用文档与支持：It's Got（营养成分与膳食补充剂标签）和 Product Expiration Dates（到期日、批次号及易腐产品库存管理）。
+
+## It's Got: The Food Database
+
+- [It's Got 用户指南](https://help.screenstaring.com/zh/docs/itsgot/): 如何使用适用于 Shopify 的 It's Got Nutrition Facts 应用。
+- [向网站添加营养成分标签](https://help.screenstaring.com/zh/docs/itsgot/adding-labels/): 向 Shopify 商店添加营养成分标签、膳食补充剂成分面板及其他类型标签的方法：模版编辑器、产品描述或嵌入代码。
+- [标签嵌入代码](https://help.screenstaring.com/zh/docs/itsgot/adding-labels/embed-code/): 复制标签嵌入代码并粘贴到任意 Shopify 页面、博客文章、产品系列或产品中，在理想位置精准展示营养成分标签。
+- [Shopify 模版编辑器](https://help.screenstaring.com/zh/docs/itsgot/adding-labels/shopify/theme-editor): 无需编写代码，即可在 Shopify 模版编辑器中通过应用分块或元字段动态源，将营养成分标签添加到产品模版中。
+- [“添加到产品描述”按钮](https://help.screenstaring.com/zh/docs/itsgot/adding-labels/shopify/directly-from-app): 通过自动插入或自定义 CSS、XPath 选择器位置，将营养成分或膳食补充剂标签添加到 Shopify 产品描述的顶部、底部或指定位置。
+- [通过向模版添加 Liquid 代码片段自动显示标签](https://help.screenstaring.com/zh/docs/itsgot/adding-labels/shopify/liquid-snippet): 将 It's Got 的 Liquid 代码片段添加到 Shopify 模版，并通过自定义 Liquid 分块渲染，使产品标签自动显示在产品页面上。
+- [设置标签宽度](https://help.screenstaring.com/zh/docs/itsgot/label-width/): 将营养成分标签宽度设为固定像素值或父元素的百分比，或者为桌面端、平板电脑和移动端展示不同的标签。
+- [固定像素值](https://help.screenstaring.com/zh/docs/itsgot/label-width/fixed-pixel-value): 将标签设为固定像素宽度（例如 400px），并作为最大宽度生效，确保在手机等小屏幕的窄栏中不会溢出。
+- [父 HTML 元素尺寸的百分比](https://help.screenstaring.com/zh/docs/itsgot/label-width/percentage-of-its-parent-html-elements-size): 将标签宽度设为父元素的百分比（例如 100%），使其随所在的模版分块或产品页面栏宽自动缩放。
+- [随用户设备变化](https://help.screenstaring.com/zh/docs/itsgot/label-width/vary-by-a-users-device): 根据设备展示不同的标签：指定桌面端、平板电脑、移动端、自定义屏幕宽度范围或所有屏幕，确保文本清晰可读。
+- [修改标签设计](https://help.screenstaring.com/zh/docs/itsgot/display-settings/): 通过宽度、字体、颜色、边框及自定义 CSS 设置修改标签设计，支持设为全站默认值或按单个标签、营养素及数据行配置。
+- [边框、颜色与缩进](https://help.screenstaring.com/zh/docs/itsgot/display-settings/borders-colors-and-indentation): 使用十六进制颜色代码或预设颜色设置营养成分标签的文本颜色和背景颜色，包括单独设置文本分块与营养素的颜色。
+- [面板标题](https://help.screenstaring.com/zh/docs/itsgot/display-settings/panel-heading): 修改标签顶部的面板标题（如 Nutrition Facts、Supplement Facts、Drug Facts 或 Guaranteed Analysis），支持可选的 HTML 格式。
+- [营养素排序](https://help.screenstaring.com/zh/docs/itsgot/display-settings/nutrient-order): 通过拖拽数据行自定义营养成分或膳食补充剂标签上的营养素排列顺序，替代所选标签格式的默认顺序。
+- [字体](https://help.screenstaring.com/zh/docs/itsgot/display-settings/font): 通过 CSS 字体 URL 和字体族名称为营养成分标签指定独立的网页字体，使其不继承嵌入页面的字体。
+- [自定义 CSS](https://help.screenstaring.com/zh/docs/itsgot/display-settings/custom-css): 在 It's Got 标签显示设置中添加自定义 CSS，精细调整 Shopify 商店中营养成分和膳食补充剂标签的样式。
+- [营养素、配料及其他文本](https://help.screenstaring.com/zh/docs/itsgot/display-settings/nutrients-ingredients-and-other-text/): 单独配置标签上的各项营养素、配料、警示信息及文本分块：按元素自定义缩进、字体、颜色及其他样式选项。
+- [含量单位与百分比](https://help.screenstaring.com/zh/docs/itsgot/display-settings/nutrients-ingredients-and-other-text/quantity-unit-and-percentage): 在营养素数值与单位之间或数值与百分比之间添加空格（例如将 5g 显示为 5 g），或隐藏每日参考值百分比列。
+- [叶酸与合成叶酸](https://help.screenstaring.com/zh/docs/itsgot/display-settings/nutrients-ingredients-and-other-text/folate-folic-acid): 遵循美国 FDA 标签指南，在美国竖版 Nutrition Facts 和 Supplement Facts 标签上将合成叶酸紧接显示在叶酸下方。
+- [氨基酸](https://help.screenstaring.com/zh/docs/itsgot/display-settings/nutrients-ingredients-and-other-text/amino-acids): 将氨基酸从营养素列表中移出，放入 Supplement Facts 标签底部独立的氨基酸区域中（仅在产品含有氨基酸时显示）。
+- [从标签营养素链接到网页](https://help.screenstaring.com/zh/docs/itsgot/display-settings-links): 将营养成分或膳食补充剂标签上的营养素或膳食成分转换为指向任意网页的链接，支持在当前窗口或新标签页中打开。
+- [翻译标签文本](https://help.screenstaring.com/zh/docs/itsgot/translations): 通过为标签的语言区域创建翻译条目，修改营养成分标签上的任意文本（包括配料、警示信息及其他分块文本）。
+- [批量导入产品](https://help.screenstaring.com/zh/docs/itsgot/importing-products): 通过 CSV 文件批量导入产品及其营养成分数据，支持自定义营养素、参考摄入量百分比以及同一产品的多份食用份量数据。
+- [创建多语言标签](https://help.screenstaring.com/zh/docs/itsgot/multi-language): 为每个产品创建具有独立语言区域的多个标签，翻译标签文本与配料，并在您的 Shopify 网站上启用自动语言切换。
+- [组合餐品组件生成标签](https://help.screenstaring.com/zh/docs/itsgot/combine-api): 通过餐品组件构建营养成分标签：只需录入一次各组件的营养数据，即可使用 Combine API 将所选多属性合并为一个标签。
+- [使用结构化数据提升 SEO 和 AIO](https://help.screenstaring.com/zh/docs/itsgot/structured-data): 将 Schema.org 营养成分信息添加为 Shopify 多属性元字段，并在产品页面输出 JSON-LD 结构化数据以提升 SEO 表现。
+- [评价请求邮件域名验证](https://help.screenstaring.com/zh/docs/itsgot/review-request-email): 通过 DNS 记录验证您的域名，以便使用自有邮箱地址发送评价请求邮件，提升送达率并避免被归入垃圾邮件文件夹。
+- [API 集成](https://help.screenstaring.com/zh/docs/itsgot/api-integration): 使用 It's Got API 按 SKU、条码或 Shopify ID 获取产品及其营养成分数据，并将标签导出为 PNG、JPG、PDF 或 HTML 格式。
+- [常见问题解答](https://help.screenstaring.com/zh/docs/itsgot/faq): It's Got 常见问题解答：如何申请新增缺失的标签格式或语言，以及如何修复选项卡中标签显示不全或无法完全加载的问题。
+- [卸载应用](https://help.screenstaring.com/zh/docs/itsgot/uninstalling): 卸载应用前移除 It's Got 标签：删除自动添加到产品描述中的标签，并手动移除您添加到网站上的嵌入代码。
+- [更新日志](https://help.screenstaring.com/zh/docs/itsgot/changelog): 适用于 Shopify 的 It's Got Nutrition Facts 应用的重要变更与新功能摘要，按发布日期倒序排列。
+
+## Product Expiration Dates
+
+- [Product Expiration Dates 用户指南](https://help.screenstaring.com/zh/docs/product-expiration-dates/): 如何使用适用于 Shopify 的 Product Expiration Dates 应用。
+- [选择库存管理方法](https://help.screenstaring.com/zh/docs/product-expiration-dates/selecting-inventory-management-method): 选择 Product Expiration Dates 向订单分配库存批次的方式 —— FEFO、FIFO 或自定义库存管理方法。
+- [为产品添加到期数据](https://help.screenstaring.com/zh/docs/product-expiration-dates/adding-expiration-data/): 为 Shopify 产品添加到期数据：库存批次、到期日、数量、批次号、地点、开封后使用期限数值以及折扣。
+- [跟踪批次单位成本](https://help.screenstaring.com/zh/docs/product-expiration-dates/adding-expiration-data/batch-unit-cost): 跟踪批次单位成本：为每个库存批次录入成本，避免 Shopify 单一“单位成本”字段所带来的局限性。
+- [为批次上传文档](https://help.screenstaring.com/zh/docs/product-expiration-dates/adding-expiration-data/uploading-documents-to-a-batch): 为库存批次上传文档：通过上传 PDF、图片等文件，将分析证书 (COA)、有机认证、保质期检测报告及安全合规文件关联至库存批次。
+- [批量导入到期数据](https://help.screenstaring.com/zh/docs/product-expiration-dates/batch-import): 通过 CSV 文件批量导入到期日和数量。必填列为 SKU、到期日、数量和地点；日期格式需为 YYYY-MM-DD。
+- [更改日期和时间格式](https://help.screenstaring.com/zh/docs/product-expiration-dates/date-format): 通过在设置页面配置语言区域，更改应用中到期日的显示格式。此设置仅调整显示格式，不会影响已保存的批次日期。
+- [自动移除即将到期的库存批次](https://help.screenstaring.com/zh/docs/product-expiration-dates/removing-expiring-batches): 通过库存设置或规则集操作自动从 Shopify 中移除即将到期的库存批次，避免不可售库存留在店铺中。
+- [邮件通知](https://help.screenstaring.com/zh/docs/product-expiration-dates/notifications): 设置产品到期前的邮件提醒。可设定全局通知天数，也可按产品系列或产品类型分别配置提醒。
+- [在网店中添加到期数据](https://help.screenstaring.com/zh/docs/product-expiration-dates/shopify-pages): 使用模版编辑器应用分块或自定义模版的 Liquid 代码片段，在您的在线商店中展示到期日、数量及开封后使用期限数据。
+- [对即将到期的产品打折销售](https://help.screenstaring.com/zh/docs/product-expiration-dates/discounts): 当产品临近到期日时进行打折销售：可通过多阶段规则集或传统方法配置，支持按产品、产品系列或产品类型进行设置。
+- [根据所选国家/地区动态调整日期格式](https://help.screenstaring.com/zh/docs/product-expiration-dates/localizing-dates): 通过在模版中使用与 Shopify 语言区域相适应的日期格式，使到期日格式贴合顾客所选的语言或地区习惯。
+- [订单库存批次的地点分配](https://help.screenstaring.com/zh/docs/product-expiration-dates/order-batch-location-assignment): 选择向订单分配库存批次的方式：跨地点的 FEFO 或 FIFO、Shopify 订单转单规则，或指定特定发货地点。
+- [库存转移](https://help.screenstaring.com/zh/docs/product-expiration-dates/inventory-transfers): 当库存发生调拨转移时保持批次数据准确：Shopify 库存转移会自动将最早到期的批次从源地点调拨移动至目的地地点。
+- [库存推送（同步）](https://help.screenstaring.com/zh/docs/product-expiration-dates/inventory-push): 让 Product Expiration Dates 成为库存的唯一权威来源：将应用中的批次数量作为可售或现有库存量推送到 Shopify，支持捆绑产品。
+- [通知、订单打印与装箱单](https://help.screenstaring.com/zh/docs/product-expiration-dates/notifications-and-packing-slip): 使用现成的 Liquid 代码片段，将到期日和批次号添加到订单确认邮件、装箱单以及 Order Printer 模版中。
+- [Shopify POS（销售点）集成](https://help.screenstaring.com/zh/docs/product-expiration-dates/pos-integration): 在实体店内销售期间，借助 Shopify POS 快捷功能方块分配库存批次；结账时可直接选用该 POS 地点的可用批次。
+- [通过条码扫描枪录入](https://help.screenstaring.com/zh/docs/product-expiration-dates/barcode-scanner): 在 Shopify 移动应用中扫描产品条码，在商品入库时更快捷地查找产品并分配到期日或库存批次。
+- [在 Shopify 后台中查看订单到期日和批次号](https://help.screenstaring.com/zh/docs/product-expiration-dates/viewing-order-expiry-dates-and-batch-numbers): 在 Shopify 后台中，通过订单分块或“其他详细信息”区域查看分配给订单的到期日和批次号。
+- [在多个店铺之间共享库存](https://help.screenstaring.com/zh/docs/product-expiration-dates/sharing-inventory): 通过关联多个 Shopify 店铺共享同一套到期数据；各店铺需使用一致的 SKU 或条码以及相同的地点名称。
+- [已停用产品](https://help.screenstaring.com/zh/docs/product-expiration-dates/disabled-products): 在 Shopify 中被删除的产品将作为已停用产品保留其批次历史记录。多店铺共享库存时，可停用重复产品以阻止对其进行处理。
+- [到期数据元字段](https://help.screenstaring.com/zh/docs/product-expiration-dates/expiration-data-metafields): 在 expiration_dates 命名空间下添加的到期日元字段参考指南，涵盖批次分配、开封后使用期限数值、捆绑产品及最早到期批次。
+- [分配给订单的到期数据](https://help.screenstaring.com/zh/docs/product-expiration-dates/expiration-data-orders): 将分配给订单明细项的到期日和批次号以 Shopify 订单属性形式公开，包含属性格式及 Liquid 解析示例。
+- [API 集成](https://help.screenstaring.com/zh/docs/product-expiration-dates/api-integration/): 通过 Product Expiration Dates API 以编程方式管理库存批次及订单批次分配。
+- [库存批次](https://help.screenstaring.com/zh/docs/product-expiration-dates/api-integration/inventory-batches): 通过 Product Expiration Dates API 以编程方式管理库存批次：按 SKU、条码或多属性 ID 查询或设置到期日及数量。
+- [订单](https://help.screenstaring.com/zh/docs/product-expiration-dates/api-integration/orders): 通过 Product Expiration Dates API 以编程方式管理订单批次分配：查询订单以及为订单明细项分配或更新批次。
+
+## 其他语言
+
+- [Deutsch](https://help.screenstaring.com/de/llms.txt)
+- [English](https://help.screenstaring.com/llms.txt)
+- [Español](https://help.screenstaring.com/es/llms.txt)
+- [Français](https://help.screenstaring.com/fr/llms.txt)
+- [日本語](https://help.screenstaring.com/ja/llms.txt)
+- [Português (Brasil)](https://help.screenstaring.com/pt-BR/llms.txt)
+- [Português (Portugal)](https://help.screenstaring.com/pt-PT/llms.txt)
+
+## 支持
+
+- [支持](https://screenstaring.com/#contact)
+- [完整文档文本](https://help.screenstaring.com/zh/llms-full.txt): 将所有文档页面汇总于单个文件中，便于 AI 助手读取与离线阅读。

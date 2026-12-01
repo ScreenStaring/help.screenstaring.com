@@ -1,0 +1,3008 @@
+# ScreenStaring Documentation
+
+> Dokumentation und Support für die Shopify-Apps von ScreenStaring: It's Got (Nährwert- und Nahrungsergänzungsmittel-Etiketten) und Product Expiration Dates (Mindesthaltbarkeitsdaten, Chargennummern und Bestandsverwaltung für verderbliche Produkte).
+
+Documentation language: Deutsch. Source: https://help.screenstaring.com/de/docs/
+
+---
+
+# It's Got: The Food Database
+
+## It's Got Benutzerhandbuch
+
+Source: https://help.screenstaring.com/de/docs/itsgot/
+
+[It's Got](https://apps.shopify.com/nutrition-facts?utm_source=screenstaring-documention&utm_medium=web&utm_campaign=app-link) verwaltet Nährwertdaten von Produkten und ermöglicht es Ihnen, Informationstabellen für Nahrungsergänzungsmittel, Arzneimittel, Tiernahrung und Lebensmittel zu Ihrer Website hinzuzufügen.
+Etiketten können in gängigen Formaten für zahlreiche Länder und Sprachen erstellt werden.
+
+- [Nährwertetiketten zu Ihrer Website hinzufügen](https://help.screenstaring.com/de/docs/itsgot/adding-labels)
+- [Breite eines Etiketts festlegen](https://help.screenstaring.com/de/docs/itsgot/label-width)
+- [Design eines Etiketts anpassen](https://help.screenstaring.com/de/docs/itsgot/display-settings)
+- [Nährstoffe auf Etiketten mit Webseiten verlinken](https://help.screenstaring.com/de/docs/itsgot/display-settings-links)
+- [Etikettentext übersetzen](https://help.screenstaring.com/de/docs/itsgot/translations)
+- [Produkte gesammelt importieren](https://help.screenstaring.com/de/docs/itsgot/importing-products)
+- [Etiketten in mehreren Sprachen erstellen](https://help.screenstaring.com/de/docs/itsgot/multi-language)
+- [Mahlzeitenkomponenten zu einem Etikett kombinieren](https://help.screenstaring.com/de/docs/itsgot/combine-api)
+- [Strukturierte Daten für verbessertes SEO nutzen](https://help.screenstaring.com/de/docs/itsgot/structured-data)
+- [Domain-Verifizierung für Bewertungsanfrage-E-Mails](https://help.screenstaring.com/de/docs/itsgot/review-request-email)
+- [API-Integration](https://help.screenstaring.com/de/docs/itsgot/api-integration)
+- [App deinstallieren](https://help.screenstaring.com/de/docs/itsgot/uninstalling)
+- [Häufig gestellte Fragen](https://help.screenstaring.com/de/docs/itsgot/faq)
+- [Änderungsprotokoll](https://help.screenstaring.com/de/docs/itsgot/changelog)
+
+---
+
+## Nährwertetiketten zu Ihrer Website hinzufügen
+
+Source: https://help.screenstaring.com/de/docs/itsgot/adding-labels/
+
+Es gibt verschiedene Möglichkeiten, Nährwertetiketten zu Ihrer Website hinzuzufügen.
+
+## Shopify
+
+Wenn Sie Shopify verwenden, installieren Sie unsere [Nutrition Facts Shopify App](https://apps.shopify.com/nutrition-facts?utm_source=screenstaring-documention&utm_medium=web&utm_campaign=app-link).
+
+Die meisten Shopify-Nutzer sollten den Shopify-Theme-Editor verwenden, um die Nährwertetiketten hinzuzufügen.
+
+- [Shopify-Theme-Editor](https://help.screenstaring.com/de/docs/itsgot/adding-labels/shopify/theme-editor)
+- [Schaltfläche „Zur Produktbeschreibung hinzufügen“](https://help.screenstaring.com/de/docs/itsgot/adding-labels/shopify/directly-from-app)
+
+## Etiketten-Einbettungscode
+
+Der Einbettungscode kann verwendet werden, um das Etikett eines Produkts an einer beliebigen Stelle anzuzeigen.
+
+- [Etiketten-Einbettungscode](https://help.screenstaring.com/de/docs/itsgot/adding-labels/embed-code)
+Sie können außerdem die [Combine API](https://help.screenstaring.com/de/docs/itsgot/combine-api) verwenden.
+
+---
+
+## Etiketten-Einbettungscode
+
+Source: https://help.screenstaring.com/de/docs/itsgot/adding-labels/embed-code/
+
+Der Etiketten-Einbettungscode ist ein HTML-Snippet, mit dem Sie ein Etikett auf jeder beliebigen Seite Ihrer Website einfügen können.
+
+So fügen Sie ein Etikett mithilfe des Einbettungscodes hinzu:
+
+1. Erstellen Sie ein Produktetikett.
+   Falls das Produkt bereits vorhanden ist, suchen Sie es auf der Seite Meine Etiketten und klicken Sie auf den Namen des Produkts.
+
+2. Klicken Sie auf die Schaltfläche Copy Code (Code kopieren), um den Einbettungscode in die Zwischenablage zu kopieren. Dadurch können Sie den Code in einem späteren Schritt in Ihre Website einfügen:
+
+3. Wählen Sie aus, wo Sie das Snippet einfügen möchten. Im Screenshot unten werden Blogbeiträge und Seiten verwendet, diese Anleitung gilt jedoch ebenso für Kollektionen und Produkte:
+
+4. Wählen Sie einen bestehenden Blogbeitrag (bzw. eine Seite, eine Kollektion oder ein Produkt) aus, zu dem Sie das Etikett hinzufügen möchten. Falls der Blogbeitrag noch nicht existiert, erstellen Sie einen neuen:
+
+5. Suchen Sie im Inhaltsbereich die Stelle, an der Ihr Produktetikett angezeigt werden soll. Da Sie zum Einfügen des Einbettungscodes in den HTML-Modus wechseln, empfiehlt es sich, zunächst einen Platzhaltertext einzugeben, den Sie anschließend ersetzen können. In diesem Beispiel haben wir den Text *REPLACE ME* eingefügt:
+
+6. Klicken Sie auf die Schaltfläche, um im HTML-Modus zu bearbeiten:
+
+7. Der Inhaltsbereich zeigt nun HTML-Code an:
+
+8. Entfernen Sie den Text *REPLACE ME* und fügen Sie den in Schritt 2 kopierten Einbettungscode ein:
+
+9. Klicken Sie abschließend auf die Schaltfläche Speichern:
+
+Das Produktetikett ist nun Bestandteil des Blogbeitrags.
+
+---
+
+## Shopify-Theme-Editor
+
+Source: https://help.screenstaring.com/de/docs/itsgot/adding-labels/shopify/theme-editor
+
+Mithilfe des [Shopify-Theme-Editors](https://help.shopify.com/de/manual/online-store/themes/customizing-themes/theme-editor/using-the-theme-editor#access-the-theme-editor)
+(Theme-Anpassung) können Sie Etiketten
+[als Abschnitt oder Block](https://help.shopify.com/de/manual/online-store/themes/customizing-themes/theme-editor/using-the-theme-editor#sections-and-blocks)
+zu einer Produktvorlage hinzufügen oder sie
+[über ein Metafeld](https://help.shopify.com/de/manual/custom-data/metafields/displaying-metafields-on-your-online-store#theme-editor-metafields)
+(dynamische Quelle) mit einem bestehenden Abschnitt oder Block verknüpfen.
+
+## Etikett als Block hinzufügen
+
+1. Öffnen Sie Ihr Theme im Theme-Editor
+1. Wählen Sie im Theme-Editor die Produktvorlage aus, zu der Sie Etiketten hinzufügen möchten:
+
+1. Wählen Sie die gewünschte Stelle innerhalb der Produktvorlage aus. Bewegen Sie dazu den Mauszeiger über den gewünschten Einfügebereich:
+
+1. Klicken Sie auf die Schaltfläche zum Hinzufügen eines Blocks und wählen Sie im Bereich „Apps“ den Eintrag *Nutrition Facts*:
+
+1. Dadurch wird der ausgewählten Vorlage ein Block *Nutrition Facts* hinzugefügt:
+
+1. Klicken Sie auf den Block *Nutrition Facts*, um auf zusätzliche Konfigurationsoptionen zuzugreifen
+1. Klicken Sie auf Speichern
+
+Produktetiketten werden nun auf Ihrer Website angezeigt.
+
+## Etikett über ein Metafeld hinzufügen
+
+Dies funktioniert nur, wenn der Zielabschnitt oder -block dynamische Quellen unterstützt.
+
+1. Öffnen Sie Ihr Theme im Theme-Editor
+1. Suchen Sie im Theme-Editor den Abschnitt oder Block, zu dem Sie Etiketten hinzufügen möchten, und klicken Sie darauf. In diesem Beispiel fügen wir sie zu einem Block *Text* hinzu:
+
+1. Klicken Sie innerhalb der Konfiguration des Blocks *Text* auf die Schaltfläche Dynamische Quelle verbinden:
+
+1. Stellen Sie sicher, dass die Quellen der Produktvorlage ausgewählt sind:
+
+   Falls sie nicht ausgewählt sind, klicken Sie auf die aktuell ausgewählte Überschrift und ändern Sie die Quelle auf die Produktvorlage
+
+1. Suchen Sie in der Liste der dynamischen Quellen nach *Nutrition Facts app label embed code* und wählen Sie diesen Eintrag aus:
+
+1. Nach der Auswahl wird der Eintrag als Quelle im zugehörigen Feld angezeigt:
+
+1. Klicken Sie auf Speichern
+
+Produktetiketten werden nun auf Ihrer Website angezeigt.
+
+## An anderen Stellen
+
+Wenn Sie Etiketten an einer Stelle außerhalb der Produktvorlage oder an einem beliebigen anderen Ort auf Ihrer Website hinzufügen möchten, nutzen Sie eine der folgenden Möglichkeiten:
+
+- [Liquid-Snippet](https://help.screenstaring.com/de/docs/itsgot/adding-labels/shopify/liquid-snippet)
+- [Etiketten-Einbettungscode](https://help.screenstaring.com/de/docs/itsgot/adding-labels/embed-code)
+
+---
+
+## Schaltfläche „Zur Produktbeschreibung hinzufügen“
+
+Source: https://help.screenstaring.com/de/docs/itsgot/adding-labels/shopify/directly-from-app
+
+Ein Nährwertetikett kann oben, unten oder an einer benutzerdefinierten Position in der Beschreibung Ihres Produkts hinzugefügt werden.
+Sie können eine dieser Optionen auf der Einstellungsseite Ihres Kontos als Standard festlegen.
+
+Eine benutzerdefinierte Position wird in der Regel verwendet, wenn die Beschreibung Tabs oder ein Akkordeon enthält und das Etikett einem bestimmten Bereich hinzugefügt werden soll (weitere Informationen finden Sie in der Anleitung unten).
+
+So fügen Sie ein Etikett zur Produktbeschreibung hinzu:
+
+1. Erstellen Sie ein Produktetikett. Falls das Produkt bereits vorhanden ist, suchen Sie es auf der Seite Meine Etiketten und klicken Sie auf den Namen des Produkts.
+
+2. Suchen Sie auf der Produktseite den Bereich *Add to Product's Description* (Zur Produktbeschreibung hinzufügen)
+3. Wählen Sie aus, wo das Etikett hinzugefügt werden soll: oben (*top*), unten (*bottom*) oder benutzerdefiniert (*custom*):
+
+   Der Wert für die benutzerdefinierte Position muss [ein CSS- oder XPath-Selektor](https://www.awesome-testing.com/2017/05/how-to-find-test-cssselector-using.html) sein.
+
+4. Klicken Sie auf die Schaltfläche Add (Hinzufügen)
+
+Das Etikett wird in die Beschreibung Ihres Produkts eingefügt. Es kann bis zu einer Minute dauern, bis das Etikett auf der Produktseite erscheint.
+
+Achten Sie beim Bearbeiten der Produktbeschreibung im Shopify-Adminbereich darauf, den Einbettungscode des Etiketts nicht versehentlich zu entfernen
+
+Sie können Etiketten auch dann zu Ihren Produktbeschreibungen hinzufügen, wenn Sie [Produkte gesammelt importieren](https://help.screenstaring.com/de/docs/itsgot/importing-products).
+
+---
+
+## Automatisch durch Hinzufügen unseres Liquid-Snippets zu Ihrem Theme
+
+Source: https://help.screenstaring.com/de/docs/itsgot/adding-labels/shopify/liquid-snippet
+
+Der beste Weg, Produktetiketten zu Ihrer Shopify-Website hinzuzufügen, ist [über den Shopify-Theme-Editor](./theme-editor.mdx).
+Die hier beschriebene Anleitung ist nur für Fälle gedacht, die sich nicht über den Theme-Editor lösen lassen.
+
+Dies erfolgt in zwei Schritten: 1) Fügen Sie unser Liquid-Code-Snippet zu Ihrem Theme hinzu und 2) rendern Sie das Snippet an der Stelle, an der das Etikett angezeigt werden soll.
+
+## Hinzufügen unseres Snippets zu Ihrem Theme
+
+1.  shopify.toString()}>Rufen Sie den Shopify-Adminbereich auf
+2. [Öffnen Sie den Code-Editor Ihres Themes](https://shopify.dev/docs/storefronts/themes/tools/code-editor#accessing-the-code-editor)
+3. [Fügen Sie eine neue Theme-Datei hinzu](https://shopify.dev/docs/storefronts/themes/tools/code-editor#adding-theme-files)
+   - Klicken Sie auf das Verzeichnis *snippets*
+   - Klicken Sie auf Neues Snippet hinzufügen
+   - Verwenden Sie als Dateinamen `itsgot-product-label-embed-code.liquid`
+   - Klicken Sie auf Fertig
+4. Dadurch wird im Editor ein neuer leerer Tab namens `snippets/itsgot-product-label-embed-code.liquid` geöffnet
+5. Kopieren Sie den Code aus [unserem Liquid-Snippet](https://help.screenstaring.com/de/itsgot/images/itsgot-product-label-embed-code.txt) und fügen Sie ihn in den Tab ein
+6. Klicken Sie auf Speichern
+7. Klicken Sie erneut auf [Neue Theme-Datei hinzufügen](https://shopify.dev/docs/storefronts/themes/tools/code-editor#adding-theme-files)
+   - Klicken Sie auf das Verzeichnis *snippets*
+   - Klicken Sie auf Neues Snippet hinzufügen
+   - Verwenden Sie als Dateinamen `itsgot-product-label.liquid`
+   - Klicken Sie auf Fertig
+8. Dadurch wird im Editor ein neuer leerer Tab namens `snippets/itsgot-product-label.liquid` geöffnet
+9. Kopieren Sie den Code aus [unserem Liquid-Snippet](https://help.screenstaring.com/de/itsgot/images/itsgot-product-label.txt) und fügen Sie ihn in den Tab ein
+10. Klicken Sie auf Speichern
+
+## Anzeigen des Produktetiketts
+
+Nachdem Sie [unser Snippet zu Ihrem Theme hinzugefügt](#adding-labels-liquid-snippet-theme) haben, besteht der nächste Schritt darin, es an der Stelle zu rendern, an der das Etikett angezeigt werden soll. Dies kann über den Shopify-Adminbereich auf der Seite zur Theme-Anpassung erfolgen.
+
+1. Öffnen Sie Ihr Theme im Theme-Editor
+1. Wählen Sie im Theme-Editor *Produkte* und dann *Standardprodukt* (oder die gewünschte Vorlage) aus
+1. Wenn Sie das Etikett zu einem bestehenden Abschnitt hinzufügen möchten, klicken Sie innerhalb dieses Abschnitts auf die Schaltfläche zum Hinzufügen eines Blocks und wählen Sie *Benutzerdefiniertes Liquid* (*Custom liquid*) oder, falls nicht verfügbar, *HTML* (beachten Sie, dass der *HTML*-Block Liquid unterstützen muss):
+
+1. Wenn Sie das Etikett zu einem neuen Abschnitt hinzufügen möchten, klicken Sie auf die Schaltfläche Abschnitt hinzufügen und wählen Sie *Benutzerdefiniertes Liquid* oder *HTML* – je nachdem, was Ihr Theme bereitstellt:
+
+1. Falls Ihr Theme weder die Option *Benutzerdefiniertes Liquid* noch *HTML* anbietet, müssen Sie das Snippet manuell in Ihrem Theme rendern.
+   Dies kann über [den Theme-Code-Editor](https://shopify.dev/docs/themes/tools/code-editor) erfolgen.
+   Wenn Sie Unterstützung benötigen, [wenden Sie sich bitte an den Support](https://screenstaring.com/#contact).
+1. Klicken Sie auf den soeben hinzugefügten Block oder Abschnitt *Benutzerdefiniertes Liquid*
+1. Fügen Sie in das Feld *Benutzerdefiniertes Liquid* (oder ein entsprechendes Feld) den folgenden Code ein:
+
+   `{% render "itsgot-product-label", product: product %}`
+
+1. Klicken Sie auf Speichern
+
+Nun werden aktuelle und zukünftige Etiketten automatisch auf der Produktseite angezeigt.
+
+---
+
+## Breite eines Etiketts festlegen
+
+Source: https://help.screenstaring.com/de/docs/itsgot/label-width/
+
+Die Breite eines Etiketts kann folgendermaßen festgelegt werden:
+
+- Als fester Pixelwert
+- Als Prozentsatz der Größe des übergeordneten HTML-Elements
+- Abhängig vom Gerät des Besuchers, z. B. Tablet im Vergleich zu Desktop
+
+Feste und prozentuale Breiten können über das Feld „Width“ (Breite) eines Etiketts im Bereich „General“ (Allgemein) der Etiketten-Anzeigeeinstellungen festgelegt werden.
+Das Breitenfeld besteht aus dem Zahlenwert der Breite und der zugehörigen Einheit:
+
+Als Einheit können entweder Pixel (`px`) oder Prozent (`%`) gewählt werden.
+
+Eine Standardbreite kann auf der Einstellungsseite Ihres Kontos festgelegt werden.
+
+Jede Option wird auf den folgenden Seiten beschrieben:
+
+- [Fester Pixelwert](fixed-pixel-value.md)
+- [Prozentsatz der Größe des übergeordneten HTML-Elements](percentage-of-its-parent-html-elements-size.md)
+- [Nach Gerät des Besuchers variieren](vary-by-a-users-device.md)
+
+---
+
+## Fester Pixelwert
+
+Source: https://help.screenstaring.com/de/docs/itsgot/label-width/fixed-pixel-value
+
+Eine feste Breite in Pixeln wird festgelegt, indem Sie im Einheitenmenü `px` auswählen. Um ein Etikett beispielsweise 400 Pixel breit zu machen:
+
+1. Suchen Sie das gewünschte Produkt und klicken Sie auf die Schaltfläche „Edit“ (Bearbeiten)
+1. Wechseln Sie zum Bereich „Label Display Settings“ (Etiketten-Anzeigeeinstellungen)
+1. Wählen Sie „General“ (Allgemein)
+1. Tragen Sie in das Feld „Width“ (Breite) die gewünschte Breite ein, z. B. `400`
+1. Wählen Sie im Einheitenmenü `px` aus:
+
+1. Klicken Sie auf Update (Aktualisieren)
+
+Wenn keine Breite angegeben ist, verwendet das Etikett Ihren Standardwert. Ist auch kein Standardwert hinterlegt, wird die Standardbreite des gewählten Etikettenformats verwendet. Diese beträgt 400 Pixel für vertikale Formate und 750 Pixel für tabellarische Formate.
+
+Eine feste Breite wird als Maximalbreite angewendet. Wenn der für das Etikett verfügbare Platz kleiner als die angegebene Etikettenbreite ist, wird das Etikett passend verkleinert. Ein Etikett ist niemals breiter als der Bereich, in den es eingebettet ist – z. B. eine schmale Spalte auf einem Smartphone.
+
+Um eine dynamische, am Container orientierte Breite zu nutzen, [verwenden Sie einen Prozentwert](percentage-of-its-parent-html-elements-size.md).
+
+---
+
+## Prozentsatz der Größe des übergeordneten HTML-Elements
+
+Source: https://help.screenstaring.com/de/docs/itsgot/label-width/percentage-of-its-parent-html-elements-size
+
+Mit einer prozentualen Breite richtet sich das Etikett relativ nach dem Element, in das es eingebettet ist – z. B. einem Theme-Block oder einer Spalte auf der Produktseite.
+Die Breite ändert sich automatisch, wenn sich die Größe dieses Elements ändert.
+
+So machen Sie ein Etikett genauso breit wie das umgebende Element:
+
+1. Suchen Sie das gewünschte Produkt und klicken Sie auf die Schaltfläche „Edit“ (Bearbeiten)
+1. Wechseln Sie zum Bereich „Label Display Settings“ (Etiketten-Anzeigeeinstellungen)
+1. Wählen Sie „General“ (Allgemein)
+1. Tragen Sie in das Feld „Width“ (Breite) den gewünschten Prozentsatz ein. In den meisten Fällen geben Sie `100` ein, damit das Etikett die gesamte Breite seines übergeordneten Elements einnimmt
+1. Wählen Sie im Einheitenmenü `%` aus:
+
+1. Klicken Sie auf Update (Aktualisieren)
+
+Ein Etikett mit prozentualer Breite bleibt weiterhin auf den verfügbaren Platz beschränkt. Ein Etikett mit einer Breite von `100%` innerhalb einer 300 Pixel breiten Spalte ist beispielsweise ebenfalls 300 Pixel breit.
+
+---
+
+## Nach Gerät des Besuchers variieren
+
+Source: https://help.screenstaring.com/de/docs/itsgot/label-width/vary-by-a-users-device
+
+Je nachdem, welches Gerät ein Besucher verwendet, können unterschiedliche Etiketten angezeigt werden. Dies ist hilfreich, wenn der Text eines Etiketts auf einem Tablet oder Smartphone zu klein zum Lesen wäre oder wenn ein solches Display nicht genügend Platz für die volle Breite des Etiketts bietet.
+
+Jedes Etikett verfügt über die Einstellung *Target device* (Zielgerät). So legen Sie diese fest:
+
+1. Öffnen Sie auf der Produktseite die Seite „Labels“ (Etiketten)
+1. Erstellen Sie ein neues Etikett oder bearbeiten Sie ein vorhandenes
+1. Wechseln Sie zum Tab „Display“ (Anzeige)
+1. Wählen Sie im Menü „Target device“ (Zielgerät) ein Gerät aus:
+
+   - **Desktop** – wird auf Bildschirmen ab 992 Pixeln Breite angezeigt
+   - **Tablet** – wird auf Bildschirmen zwischen 577 und 991 Pixeln Breite angezeigt
+   - **Mobile** – wird auf Bildschirmen bis zu 576 Pixeln Breite angezeigt
+   - **Custom** (Benutzerdefiniert) – wird auf Bildschirmen innerhalb des Bereichs angezeigt, der über die Felder „Min screen width“ (Minimale Bildschirmbreite) und „Max screen width“ (Maximale Bildschirmbreite) festgelegt ist
+   - **Everything** (Alle, Standardeinstellung) – wird unabhängig von der Größe auf allen Bildschirmen angezeigt
+
+1. Klicken Sie auf Update (Aktualisieren)
+
+Um für jedes Gerät ein anderes Etikett anzuzeigen – z. B. ein Etikett für Desktop-Computer und eines für Smartphones –, erstellen Sie für jedes Gerät ein eigenes Etikett und legen Sie jeweils das passende *Target device* fest. Es werden nur die Etiketten angezeigt, die zum Bildschirm des Besuchers passen; die übrigen werden übersprungen.
+Das Zielgerät eines Etiketts wird in der Spalte „Target Device“ auf der Etikettenseite eines Produkts aufgeführt.
+
+Maßgeblich ist die Bildschirmbreite des Geräts, nicht die Breite des Browserfensters. Das bedeutet, dass ein Besucher auf einem bestimmten Gerät immer dasselbe Etikett sieht, selbst wenn er die Größe seines Browserfensters verändert.
+
+---
+
+## Design eines Etiketts anpassen
+
+Source: https://help.screenstaring.com/de/docs/itsgot/display-settings/
+
+Einstellungen werden auf zwei Ebenen angewendet:
+
+1. Globale Standardwerte der Website, die für alle neuen Etiketten gelten
+2. Etikettenspezifische Werte
+
+Globale Standardwerte können auf der Einstellungsseite Ihres Kontos konfiguriert werden.
+
+Etikettenspezifische Werte lassen sich beim Erstellen oder Bearbeiten eines Etiketts im Bereich Label Display Settings (Etiketten-Anzeigeeinstellungen) festlegen.
+Diese Einstellungen sind unterteilt in:
+
+1. **General** (Allgemein) – Grundlegende Einstellungen, die für das gesamte Etikett gelten: Breite, Schriftgröße usw.
+2. **Nutrition Panel** (Nährwerttabelle) – Einstellungen, die speziell für die Tabelle gelten: Rahmengröße, Farbe, Linienstärke usw.
+3. **Custom CSS** (Benutzerdefiniertes CSS) – websitespezifisches CSS, das in alle neuen Etiketten eingebunden wird
+
+Farben und Gestaltung von Textfeldern wie Zutaten und Warnhinweisen können direkt innerhalb des jeweiligen Felds angepasst werden.
+
+Darüber hinaus lassen sich Einstellungen für jede einzelne Zeile in der Nährwerttabelle konfigurieren. Dazu gehören beispielsweise die Einrückung eines Nährstoffs, Fettdruck des Textes sowie das Hinzufügen von Links zu anderen Produkten oder Seiten Ihrer Website. Um eine Einstellung für eine Zeile vorzunehmen, klicken Sie nach dem Auswählen oder Eingeben eines Werts auf den Link *Display settings* (Anzeigeeinstellungen):
+
+---
+
+## Rahmen, Farben und Einrückung
+
+Source: https://help.screenstaring.com/de/docs/itsgot/display-settings/borders-colors-and-indentation
+
+Standardwerte für diese Einstellungen können Sie auf der Einstellungsseite Ihres Kontos festlegen
+
+## Textfarbe festlegen
+
+Die Farbe des Etiketts und seines Textes kann im Bereich „Label Display Settings“ (Etiketten-Anzeigeeinstellungen) festgelegt werden. Auch für einzelne Textblöcke und Nährstoffe lässt sich eine eigene Farbe einstellen.
+
+1. Suchen Sie das gewünschte Produkt und klicken Sie auf die Schaltfläche „Edit“ (Bearbeiten)
+1. Wechseln Sie zum Bereich „Label Display Settings“ (Etiketten-Anzeigeeinstellungen)
+1. Wählen Sie „General“ (Allgemein)
+1. Geben Sie in das Feld „Text color“ (Textfarbe) den Hex-Farbcode der gewünschten Farbe ein:
+
+1. Klicken Sie auf Update (Aktualisieren)
+1. Dadurch wird der gesamte Text des Etiketts auf die ausgewählte Farbe geändert
+
+### Textblöcke
+
+1. Wechseln Sie auf der Produktseite zum gewünschten Textblock
+1. Wählen Sie im Menü „Format“ des Blocks den Eintrag „Text color“ (Textfarbe)
+1. Sie können eine vordefinierte Farbe auswählen oder über das Palettensymbol eine bestimmte Farbe festlegen:
+
+1. Klicken Sie auf Update (Aktualisieren)
+1. Die Farbe wird nur auf diesen Textblock angewendet. Die Standardfarbe des Etiketts bleibt unverändert:
+
+### Nährstoffe
+
+Verwenden Sie die Anzeigeeinstellungen eines Nährstoffs, um dessen Farbe zu ändern:
+
+1. Suchen Sie im Popup-Fenster „Display Settings“ (Anzeigeeinstellungen) den Bereich „Style“ (Stil)
+1. Geben Sie in das Feld „Text color“ (Textfarbe) den Hex-Farbcode der gewünschten Farbe ein
+1. Klicken Sie auf Ok
+1. Klicken Sie auf Update (Aktualisieren)
+
+## Hintergrundfarbe festlegen
+
+Standardmäßig ist die Hintergrundfarbe transparent, damit sie sich dem Hintergrund Ihrer Website anpasst.
+Eine Hintergrundfarbe kann im Bereich „Label Display Settings“ (Etiketten-Anzeigeeinstellungen) festgelegt werden. Auch einzelne Textblöcke und Nährstoffe können eine eigene Hintergrundfarbe erhalten.
+
+1. Suchen Sie das gewünschte Produkt und klicken Sie auf die Schaltfläche „Edit“ (Bearbeiten)
+1. Wechseln Sie zum Bereich „Label Display Settings“ (Etiketten-Anzeigeeinstellungen)
+1. Wählen Sie „General“ (Allgemein)
+1. Geben Sie in das Feld „Text color“ (Textfarbe) den Hex-Farbcode der gewünschten Farbe ein
+   
+1. Klicken Sie auf Update (Aktualisieren)
+1. Dadurch verwendet das gesamte Etikett die ausgewählte Farbe als Hintergrund
+
+---
+
+## Tabellenüberschrift
+
+Source: https://help.screenstaring.com/de/docs/itsgot/display-settings/panel-heading
+
+Die Tabellenüberschrift ist der Text ganz oben auf dem Etikett, z. B. „Nutrition Facts“, „Supplement Facts“, „Drug Facts“ oder „Guaranteed Analysis“.
+
+Sie können auf der Einstellungsseite Ihres Kontos eine Standardüberschrift festlegen
+
+Die Überschrift eines Etiketts lässt sich im Bereich „Label Display Settings“ (Etiketten-Anzeigeeinstellungen) festlegen:
+
+1. Suchen Sie das gewünschte Produkt und klicken Sie auf die Schaltfläche „Edit“ (Bearbeiten)
+1. Wechseln Sie zum Bereich „Label Display Settings“ (Etiketten-Anzeigeeinstellungen)
+1. Wählen Sie „Nutrition Panel“ (Nährwerttabelle)
+1. Geben Sie in das Feld „Heading“ (Überschrift) den gewünschten Text ein
+   
+1. Klicken Sie auf Update (Aktualisieren)
+
+Je nach Etikettenformat kann die Überschrift mit HTML formatiert werden, z. B. mit ``, `` oder einer anderen Schriftgröße.
+
+---
+
+## Nährstoffreihenfolge
+
+Source: https://help.screenstaring.com/de/docs/itsgot/display-settings/nutrient-order
+
+Nährstoffe können in einer beliebigen Reihenfolge statt in der Standardreihenfolge des jeweiligen Etikettenformats aufgeführt werden:
+
+1. Suchen Sie das gewünschte Produkt und klicken Sie auf die Schaltfläche „Edit“ (Bearbeiten)
+1. Wechseln Sie im Etiketten-Editor zum Bereich „Nutrients“ (Nährstoffe)
+1. Aktivieren Sie „Use customized order“ (Benutzerdefinierte Reihenfolge verwenden)
+1. Ziehen Sie den Anfasser (⋮⋮) einer Zeile, um sie nach oben oder unten zu verschieben
+   
+1. Klicken Sie auf Update (Aktualisieren)
+
+Diese Reihenfolge wird ausschließlich auf dem Etikett verwendet. Die Reihenfolge, in der die Nährstoffe an anderen Stellen erscheinen, ändert sich dadurch nicht.
+
+Eine benutzerdefinierte Reihenfolge ist für das Etikettenformat „Tabular“ (Tabellarisch) nicht verfügbar.
+
+---
+
+## Schriftart
+
+Source: https://help.screenstaring.com/de/docs/itsgot/display-settings/font
+
+Ein Etikett kann eine eigene Schriftart anstelle der Schriftart der Seite verwenden, in die es eingebettet ist:
+
+Standardwerte hierfür können Sie auf der Einstellungsseite Ihres Kontos festlegen
+
+1. Suchen Sie das gewünschte Produkt und klicken Sie auf die Schaltfläche „Edit“ (Bearbeiten)
+1. Wechseln Sie zum Bereich „Label Display Settings“ (Etiketten-Anzeigeeinstellungen)
+1. Wählen Sie „General“ (Allgemein)
+1. Tragen Sie in das Feld „Font URL“ (Schrift-URL) einen Link zur CSS-Schriftdefinition ein, z. B. `https://fonts.googleapis.com/css2?family=Open+Sans`
+1. Tragen Sie in das Feld „Font family“ (Schriftfamilie) den Namen der Schriftfamilie ein, z. B. `Open Sans`
+   
+1. Klicken Sie auf Update (Aktualisieren)
+
+Bei der URL muss es sich um eine CSS-Schriftdefinition handeln, die über ein HTML-Tag `link` eingebunden wird – nicht um eine direkte Schriftdatei.
+
+---
+
+## Benutzerdefiniertes CSS
+
+Source: https://help.screenstaring.com/de/docs/itsgot/display-settings/custom-css
+
+
+
+---
+
+## Nährstoffe, Zutaten und weitere Texte
+
+Source: https://help.screenstaring.com/de/docs/itsgot/display-settings/nutrients-ingredients-and-other-text/
+
+Anzeigeeinstellungen sind nicht auf die Nährwerttabelle als Ganzes beschränkt. Nährstoffe, Zutaten und weitere Texte können jeweils einzeln konfiguriert werden:
+
+- **Nährstoffe** – jede Zeile in der Tabelle verfügt über einen Link *Display settings* (Anzeigeeinstellungen), über den Einrückung, Schriftart, Farbe und weitere Stiloptionen festgelegt werden können
+- **Zutaten und weitere Texte** – Textfelder, Warnhinweise und Textblöcke werden direkt innerhalb des jeweiligen Felds über das Menü „Format“ formatiert
+
+Die Optionen auf den folgenden Seiten gelten für diese Bereiche:
+
+- [Mengeneinheit und Prozentangabe](quantity-unit-and-percentage.md)
+- [Folat, Folsäure](folate-folic-acid.md)
+- [Aminosäuren](amino-acids.md)
+
+---
+
+## Mengeneinheit und Prozentangabe
+
+Source: https://help.screenstaring.com/de/docs/itsgot/display-settings/nutrients-ingredients-and-other-text/quantity-unit-and-percentage
+
+Standardmäßig wird der Wert eines Nährstoffs ohne Leerzeichen angezeigt, z. B. `5g` und `10%`. Leerzeichen lassen sich wie folgt hinzufügen:
+
+Standardwerte hierfür können Sie auf der Einstellungsseite Ihres Kontos festlegen
+
+1. Suchen Sie das gewünschte Produkt und klicken Sie auf die Schaltfläche „Edit“ (Bearbeiten)
+1. Wechseln Sie zum Bereich „Label Display Settings“ (Etiketten-Anzeigeeinstellungen)
+1. Wählen Sie „Nutrition Panel“ (Nährwerttabelle)
+1. Aktivieren Sie „Add space between quantity and unit“ (Leerzeichen zwischen Menge und Einheit einfügen), um `5 g` anzuzeigen
+1. Aktivieren Sie „Add space between value and percentage“ (Leerzeichen zwischen Wert und Prozentzeichen einfügen), um `10 %` anzuzeigen
+   
+1. Klicken Sie auf Update (Aktualisieren)
+
+Die Option „Do not show daily value percentages“ (Prozentsätze des Tageswerts nicht anzeigen) im selben Bereich entfernt die Prozentspalte vollständig vom Etikett.
+
+---
+
+## Folat, Folsäure
+
+Source: https://help.screenstaring.com/de/docs/itsgot/display-settings/nutrients-ingredients-and-other-text/folate-folic-acid
+
+Folsäure wird direkt unter Folat angezeigt, sofern beide vorhanden sind:
+
+Diese Option ist für die Etikettenformate „US Nutrition Facts – Vertical“ und „US Supplement Facts – Vertical“ verfügbar. Sie hat keine Auswirkung, sofern auf dem Etikett nicht sowohl Folat als auch Folsäure aufgeführt sind.
+
+1. Suchen Sie das gewünschte Produkt und klicken Sie auf die Schaltfläche „Edit“ (Bearbeiten)
+1. Wechseln Sie zum Bereich „Label Display Settings“ (Etiketten-Anzeigeeinstellungen)
+1. Wählen Sie „Nutrition Panel“ (Nährwerttabelle)
+1. Aktivieren Sie „Group folate and folic acid“ (Folat und Folsäure gruppieren)
+   
+1. Klicken Sie auf Update (Aktualisieren)
+
+Dies entspricht der Kennzeichnungsrichtlinie für Folat und Folsäure der FDA.
+
+---
+
+## Aminosäuren
+
+Source: https://help.screenstaring.com/de/docs/itsgot/display-settings/nutrients-ingredients-and-other-text/amino-acids
+
+Aminosäuren können aus der Nährstoffliste herausgelöst und in einen eigenen Abschnitt am unteren Ende der Tabelle verschoben werden:
+
+Diese Option ist nur für Supplement-Facts-Etikettenformate verfügbar. Sie können auf der Einstellungsseite Ihres Kontos einen Standardwert festlegen
+
+1. Suchen Sie das gewünschte Produkt und klicken Sie auf die Schaltfläche „Edit“ (Bearbeiten)
+1. Wechseln Sie zum Bereich „Label Display Settings“ (Etiketten-Anzeigeeinstellungen)
+1. Wählen Sie „Nutrition Panel“ (Nährwerttabelle)
+1. Aktivieren Sie „Create separate section for amino acids“ (Eigenen Abschnitt für Aminosäuren erstellen)
+   
+1. Klicken Sie auf Update (Aktualisieren)
+
+Der Abschnitt trägt die Überschrift „Amino Acids“ und wird nur angezeigt, wenn das Produkt Aminosäuren enthält.
+
+---
+
+## Nährstoffe auf Etiketten mit Webseiten verlinken
+
+Source: https://help.screenstaring.com/de/docs/itsgot/display-settings-links
+
+Wenn Ihr Abonnement die Funktionen des Premium-Tarifs umfasst, können Sie einen Nährstoff oder Nahrungsergänzungsbestandteil auf einem Etikett in einen Link zu einer Webseite Ihrer Wahl umwandeln.
+
+So erstellen Sie einen Link:
+
+1. Erstellen oder bearbeiten Sie ein bestehendes Produktetikett
+2. Fügen Sie im Bereich Nutrients (Nährstoffe) oder Dietary Ingredients (Nahrungsergänzungsbestandteile) einen Wert hinzu oder bearbeiten Sie ihn
+3. Sobald ein Wert eingegeben wurde, erscheint der Link *Display settings* (Anzeigeeinstellungen):
+
+4. Klicken Sie auf den Link, um das Dialogfeld *Display Settings* zu öffnen. Geben Sie im Bereich *Link* in das URL-Feld die Seite ein, auf die Sie verlinken möchten.
+5. Standardmäßig wird der Link auf derselben Seite geöffnet. Wenn Sie *Open in new window/tab* (In neuem Fenster/Tab öffnen) auswählen, wird er in einem neuen Fenster bzw. Tab geöffnet.
+6. Klicken Sie zum Speichern auf Save (Speichern) oder Update (Aktualisieren)
+7. Wenn das Etikett nun auf Ihrer Website angezeigt wird, erscheint beim betreffenden Nährstoff oder Nahrungsergänzungsbestandteil ein Link zur angegebenen URL
+
+Wie Sie die Farbe des Links ändern können, erfahren Sie im Abschnitt [Design eines Etiketts anpassen](https://help.screenstaring.com/de/docs/itsgot/display-settings).
+
+---
+
+## Etikettentext übersetzen
+
+Source: https://help.screenstaring.com/de/docs/itsgot/translations
+
+Etikettentext kann geändert werden, indem Sie eine Übersetzung erstellen.
+Mithilfe von Übersetzungen lässt sich beliebiger Text auf dem Etikett anpassen – die Funktion dient nicht ausschließlich zum Übersetzen zwischen verschiedenen Sprachen.
+
+Für die Verwendung von Übersetzungen müssen Sie zunächst [die Sprachregion (Locale) des Etiketts festlegen](https://help.screenstaring.com/de/docs/itsgot/multi-language#multi-language-label-locale).
+Anschließend können für diese Sprachregion Übersetzungen erstellt werden, die mit dem Ausgangstext übereinstimmen und diesen durch Ihren benutzerdefinierten Text ersetzen.
+
+Das Übersetzen von Blocktexten wie Zutaten und Warnhinweisen erfolgt auf der Bearbeitungsseite des Etiketts im Bereich *Translations* (Übersetzungen).
+Weitere Informationen finden Sie unter [Zutaten und andere Blocktexte übersetzen](https://help.screenstaring.com/de/docs/itsgot/multi-language#multi-language-label-translations).
+
+---
+
+## Produkte gesammelt importieren
+
+Source: https://help.screenstaring.com/de/docs/itsgot/importing-products
+
+So importieren Sie Ihre Produkte gesammelt:
+
+1. [Laden Sie unsere CSV-Vorlage herunter](https://help.screenstaring.com/de/itsgot/images/product-import-template.csv)
+2. Tragen Sie Ihre Produkt- und Nährwertdaten ein
+3. Rufen Sie die Seite Produktimport auf und laden Sie Ihre CSV-Datei hoch
+4. Beachten Sie, dass die Beispieltabelle nicht alle möglichen Nährstoffe enthält; siehe [Nährstoffe zur Tabelle hinzufügen](#adding-nutrients-to-the-spreadsheet)
+
+Die CSV-Vorlage erfordert Werte für die folgenden Spalten:
+
+- **Label Format** (Etikettenformat)
+  Muss einer der folgenden Werte sein:
+
+  - `ca:legacy:nutrition_facts:vertical`
+  - `de:eu:nutrition_facts:vertical`
+  - `dk:eu:nutrition_facts:vertical`
+  - `se:eu:nutrition_facts:vertical`
+  - `uk:eu:nutrition_facts:vertical`
+  - `us:2016:nutrition_facts:tabular`
+  - `us:2016:nutrition_facts:vertical`
+  - `us:2016:nutrition_facts:emblems`
+  - `us:legacy:nutrition_facts:vertical`
+  - `us:legacy:supplement_facts:vertical_columns`
+  - `us:legacy:supplement_facts:vertical`
+  - `us:2016:supplement_facts:vertical_columns`
+  - `us:2016:supplement_facts:vertical`
+
+- **Eine Produktkennungsspalte**
+  Muss eine der folgenden Angaben sein: Product ID/Variant ID oder SKU. Anhand dieser Angaben wird das Produkt einem passenden Shopify-Produkt zugeordnet.
+
+## Nährstoffe zur Tabelle hinzufügen
+
+Es kann jeder beliebige Nährstoff importiert werden. Um beispielsweise Omega 3 mit einer Menge von 1000 mg zu importieren, fügen Sie eine Spalte *Omega 3* hinzu und tragen in der Zeile des betreffenden Produkts den Wert *1000mg* ein.
+Wenn Sie zusätzlich eine prozentuale Referenzmenge angeben möchten, fügen Sie eine Spalte *Omega 3 %* hinzu:
+
+## Nährwertdaten mit mehreren Portionen
+
+Verwenden Sie eine Spalte *Comments* (Kommentare), um mehrere Nährwertdatensätze für dasselbe Produkt voneinander zu trennen.
+Wenn Sie beispielsweise Nährwertdaten *Per serving* (Pro Portion) und *Per 100g* (Pro 100 g) haben, grenzen Sie die einzelnen Datensätze mithilfe von *Comments*-Spalten voneinander ab:
+
+---
+
+## Etiketten in mehreren Sprachen erstellen
+
+Source: https://help.screenstaring.com/de/docs/itsgot/multi-language
+
+Produkte können mehrere Etiketten besitzen. Jedes Etikett verfügt über eigene Einstellungen, darunter auch die Sprache, in der es angezeigt wird. Diese Einstellung ist die Sprachregion (*Locale*) des Etiketts – eine Kombination aus Sprache und Land.
+Um beispielsweise ein Etikett auf Spanisch für Spanien anzuzeigen, lautet die Sprachregion `es-ES`. Für Spanisch in Mexiko lautet sie `es-MX`.
+Standardmäßig übernimmt das Etikett die Sprachregion seines Formats. Ein US-Supplement-Facts-Etikett hat beispielsweise die Sprachregion `en-US` für amerikanisches Englisch.
+
+## Sprachregion eines Etiketts festlegen
+
+Der erste Schritt, um ein Etikett in einer anderen Sprache anzuzeigen, besteht darin, seine Sprachregion zu ändern.
+
+1. Wählen Sie auf der *Produktseite* in der App die Option *Labels* (Etiketten):
+
+2. Wählen Sie anschließend beim gewünschten Etikett *Edit* (Bearbeiten):
+
+3. Wählen Sie auf der Seite des Etiketts den Tab *Translations* (Übersetzungen). Dadurch wird das Feld für die Sprachregion angezeigt:
+
+4. Wählen Sie die gewünschte Sprachregion aus. Falls die gewünschte Sprachregion nicht aufgeführt ist, [wenden Sie sich an den Support](https://screenstaring.com/#contact) – wir fügen sie gerne hinzu.
+5. Klicken Sie zum Speichern auf Update (Aktualisieren)
+
+Ihr Etikett wird nun in der Sprache der gewählten Sprachregion angezeigt.
+Das Design des Etiketts bleibt unverändert, die neue Sprachregion bewirkt jedoch folgende Änderungen:
+
+- Nicht direkt bearbeitbarer Standardtext auf dem Etikett wird angepasst, z. B. *Per serving* (Pro Portion)
+- Vom System definierte Nährstoffe werden übersetzt
+- Benutzerdefinierte Nährstoffe, Zutaten usw. werden übersetzt, sofern für sie Übersetzungen hinterlegt wurden. Siehe „Zutaten und andere Blocktexte übersetzen“.
+
+Erstellen wir nun ein zweites Etikett. Dieses erhält eine andere Sprachregion und wird in eine weitere Sprache übersetzt.
+
+## Zutaten und andere Blocktexte übersetzen
+
+1. Wählen Sie auf der *Produktseite* in der App die Option *Labels* (Etiketten):
+
+2. Wählen Sie auf der Etikettenseite *New Label* (Neues Etikett):
+
+3. Standardmäßig entspricht das Format des neuen Etiketts dem des bestehenden Etiketts. Bei Bedarf können Sie es ändern.
+4. Wählen Sie *Translations* (Übersetzungen) und anschließend im Feld für die Sprachregion den gewünschten Wert aus:
+
+5. Sie können Übersetzungen für Zutaten, Warnhinweise, Fußnoten und weitere Felder hinzufügen. Diese Werte werden verwendet, wenn das Etikett in der gewählten Sprachregion angezeigt wird. Der Text auf dem ursprünglichen Etikett bleibt davon unberührt.
+6. Klicken Sie zum Speichern auf Update (Aktualisieren)
+
+Sie verfügen nun über zwei Etiketten, jeweils mit einer eigenen Sprachregion:
+
+## Übersetzungen auf Ihrer Website aktivieren
+
+Wenn Sie den [Shopify-Theme-Editor](https://help.screenstaring.com/de/docs/itsgot/adding-labels/shopify/theme-editor) verwenden, können Sie Übersetzungen aktivieren, indem Sie im Bereich *Translations* (Übersetzungen) die Option *Enable* (Aktivieren) auswählen:
+
+Wenn Sie nicht den Shopify-Theme-Editor verwenden, können Sie dem `script`-Tag des Einbettungscodes das Attribut `data-localize="true"` hinzufügen. Zum Beispiel:
+
+```html
+<div data-itsgot-user="1234" data-itsgot-label="9999"></div>
+<script src="//itsgot.com/embed.js" data-localize="true" async></script>
+```
+
+Standardmäßig sieht der Besucher die Sprache, die mit dem `lang`-Attribut im `html`-Tag der Seite übereinstimmt. Dies funktioniert bei den meisten Websites problemlos.
+[Wenden Sie sich an den Support](https://screenstaring.com/#contact), falls Sie eine andere Methode verwenden müssen.
+
+---
+
+## Mahlzeitenkomponenten zu einem Etikett kombinieren
+
+Source: https://help.screenstaring.com/de/docs/itsgot/combine-api
+
+Wenn Sie einen Shop für Fertiggerichte oder eine Gastronomie-Website betreiben, möchten Sie Ihre Mahlzeitenkomponenten in der Regel nur einmal erfassen und anschließend ein Etikett anzeigen, das auf der individuellen Auswahl des Kunden basiert. Wenn Sie beispielsweise eine Proteinquelle zusammen mit einer Kohlenhydratbeilage anbieten, soll das Etikett anhand der jeweiligen Auswahl generiert werden: Wählt der Kunde Hähnchen und Reis, muss das Etikett die kombinierten Nährwerte für Hähnchen und Reis enthalten. Wählt er Hähnchen und Ofenkartoffel, muss das Etikett die kombinierten Nährwerte für Hähnchen und Ofenkartoffel ausweisen usw.
+
+Dies lässt sich in folgenden Schritten umsetzen:
+
+1. [Etiketten erstellen, die keinem Shopify-Produkt zugeordnet sind](#combine-api-create-component-label)
+2. [Etikett für das übergeordnete Shopify-Produkt erstellen](#combine-api-create-product-label)
+3. [Combine-API-Code zu Ihrer Website hinzufügen](#combine-api-add-code)
+
+## Etiketten erstellen, die keinem Shopify-Produkt zugeordnet sind
+
+Um Mahlzeitenkomponenten nutzen zu können, müssen Sie ein Etikett erstellen, bei dem das Kontrollkästchen *Not associated with a Shopify product* (Keinem Shopify-Produkt zugeordnet) aktiviert ist:
+
+Geben Sie unter *Name* die Bezeichnung der Mahlzeitenkomponente *genau so* ein, wie sie auf Ihrer Website erscheint – z. B. *Sweet Potato Fries (Large)*.
+Erfassen Sie anschließend die Nährwertangaben und speichern Sie das Etikett.
+
+## Etikett für das übergeordnete Shopify-Produkt erstellen
+
+Wenn es sich bei dem Produkt um ein Paket oder einen Behälter ohne eigene Nährwertdaten handelt – z. B. *10-Tage-Mittagsplan* –, können Sie diesen Abschnitt überspringen.
+Handelt es sich bei dem Produkt hingegen selbst um ein Gericht oder eine Mahlzeitenkomponente, müssen Sie auch dafür Nährwertangaben hinterlegen.
+
+Aktivieren Sie in diesem Fall *nicht* die Option *Not associated with a Shopify product*. Geben Sie stattdessen die ersten Zeichen des Produktnamens ein, wählen Sie das Produkt aus der Liste aus, tragen Sie die Nährwertangaben ein und speichern Sie.
+
+## Combine-API-Code zu Ihrer Website hinzufügen
+
+Nachdem Sie die Nährwertangaben in der App erfasst haben, müssen Sie Ihrer Website Code hinzufügen, der das Etikett anhand der Auswahl des Kunden abruft und einfügt.
+Dieser Code ermittelt die ausgewählten Varianten und übergibt sie an die Combine API von It's Got. Dies umfasst zwei Schritte:
+
+### 1. Combine API und Snippet laden
+
+Das Snippet finden Sie auf der Einstellungsseite. An der Stelle, an der dieses Snippet platziert wird, erscheint das Etikett. Es kann an jeder beliebigen Stelle Ihrer Website eingefügt werden. Sehen Sie sich dazu [dieses Beispiel](https://help.screenstaring.com/de/docs/itsgot/adding-labels/embed-code) an.
+
+### 2. Ausgewählte Varianten abrufen und die Combine API aufrufen
+
+Hierdurch wird das Etikett basierend auf den ausgewählten Varianten in das in Schritt 1 hinzugefügte Snippet geladen.
+Wie die ausgewählten Varianten ermittelt werden, hängt von Ihrem Theme ab. Es gibt keine allgemeingültige Einheitslösung.
+Sie können sich gerne zur Unterstützung [an den Support wenden](https://screenstaring.com/#contact), probieren Sie jedoch zunächst das [unten stehende Beispiel](#combine-api-example) aus.
+
+Die Combine API erfordert den folgenden JavaScript-Aufruf:
+
+`ItsGot.combine(components, options)`
+
+| Argument     | Beschreibung |
+| ------------ | ------------ |
+| `components` | Ein Array aus Strings mit den Mahlzeitenkomponenten, für die das Etikett erstellt werden soll. Diese Werte stammen aus den aktuell ausgewählten Varianten. |
+| `options`    | Optional. Ein Objekt, das die folgenden Eigenschaften enthalten kann: |
+|              | `format` – Format des zu rendernden Etiketts. Standardwert ist `us:2016:nutrition_facts:emblems`. Weitere unterstützte Formate sind: `ca:legacy:nutrition_facts:vertical`, `de:eu:nutrition_facts:vertical`, `dk:eu:nutrition_facts:vertical`, `se:eu:nutrition_facts:vertical`, `uk:eu:nutrition_facts:vertical`, `us:2016:nutrition_facts:tabular`, `us:2016:nutrition_facts:vertical`, `us:legacy:nutrition_facts:vertical`, `us:legacy:supplement_facts:vertical_columns`, `us:legacy:supplement_facts:vertical`, `us:2016:supplement_facts:vertical_columns` und `us:2016:supplement_facts:vertical` |
+|              | `only` – Ein Array der anzuzeigenden Nährstoffe. Wenn angegeben, werden ausschließlich Nährwerte für die genannten Nährstoffe angezeigt, z. B. `sodium`, `calories`. Nur gültig für das Format `us:2016:nutrition_facts:emblems`. |
+
+### Beispiel für die Combine API
+
+Fügen Sie diesen Code in die Produktbeschreibung oder in die entsprechende Liquid-Datei an der Stelle ein, an der das Etikett erscheinen soll
+(beachten Sie, dass Sie das Snippet für Ihr Konto auf der Einstellungsseite finden):
+
+```html
+<script async="async" src="//itsgot.com/embed.js"></script>
+<div data-itsgot-user="YOUR_ID" data-itsgot-combine></div>
+```
+
+Fügen Sie anschließend folgenden Code zur Produkt-Liquid-Vorlage (oder einer entsprechenden Vorlage) hinzu:
+
+```html
+<script>
+  document.addEventListener('DOMContentLoaded', _ => {
+    // ====================
+    // HINWEIS: getSelectedVariants() ist ein Beispiel und funktioniert nicht mit allen Shopify-Themes.
+    // Wie die ausgewählten Varianten ermittelt werden, hängt von Ihrem Theme ab. Es gibt keine Einheitslösung.
+    // ====================
+    function getSelectedVariants() {
+      return document.querySelectorAll('[class^=single-option-selector]');
+    }
+
+    function showLabel() {
+      const components = [];
+
+      getSelectedVariants().forEach(element => {
+        if(element.value) components.push(element.value);
+      });
+
+      ItsGot.combineLabels(components, {
+        format: 'us:2016:nutrition_facts:emblems',
+        only: ['calories', 'protein', 'total carbohydrate', 'total fat', 'dietary fiber', 'total sugars']
+      });
+    }
+
+    getSelectedVariants().forEach(element => element.addEventListener('change', showLabel));
+  });
+</script>
+```
+
+---
+
+## Strukturierte Daten für verbessertes SEO und AIO nutzen
+
+Source: https://help.screenstaring.com/de/docs/itsgot/structured-data
+
+Strukturierte Daten stellen auf den Seiten Ihres Shops Hintergrundinformationen zu Produkten bereit, damit Suchmaschinen und KI-Assistenten wichtige Details wie Preise, Lagerbestand und Produkteigenschaften sofort erfassen können.
+Dies hilft Suchplattformen dabei, auffällige Rich Snippets in den Suchergebnissen anzuzeigen und Ihre Produkte präzise in KI-Antworten zu zitieren – was zu höherer Sichtbarkeit und besseren Klickraten führt.
+
+It's Got kann Nährwertdaten als Teil der strukturierten Daten Ihres Produkts ausgeben. Wenn Sie unsere Funktion für Produktbewertungen nutzen, werden die Bewertungsdaten ebenfalls ausgegeben.
+
+## Shopify
+
+Shopify-Nutzer müssen in ihrem Theme die App-Einbettung „Structured Data for SEO“ aktivieren. Sobald diese aktiviert ist, werden die strukturierten Produkt- und Variantendaten der App automatisch auf den Produktseiten ausgegeben.
+
+### Produktkennungen
+
+Über Kennungen (*Identifiers*) werden Snippets strukturierter Daten miteinander verknüpft.
+Wenn Ihr Shopify-Theme bereits strukturierte Produktdaten enthält, sollten die von der App ausgegebenen Nährwert- und/oder Bewertungsinformationen automatisch damit verknüpft werden.
+Ist dies nicht der Fall, müssen Sie die zu verwendende Kennung festlegen.
+
+Mit dem [Test für Rich-Suchergebnisse](https://search.google.com/test/rich-results) von Google können Sie prüfen, ob Sie ausdrücklich eine Kennung angeben müssen:
+
+1. Öffnen Sie den [Test für Rich-Suchergebnisse](https://search.google.com/test/rich-results)
+1. Geben Sie die URL einer Produktseite ein
+1. Klicken Sie auf „URL testen“ („Test“)
+
+Wenn Ihr Produkt mehrfach aufgeführt wird:
+
+müssen Sie [die Produktkennung in der App konfigurieren](#setting-a-default-product-identifier).
+
+### Standard-Produktkennung festlegen
+
+Das Festlegen einer Produktkennung ist nur erforderlich, wenn Sie nicht [die Standard-Produkt-/Variantenkennung von Shopify](#product-identifiers) verwenden.
+
+Um eine Produktkennung in der App festzulegen, müssen Sie zunächst ermitteln, welche Kennung Ihr Theme aktuell verwendet:
+
+1. Öffnen Sie den [Test für Rich-Suchergebnisse von Google](https://search.google.com/test/rich-results)
+1. Geben Sie die URL einer Produktseite ein
+1. Klicken Sie auf „URL testen“ („Test“)
+1. Klicken Sie auf der Ergebnisseite auf den Namen des Produkts. Falls Sie den Namen Ihres Produkts nicht sofort sehen, müssen Sie möglicherweise zuerst auf „Produkt-Snippets“ („Product snippets“) klicken
+1. Suchen Sie unter dem Produktnamen den Eintrag „id“:
+
+1. Hier lautet Ihre Kennung `#product-ID`, wobei `ID` die Shopify-Produkt-ID ist. Den Domain-Teil (`https://example.com`) können Sie ignorieren.
+1. Wechseln Sie zum Bereich „Structured Data“ auf der Einstellungsseite
+1. Geben Sie im Feld *Product identifier* (Produktkennung) Folgendes ein: `#product-{{product_id}}`
+1. Klicken Sie auf „Save“ (Speichern)
+
+Nun stimmen die von der App generierten strukturierten Daten mit der vorhandenen Ausgabe Ihres Themes überein.
+
+Für Varianten können Sie diese Schritte wiederholen. Verwenden Sie in diesem Fall jedoch nicht den ersten Eintrag „id“ im Test für Rich-Suchergebnisse, sondern den Eintrag unter „hasVariant“:
+
+---
+
+## Domain-Verifizierung für Bewertungsanfrage-E-Mails
+
+Source: https://help.screenstaring.com/de/docs/itsgot/review-request-email
+
+Um E-Mails mit Bewertungsanfragen über Ihre eigene E-Mail-Adresse und Domain zu versenden, müssen Sie zunächst bestätigen, dass Ihnen die Domain gehört.
+Durch die Verifizierung Ihrer Domain sehen Empfänger, dass eine E-Mail direkt von Ihnen stammt, und E-Mail-Anbieter stufen sie mit höherer Wahrscheinlichkeit als vertrauenswürdig ein.
+Dies verbessert die Zustellbarkeit und erhöht die Chance, dass Ihre Nachrichten im Posteingang landen, statt als Spam markiert zu werden.
+Die folgenden Screenshots zeigen den Unterschied zwischen E-Mails ohne und mit verifizierter Domain.
+
+**Ohne verifizierte Domain**
+
+Beachten Sie, dass als Absenderadresse (*From*) die Adresse der App verwendet wird und die E-Mail-Adresse Ihrer Website lediglich als Antwortadresse (*Reply-to*) dient.
+
+**Mit verifizierter Domain**
+
+Mit einer verifizierten Domain können Sie Ihre eigene Adresse direkt im Feld *From* (Absender) verwenden, sodass keine separate *Reply-to*-Adresse mehr erforderlich ist.
+
+Die Verifizierung der E-Mail-Domain erfolgt durch das Hinzufügen von DNS-Einträgen zur Konfiguration Ihrer Website, mit denen unsere Versand-Infrastruktur autorisiert wird.
+Sobald die Domain verifiziert ist, wird das Feld *From email* (Absender-E-Mail) auf der Einstellungsseite für Bewertungsanfrage-E-Mails freigeschaltet.
+
+## Ihre Domain verifizieren
+
+1. Öffnen Sie die Einstellungsseite für Bewertungsanfrage-E-Mails
+2. Klicken Sie neben dem Feld *From email* auf die Schaltfläche Verify (Verifizieren)
+3. Geben Sie Ihre Versand-Domain ein (z. B. `mail.example.com`) und klicken Sie auf Register domain (Domain registrieren).
+4. Dadurch werden mehrere DNS-Einträge generiert, die in den DNS-Einstellungen Ihrer Domain hinterlegt werden müssen.
+   Sie können die Einträge einsehen, indem Sie auf der E-Mail-Konfigurationsseite auf die Schaltfläche Verify domain (Domain verifizieren) klicken.
+5. Fügen Sie die zuvor generierten Einträge zur DNS-Konfiguration Ihrer Website hinzu.
+   Weitere Hinweise finden Sie unter [Einträge zur DNS-Konfiguration Ihrer Website hinzufügen](#adding-dns-records).
+6. Sobald die Einträge hinzugefügt wurden, klicken Sie auf der Verifizierungsseite auf die Schaltfläche Records Added (Einträge hinzugefügt)
+7. Warten Sie, bis die DNS-Änderungen übernommen wurden und die Verifizierung abgeschlossen ist. Dies kann bis zu 24 Stunden dauern.
+   Nach erfolgreicher Verifizierung wird das Feld *From* aktiviert und Sie können eine eigene Absenderadresse festlegen.
+8. Den Status der Verifizierung können Sie jederzeit auf der Einstellungsseite für Bewertungsanfrage-E-Mails verfolgen
+
+## Einträge zur DNS-Konfiguration Ihrer Website hinzufügen
+
+Die Domain-Authentifizierung basiert auf einigen wenigen DNS-Einträgen, die nachweisen, dass Sie die Kontrolle über die Domain haben, von der aus Sie senden.
+Fügen Sie diese Einträge im Verwaltungsbereich Ihres DNS-Anbieters hinzu und lassen Sie diese App währenddessen in einem anderen Browser-Tab geöffnet – Sie werden Werte zwischen beiden Ansichten hin- und herkopieren.
+
+Da die Benutzeroberfläche bei jedem DNS-Anbieter etwas anders aussieht, stimmen die hier genannten Feldbezeichnungen möglicherweise nicht exakt mit Ihrer Ansicht überein.
+Falls Sie die DNS-Einstellungen in Ihrem Unternehmen normalerweise nicht selbst verwalten, ziehen Sie die zuständige Person hinzu – Ihr IT-Team oder Ihr Hosting-Anbieter kann diese Einträge in der Regel innerhalb weniger Minuten einrichten.
+
+Warten Sie nach dem Hinzufügen einige Minuten, bis die Änderungen wirksam werden, und klicken Sie anschließend auf der Einstellungsseite für Bewertungsanfrage-E-Mails auf Verify records (Einträge prüfen).
+
+Sobald die App bestätigt, dass die Einträge korrekt hinterlegt sind, klicken Sie auf Done (Fertig), um die Einrichtung abzuschließen.
+
+---
+
+## API-Integration
+
+Source: https://help.screenstaring.com/de/docs/itsgot/api-integration
+
+**Die API-Integration ist nur im Premium-Tarif verfügbar.**
+
+API-Anfragen werden über Ihren API-Schlüssel authentifiziert.
+Übergeben Sie Ihren API-Schlüssel bei jeder Anfrage im Header `X-API-Key`.
+Wenden Sie sich an den Support, um Ihren Schlüssel zu erhalten.
+
+## Basis-URL
+
+Alle API-Endpunkte sind relativ zu: `https://itsgot.com`
+
+## Seitennummerierung (Pagination)
+
+Bei Endpunkten, die Seitennummerierung unterstützen, befinden sich die URLs für die nächste und vorherige Seite im HTTP-Header `Link`.
+
+## Produkte abrufen
+
+### GET /api/products
+
+**Abfrageparameter (Query Parameters):**
+
+- `sku` – Die SKU der Variante (optional)
+- `barcode` – Der Barcode der Variante (optional)
+- `external_product_id` – Shopify-Produkt-ID (optional)
+- `external_variant_id` – Shopify-Varianten-ID (optional)
+- `page` – Abzurufende Seite (optional)
+- `per_page` – Anzahl der zurückgegebenen Produkte pro Seite; zulässige Werte sind `10`, `25`, `50`, `100` (optional, Standardwert ist 10)
+
+**Beispiel mit curl:**
+
+```bash
+curl -H 'X-API-Key: ***' 'https://itsgot.com/api/products?sku=JARFOOD'
+```
+
+**Antwort (200 OK):**
+
+```json
+[
+  {
+    "id": 1,
+    "name": "Jar of Food",
+    "rating": 0.0,
+    "external_product_id": 123123123,
+    "variants": [
+      {
+        "name": "Spicy",
+        "size": null,
+        "servings_per_container": "1",
+        "serving_size": null,
+        "ingredients": null,
+        "barcode": "834325",
+        "external_variant_id": 789789789,
+        "warnings": null,
+        "instructions": null,
+        "claims": null,
+        "sku": "JARFOOD",
+        "origin_countries": null,
+        "allergens": null,
+        "created_at": "2026-07-30T13:32:38Z",
+        "updated_at": "2026-07-30T13:36:08Z",
+        "kosher": false,
+        "halal": false,
+        "glatt_kosher": true,
+        "organic": false,
+        "dairy": false,
+        "parve": true,
+        "vegan": true,
+        "vegetarian": true,
+        "gmos": null,
+        "gluten": null,
+        "wheat": null,
+        "preservatives": null,
+        "artificial_colors": null,
+        "artificial_flavors": null,
+        "casein": null,
+        "egg": null,
+        "soy": null,
+        "shellfish": null,
+        "tree_nuts": null,
+        "peanuts": null,
+        "fish": null,
+        "seeds": null,
+        "milk": null,
+        "nitrates": null,
+        "nitrites": null,
+        "sesame": null,
+        "coconut": null,
+        "rbst": null,
+        "rbgh": null,
+        "celery": null,
+        "translations": {},
+        "nutrition": [
+          {
+            "id": 1,
+            "calories": 28,
+            "calories_from_fat": null,
+            "calories_from_saturated_fat": null,
+            "comments": "Per 100g",
+            "number": 1,
+            "kilojoules": 114,
+            "created_at": "2026-08-04T18:48:07Z",
+            "updated_at": "2026-08-04T18:48:07Z",
+            "data": [
+              {
+                "id": 1,
+                "percent_allowance": null,
+                "comments": null,
+                "components": null,
+                "quantity": {
+                  "value": "1",
+                  "unit": "mg"
+                },
+                "type": "nutrient",
+                "source": {
+                  "id": 10,
+                  "name": "Iron",
+                  "translations": []
+                },
+                "created_at": "2026-08-04T18:48:07Z",
+                "updated_at": "2026-08-04T18:48:07Z"
+              },
+              {
+                "id": 2,
+                "percent_allowance": null,
+                "comments": null,
+                "components": null,
+                "quantity": {
+                  "value": "2",
+                  "unit": "g"
+                },
+                "type": "nutrient",
+                "source": {
+                  "id": 8,
+                  "name": "Protein",
+                  "translations": []
+                },
+                "created_at": "2026-08-04T18:48:07Z",
+                "updated_at": "2026-08-04T18:48:07Z"
+              }
+            ]
+          }
+        ],
+        "labels": [
+          {
+            "id": 10,
+            "format": "au_nutrition_facts_vertical",
+            "locale": "en-AU",
+            "target_device": null
+          }
+        ]
+      }
+    ]
+  }
+]
+```
+
+## Etikett in ein angegebenes Format exportieren
+
+### GET /api/products/PRODUCT_ID/labels/LABEL_ID/export.FORMAT
+
+**Erforderliche Parameter:**
+
+- `PRODUCT_ID` – Produkt-ID des Etiketts, das Sie exportieren möchten
+- `LABEL_ID` – ID des Etiketts, das Sie exportieren möchten
+- `FORMAT` – Exportformat. Zulässige Werte sind `png`, `jpg`, `pdf` oder `html`
+
+**Optionale Abfrageparameter:**
+
+- `width` – Nur für Bilder. Exportiert das Etikett in der angegebenen Breite. Standardwert ist die doppelte Breite des Etiketts (`width x 2`).
+- `height` – Nur für Bilder. Exportiert das Etikett in der angegebenen Höhe. Standardmäßig wird das Seitenverhältnis beibehalten und die Höhe anhand der angegebenen Breite berechnet.
+- `background_color` – Nur für Bilder. Zu verwendende Hintergrundfarbe, falls die Größe des Etiketts geändert wird und das ursprüngliche Seitenverhältnis nicht mehr erhalten bleibt
+
+**Beispiel mit curl:**
+
+```bash
+curl -H 'X-API-Key: ***' 'https://itsgot.com/api/products/123/labels/789/export.jpg' > product.jpg
+```
+
+---
+
+## Häufig gestellte Fragen
+
+Source: https://help.screenstaring.com/de/docs/itsgot/faq
+
+Ihre Frage ist hier nicht aufgeführt? Bitte kontaktieren Sie uns – wir helfen Ihnen gerne weiter.
+
+## Etiketten sind nicht in meiner Sprache oder im Format meines Landes verfügbar
+
+Bitte [wenden Sie sich an unser Support-Team](https://screenstaring.com/#contact) – wir können alle erforderlichen Übersetzungen und/oder Formate hinzufügen.
+
+## Etikett ist nur teilweise sichtbar oder wird nicht vollständig geladen
+
+Dies tritt in der Regel auf, wenn das Etikett innerhalb von Tabs, eines Akkordeons oder eines ähnlichen Widgets eingefügt wird. In den meisten Fällen lässt sich dies beheben, indem Sie auf der Einstellungsseite einen Wert im Feld *Default insertion delay* (Standard-Einfügeverzögerung) festlegen.
+
+Die optimale Verzögerung hängt von der jeweiligen Website ab, meist löst jedoch ein Wert von 3,5 Sekunden das Problem.
+
+---
+
+## App deinstallieren
+
+Source: https://help.screenstaring.com/de/docs/itsgot/uninstalling
+
+Vor dem Deinstallieren der App müssen vorhandene Produktetiketten entfernt werden.
+Dazu gehören:
+
+1. Etiketten, die automatisch zu Ihren Produktbeschreibungen hinzugefügt wurden
+2. Etiketten, die manuell per Einbettungscode hinzugefügt wurden
+
+## Automatisch zu Ihren Produktbeschreibungen hinzugefügte Etiketten
+
+Diese Etiketten können entfernt werden, indem Sie alle Ihre Etiketten löschen. Gehen Sie dazu wie folgt vor:
+
+1. Rufen Sie die Seite Meine Etiketten auf
+2. Klicken Sie bei jedem automatisch hinzugefügten Etikett auf die Schaltfläche Delete (Löschen):
+
+Wenn Sie Hilfe benötigen, wenden Sie sich an unser Support-Team.
+
+## Manuell per Einbettungscode hinzugefügte Etiketten
+
+Einbettungscode, den Sie manuell auf Ihrer Website eingefügt haben, wird nicht automatisch entfernt. Diesen müssen Sie selbst entfernen.
+Wenn Sie Hilfe benötigen, wenden Sie sich an unser Support-Team.
+
+---
+
+## Änderungsprotokoll
+
+Source: https://help.screenstaring.com/de/docs/itsgot/changelog
+
+Eine Übersicht über wichtige Änderungen an It's Got.
+
+## 2026
+
+### 25. August
+
+- Unterstützung für das Hinzufügen benutzerdefinierter Textblöcke zu bestimmten Etikettenformaten
+- Unterstützung für das Ändern der Hintergrundfarbe von Etikettennährstoffen und Nahrungsergänzungsbestandteilen
+- Unterstützung für das Hinzufügen von Text-Pills im Rich-Text-Editor
+- Erweiterte Unterstützung für Bild-Uploads im Rich-Text-Editor für zusätzliche Etikettenformate
+- Option in der Shopify-Theme-Editor-Erweiterung hinzugefügt, um ein Produktetikett in einem Popup zu öffnen
+
+### 12. August
+
+- API-Endpunkte zum Abrufen von Produkt- und Nährwertdaten hinzugefügt
+- API-Endpunkt zum Exportieren von Etiketten in verschiedene Formate hinzugefügt
+- Unterstützung für die Anzeige von Produktnamen auf kanadischen Etiketten
+- Unterstützung für die Option „Servings per“ (Portionen pro) bei US- und AU-Etiketten
+
+### 5. August
+
+- Optionen der Nährstoff-Anzeigeeinstellungen auf zusätzliche Etikettenformate ausgeweitet
+- Rich-Text-Editor für die Eingabefelder Allergene, nährwert- und gesundheitsbezogene Angaben sowie Warnhinweise bei AU-Etiketten eingeführt
+- Unterstützung für das Einfügen von Links im Rich-Text-Editor
+- Unterstützung für das Einfügen von Sonderzeichen und horizontalen Trennlinien im Rich-Text-Editor
+
+### 30. Juli
+
+- Menüoption für Großbuchstaben im Rich-Text-Editor hinzugefügt, um ausgewählten Text in Großbuchstaben umzuwandeln
+- Unterstützung für das Sammeln von Produktbewertungen
+- Benutzerdefinierte Nährstoffsortierung auf die meisten Etikettenformate ausgeweitet
+
+### 16. Juli
+
+- Abstandsoptionen für prozentuale Referenzmengen und andere Etikettenelemente hinzugefügt
+- Unterstützung für Rahmen um Text in den Feldern für Zutaten und Angaben hinzugefügt
+
+### 17. Juni
+
+- Unterstützung für das Anwenden neuer Etiketten-Standardwerte auf bestehende Etiketten
+- Unterstützung für globale Standardwerte für Schriftgröße und Farbe der Nährwerttabelle
+
+### 20. März
+
+- Unterstützung für Bild-Uploads im Rich-Text-Editor
+
+### 25. Februar
+
+- Alle Eingabefelder für Fußnoten wurden auf Rich-Text-Editoren umgestellt
+- Unterstützung für die Verlinkung von Nährstoffen und Nahrungsergänzungsbestandteilen mit Webseiten
+- Unterstützung für das Anpassen der Darstellung von Nahrungsergänzungsbestandteilen
+- Unterstützung für benutzerdefinierte Etikettenüberschriften bei EU-Supplement-Facts-Etiketten
+- Unterstützung für das Festlegen der Schriftgröße einer Nährwerttabelle
+- Unterstützung für das Hinzufügen benutzerdefinierter Nährstoffe in Nutrition-Facts-Etiketten
+- Unterstützung für das Hinzufügen von Sternchen zu %DV-/Tageswert-Überschriften
+
+### 29. Januar
+
+- Unterstützung für zusätzliche Gestaltungsmöglichkeiten der Nährwerttabelle: Rahmenstile, Rahmenfarbe und Innenabstand
+- Unterstützung für Rich-Text-Überschriften bei den meisten Etikettenformaten
+
+## 2025
+
+### 11. Dezember
+
+- Unterstützung für benutzerdefinierte Fußnoten bei US-, Supplement-, UK-, AU- und kanadischen Etiketten
+- Unterstützung für die Gruppierung von Folat und Folsäure
+- Benutzeroberfläche zur Verwaltung benutzerdefinierter Nährstoffe
+
+### 8. Oktober
+
+- Unterstützung für eine benutzerdefinierte Reihenfolge von Nahrungsergänzungsbestandteilen
+- Unterstützung für benutzerdefinierte Fußnoten bei UK- und AU-Etiketten
+- Unterstützung für den Stapelimport von Übersetzungen für Produktetiketten
+
+### 30. Juli
+
+- Unterstützung für eine benutzerdefinierte Nährstoffreihenfolge
+- Unterstützung für die Angabe eines benutzerdefinierten Variantenselektors in der Shopify-Theme-Erweiterung
+
+### 22. Mai
+
+- Shopify-Theme-Erweiterung zum Hinzufügen von Etiketten als Block über die Theme-Anpassung
+- Unterstützung für den Export von Produktetiketten als Bilder
+
+### 20. April
+
+- Unterstützung für das Festlegen der Breite von Produktetiketten als Prozentwert
+- Unterstützung für benutzerdefinierte Nährstoffe bei UK- und AU-Formaten
+- Unterstützung für das Übersetzen von Etikettentexten über viele Sprachregionen und Etikettenformate hinweg
+
+### 30. Januar
+
+- Unterstützung für die Anzeige des Produktnamens auf dem Etikett
+
+## 2024
+
+### 31. Dezember
+
+- Unterstützung für Standardwerte für Produktetiketten-Stile
+- Rich-Text-Editor zum Ändern der Überschrift eines Etiketts eingeführt
+- Portionsangaben auf US-Etiketten optional gemacht
+
+...
+
+---
+
+# Product Expiration Dates
+
+## Product Expiration Dates Benutzerhandbuch
+
+Source: https://help.screenstaring.com/de/docs/product-expiration-dates/
+
+Die [Product Expiration Dates App](https://apps.shopify.com/expiration-dates?utm_source=screenstaring-documention&utm_medium=web&utm_campaign=app-link) ist ein umfassendes Bestandsverwaltungssystem für Ihre verderblichen Produkte, mit dem Sie MHDs, Chargennummern und Materialien vom Wareneingang bis zum Verkauf verfolgen können.
+Ablauf- und Verfallsinformationen können den Kunden auf vielfältige Weise angezeigt werden. Unterstützt die Bestandsverwaltungsmethoden FEFO, FIFO sowie benutzerdefinierte Verfahren.
+
+- [Auswahl Ihres Verfahrens zur Bestandsverwaltung](https://help.screenstaring.com/de/docs/product-expiration-dates/selecting-inventory-management-method)
+- [Ablaufdaten zu Produkten hinzufügen](https://help.screenstaring.com/de/docs/product-expiration-dates/adding-expiration-data)
+- [Ablaufdaten per Stapelimport importieren](https://help.screenstaring.com/de/docs/product-expiration-dates/batch-import)
+- [Datums- und Uhrzeitformat ändern](https://help.screenstaring.com/de/docs/product-expiration-dates/date-format)
+- [Ablaufende Bestandschargen automatisch entfernen](https://help.screenstaring.com/de/docs/product-expiration-dates/removing-expiring-batches)
+- [E-Mail-Benachrichtigungen](https://help.screenstaring.com/de/docs/product-expiration-dates/notifications)
+- [Ablaufdaten zu Ihrer Website hinzufügen](https://help.screenstaring.com/de/docs/product-expiration-dates/shopify-pages)
+- [Ablaufende Produkte mit Rabatt verkaufen](https://help.screenstaring.com/de/docs/product-expiration-dates/discounts)
+- [Datumsformat nach ausgewähltem Land anpassen](https://help.screenstaring.com/de/docs/product-expiration-dates/localizing-dates)
+- [Standortzuweisung von Bestandschargen für Bestellungen](https://help.screenstaring.com/de/docs/product-expiration-dates/order-batch-location-assignment)
+- [Bestandsübertragungen](https://help.screenstaring.com/de/docs/product-expiration-dates/inventory-transfers)
+- [Bestandsübermittlung (Inventory Push)](https://help.screenstaring.com/de/docs/product-expiration-dates/inventory-push)
+- [Benachrichtigungen, Bestelldruck und Lieferscheine](https://help.screenstaring.com/de/docs/product-expiration-dates/notifications-and-packing-slip)
+- [Shopify Point of Sale (POS) Integration](https://help.screenstaring.com/de/docs/product-expiration-dates/pos-integration)
+- [Erfassung per Barcode-Scanner](https://help.screenstaring.com/de/docs/product-expiration-dates/barcode-scanner)
+- [MHDs und Chargennummern von Bestellungen in Shopify einsehen](https://help.screenstaring.com/de/docs/product-expiration-dates/viewing-order-expiry-dates-and-batch-numbers)
+- [Gemeinsame Bestandsnutzung zwischen mehreren Shops](https://help.screenstaring.com/de/docs/product-expiration-dates/sharing-inventory)
+- [Deaktivierte Produkte](https://help.screenstaring.com/de/docs/product-expiration-dates/disabled-products)
+- [Metafelder für Ablaufdaten](https://help.screenstaring.com/de/docs/product-expiration-dates/expiration-data-metafields)
+- [Einer Bestellung zugewiesene Ablaufdaten](https://help.screenstaring.com/de/docs/product-expiration-dates/expiration-data-orders)
+- [API-Integration](https://help.screenstaring.com/de/docs/product-expiration-dates/api-integration)
+
+---
+
+## Auswahl Ihres Verfahrens zur Bestandsverwaltung
+
+Source: https://help.screenstaring.com/de/docs/product-expiration-dates/selecting-inventory-management-method
+
+Das Verfahren zur Bestandsverwaltung bestimmt, wie Bestandschargen zu Bestellungen zugewiesen werden. Sie können Ihr Verfahren zur Bestandsverwaltung im Feld „Verfahren zur Bestandsverwaltung“ auf der Registerkarte „Bestand“ der Einstellungsseite auswählen.
+
+Standardmäßig verwendet die App „First Expired, First Out“ (FEFO), es werden jedoch mehrere Methoden unterstützt.
+
+## „First Expired, First Out“ (FEFO)
+
+Artikel mit dem frühesten Ablaufdatum bzw. Mindesthaltbarkeitsdatum (MHD) werden für den Verkauf oder die Verwendung priorisiert, unabhängig davon, wann sie eingegangen sind.
+
+Am besten geeignet für: Verderbliche Waren, Pharmazeutika, Lebensmittel und alle Bestände mit strengen Ablaufbeschränkungen, bei denen die Haltbarkeit das Hauptrisiko darstellt.
+
+### Beispiel
+
+- Charge A: Eingegangen am 2026-01-10, MHD 2026-12-15
+- Charge B: Eingegangen am 2026-02-05, MHD 2026-05-20
+- Charge C: Eingegangen am 2026-03-01, MHD 2027-07-10
+
+Unter FEFO wird Charge B (MHD 2026-05-20) zuerst ausgewählt, da sie das früheste Ablaufdatum aufweist.
+
+## „First In, First Out“ (FIFO)
+
+Der älteste Bestand (zuerst eingegangen) wird zuerst verkauft oder verwendet. Dies basiert auf der Annahme, dass früher eingegangene Artikel das Lager vor neueren Beständen verlassen sollten.
+
+Am besten geeignet für: Nicht verderbliche Waren, Produkte mit schrittweisem Veralterungsrisiko und Betriebsabläufe, bei denen die Beibehaltung einer chronologischen Reihenfolge die Nachverfolgung vereinfacht und das Risiko überlagerter Bestände verringert.
+
+### Beispiel
+
+- Charge A: Eingegangen am 2026-01-10, MHD 2026-06-15
+- Charge B: Eingegangen am 2026-02-05, MHD 2028-05-20
+- Charge C: Eingegangen am 2026-03-01, MHD 2027-07-10
+
+Unter FIFO wird Charge A (Eingegangen am 2026-01-10) zuerst ausgewählt, da sie das früheste Eingangsdatum aufweist.
+
+## Benutzerdefiniert
+
+Ein benutzerdefiniertes Verfahren zur Bestandsverwaltung verwendet Ihre eigenen Geschäftsregeln, um zu bestimmen, wie Bestandschargen zu Bestellungen zugewiesen werden.
+Es kann eine Mischung aus FIFO, FEFO oder etwas völlig Eigenes sein.
+
+Um ein benutzerdefiniertes Verfahren zu nutzen, [wenden Sie sich an den Support](https://screenstaring.com/#contact).
+
+---
+
+## Ablaufdaten zu Produkten hinzufügen
+
+Source: https://help.screenstaring.com/de/docs/product-expiration-dates/adding-expiration-data/
+
+Ablaufdaten können zu Ihren Produkten auf der Seite für Bestandschargen des Produkts hinzugefügt werden. Sie können Ablaufdaten auch [per Stapelimport importieren](https://help.screenstaring.com/de/docs/product-expiration-dates/batch-import) oder durch [Scannen des Barcodes eines Produkts](https://help.screenstaring.com/de/docs/product-expiration-dates/barcode-scanner) erfassen. Es können 3 Datensätze bereitgestellt werden:
+
+-   Bestandschargen
+-   Werte für „Verbrauch innerhalb von“
+-   Produktrabatte
+
+Ein Einführungsvideo finden Sie [hier](https://youtu.be/vjLB_v1OHpw).
+
+## Bestandschargen
+
+Bestandschargen bilden die primäre Grundlage der Ablaufdaten. Die eingegebenen Werte werden Bestellungen zugewiesen, zum Versenden von Ablaufbenachrichtigungen verwendet und bestimmen, wann ein Produkt rabattiert wird.
+Sie können [Bestandschargen-Informationen auch auf Ihrer Website anzeigen](https://help.screenstaring.com/de/docs/product-expiration-dates/shopify-pages), um Kunden das MHD und/oder die Empfehlung für den Verbrauch nach dem Öffnen zu präsentieren.
+
+Vergewissern Sie sich vor dem Anlegen von Chargen, dass Sie Ihr [Verfahren zur Bestandsverwaltung ausgewählt](https://help.screenstaring.com/de/docs/product-expiration-dates/selecting-inventory-management-method) haben.
+
+### Wann Bestandschargen zugewiesen werden
+
+Das Feld „Lagerstapel zuweisen, wenn“ legt fest, wann eine Bestandscharge einer Bestellung zugewiesen wird: wenn die Bestellung aufgegeben wird oder wenn eine Bestellposition ausgeführt wird. Standardmäßig erfolgt die Zuweisung, wenn eine Bestellung aufgegeben wird. Wenn Sie beispielsweise die Bestandsverwaltungsmethode „First Expired, First Out“ (FEFO) verwenden, wird neuen Bestellungen die am frühesten ablaufende Charge zugewiesen. Informationen zur Konfiguration des Standorts finden Sie unter [Standortzuweisung von Bestandschargen für Bestellungen](https://help.screenstaring.com/de/docs/product-expiration-dates/order-batch-location-assignment).
+
+### MHD, Charge, Menge und Standort
+
+MHD ist das Verfalls- bzw. Mindesthaltbarkeitsdatum für die jeweilige Charge. Die Menge ist der verfügbare Bestand (siehe jedoch *Verfügbare vs. Vorhandene Menge* weiter unten). Der Standort ist der Shopify-Standort, an dem sich die Charge befindet. Die Chargennummer ist optional. Sie können die bei Shopify verfügbare Menge für das jeweilige Produkt bzw. die Variante anzeigen, indem Sie auf den Link „Anzahl“ (bzw. „Quantity“) klicken:
+
+Beispiel: Produkt A hat bei Shopify am Standort Warehouse eine Menge von 10. Davon laufen 6 im Jahr 2025 ab und 4 im Jahr 2024. Dies führt zu folgenden Einträgen in der App:
+
+-   MHD: `2025-01-01`, Anzahl: `6`, Standort: `Warehouse`
+-   MHD: `2024-11-21`, Anzahl: `4`, Standort: `Warehouse`
+
+### Rechnungsnummer, Losnummer, Eingangsdatum, Herstellungsdatum, Notizen usw.
+
+Jeder Bestandscharge können zusätzliche Daten zugeordnet werden. Sie können diesen Werten Daten zuweisen, indem Sie deren Anzeige auf der Registerkarte „Chargen“ aktivieren, indem Sie auf das Zahnrad-Symbol klicken:
+
+Wählen Sie die gewünschten Felder aus und klicken Sie auf die Schaltfläche Speichern.
+
+### Verfügbare vs. Vorhandene Menge
+
+Wenn Sie die Bestandsübermittlung (Inventory Push) verwenden, können Sie entweder die vorhandene Menge (on hand) oder die verfügbare Menge (available) festlegen. Weitere Informationen finden Sie in der Dokumentation zur [Bestandsübermittlung (Inventory Push)](https://help.screenstaring.com/de/docs/product-expiration-dates/inventory-push).
+
+### Konfiguration von Standorten für die Ausführung
+
+Siehe [Standortzuweisung von Bestandschargen für Bestellungen](https://help.screenstaring.com/de/docs/product-expiration-dates/order-batch-location-assignment).
+
+### Was passiert als Nächstes?
+
+Angenommen, Sie verwenden das Verfahren zur Bestandsverwaltung „First Expired, First Out“ (FEFO), haben Bestandschargendaten für ein Produkt eingegeben und bei der Option „Lagerstapel zuweisen, wenn“ die Einstellung „Die Bestellung wurde aufgegeben“ ausgewählt. Wenn nun eine Bestellung für dieses Produkt eingeht, weist die App die am frühesten ablaufende Bestandscharge des der Bestellung zugewiesenen Standorts zu (bei Bestellungen im Ladengeschäft). Falls der Bestellung kein Standort zugewiesen ist, weist die App die am frühesten ablaufende Bestandscharge aus den erfassten Werten zu. Wenn eine Bestellposition wieder eingelagert, erstattet usw. wird, wird die am frühesten ablaufende Bestandscharge freigegeben und steht für künftige Bestellungen wieder zur Verfügung.
+
+Welche Bestandscharge einer Bestellung zugewiesen wurde, können Sie auf der Bestellseite der App einsehen.
+
+Sie können die [ablaufbezogenen Informationen auch auf Ihrer Website anzeigen](https://help.screenstaring.com/de/docs/product-expiration-dates/shopify-pages) oder [zu Ihren Lieferscheinen oder Benachrichtigungen hinzufügen](https://help.screenstaring.com/de/docs/product-expiration-dates/notifications-and-packing-slip).
+
+## Werte für „Verbrauch innerhalb von“
+
+Hierbei handelt es sich um zusätzliche Informationen, die auf Ihrer Website angezeigt werden können. Sie geben den Zeitraum an, innerhalb dessen der Hersteller empfiehlt, ein Produkt nach dem Öffnen zu verwenden oder zu verbrauchen. Sie können beispielsweise über die Bestandschargen ein `Mindestens haltbar bis 1. Juli 2025` und hier ein `Verbrauch innerhalb von 30 Tagen` angeben.
+
+## Produktrabatte
+
+***Produktrabatte sind ab dem Premium-Tarif verfügbar***
+
+Wir empfehlen die Verwendung von [Regelsätzen](https://help.screenstaring.com/de/docs/product-expiration-dates/discounts#rulesets), um Produktrabatte zu erstellen.
+Mit Regelsätzen können Sie mehrstufige Rabatte einrichten, was mit den herkömmlichen Rabatten über die Einstellungen oder die Registerkarte „Rabatte“ nicht möglich ist.
+
+Produktspezifische Rabatte können auf der Registerkarte „Rabatte“ eingegeben werden. Wenn sich eine Bestandscharge ihrem Ablaufdatum nähert, wird der Preis des Produkts um den angegebenen Prozentsatz reduziert.
+
+Standardwerte für diese Felder können auf der Seite für Rabatteinstellungen im Abschnitt „Produkt-Standardwerte“ eingegeben werden. Beim Hinzufügen neuer Produkte zur App werden die hier eingegebenen Werte verwendet, um die Felder auf der Registerkarte „Rabatte“ vorzubelegen.
+
+Informationen zur Konfiguration globaler Rabatte für alle Produkte finden Sie unter [Ablaufende Produkte mit Rabatt verkaufen](https://help.screenstaring.com/de/docs/product-expiration-dates/discounts).
+
+---
+
+## Erfassung der Stückkosten einer Charge
+
+Source: https://help.screenstaring.com/de/docs/product-expiration-dates/adding-expiration-data/batch-unit-cost
+
+Das Shopify-Feld „Kosten pro Artikel“ speichert nur einen Kostenwert pro Variante. Wenn dieser aktualisiert wird, geht die Unterscheidung zwischen Lieferungen verloren, die zu unterschiedlichen Preisen eingekauft wurden.
+Mit der Product Expiration Dates App können Sie Kosten pro Charge eingeben, wodurch Benutzer die Kostenhistorie von Lieferungen präzise nachverfolgen können.
+
+Sie können jeder Lieferung über das Feld „Stückkosten (Ch.)“ Werte zuweisen:
+
+1. Rufen Sie die Seite für Bestandschargen auf
+1. Klicken Sie auf der Registerkarte „Chargen“ auf das Zahnrad-Symbol:
+
+1. Dadurch öffnet sich ein Menü mit zusätzlichen Feldern
+1. Wählen Sie „Stückkosten (Ch.)“ (bzw. „Batch unit cost“)
+1. Klicken Sie auf Speichern
+
+Nun wird das Feld für die Stückkosten der Charge jedes Mal angezeigt, wenn Sie Chargen hinzufügen.
+
+Sie können die Stückkosten der Charge auch auf der Startseite der Bestandschargen anzeigen lassen, indem Sie dieselben Schritte ausführen.
+
+---
+
+## Hochladen von Dokumenten zu einer Charge
+
+Source: https://help.screenstaring.com/de/docs/product-expiration-dates/adding-expiration-data/uploading-documents-to-a-batch
+
+***Das Hochladen von Dokumenten wird im Basic-Tarif nicht unterstützt***
+
+Verknüpfen Sie Analysezertifikate (COAs), Bio-Zertifikate, Haltbarkeitsdaten, Sicherheits- und Regulierungsinformationen und mehr mit den Bestandschargen Ihrer Produkte.
+Jede Charge unterstützt das Hinzufügen mehrerer Dokumente. Hochgeladene Dokumente für die Charge werden automatisch Bestellungen zugeordnet und können auf der Bestellseite in der App eingesehen werden.
+
+So laden Sie ein Dokument hoch:
+
+1. Rufen Sie in der App die Seite Bestandschargen auf
+1. Suchen Sie das Produkt, zu dessen Chargen Sie Dokumente hochladen möchten
+1. Suchen Sie unter der Registerkarte „Chargen“ die gewünschte Charge
+1. Klicken Sie auf „Anzeigen“ > „Dokumente“
+1. Wählen Sie „Datei auswählen“ und wählen Sie die hochzuladenden Dokumente aus
+
+Die ausgewählten Dokumente sind nun mit der Charge verknüpft.
+
+## Hinzufügen von Chargendokumenten zu Produktseiten
+
+Chargendokumente können zu Produktseiten hinzugefügt und Benutzern über unsere Integration für den [Shopify-Theme-Editor](https://help.shopify.com/de/manual/online-store/themes/customizing-themes/theme-editor/using-the-theme-editor#access-the-theme-editor) zugänglich gemacht werden. Dadurch können Sie [einen Abschnitt oder Block](https://help.shopify.com/de/manual/online-store/themes/customizing-themes/theme-editor/using-the-theme-editor#sections-and-blocks) hinzufügen, mit dem Benutzer die verfügbaren Chargendokumente für das jeweilige Produkt anzeigen können.
+
+Es werden nur Dokumente mit öffentlicher Sichtbarkeit angezeigt. Die öffentliche Sichtbarkeit kann beim Anzeigen der Dokumente einer Charge in der App festgelegt werden, indem im Feld „Sichtbarkeit“ die Option „Öffentlich“ ausgewählt wird.
+
+Dokumente, die Chargen zugeordnet sind, die nicht mehr zum Verkauf stehen, werden nicht angezeigt.
+
+So fügen Sie Chargendokumente zu Ihren Produktseiten hinzu:
+
+1.  Öffnen Sie Ihr Theme im Shopify-Theme-Editor
+1.  Wählen Sie im Theme-Editor die Produktvorlage aus:
+
+1.  Wählen Sie die gewünschte Anzeigestelle innerhalb der Produktvorlage aus. Bewegen Sie dazu den Mauszeiger über den gewünschten Einfügebereich:
+
+1.  Klicken Sie auf „Block hinzufügen“ und wählen Sie im Bereich „Apps“ den Eintrag „Bestandschargen-Dokumente“:
+
+1.  Dadurch wird der Produktvorlage ein Block für Bestandschargen-Dokumente hinzugefügt:
+
+1.  Klicken Sie auf den Block, um seine Konfigurationsoptionen aufzurufen. Beachten Sie, dass beim Anzeigen der Dokumente einer Charge in der App über das Feld „Beschreibung“ eine Dokumentbeschreibung hinzugefügt werden kann.
+
+1.  Klicken Sie auf Speichern
+
+Benutzer können nun Dokumente anzeigen, die der/den aktuellen Bestandscharge(n) des Produkts zugeordnet sind.
+
+## Anzeigen von Chargendokumenten einer Bestellposition
+
+So zeigen Sie die Dokumente an, die den einer Bestellposition zugewiesenen Chargen zugeordnet sind:
+
+1. Rufen Sie in der App die Seite Bestellungen auf
+1. Suchen Sie die Bestellung, deren hochgeladene Dokumente Sie anzeigen möchten
+1. Klicken Sie auf die Bestellung und suchen Sie die gewünschte Bestellposition
+1. Klicken Sie auf „Aktionen“ > „Dokumente anzeigen“
+1. Klicken Sie auf den Namen des Dokuments, das Sie anzeigen möchten
+
+---
+
+## Ablaufdaten per Stapelimport importieren
+
+Source: https://help.screenstaring.com/de/docs/product-expiration-dates/batch-import
+
+Mehrere Ablaufdaten und Mengen können mithilfe unserer CSV-Vorlage für den Stapelimport importiert werden. Eine Beispieldatei finden Sie [hier](https://help.screenstaring.com/de/product-expiration-dates/images/product-expiration-dates-import-template.csv).
+
+Die Spalten „SKU“, „Expiration Date“, „Quantity“ und „Location Name“ sind Pflichtfelder. **Ablaufdaten müssen im Format `JJJJ-MM-TT` (z. B. `2026-12-31`) angegeben werden.** Um „Barcode“ anstelle von „SKU“ zu verwenden, wählen Sie auf der Stapelimportseite die Option „Identifizieren Sie Zeilen anhand von Barcode“.
+
+Weitere Informationen zur Spalte „Allocate Quantities to Orders When“ finden Sie unter [Ablaufdaten zu Produkten hinzufügen](https://help.screenstaring.com/de/docs/product-expiration-dates/adding-expiration-data).
+
+Die CSV-Datei muss UTF-8-kodiert sein und das Komma-Zeichen („,“) als Trennzeichen verwenden.
+
+Sobald Ihre Datei fertiggestellt ist, laden Sie sie über die Importseite hoch.
+
+---
+
+## Datums- und Uhrzeitformat ändern
+
+Source: https://help.screenstaring.com/de/docs/product-expiration-dates/date-format
+
+Das in der App angezeigte Datumsformat richtet sich nach Ihrem Gebietsschema (Locale). Ihr Gebietsschema kann auf der Registerkarte „Allgemeines“ der Einstellungsseite geändert werden. Standardmäßig verwenden wir das von Shopify bereitgestellte Gebietsschema. Das Ändern des Gebietsschemas hat keinen Einfluss auf die gespeicherten Ablaufdaten der Bestandschargen. Es ändert lediglich das für die Anzeige verwendete Format.
+
+Das auf Ihrer Website angezeigte Datumsformat kann bei der [Einbindung von Ablaufdaten auf Ihrer Website](https://help.screenstaring.com/de/docs/product-expiration-dates/shopify-pages) konfiguriert werden.
+
+---
+
+## Ablaufende Bestandschargen automatisch entfernen
+
+Source: https://help.screenstaring.com/de/docs/product-expiration-dates/removing-expiring-batches
+
+Das Entfernen von Bestandschargen basierend auf ihrem Ablaufdatum kann durch Auswählen der Option „Ablaufende Lagerbestände aus Shopify entfernen“ auf der Registerkarte „Bestand“ der Einstellungsseite oder als Teil eines [Regelsatzes](https://help.screenstaring.com/de/docs/product-expiration-dates/discounts#rulesets) über die Aktion „Bestandscharge entfernen“ erfolgen.
+
+---
+
+## E-Mail-Benachrichtigungen
+
+Source: https://help.screenstaring.com/de/docs/product-expiration-dates/notifications
+
+E-Mail-Benachrichtigungen können so eingerichtet werden, dass sie vor Erreichen des Produktablaufdatums versendet werden. Sie können global für alle in die App eingegebenen Ablaufdaten, nach Kollektion eines Produkts oder nach dem Produkttyp konfiguriert werden.
+
+## Aktivieren
+
+1.  Gehen Sie in den Einstellungen der App auf E-Mail-Benachrichtigungen
+2.  Geben Sie im Feld „Benachrichtigungen senden an“ die E-Mail-Adresse ein, an die die Benachrichtigungen gesendet werden sollen. Mehrere E-Mail-Adressen können durch ein Komma getrennt werden.
+3.  Geben Sie im Feld „Wie viele Tage vor Ablauf der Haltbarkeitsdauer eines Produkts möchten Sie benachrichtigt werden?“ die Anzahl der Tage ein.
+    Wenn ein Produkt beispielsweise ein Ablaufdatum am 15. Januar hat und 10 eingegeben wird, erhalten Sie ab dem 5. Januar Benachrichtigungen für dieses Produkt.
+4.  Klicken Sie zum Speichern auf die Schaltfläche Aktualisierung
+
+Benachrichtigungen werden einmal täglich versendet. Wenn sich keine Produkte innerhalb des Ablaufzeitraums befinden, wird keine Benachrichtigung versendet.
+
+Wenn Sie Benachrichtigungen lieber basierend auf der Kollektion oder dem Produkttyp eines Produkts erhalten möchten, können Sie das Feld für die globale Tagesanzahl leer lassen und die Tage stattdessen im Abschnitt „Nach Kollektion“ oder „Nach Produkttyp“ für die jeweilige Kollektion bzw. den Produkttyp hinzufügen. In diesen Feldern werden nur Werte für Produkte angezeigt, die in der App erfasst wurden.
+
+## Deaktivieren
+
+1.  Gehen Sie in den Einstellungen der App auf E-Mail-Benachrichtigungen
+2.  Löschen Sie den Wert im Feld „Wie viele Tage vor Ablauf der Haltbarkeitsdauer eines Produkts möchten Sie benachrichtigt werden?“.
+3.  Falls Sie Benachrichtigungen nach Kollektion oder Produkttyp eingerichtet haben, löschen Sie diese durch Klicken auf das rote X neben den jeweiligen Einstellungen.
+4.  Klicken Sie zum Speichern auf die Schaltfläche Aktualisierung
+
+Es werden nun keine Benachrichtigungen mehr versendet.
+
+---
+
+## Ablaufdaten zu Ihrer Website hinzufügen
+
+Source: https://help.screenstaring.com/de/docs/product-expiration-dates/shopify-pages
+
+Sie können Ablaufdaten direkt in Ihrem Onlineshop abrufen und/oder anzeigen. Dazu gehören Ablaufdaten, deren Mengen und Angaben zum Verbrauch nach dem Öffnen („Verbrauch innerhalb von“). Der einfachste Weg, diese Informationen anzuzeigen, ist die Verwendung unserer Integration für den [Shopify-Theme-Editor](https://help.shopify.com/de/manual/online-store/themes/customizing-themes/theme-editor/using-the-theme-editor#access-the-theme-editor), mit der Ablaufdaten [als Abschnitt oder Block](https://help.shopify.com/de/manual/online-store/themes/customizing-themes/theme-editor/using-the-theme-editor#sections-and-blocks) hinzugefügt werden können.
+
+1.  Öffnen Sie Ihr Theme im Theme-Editor
+1.  Wählen Sie im Theme-Editor die Vorlage aus, zu der Sie Ablaufdaten hinzufügen möchten:
+
+1.  Wählen Sie die gewünschte Stelle innerhalb der Vorlage aus. Bewegen Sie dazu den Mauszeiger über den gewünschten Einfügebereich:
+
+1.  Klicken Sie auf „Block hinzufügen“ und wählen Sie im Bereich „Apps“ den Eintrag „Expiration Data“:
+
+1.  Dadurch wird der ausgewählten Vorlage ein Block für Ablaufdaten hinzugefügt:
+
+1.  Klicken Sie auf den Block „Expiration Data“, um weitere Konfigurationsoptionen aufzurufen. Bei Produkten mit mehreren Varianten werden die Ablaufdaten der jeweils ausgewählten Variante angezeigt. Es können mehrere Blöcke hinzugefügt werden, um verschiedene Anwendungsfälle abzudecken – z. B. ein Block für Ablaufdaten und ein weiterer für die Empfehlung zum Verbrauch nach dem Öffnen.
+1.  Klicken Sie auf Speichern
+
+## Hinzufügen unseres Snippets zu Ihrem Theme
+
+**Das Hinzufügen von Ablaufdaten sollte in der Regel über [unsere Shopify-Theme-Integration](https://help.screenstaring.com/de/docs/product-expiration-dates/shopify-pages) erfolgen. Das manuelle Hinzufügen des Snippets ist nur für spezielle Anwendungsfälle erforderlich.**
+
+1.   shopify.toString()}>Rufen Sie den Shopify-Adminbereich auf
+2.  [Öffnen Sie den Code-Editor Ihres Themes](https://shopify.dev/docs/storefronts/themes/tools/code-editor#accessing-the-code-editor)
+3.  [Fügen Sie eine neue Theme-Datei hinzu](https://shopify.dev/docs/storefronts/themes/tools/code-editor#adding-theme-files)
+    -   Klicken Sie auf das Verzeichnis „snippets“
+    -   Klicken Sie auf „Neues Snippet hinzufügen“
+    -   Verwenden Sie als Dateinamen `ss-product-expiration-dates`
+    -   Klicken Sie auf „Fertig“
+4.  Dadurch wird im Editor ein neuer leerer Tab namens `snippets/ss-product-expiration-dates.liquid` geöffnet
+5.  Kopieren Sie den Code aus [unserem Liquid-Snippet](https://help.screenstaring.com/de/product-expiration-dates/images/ss-product-expiration-dates.txt) und fügen Sie ihn in den Tab ein
+6.  Klicken Sie auf Speichern
+
+## Anzeigen der Ablaufdaten
+
+Nachdem Sie [unser Snippet zu Ihrem Theme hinzugefügt](https://help.screenstaring.com/de/docs/product-expiration-dates/shopify-pages#adding-liquid-snippet) haben, besteht der nächste Schritt darin, es an der Stelle zu rendern, an der die Ablaufdaten angezeigt werden sollen. Dies kann über den Shopify-Adminbereich auf der Theme-Anpassungsseite erfolgen.
+
+1.  Öffnen Sie Ihr Theme im Theme-Editor
+1.  Wählen Sie im Theme-Editor „Produkte“ und dann „Standardprodukt“ (oder die gewünschte Vorlage) aus
+1.  Klicken Sie im Bereich „Vorlage“ auf „Block hinzufügen“
+1.  Wählen Sie „Benutzerdefiniertes Liquid“ (Custom liquid) oder, falls nicht verfügbar, „HTML“ (beachten Sie, dass der HTML-Block Liquid unterstützen muss)
+
+-   Falls Ihr Theme weder die Option „Benutzerdefiniertes Liquid“ noch „HTML“ anbietet, müssen Sie das Snippet manuell in Ihrem Theme rendern
+-   Dies kann über den [Theme-Code-Editor](https://shopify.dev/docs/themes/tools/code-editor) erfolgen
+-   Wenn Sie Unterstützung benötigen, [wenden Sie sich bitte an den Support](https://screenstaring.com/#contact)
+
+1.  Nach der Auswahl können Sie den Block „Benutzerdefiniertes Liquid“ an die Stelle verschieben, an der die Ablaufdaten erscheinen sollen
+1.  Klicken Sie auf den neu hinzugefügten Block „Benutzerdefiniertes Liquid“
+1.  Fügen Sie in das Feld für benutzerdefiniertes Liquid den gewünschten Render-Code ein (Beispiele finden Sie unten)
+1.  Klicken Sie auf Speichern
+
+## Ablaufdaten basierend auf Sprache/Region des Benutzers anzeigen
+
+Wenn Sie Ihre Website in mehreren Sprachen bereitstellen, können Sie das Datumsformat und den Text für das Ablaufdatum abhängig von der aktuell ausgewählten Sprache und/oder Region anpassen. Anstelle des Standard-Codes:
+
+```liquid
+{% render "ss-product-expiration-dates", product: product, prefix: "Best by:", format: "%B %d, %Y" %}
+```
+
+Können Sie den folgenden Code verwenden, um die ausgewählte Sprache und/oder Region zu prüfen und das Ablaufdatum sowie den Text in einem passenden Format anzuzeigen:
+
+```liquid
+{% assign locale = request.locale.iso_code %}
+{% assign lang = locale | split: "-" | first %}
+{% if lang == "es" %}
+  {% render "ss-product-expiration-dates", product: product, prefix: "Consúmase antes de:", format: "%d/%m/%Y" %}
+{% elsif lang == "de" %}
+  {% render "ss-product-expiration-dates", product: product, prefix: "Mindestens haltbar bis:", format: "%d.%m.%Y" %}
+{% else %}
+  {% render "ss-product-expiration-dates", product: product, prefix: "Best by:", format: "%B %d, %Y" %}
+{% endif %}
+```
+
+Wenn die Sprache Deutsch (`"de"`) ist, wird der Text `"Mindestens haltbar bis:"` verwendet und das Datum im Format `TT.MM.JJJJ` angezeigt. Wenn die Sprache Spanisch (`"es"`) ist, wird der spanische Text angezeigt, andernfalls wird ein englischsprachiges Format verwendet.
+
+Wenn Sie den Text sowohl anhand der Sprache **als auch** des Landes anzeigen möchten, können Sie eine Bedingung hinzufügen, die die Variable `locale` prüft. In diesem Beispiel zeigen wir das Format `JJJJ/MM/TT` an, wenn sich der Benutzer in Spanien befindet, und `TT/MM/JJJJ`, wenn er sich in einem anderen spanischsprachigen Land befindet:
+
+```liquid
+{% assign locale = request.locale.iso_code %}
+{% assign lang = locale | split: "-" | first %}
+{% if locale == "es-ES" %}
+  {% render "ss-product-expiration-dates", product: product, prefix: "Consúmase antes de:", format: "%Y/%m/%d" %}
+{% elsif lang == "es" %}
+  {% render "ss-product-expiration-dates", product: product, prefix: "Consúmase antes de:", format: "%d/%m/%Y" %}
+{% elsif lang == "de" %}
+  {% render "ss-product-expiration-dates", product: product, prefix: "Mindestens haltbar bis:", format: "%d.%m.%Y" %}
+{% else %}
+  {% render "ss-product-expiration-dates", product: product, prefix: "Best by:", format: "%B %d, %Y" %}
+{% endif %}
+```
+
+---
+
+## Ablaufende Produkte mit Rabatt verkaufen
+
+Source: https://help.screenstaring.com/de/docs/product-expiration-dates/discounts
+
+Produkte können rabattiert werden, sobald sie eine Bestandscharge enthalten, die sich innerhalb eines definierten Ablaufzeitraums befindet. Es gibt zwei Möglichkeiten, Rabatte zu konfigurieren: 1) [die herkömmliche Methode](https://help.screenstaring.com/de/docs/product-expiration-dates/discounts#legacy-discounts) 2) [Regelsätze](https://help.screenstaring.com/de/docs/product-expiration-dates/discounts#rulesets). Regelsätze sind die empfohlene Methode und ermöglichen die Einrichtung mehrstufiger bzw. gestaffelter Rabatte. Beispielsweise können Sie ein Produkt 100 Tage vor Ablauf um 10 % und 5 Tage vor Ablauf um 30 % rabattieren.
+
+Weitere Informationen zu beiden Methoden finden Sie nachfolgend.
+
+## Regelsätze
+
+***Regelsätze sind nur im Platinum-Tarif verfügbar***
+
+Mit Regelsätzen können Sie Kriterien definieren, die auf ein Produkt angewendet werden, und Aktionen ausführen, sobald die Kriterien zutreffen. Regelsätze dienen nicht nur für Rabatte – sie können auch verwendet werden, um Tags hinzuzufügen oder zu entfernen, Produkttitel zu ändern und vieles mehr! Betrachten wir ein Beispiel. Angenommen, Sie möchten ein Produkt nach folgenden Bedingungen rabattieren:
+
+-   100 Tage vor Ablauf: 10 % Rabatt
+-   14 Tage vor Ablauf: 30 % Rabatt
+-   Am Tag des Ablaufs: 50 % Rabatt
+-   5 Tage nach Ablauf: abgelaufene Chargen entfernen
+
+Dies lässt sich durch Erstellen eines einzelnen Regelsatzes mit 4 Regeln realisieren. Jede Regel enthält die gewünschten Kriterien (100 Tage zuvor, 14 Tage zuvor usw.) und Aktionen (10 % Rabatt, 30 % Rabatt usw.). Wenn die Kriterien einer Regel erfüllt sind, werden die zugehörigen Aktionen ausgeführt.
+
+**Hinweis:** Rabattprozentsätze beziehen sich auf den Produktpreis zum Zeitpunkt der Rabattierung. Wenn Sie den Rabatt auf den ursprünglichen Preis vor dem Rabatt beziehen möchten, müssen Sie auf jeder Stufe neben der Aktion „Rabatt hinzufügen“ auch die Aktion „Rabatt entfernen“ hinzufügen.
+
+### 100 Tage vor Ablauf: 10 % Rabatt
+
+1.  Rufen Sie die Seite Regelsätze auf
+2.  Klicken Sie auf „Regelsatz hinzufügen“
+3.  Auf der Seite für den neuen Regelsatz können Sie dem Regelsatz einen Namen geben
+4.  Klicken Sie auf Speichern
+5.  Dadurch gelangen Sie zur Seite des neuen Regelsatzes, auf der die Rabattregeln hinzugefügt werden können
+6.  Klicken Sie auf „Regel hinzufügen“
+7.  Wählen Sie im Feld „Kriterien“ die Option „Vor Ablauf einer Bestandscharge“ (Before an Inventory Batch Expires)
+8.  Geben Sie im Feld „Tage vor Ablauf“ den Wert 100 ein
+9.  Wählen Sie weiter unten im Bereich „Maßnahmen“ die Aktion „Rabatt hinzufügen“
+10. Geben Sie im Feld „Rabattprozentsatz“ 10 ein. Um den Vergleichspreis bei Shopify auf den Preis vor dem Rabatt festzulegen, aktivieren Sie „Verwenden Sie den regulären Preis als Vergleichspreis“
+11. Klicken Sie auf Speichern
+12. Nun enthält der Regelsatz eine Regel; wir fügen noch 3 weitere hinzu
+
+### 14 Tage vor Ablauf: 30 % Rabatt
+
+1.  Klicken Sie auf der Seite des Regelsatzes auf „Regel hinzufügen“
+2.  Wählen Sie im Feld „Kriterien“ die Option „Vor Ablauf einer Bestandscharge“
+3.  Geben Sie im Feld „Tage vor Ablauf“ den Wert 14 ein
+4.  Wählen Sie im Bereich „Maßnahmen“ die Aktion „Rabatt hinzufügen“
+5.  Geben Sie im Feld „Rabattprozentsatz“ 30 ein
+6.  Klicken Sie auf Speichern
+7.  Der Regelsatz enthält nun 2 Regeln; es fehlen noch 2
+
+### Am Tag des Ablaufs: 50 % Rabatt
+
+1.  Klicken Sie auf der Seite des Regelsatzes auf „Regel hinzufügen“
+2.  Wählen Sie im Feld „Kriterien“ die Option „Nach Ablauf einer Bestandscharge“ (After an Inventory Batch Expires)
+3.  Geben Sie im Feld „Tage nach Ablauf“ den Wert 0 ein. Dadurch gilt das Kriterium für den Tag, an dem das Produkt abläuft
+4.  Wählen Sie im Bereich „Maßnahmen“ die Aktion „Rabatt hinzufügen“
+5.  Geben Sie im Feld „Rabattprozentsatz“ 50 ein
+6.  Klicken Sie auf Speichern
+7.  Der Regelsatz enthält nun 3 Regeln – noch eine letzte!
+
+### 5 Tage nach Ablauf: abgelaufene Chargen entfernen
+
+1.  Klicken Sie auf der Seite des Regelsatzes auf „Regel hinzufügen“
+2.  Wählen Sie im Feld „Kriterien“ die Option „Nach Ablauf einer Bestandscharge“
+3.  Geben Sie im Feld „Tage nach Ablauf“ den Wert 5 ein
+4.  Wählen Sie im Bereich „Maßnahmen“ die Aktion „Bestandscharge entfernen“
+5.  Klicken Sie auf Speichern
+
+Der fertige Regelsatz sollte wie folgt aussehen:
+
+Dieser Regelsatz gilt für alle Produkte in Ihrem Shop. Sie können ihn auf bestimmte Produkte oder Varianten einschränken, indem Sie beim Erstellen einer Regel das Kriterium „Das Produkt ist“ (With Matching Product) auswählen. Sobald die Mengen der ablaufenden Charge verkauft sind, wird der Regelsatz zurückgesetzt und das Produkt bzw. die Variante erhält wieder den Preis zum Zeitpunkt des Greifens von Regel 1.
+
+Sofern die Option „Rückwirkend anwenden“ nicht ausgewählt ist (siehe unten), **müssen die Regeln eines Regelsatzes in der Reihenfolge zutreffen, in der sie definiert wurden.** Regel 3 greift beispielsweise nicht, bevor nicht Regel 1 und 2 zugetroffen haben.
+
+## Rückwirkendes Anwenden
+
+Normalerweise greift ein Regelsatz für eine Bestandscharge erst ab dem Moment, an dem seine erste Regel zutrifft. Befindet sich eine Charge zeitlich bereits hinter dieser ersten Regel – beispielsweise wenn der Regelsatz erst nach dem Erfassen der Charge erstellt wurde –, wird der Regelsatz nie auf diese Charge angewendet.
+
+Durch Aktivieren der Option „Rückwirkend anwenden“ kann eine Charge dem Regelsatz bei derjenigen Regel beitreten, die ihrem aktuellen Datum entspricht, und alle Aktionen vorheriger Regeln werden gleichzeitig ausgeführt. Bezogen auf das obige Beispiel: Für ein Produkt, das noch 10 Tage bis zum Ablauf hat, werden Regel 1 und 2 und deren zugehörige Aktionen in einem einzigen Durchgang angewendet. Für eine Charge, die vor 2 Tagen abgelaufen ist, werden Regel 1, 2 und 3 angewendet, selbst wenn Regel 1 und 2 für sich genommen nicht mehr zutreffen.
+
+Nach diesem anfänglichen Abgleich werden nachfolgende Regeln regulär angewendet, genau wie ohne „Rückwirkend anwenden“.
+
+## Herkömmliche Rabattmethode
+
+***Herkömmliche Rabatte sind nur im Pro-Tarif verfügbar***
+
+Herkömmliche Rabatte können nach Kollektion, Produkttyp oder direkt am einzelnen Produkt konfiguriert werden. Ein aktiver Rabatt bleibt so lange bestehen, bis alle ablaufenden Mengen verkauft wurden oder bis die jeweiligen Ablaufdaten so geändert werden, dass sie nicht mehr im konfigurierten Rabattzeitraum liegen.
+
+**Standardmäßig wird der Rabatt auf alle verfügbaren Mengen angewendet.** Wenn Sie beispielsweise 10 Produkte haben und nur 3 davon ablaufen, kann ein Kunde beim Anbieten eines Rabatts dennoch **10** Stück zum reduzierten Preis erwerben. Dies liegt an der Funktionsweise der Produktpreisgestaltung in Shopify. Wenn Sie einen Rabatt ausschließlich für die ablaufende Menge anbieten möchten, gibt es verschiedene Lösungen. Bitte [kontaktieren Sie den Support](https://screenstaring.com/#contact), um die Optionen zu besprechen und die beste Lösung für Ihren Shop zu ermitteln.
+
+Es kann einige Minuten dauern, bis der Rabatt bzw. der wiederhergestellte Preis in Ihrem Onlineshop erscheint.
+
+## Aktivierung pro Produkt
+
+1.  [Geben Sie die Ablaufdaten](https://help.screenstaring.com/de/docs/product-expiration-dates/adding-expiration-data) für das gewünschte Produkt in die App ein
+2.  Klicken Sie auf der Produktseite in der App auf die Registerkarte „Rabatte“
+3.  Aktivieren Sie auf der Registerkarte „Rabatte“ die Option „Bieten Sie einen Rabatt an, wenn sich eine Lagercharge innerhalb ihres Verfallszeitraums befindet“
+4.  Geben Sie im Feld „Rabattprozentsatz“ den Prozentsatz ein, um den der reguläre Produktpreis reduziert werden soll.
+    Wenn ein Produkt beispielsweise 50 kostet und 10 eingegeben wird, wird das Produkt bei aktivem Rabatt für 45 verkauft.
+5.  Geben Sie im Feld „Rabatt-Tage vor Ablauf“ die Anzahl der Tage vor Ablauf ein, an denen der Rabatt aktiviert werden soll.
+    Hat ein Produkt beispielsweise ein Ablaufdatum am 15. Januar und 10 wird eingegeben, wird das Produkt ab dem 5. Januar rabattiert.
+6.  Klicken Sie auf die Schaltfläche Speichern
+
+## Aktivierung nach Kollektion
+
+1.  [Geben Sie die Ablaufdaten](https://help.screenstaring.com/de/docs/product-expiration-dates/adding-expiration-data) für das gewünschte Produkt in die App ein
+2.  Klicken Sie auf der Produktseite in der App auf die Registerkarte „Rabatte“
+3.  Aktivieren Sie auf der Registerkarte „Rabatte“ die Option „Bieten Sie einen Rabatt an, wenn sich eine Lagercharge innerhalb ihres Verfallszeitraums befindet“
+4.  Geben Sie im Feld „Rabattprozentsatz“ den gewünschten Prozentsatz ein.
+    Wenn ein Produkt beispielsweise 50 kostet und 10 eingegeben wird, wird das Produkt bei aktivem Rabatt für 45 verkauft.
+5.  Geben Sie keinen Wert in das Feld „Rabatt-Tage vor Ablauf“ ein. Dieser wird in einem späteren Schritt bei der Konfiguration der Kollektion festgelegt
+6.  Klicken Sie auf die Schaltfläche Speichern
+7.  Gehen Sie in den Einstellungen der App auf Rabatte
+8.  Gehen Sie zum Abschnitt „Nach Kollektion“
+9.  Wählen Sie im Feld „Titel“ die Kollektion aus, für die Sie den Rabatt konfigurieren möchten
+10. Geben Sie im Feld „Tage vor Ablauf“ die Anzahl der Tage vor dem Ablaufdatum der Produkte in der Kollektion ein. Dies bestimmt, wann der Rabatt aktiviert wird.
+    Hat ein Produkt beispielsweise ein Ablaufdatum am 15. Januar und 10 wird eingegeben, wird das Produkt ab dem 5. Januar rabattiert.
+11. Um eine weitere Kollektion hinzuzufügen, klicken Sie auf den Link „Mehr hinzufügen“
+12. Klicken Sie auf die Schaltfläche Aktualisierung
+
+## Aktivierung nach Produkttyp
+
+1.  [Geben Sie die Ablaufdaten](https://help.screenstaring.com/de/docs/product-expiration-dates/adding-expiration-data) für das gewünschte Produkt in die App ein
+2.  Klicken Sie auf der Produktseite in der App auf die Registerkarte „Rabatte“
+3.  Aktivieren Sie auf der Registerkarte „Rabatte“ die Option „Bieten Sie einen Rabatt an, wenn sich eine Lagercharge innerhalb ihres Verfallszeitraums befindet“
+4.  Geben Sie im Feld „Rabattprozentsatz“ den gewünschten Prozentsatz ein.
+    Wenn ein Produkt beispielsweise 50 kostet und 10 eingegeben wird, wird das Produkt bei aktivem Rabatt für 45 verkauft.
+5.  Geben Sie keinen Wert in das Feld „Rabatt-Tage vor Ablauf“ ein. Dieser wird in einem späteren Schritt bei der Konfiguration des Produkttyps festgelegt
+6.  Klicken Sie auf die Schaltfläche Speichern
+7.  Gehen Sie in den Einstellungen der App auf Rabatte
+8.  Gehen Sie zum Abschnitt „Nach Produkttyp“
+9.  Wählen Sie im Feld „Titel“ den Produkttyp aus, für den Sie den Rabatt konfigurieren möchten. Es werden nur Produkttypen für Produkte angezeigt, die in der App erfasst wurden.
+10. Geben Sie im Feld „Tage vor Ablauf“ die Anzahl der Tage vor dem Ablaufdatum der Produkte mit diesem Produkttyp ein. Dies bestimmt, wann der Rabatt aktiviert wird.
+    Hat ein Produkt beispielsweise ein Ablaufdatum am 15. Januar und 10 wird eingegeben, wird das Produkt ab dem 5. Januar rabattiert.
+11. Um einen weiteren Produkttyp hinzuzufügen, klicken Sie auf den Link „Mehr hinzufügen“
+12. Klicken Sie auf die Schaltfläche Aktualisierung
+
+---
+
+## Datumsformat nach ausgewähltem Land anpassen
+
+Source: https://help.screenstaring.com/de/docs/product-expiration-dates/localizing-dates
+
+Das Format des Ablaufdatums kann an das vom Benutzer ausgewählte Land angepasst werden. Dies richtet sich nach den Datumsformaten, die im [Theme-Inhalt-Editor](https://help.shopify.com/de/manual/online-store/themes/customizing-themes/language/change-wording#overview-of-the-language-editor) des Shopify-Adminbereichs hinterlegt sind.
+
+Wenn Sie [unsere Shopify-Theme-Integration](https://help.screenstaring.com/de/docs/product-expiration-dates/shopify-pages) nutzen, können Sie dazu im Feld „Datumsformat“ (Date format) die Option „Benutzerdefiniert“ (Custom) auswählen und den Namen eines gebietsschemaabhängigen Shopify-Datumsformats eingeben. Wenn das gewünschte Format beispielsweise `abbreviated_date` heißt, konfigurieren Sie Folgendes:
+
+Shopify beschränkt die Liste der zulässigen Namen für Datumsformate auf folgende:
+
+-   `abbreviated_date`
+-   `basic`
+-   `date`
+-   `date_at_time`
+-   `default`
+-   `on_date`
+-   `short`
+-   `long`
+
+Eigene Formatbezeichnungen können verwendet werden, funktionieren jedoch nicht mit der Standard-Shopify-Theme-Integration. In diesem Fall müssen Sie das [Snippet manuell zu Ihrem Theme hinzufügen](https://help.screenstaring.com/de/docs/product-expiration-dates/shopify-pages#adding-liquid-snippet) und das Format explizit über `{{ allocation.time | date: format: "ihr_formatname" }}` angeben.
+
+---
+
+## Standortzuweisung von Bestandschargen für Bestellungen
+
+Source: https://help.screenstaring.com/de/docs/product-expiration-dates/order-batch-location-assignment
+
+Mit der Product Expiration Dates App können Sie konfigurieren, wann Bestandschargen einer Bestellung zugewiesen werden: entweder wenn die Bestellung aufgegeben wird oder wenn eine Bestellposition ausgeführt wird. Siehe [Ablaufdaten zu Produkten hinzufügen](https://help.screenstaring.com/de/docs/product-expiration-dates/adding-expiration-data).
+
+Standardmäßig wird einer Bestellposition die über alle Standorte hinweg am frühesten ablaufende Bestandscharge zugewiesen (FEFO: First Expired, First Out). Wenn der eingehenden Bestellung ein Standort zugeordnet ist &mdash; was typischerweise bei [Shopify Point of Sale (POS) Bestellungen](https://help.screenstaring.com/de/docs/product-expiration-dates/pos-integration) der Fall ist &mdash;, wird dieser Standort verwendet.
+
+Sie können Ihr Verfahren zur Bestandsverwaltung auf der Registerkarte „Bestand“ der Einstellungsseite auf „First In, First Out“ (FIFO) umstellen.
+
+## Shopify-Auftragsweiterleitungsregeln (Order Routing)
+
+***Die Unterstützung für Shopify-Auftragsweiterleitungsregeln ist nur im Pro-Tarif verfügbar***
+
+Um eine Bestandscharge von einem Standort zuzuweisen, der durch Shopify-Auftragsweiterleitungsregeln festgelegt wird, wählen Sie „Lagerchargen anhand der Shopify-Auftragszuordnung zuweisen“ auf der Registerkarte „Bestand“ der Einstellungsseite. Die Auftragsweiterleitung kann im  shopify.toString() + '/settings/shipping/order_routing'}>Shopify-Adminbereich eingerichtet werden.
+
+## Bestandschargen von einem bestimmten Standort zuweisen
+
+**Aktivieren Sie dies nicht, wenn Sie [priorisierte Ausführungsstandorte](https://help.shopify.com/de/manual/locations/setting-up-your-location-fulfillments#set-locations-for-order-fulfillment-priority) verwenden.**
+
+Wenn Sie für die Einstellung [„Lagerstapel zuweisen, wenn“](https://help.screenstaring.com/de/docs/product-expiration-dates/adding-expiration-data) eines Produkts die Option „Die Bestellung wurde aufgegeben“ verwenden und mehrere Standorte in Shopify haben, **die Ausführung jedoch nur von einem einzigen Standort aus abwickeln**, müssen Sie das Feld „Lagerchargen von diesem Standort zuweisen“ so einstellen, dass es Ihrem Standardstandort in Shopify entspricht. Wenn diese Option festgelegt ist und eine Bestellung ohne Standort eingeht, weist die Product Expiration Dates App nur das am frühesten ablaufende Datum dieses Standorts zu. Ist die Option nicht festgelegt, weist die App das früheste Ablaufdatum über alle Standorte hinweg zu.
+
+Beachten Sie, dass Shopify den Standardstandort eines Shops nicht für Drittanbieter-Apps freigibt, sodass er explizit angegeben werden muss.
+
+---
+
+## Bestandsübertragungen
+
+Source: https://help.screenstaring.com/de/docs/product-expiration-dates/inventory-transfers
+
+***Die Unterstützung von Bestandsübertragungen ist nur im Premium- und Platinum-Tarif verfügbar***
+
+So aktivieren Sie die Unterstützung für [Shopify-Bestandsübertragungen](https://help.shopify.com/de/manual/products/inventory/inventory-transfers):
+
+-   Rufen Sie die Registerkarte „Bestand“ der Einstellungsseite auf
+-   Aktivieren Sie die Option „Bestandschargen bei Shopify-Bestandsübertragungen verschieben“
+-   Klicken Sie auf „Aktualisierung“
+
+Wenn nun in Shopify eine Bestandsübertragung stattfindet, werden Bestandschargen für die übertragene Menge vom Ursprungsort zum Zielort verschoben. Mengen werden dabei beginnend mit der am frühesten ablaufenden Bestandscharge bewegt. Sollten Sie einen anderen Ablauf benötigen, wenden Sie sich bitte an den Support.
+
+---
+
+## Bestandsübermittlung (Inventory Push / Synchronisierung)
+
+Source: https://help.screenstaring.com/de/docs/product-expiration-dates/inventory-push
+
+***Die Bestandsübermittlung ist nur im Pro-Tarif verfügbar***
+
+Die Bestandsübermittlung (Inventory Push) macht die Product Expiration Dates App zur zentralen und maßgeblichen Datenquelle („Source of Truth“) für das Inventar Ihres Shops. Dadurch müssen Sie Bestände nicht erst im Shopify-Adminbereich und anschließend erneut mit Aufteilung nach Ablaufdatum und Menge in der App eingeben.
+
+Wenn die Bestandsübermittlung aktiviert ist, [geben Sie Ihre Bestandsmengen](https://help.screenstaring.com/de/docs/product-expiration-dates/adding-expiration-data) einmalig in der Product Expiration Dates App ein, und diese aktualisiert die Bestandszahlen der Produkte in Shopify automatisch. Sobald Mengen in der App hinzugefügt, aktualisiert oder gelöscht werden, nimmt die App die entsprechenden Anpassungen in Shopify vor.
+
+Bestandsänderungen infolge einer neuen Bestellung oder Statusänderung einer Bestellung (erstattet, wieder eingelagert usw.) gehören zum Standardverhalten der Product Expiration Dates App. **Hierfür ist kein Pro-Tarif erforderlich.**
+
+Wenn die Bestandsübermittlung aktiviert ist, **darf der Bestand ausschließlich in der Product Expiration Dates App erfasst werden. Ändern Sie den Bestand nicht über den Shopify-Adminbereich**. Im Shopify-Adminbereich eingegebene Werte werden von der App nicht erkannt, da dort weder Ablaufdaten noch Chargennummern gepflegt werden können. Beispiel: Sie haben in der Product Expiration Dates App folgende Daten für Produkt A erfasst:
+
+-   MHD: `2021-11-10`, Anzahl: `7`
+-   MHD: `2022-01-01`, Anzahl: `12`
+
+Diese Werte werden an Shopify übertragen, und im Shopify-Adminbereich wird eine **verfügbare** Gesamtmenge von 19 angezeigt. Wenn Sie diesen Wert im Shopify-Adminbereich manuell auf 30 ändern, kann die Product Expiration Dates App nicht wissen, welchem Datum bzw. welchen Daten die 11 zusätzlichen Einheiten zugeordnet werden müssen: dem 10. November, dem 1. Januar oder einem anderen Datum? Aus diesem Grund können manuell im Shopify-Adminbereich eingegebene Mengen bei aktiviertem Inventory Push nicht synchronisiert werden.
+
+## Aktivierung
+
+1.  Stellen Sie sicher, dass Sie den Pro-Tarif oder höher abonniert haben
+1.  Rufen Sie die Einstellungsseite auf
+1.  Aktivieren Sie die Option „In der App vorgenommene Änderungen an Chargenmengen an Shopify pushen“
+1.  Wenn Sie [Bundles nicht synchronisieren](#bundles) möchten, deaktivieren Sie „Legen Sie die Paketmenge entsprechend der Verfügbarkeit der Komponenten fest“
+1.  Klicken Sie zum Speichern auf die Schaltfläche Aktualisierung
+
+Um Bestände an Shopify übertragen zu können, muss für die Ablaufdaten ein Standort festgelegt sein.
+
+## Verfügbare und vorhandene Mengen
+
+Standardmäßig setzt die Bestandsübermittlung die verfügbare Menge (Available) in Shopify. Wenn Sie den Premium-Tarif abonniert haben, können Sie konfigurieren, dass stattdessen die vorhandene Menge (On hand) festgelegt wird. Dies erfolgt auf der Registerkarte „Bestand“ der Einstellungsseite durch Auswählen von „Legen Sie die Bestandsmenge anstelle der verfügbaren Menge fest“.
+
+## Zuweisung von Bestandschargen
+
+Bei Verwendung der Bestandsübermittlung können Sie einem Produkt [Bestandschargen nicht erst zuweisen](https://help.screenstaring.com/de/docs/product-expiration-dates/adding-expiration-data), wenn eine Bestellposition ausgeführt wird, sondern nur dann, wenn eine Bestellung aufgegeben wird. Dies liegt an der Art und Weise, wie Shopify Bestandsmengen verwaltet: Shopify weist diese einer Bestellposition bereits zum Zeitpunkt der Bestellung zu. Betrachten wir dazu ein Beispiel:
+
+Wenn Sie eine Menge von 10 in die App eingeben, übertragen wir 10 als verfügbare Menge an Shopify. Geht eine Bestellung über 2 Stück ein, reduziert Shopify die verfügbare Menge auf 8, in der App verbleibt die Menge jedoch bei 10, bis der Artikel ausgeführt wird. Wenn Sie vor der Ausführung in die App gehen und eine Menge von 12 eingeben, würde die App den verfügbaren Bestand in Shopify auf 12 überschreiben, was fehlerhaft wäre.
+
+## Varianten
+
+Wenn die Bestandsübermittlung für ein Produkt mit Varianten aktiviert ist, wird der Bestand jeder Variante des Produkts, die nicht in der Product Expiration Dates App erfasst wurde, in Shopify auf 0 gesetzt.
+
+## Standorte
+
+Wenn ein Produkt an einem Standort über keine Bestandschargen verfügt, gilt es dort als nicht vorrätig und seine Menge wird auf 0 gesetzt. Um dies zu verhindern, wählen Sie den Standort unter „Nicht konfigurierte Standorte, die ignoriert werden sollen“ auf der Registerkarte „Bestand“ der Einstellungsseite aus. Diese Option wird nur angezeigt, wenn die Bestandsübermittlung aktiviert ist.
+
+## Bundles
+
+Bei Bundles legt die Bestandsübermittlung die Menge des Bundles basierend auf den Mengen seiner Bestandteile fest. Betrachten wir beispielsweise folgende Produkte:
+
+| Produkt | SKU | Verfügbarer Bestand |
+| --- | --- | --- |
+| Produkt A | X123 | 5 |
+| Produkt B | Y456 | 10 |
+
+Wenn Sie ein Bundle erstellen, das diese Produkte mit folgender Zusammensetzung enthält:
+
+| Produkt | SKU | Paketmenge |
+| --- | --- | --- |
+| Produkt A | X123 | 1 |
+| Produkt B | Y456 | 3 |
+
+Ergibt sich daraus folgendes:
+
+| Produkt | SKU | Verfügbarer Bestand |
+| --- | --- | --- |
+| Mein Bundle | B999 | 3 |
+| Produkt A | X123 | 5 |
+| Produkt B | Y456 | 10 |
+
+Die Menge des Bundles wird auf die maximale Anzahl gesetzt, die basierend auf den Beständen der darin enthaltenen Produkte gekauft werden kann. Kauft ein Kunde nun 6 Stück von Produkt B, wird der Bestand wie folgt synchronisiert:
+
+| Produkt | SKU | Verfügbarer Bestand |
+| --- | --- | --- |
+| Mein Bundle | B999 | 1 |
+| Produkt A | X123 | 5 |
+| Produkt B | Y456 | 4 |
+
+Da Mein Bundle 3 Einheiten von Produkt B benötigt und Produkt B nur noch 4 Einheiten verfügbar hat, wird der verfügbare Bestand von Mein Bundle auf 1 gesetzt.
+
+---
+
+## Benachrichtigungen, Bestelldruck und Lieferscheine
+
+Source: https://help.screenstaring.com/de/docs/product-expiration-dates/notifications-and-packing-slip
+
+Damit können Sie Ablaufdaten und Chargennummern hinzufügen zu:
+
+-   [Shopify-Benachrichtigungen](https://www.shopify.com/admin/settings/notifications) (gilt standardmäßig nicht für die Bestellbestätigung, da die E-Mail versendet wird, bevor die Charge zugewiesen ist)
+-   [Order Printer](https://apps.shopify.com/order-printer) und [Shopify Order Printer](https://apps.shopify.com/shopify-order-printer)
+-   [Order Printer Pro](https://apps.shopify.com/order-printer-pro)
+-   [Multi-Label Barcodes App](https://apps.shopify.com/multi-label-barcodes)
+-   Und weiteren!
+
+Aktivieren Sie dazu zunächst die Bestellhinweise auf der Einstellungsseite, indem Sie die Option „Erstellen Sie einen Eintrag unter „Zusätzliche Details“ für die Integration von Drittanbieter-Apps“ auswählen. Generieren Sie anschließend nachfolgend das Code-Snippet für Ihre Integration.
+
+## Code-Snippet
+
+Das generierte Code-Snippet kann in die passende Liquid-Vorlage Ihrer Integration an der Stelle eingefügt werden, an der die Ablaufdaten angezeigt werden sollen. Dieses Snippet arbeitet **zusammen mit** der bestehenden Vorlage, um Ablaufdaten anzuzeigen; es ersetzt diese nicht.
+
+Wenn Ihre Integration nicht aufgeführt ist und Sie Hilfe benötigen, wenden Sie sich bitte an den Support.
+
+### Falls Ihre Integration nicht aufgeführt ist
+
+```liquid
+{% comment %}
+  Code for the Product Expiration Dates app to display a product's expiration date and related
+  informtion in notifications, order printing, & packing slips.
+
+  If you want to hide the expiration date until it's close to a particular number of days
+  set the expires_window_days variable below to the number of desired days instead of blank.
+  For example:
+
+    {% assign expires_window_days = 30 %}
+
+  For assistance contact support at help@screenstaring.com
+{% endcomment %}
+
+{% assign expires_window_days = blank %}
+
+{% capture key %}Expiration Dates {{ line_item.sku }}{% endcapture %}
+{% if attributes[key] != blank %}
+    {% assign batches = attributes[key] | split: "|" %}
+    {% for batch in batches %}
+        {% assign batch_data = batch | split: "," %}
+        {% assign expires_date = batch_data[0] %}
+        {% assign expires_qty = batch_data[1] %}
+        {% assign expires_batch = batch_data[2] %}
+
+        {% assign now = "now" | date: "%s" %}
+        {% assign seconds_in_a_day = 86400 %}
+        {% assign expires_at = expires_date | date: "%s" | plus: seconds_in_day | minus: 1 %}
+        {% assign diff = expires_at | minus: now | divided_by: seconds_in_a_day %}
+        {% assign show_date = false %}
+
+        {% if expires_window_days == blank  %}
+          {% assign show_date = true %}
+        {% elsif diff >= 0 and diff < expires_window_days %}
+          {% assign show_date = true %}
+        {% endif %}
+
+        {% if show_date %}
+          {% comment %}
+            The date format can be adjust by changing the '%d/%m/%Y' portion below
+            to the desired date format codes. See: https://shopify.dev/api/liquid/filters#date
+            To use a tranlated date see: https://shopify.dev/docs/storefronts/themes/architecture/locales/storefront-locale-files
+          {% endcomment %}
+          MHD:
+          {{ expires_date | date: "%d/%m/%Y" }}
+
+          {% comment %}
+            Remove the following if you do not want the quantity and batch name displayed
+          {% endcomment %}
+          ({{ expires_qty }})
+          {% if expires_batch != blank %}
+              {{ expires_batch }}
+          {% endif %}
+        {% endif %}
+    {% endfor %}
+{% endif %}
+```
+
+Möglicherweise müssen Sie die Variable `line_item` bzw. `line` an die in Ihrem vorhandenen Code verwendete Variable anpassen.
+
+Das Datumsformat basiert auf dem [Liquid `date`-Filter](https://shopify.dev/api/liquid/filters#date). Es kann angepasst werden, indem der Teil `"%d/%m/%Y"` durch die gewünschten Formatcodes ersetzt wird. Eine Liste finden Sie in der Dokumentation des `date`-Filters. Um ein übersetztes Datum zu verwenden, geben Sie ein Datumsformat [aus den Sprachdateien Ihres Themes](https://shopify.dev/docs/storefronts/themes/architecture/locales/storefront-locale-files) an. Wenn beispielsweise das Format `month_day_year` existiert, können Sie:
+
+```liquid
+{{ expires_date | date: "%d/%m/%Y" }}
+```
+
+Im obigen Snippet wie folgt anpassen:
+
+```liquid
+{{ expires_date | date: format: "month_day_year" }}
+```
+
+## Technische Details
+
+Für jede Bestellposition wird der Bestellung ein Attribut hinzugefügt. Das Attribut heißt `"Expiration Dates [ID]"`, wobei `[ID]` die SKU, der Barcode oder die Shopify-Varianten-ID der Bestellposition ist – je nach Konfiguration Ihres Shops. Wenn Sie SKUs verwenden, ist es stets die SKU; wenn Sie nur Barcodes nutzen, ist es der Barcode usw.
+
+Der Wert des Attributs ist eine kommagetrennte Zeichenfolge mit dem zugewiesenen Ablaufdatum, der Menge und der Chargennummer:
+
+```
+2023-04-22,2,BATCH-NUMBER
+```
+
+Gibt es für eine Bestellposition mehrere Zuweisungen, werden diese durch einen senkrechten Strich (`|`) getrennt:
+
+```
+2023-04-22,2,BATCH-NUMBER-1|2023-12-25,1,BATCH-NUMBER-2
+```
+
+---
+
+## Shopify Point of Sale (POS) Integration
+
+Source: https://help.screenstaring.com/de/docs/product-expiration-dates/pos-integration
+
+***Die Shopify POS Integration ist nur im Platinum-Tarif verfügbar***
+
+Unsere Shopify POS Integration ermöglicht es, Bestandschargen direkt innerhalb des Shopify POS System zu Bestellungen zuzuweisen. Fügen Sie zur Einrichtung die Product Expiration Dates App als Kachel auf dem Startbildschirm des POS hinzu:
+
+1.  Tippen Sie auf dem POS-Startbildschirm auf „Kachel hinzufügen“ und wählen Sie „App“:
+
+2.  Wählen Sie aus der App-Liste „SS: Product Expiration Dates“:
+
+3.  Tippen Sie neben „Ablaufdaten zu Produkten zuweisen“ (Assign expiration data to products) auf „Hinzufügen“:
+
+4.  Dadurch wird die Kachel „SS: Product Expiration Dates“ auf der Startseite angezeigt:
+
+5.  Tippen Sie auf „Speichern“
+
+Wenn sich nun Artikel im Warenkorb befinden, können Sie auf die Kachel „SS: Product Expiration Dates“ tippen und Bestandschargen zuweisen. Es werden die Chargen des entsprechenden POS-Standorts angezeigt.
+
+---
+
+## Erfassung per Barcode-Scanner
+
+Source: https://help.screenstaring.com/de/docs/product-expiration-dates/barcode-scanner
+
+Steigern Sie die Effizienz bei Wareneingang und Zuweisung von Bestandschargen, indem Sie den Barcode eines Produkts scannen, anstatt nach dem Produkt durch Eintippen von Name, SKU oder Barcode zu suchen.
+Installieren Sie zunächst [die Barcode Scanner App](https://apps.shopify.com/barcode-scanner-1?utm_source=screenstaring-documention&utm_medium=web&utm_campaign=app-link).
+Die Barcode Scanner App muss innerhalb der [Shopify Mobile App](https://www.shopify.com/mobile) verwendet werden.
+
+---
+
+## MHDs und Chargennummern von Bestellungen in Shopify einsehen
+
+Source: https://help.screenstaring.com/de/docs/product-expiration-dates/viewing-order-expiry-dates-and-batch-numbers
+
+Es gibt mehrere Möglichkeiten, einer Bestellung zugewiesene Chargennummern und MHDs direkt auf der [Bestellseite im Shopify-Adminbereich](https://help.shopify.com/de/manual/orders/manage-orders#view-an-order) einzusehen.
+
+## Admin-Block
+
+So fügen Sie den Block „Expiration Dates“ zur Bestellseite hinzu:
+
+1.  Öffnen Sie Ihre Bestellung im [Shopify-Adminbereich](https://help.shopify.com/de/manual/orders/manage-orders#view-an-order)
+2.  Scrollen Sie auf der Bestellseite nach unten und wählen Sie „Block hinzufügen“
+
+3.  Wählen Sie „Expiration Dates“ aus dem Popup-Menü
+4.  Dadurch werden die den Bestellpositionen zugewiesenen Ablaufdaten angezeigt, sofern vorhanden. Beachten Sie, dass Daten nur für Bestellungen **nach** dem 11. September 2026 angezeigt werden:
+
+5.  Damit der Block dauerhaft auf der Bestellseite erscheint, klicken Sie auf das Stecknadel-Symbol (Anheften):
+
+## Abschnitt „Zusätzliche Angaben“ (Additional Details)
+
+Chargennummern können auf der Bestellseite auch im Abschnitt „Zusätzliche Angaben“ hinzugefügt werden:
+
+1.  Gehen Sie in den Einstellungen der App auf die Registerkarte „Bestellungen“
+1.  Wählen Sie „Erstellen Sie einen Eintrag unter „Zusätzliche Angaben“ zur Bestellung mit den Lagerchargen der Bestellung“
+1.  Klicken Sie zum Speichern auf die Schaltfläche Aktualisierung
+
+Bestandschargen für neue Bestellungen werden nun im Abschnitt „Zusätzliche Angaben“ (Additional Details) der Bestellung im Shopify-Adminbereich aufgeführt:
+
+Folgende Informationen sind enthalten:
+
+- `PB123`: die SKU der Bestellposition
+- `B9001`: die der Bestellposition zugewiesene Chargennummer
+- `(2)`: die Menge
+
+## Anzeigen der Bestellung in der App
+
+So öffnen Sie die Bestellseite in der App:
+
+1.  Öffnen Sie Ihre Bestellung im Shopify-Adminbereich
+2.  Wählen Sie auf der Bestellseite „Weitere Aktionen“
+3.  Wählen Sie „Expiration Dates“
+
+---
+
+## Gemeinsame Bestandsnutzung zwischen mehreren Shops
+
+Source: https://help.screenstaring.com/de/docs/product-expiration-dates/sharing-inventory
+
+Wenn Ihr Warenbestand mehrere Shops versorgt, können diese miteinander verknüpft werden. Das Verknüpfen von Shops ermöglicht es, einen einzigen gemeinsamen Satz an Ablaufdaten über mehrere Shops hinweg zu nutzen.
+
+Voraussetzungen für die Verknüpfung von Shops:
+
+-   Installieren Sie die App in jedem Shop (nach Ablauf der Testphase müssen alle Shops über ein aktives Abonnement verfügen)
+-   Verwenden Sie in allen Shops dieselben Produkt-SKUs (alternativ können Sie stattdessen auch Barcodes verwenden)
+-   Falls Sie Standorte verwenden, müssen die Standortnamen in allen Shops exakt übereinstimmen
+-   [Wenden Sie sich an den Support](https://screenstaring.com/#contact), um die Verknüpfung(en) einrichten zu lassen
+
+---
+
+## Deaktivierte Produkte
+
+Source: https://help.screenstaring.com/de/docs/product-expiration-dates/disabled-products
+
+Wird ein Produkt in Shopify gelöscht, zu dem jedoch bereits Bestellungen mit zugewiesenen Bestandschargen existieren, wird es in der App deaktiviert. Dies verhindert, dass es bei zukünftigen Bestellungen verarbeitet wird, während die Historie der Bestandschargenzuweisung erhalten bleibt. Wird ein Produkt in Shopify gelöscht, dem keine Bestandschargen zugewiesen sind, wird es vollständig aus der App entfernt.
+
+## Gemeinsame Bestandsnutzung zwischen mehreren Shops
+
+Die gemeinsame Bestandsnutzung zwischen Shops basiert auf eindeutigen SKUs oder Barcodes für die Zuweisung von Bestandschargen. Falls innerhalb der App Dubletten existieren, können Sie das nicht gewünschte Produkt deaktivieren, um dessen Verarbeitung zu verhindern. Klicken Sie dazu auf der Produktseite in der App auf die Schaltfläche Deaktivieren.
+
+---
+
+## Metafelder für Ablaufdaten
+
+Source: https://help.screenstaring.com/de/docs/product-expiration-dates/expiration-data-metafields
+
+Siehe auch: ***[Benachrichtigungen, Bestelldruck und Lieferscheine](https://help.screenstaring.com/de/docs/product-expiration-dates/notifications-and-packing-slip)***
+
+Die Product Expiration Dates App legt Metafelder für die Variante(n) eines Produkts unter dem Namespace `expiration_dates` an. Wenn das Produkt keine Varianten hat, wird die Standardvariante verwendet.
+
+**Legen Sie im Shopify-Adminbereich keine Metafeld-Definitionen unter dem Namespace `expiration_dates` mit einem der nachfolgenden Schlüssel an.** Dies ist nicht erforderlich und beeinträchtigt die korrekte Funktion der App. Von der App gesetzte Metafelder sind schreibgeschützt und können nicht über den Shopify-Adminbereich bearbeitet werden.
+
+Wenn Sie Ablaufdaten in externe Anwendungen exportieren müssen, die nur einfache Metafeld-Integrationen unterstützen (und keine JSON-Metafelder verarbeiten können), beachten Sie den Schlüssel `soonest_expiring`.
+
+Folgende Metafelder stehen zur Verfügung:
+
+| Schlüssel | Beschreibung |
+| --- | --- |
+| `allocations` | Ein Array von Ablaufdaten und Mengen, die der Variante zugewiesen sind. Das Array ist nach Ablaufdatum sortiert (vom frühesten zum spätesten), sodass `allocations[0]` die Daten für das früheste MHD zurückgibt. |
+| `allocations[N].time` | Das Ablaufdatum. Das Format ist `JJJJ-MM-THT00:00`, z. B. `2025-01-22T00:00`. Derzeit ist die Uhrzeit immer `00:00`. Dieser Wert kann mit dem [Liquid `date`-Filter](https://shopify.dev/api/liquid/filters#date) formatiert werden. |
+| `allocations[N].quantity` | Die verbleibende Bestandsmenge |
+| `allocations[N].batch_number` | Die zugewiesene Chargennummer |
+| `allocations[N].location_id` | Die Shopify-ID des zugewiesenen Standorts |
+| `use_within` | Ein Objekt mit Angaben zum Verbrauch nach dem Öffnen („Verbrauch innerhalb von“) |
+| `use_within.use_within_value` | Der numerische Teil der Verbrauchsangabe. Wurde beispielsweise `30 Tage` angegeben, enthält dieses Feld `30`. |
+| `use_within.use_within_unit` | Die Zeiteinheit der Verbrauchsangabe. Wurde beispielsweise `30 Tage` angegeben, enthält dieses Feld `days`. |
+| `use_within.use_within_value_in_days` | Der Wert für den Verbrauchszeitraum in Tagen. Wurde beispielsweise `6 Monate` angegeben, enthält dieses Feld `180`. Wir rechnen mit 30 Tagen pro Monat: 6 \* 30 = 180. |
+| `bundled_inventory` | Ein Array der im Bundle enthaltenen Produkte mit ihren Ablaufdaten und Chargennummern. Nur gesetzt, wenn das Produkt ein Bundle ist. |
+| `bundled_inventory[N].title` | Der Titel des im Bundle enthaltenen Produkts |
+| `bundled_inventory[N].allocations` | Ein Array der der Variante zugewiesenen Ablaufdaten und Mengen. Siehe Dokumentation zu `allocations[N]`. |
+| `soonest_expiring` | Zeichenkettendarstellung der am frühesten ablaufenden Bestandscharge. Nützlich für den Export von Ablaufdaten in Drittanbieter-Anwendungen, die nur einfache Metafeld-Integrationen unterstützen. Das Datumsformat kann auf der Einstellungsseite festgelegt werden.   ***Nur im Premium-Tarif verfügbar*** |
+
+---
+
+## Einer Bestellung zugewiesene Ablaufdaten
+
+Source: https://help.screenstaring.com/de/docs/product-expiration-dates/expiration-data-orders
+
+Einer Bestellung zugewiesene Ablaufdaten können externen Systemen als Bestelleigenschaft (Order Property) zur Verfügung gestellt werden. Eine Bestelleigenschaft wird verwendet, da Shopify keine Metafelder für einzelne Bestellpositionen (Line Items) unterstützt. Um diese Eigenschaft zu aktivieren, wählen Sie „Erstellen Sie einen Eintrag unter „Zusätzliche Angaben“ zur Bestellung mit den Lagerchargen der Bestellung“ auf der Registerkarte „Bestellungen“ auf der Einstellungsseite.
+
+Bestellungen, die vor der Aktivierung dieser Option aufgegeben wurden, enthalten diese Eigenschaft nicht.
+
+## Format der Bestelleigenschaft
+
+Sobald die Option aktiviert ist, werden Bestellungen, die Ablaufdaten enthalten, Bestellattribute namens `Expiration Dates SKU` hinzugefügt. `SKU` wird durch den SKU-Wert des jeweiligen Produkts ersetzt. Der Wert des Attributs folgt dem Format: `CHARGE 1|CHARGE 2|CHARGE 3`.
+
+Wenn Sie beispielsweise ein Produkt mit der SKU 123 haben, dem eine einzelne Charge zugewiesen ist, erhalten Sie ein Attribut namens `Expiration Dates 123` mit dem Wert: `2024-01-01,1,B123`. Hierbei ist `2024-01-01` das zugewiesene Ablaufdatum, `1` die zugewiesene Menge und `B123` die Chargennummer.
+
+Wenn der Bestellposition mehrere Chargen zugewiesen sind, werden alle aufgeführt. Wurden der SKU 123 beispielsweise zwei Chargen zugewiesen, lautet der Wert: `2024-01-01,1,B123|2024-11-21,2,X999`. Hierbei ist `2024-01-01` das erste zugewiesene Ablaufdatum mit einer Menge von `1` und der Chargennummer `B123`. `2024-11-21` ist das zweite zugewiesene Ablaufdatum mit einer Menge von `2` und der Chargennummer `X999`.
+
+Falls keine Chargennummer (oder ein anderer Wert) vorhanden ist, wird dieser ausgelassen. Hier ist das Beispiel mit mehreren Chargen ohne Chargennummer: `2024-01-01,1,|2024-11-21,2,`
+
+## Parsen des Eigenschaftswerts
+
+Das Parsen des Werts kann in jeder Programmiersprache erfolgen, indem die Attribute der Bestellung über die [Shopify Admin API](https://shopify.dev/docs/api/admin-graphql/unstable/queries/order) abgerufen werden. Hier ist ein Beispiel mit Liquid:
+
+```liquid
+{% assign batches = order.attributes["Expiration Dates 123"] | split: "|" %}
+{% for batch in batches %}
+    {% assign batch_data = batch | split: "," %}
+    {% assign expires_date = batch_data[0] %}
+    {% assign expires_qty = batch_data[1] %}
+    {% assign expires_batch = batch_data[2] %}
+
+    MHD: {{ expires_date | date: "%d/%m/%Y" }} ({{expires_qty}})
+    Charge {{ expires_batch }}
+{% endfor %}
+```
+
+---
+
+## API-Integration
+
+Source: https://help.screenstaring.com/de/docs/product-expiration-dates/api-integration/
+
+***Die API-Integration ist nur im Platinum-Tarif verfügbar***
+
+Die Product Expiration Dates App bietet eine API, mit der Bestandschargen und Chargenzuweisungen zu Bestellungen programmatisch verwaltet werden können.
+
+API-Anfragen werden über den API-Schlüssel Ihres Shops authentifiziert. Sie finden Ihren API-Schlüssel auf der Registerkarte „Allgemeines“ der Einstellungsseite. Übergeben Sie Ihren API-Schlüssel bei jeder Anfrage im Header `X-API-Key`.
+
+## Basis-URL
+
+Alle API-Endpunkte beziehen sich auf: `https://apps.screenstaring.com/ed`
+
+## Ressourcen
+
+- [Bestandschargen](https://help.screenstaring.com/de/docs/product-expiration-dates/api-integration/inventory-batches) – Bestandschargen für Produkte oder Varianten abrufen, erstellen, aktualisieren und löschen.
+- [Bestellungen](https://help.screenstaring.com/de/docs/product-expiration-dates/api-integration/orders) – Bestellungen abrufen und Bestandschargen für Bestellpositionen zuweisen oder aktualisieren.
+
+## Fehlerantworten
+
+Die API gibt entsprechende HTTP-Statuscodes und Fehlermeldungen zurück:
+
+| Statuscode | Beschreibung | Beispielantwort |
+| --- | --- | --- |
+| `400` | Ungültige Anforderung – Fehlende, ungültige oder widersprüchliche Parameter oder fehlerhaftes JSON | `{"errors": ["only one of id, sku, or barcode may be given"]}` |
+| `401` | Nicht autorisiert – Ungültiger oder fehlender API-Schlüssel | `{"errors": ["Missing credentials"]}` |
+| `403` | Verboten – Konto gesperrt, Testversion abgelaufen oder Tarif erlaubt keinen API-Zugriff | `{"errors": ["API access not available for your subscription"]}` |
+| `404` | Nicht gefunden – Produkt, Variante, Standort, Bestellung, Bestellposition oder Bestandscharge nicht gefunden | `{"errors": ["Order not found"]}` |
+| `422` | Nicht verarbeitbare Entität – Validierungsfehler | `{"errors": ["Quantity must be greater than 0"]}` |
+
+---
+
+## Bestandschargen
+
+Source: https://help.screenstaring.com/de/docs/product-expiration-dates/api-integration/inventory-batches
+
+## Attribute
+
+-   `id` - ID der Product Expiration Dates App für die Bestandscharge (wird auch für Standorte und Bestände verwendet)
+-   `expires` - Ablaufdatum im Format `YYYY-MM-DD`
+-   `quantity` - In der Charge verfügbare Menge
+-   `batch_number` - Chargennummer
+-   `location` - Der Standort, an dem die Charge gelagert wird. Enthält ihre ID der Product Expiration Dates App (`id`), die Shopify-Standort-ID (`external_id`) und den Standortnamen (`name`)
+-   `inventory` - Die Bestandsdetails zum Produkt/zur Variante. Enthält ihre ID der Product Expiration Dates App (`id`), SKU (`sku`), Barcode (`barcode`), Shopify-Varianten-ID (`variant_id`) und Shopify-Produkt-ID (`product_id`)
+
+## API-Endpunkte
+
+### GET `/api/inventories/expiration_dates`
+
+Bestandschargen für ein Produkt oder eine Variante abrufen. Anfragen erfordern eine Produkt- oder Variantenkennung: `sku`, `barcode` oder `variant_id`.
+
+**Abfrageparameter (Query Parameters):**
+
+-   `sku` - Die SKU der Variante (optional)
+-   `barcode` - Der Barcode der Variante (optional)
+-   `variant_id` - Shopify-Varianten-ID; falls ein Produkt keine Varianten hat, verwenden Sie die ID der Standardvariante (optional)
+-   `external_location_id` - Ergebnisse nach Shopify-Standort-ID filtern (optional)
+
+**Beispiel mit curl:**
+
+```bash
+curl -H "X-API-Key: YOUR_API_KEY" https://apps.screenstaring.com/ed/api/inventories/expiration_dates?sku=PRODUCT-SKU
+```
+
+**Antwort (200 OK):**
+
+```json
+[
+  {
+    "id": 1,
+    "expires": "2026-12-31",
+    "quantity": 10,
+    "batch_number": "BATCH-001",
+    "location": {
+      "id": 10,
+      "external_id": "123456",
+      "name": "Main Warehouse"
+    },
+    "inventory": {
+      "id": 789,
+      "sku": "PRODUCT-SKU",
+      "barcode": "0123456789012",
+      "variant_id": "456789",
+      "product_id": "123456"
+    }
+  },
+  {
+    "id": 2,
+    "expires": "2027-01-15",
+    "quantity": 20,
+    "batch_number": "BATCH-002",
+    "location": {
+      "id": 10,
+      "external_id": "123456",
+      "name": "Main Warehouse"
+    },
+    "inventory": {
+      "id": 789,
+      "sku": "PRODUCT-SKU",
+      "barcode": "0123456789012",
+      "variant_id": "456789",
+      "product_id": "123456"
+    }
+  }
+]
+```
+
+### POST `/api/inventories/expiration_dates`
+
+Erstellen oder Aktualisieren einer Bestandscharge. Anfragen erfordern eine Produkt- oder Variantenkennung (`sku`, `barcode` oder `variant_id`). Aktualisierungen erfolgen anhand von SKU/Barcode in Kombination mit entweder: a) Ablaufdatum und Standort oder b) Chargennummer und Standort. Andernfalls wird eine neue Charge angelegt.
+
+**Anfrageparameter (Request Parameters):**
+
+-   `sku` - Die SKU der Variante (optional)
+-   `barcode` - Der Barcode der Variante (optional)
+-   `variant_id` - Shopify-Varianten-ID; falls ein Produkt keine Varianten hat, verwenden Sie die ID der Standardvariante (optional)
+-   `expires` - Ablaufdatum, **muss im Format JJJJ-MM-TT vorliegen** (erforderlich)
+-   `quantity` - Verfügbare Menge (erforderlich)
+-   `batch_number` - Chargennummer (optional)
+-   `external_location_id` - Die Shopify-Standort-ID (erforderlich, falls `location_id` nicht angegeben ist)
+-   `location_id` - ID der Product Expiration Dates App für den Standort (erforderlich, falls `external_location_id` nicht angegeben ist)
+-   `inventory_batch_assignment_event` - Wann Bestandschargen Bestellungen zugewiesen werden. Nur beim Erstellen eines Produkts gültig. Entweder `"order_placed"` oder `"order_item_fulfilled"`. Wenn Sie die [Bestandsübermittlung (Inventory Push)](https://help.screenstaring.com/de/docs/product-expiration-dates/inventory-push) nutzen, ist dies immer `"order_placed"`.
+-   `invoice_number` - Rechnungsnummer (optional)
+-   `lot_number` - Losnummer (optional)
+-   `manufactured_at` - Herstellungsdatum, **muss im Format JJJJ-MM-TT vorliegen** (optional)
+-   `received_at` - Eingangsdatum, **muss im Format JJJJ-MM-TT vorliegen** (optional)
+-   `comments` - Freitext-Notizen (optional)
+-   `batch_unit_cost` - Stückkosten der Charge (optional)
+
+**Beispiel mit curl:**
+
+```bash
+curl -X POST -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
+    "sku": "PRODUCT-SKU",
+    "barcode": "0123456789012",
+    "expires": "2026-12-31",
+    "quantity": 10,
+    "batch_number": "BATCH-001",
+    "id": "9876",
+    "external_location_id": "123456"
+  }' "https://apps.screenstaring.com/ed/api/inventories/expiration_dates"
+```
+
+**Antwort (200 OK):**
+
+```json
+{
+  "id": 1,
+  "expires": "2026-12-31",
+  "quantity": 10,
+  "batch_number": "BATCH-001",
+  "location": {
+    "id": "9876",
+    "external_id": "123456",
+    "name": "Main Warehouse"
+  },
+  "inventory": {
+    "id": 789,
+    "sku": "PRODUCT-SKU",
+    "barcode": "0123456789012",
+    "variant_id": "456789",
+    "product_id": "123456"
+  }
+}
+```
+
+### PATCH `/api/inventories/expiration_dates/:id`
+
+Aktualisieren einer bestehenden Bestandscharge.
+
+**URL-Parameter:**
+
+-   `:id` - Die ID der Product Expiration Dates App für die Bestandscharge (erforderlich)
+
+**Anfrageparameter (Request Parameters):**
+
+-   `expires` - Ablaufdatum, **muss im Format JJJJ-MM-TT vorliegen** (optional)
+-   `quantity` - Verfügbare Menge (optional)
+-   `external_location_id` - Die Shopify-Standort-ID (optional)
+-   `location_id` - Standort-ID in der Product Expiration Dates App (optional)
+-   `batch_number` - Chargennummer (optional)
+-   `invoice_number` - Rechnungsnummer (optional)
+-   `lot_number` - Losnummer (optional)
+-   `manufactured_at` - Herstellungsdatum, **muss im Format JJJJ-MM-TT vorliegen** (optional)
+-   `received_at` - Eingangsdatum, **muss im Format JJJJ-MM-TT vorliegen** (optional)
+-   `comments` - Freitext-Notizen (optional)
+-   `batch_unit_cost` - Stückkosten der Charge (optional)
+
+**Beispiel mit curl:**
+
+```bash
+curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
+  "expires": "2027-01-15",
+  "quantity": 20,
+  "batch_number": "BATCH-002"
+}' "https://apps.screenstaring.com/ed/api/inventories/expiration_dates/1"
+```
+
+**Antwort (200 OK):**
+
+```json
+{
+  "id": 1,
+  "expires": "2027-01-15",
+  "quantity": 20,
+  "batch_number": "BATCH-002",
+  "location": {
+    "id": 10,
+    "external_id": "123456",
+    "name": "Main Warehouse"
+  },
+  "inventory": {
+    "id": 789,
+    "sku": "PRODUCT-SKU",
+    "barcode": "0123456789012",
+    "variant_id": "456789",
+    "product_id": "123456"
+  }
+}
+```
+
+### DELETE `/api/inventories/expiration_dates/:id`
+
+Löschen einer Bestandscharge anhand ihrer ID.
+
+**URL-Parameter:**
+
+-   `:id` - Die ID der Product Expiration Dates App für die Bestandscharge
+
+**Beispiel mit curl:**
+
+```bash
+curl -X DELETE -H "X-API-Key: YOUR_API_KEY" https://apps.screenstaring.com/ed/api/inventories/expiration_dates/1
+```
+
+**Antwort (200 OK):**
+
+```json
+{
+  "id": 1,
+  "expires": "2026-12-31",
+  "quantity": 10,
+  "batch_number": "BATCH-001",
+  "location": {
+    "id": 10,
+    "external_id": "123456",
+    "name": "Main Warehouse"
+  },
+  "inventory": {
+    "id": 789,
+    "sku": "PRODUCT-SKU",
+    "barcode": "0123456789012",
+    "variant_id": "456789",
+    "product_id": "123456"
+  }
+}
+```
+
+---
+
+## Bestellungen
+
+Source: https://help.screenstaring.com/de/docs/product-expiration-dates/api-integration/orders
+
+## Attribute
+
+-   `id` - ID der Product Expiration Dates App für die Bestellung (wird auch für Bestellpositionen, Chargenzuweisungen und Standorte verwendet)
+-   `external_id` - Shopify-ID für Bestellungen, Bestellpositionen oder Standorte
+-   `name` - Shopify-Bestellname (z. B. `#1001`)
+-   `created_at` - Zeitstempel der Erstellung der Bestellung
+-   `updated_at` - Zeitstempel der letzten Aktualisierung der Bestellung
+-   `line_items` - Die Bestellpositionen der Bestellung. Jede Bestellposition enthält ihre ID der Product Expiration Dates App (`id`), die Shopify-Bestellpositions-ID (`external_id`), die bestellte Menge (`quantity`), Zeitstempel (`created_at`, `updated_at`), Bestandsdetails zum Produkt/zur Variante (`inventory`) sowie die zugewiesenen Bestandschargen (`inventory_batches`)
+-   `inventory_batches` - Die einer Bestellposition zugewiesenen Bestandschargen. Jede Charge enthält die Zuweisungs-ID (`id`), die Chargennummer (`batch_number`), die zugewiesene Menge (`quantity`), das Ablaufdatum (`expires`), die Shopify-Komponenten-/Varianten-ID (`variant_id`), Zeitstempel (`created_at`, `updated_at`) und Standortdetails (`location`)
+
+## Bestandschargen aktualisieren
+
+### Chargenabgleich und Validierung
+
+Jede Charge in `inventory_batches` wird anhand ihrer `location_id` in Kombination mit `batch_number`, `expires` oder beidem abgeglichen:
+
+-   **Fehlende Charge**: Wenn eine Charge nicht mit einer vorhandenen Charge im Bestand des Produkts oder einer bestehenden Zuweisung für die Bestellposition übereinstimmt, schlägt die Anfrage mit dem Fehler `batch not found` fehl.
+-   **Mehrere übereinstimmende Chargen**: Wenn mehr als eine Charge die angegebenen Kriterien erfüllt (wenn beispielsweise nur `expires` angegeben ist und mehrere Chargen an diesem Standort dasselbe Ablaufdatum haben), schlägt die Anfrage mit dem Fehler `more than one batch matches` fehl.
+-   **Doppelte Chargen**: Eine Charge darf für dieselbe Bestellposition (oder für dieselbe Komponente in einer Bundle-Bestellposition) nicht mehrfach aufgeführt werden.
+-   **Datumsformat**: Sofern angegeben, muss `expires` eine Zeichenkette im Format `YYYY-MM-DD` sein.
+-   **Atomare Validierung**: Wenn mehrere Bestellpositionen oder Chargen übermittelt werden, werden alle Einträge validiert, bevor Änderungen gespeichert werden. Wenn eine Charge die Validierung nicht besteht (z. B. wenn sie nicht gefunden wird, mehreren Chargen entspricht oder den verfügbaren Bestand überschreitet), werden **keine Änderungen** an der Bestellung oder ihren Bestellpositionen vorgenommen, und die API gibt `422 Unprocessable Entity` mit Angabe des Eintrags und Chargenindexes zurück, die den Fehler verursacht haben.
+
+### Mengenprüfungen
+
+Die API führt mehrere interne Mengenprüfungen durch:
+
+-   **Nicht-negative Ganzzahlen**: Jede Chargenmenge `quantity` muss eine nicht-negative ganze Zahl (`>= 0`) sein. Gleitkommazahlen, boolesche Werte und negative Zahlen werden abgelehnt. Das Setzen einer Chargen-`quantity` auf `0` (oder das Weglassen einer zuvor zugewiesenen Charge) gibt diese frei.
+-   **Gesamtmenge der Bestellposition**: Bei Standardprodukten darf die Summe der Mengen aller zugewiesenen Chargen für eine Bestellposition die bestellte Menge der Position nicht überschreiten.
+-   **Verfügbarer Chargenbestand**: Für jede Charge darf die zugewiesene Menge den verfügbaren Bestand der Charge an diesem Standort (zuzüglich einer bereits aus dieser Charge zugewiesenen Menge für diese Bestellposition) nicht überschreiten.
+-   **Kumulativer Verbrauch über Bestellpositionen hinweg**: Wenn mehrere Bestellpositionen in einer Anfrage Mengen derselben Bestandscharge zuweisen, erfasst die API den kumulativen Verbrauch über alle übermittelten Einträge hinweg. Die insgesamt angeforderte Menge darf den verfügbaren Bestand der Charge nicht überschreiten. Beachten Sie, dass Chargenfreigaben in der Anfrage neuen Zuweisungen innerhalb derselben Anfrage nicht gutgeschrieben werden, da die Reihenfolge der Vorgänge nicht garantiert ist.
+
+### Bundle-Produkte
+
+Einige Bundle-Apps erstellen Bestellpositionen unter Verwendung der gebündelten Produkte, während andere sie unter Verwendung des Bundle-Produkts selbst erstellen. Wenn Ihre App sie unter Verwendung des Bundle-Produkts selbst erstellt, müssen Sie bei der Zuweisung von Chargen die entsprechende Bundle-Komponente angeben. Siehe *Zielgerichtete Komponentenauswahl* unten.
+
+-   **Zielgerichtete Komponentenauswahl**: Jedes Chargenobjekt in `inventory_batches` für eine Bundle-Bestellposition muss `variant_id` enthalten, um die Komponentenvariante zu identifizieren.
+-   **Mengenbegrenzungen**: Komponentenmengen werden anhand von `line_item.quantity * component_ratio` validiert (wobei `component_ratio` die im Bundle konfigurierte Menge dieser Komponente ist).
+-   **Freigabe von Komponentenchargen**: Zuvor zugewiesene Komponentenchargen, die nicht in der Anfrage enthalten sind, werden freigegeben. Die Angabe eines leeren Arrays (`"inventory_batches": []`) gibt alle Chargenzuweisungen für alle Komponenten dieser Bundle-Bestellposition frei.
+-   **Standardprodukte**: Bei Standard-Bestellpositionen (keine Bundles) ist `variant_id` in einem Chargenobjekt optional; falls angegeben, muss sie mit der Varianten-ID der Bestellposition übereinstimmen.
+-   **Nicht unterstützte Produkte**: Materialbasierte Produkte und verschachtelte Bundles werden für die Chargenzuweisung nicht unterstützt.
+
+## API-Endpunkte
+
+### GET `/api/orders`
+
+Kürzlich eingegangene Bestellungen und deren zugewiesene Bestandschargen abrufen oder Bestellungen nach Bestell-ID/-Name, Varianten-SKU oder Barcode filtern. Beim Abrufen kürzlicher Bestellungen ohne Filterung nach SKU oder Barcode werden bis zu 10 Bestellungen pro Seite aus den letzten 60 Tagen zurückgegeben, sortiert nach den neuesten zuerst. Beim Filtern nach `sku` oder `barcode` werden Bestellungen über den gesamten Zeitraum zurückgegeben (nicht auf die letzten 60 Tage beschränkt). Alle zu einer passenden Bestellung gehörenden Bestellpositionen sind in der Antwort enthalten.
+
+**Abfrageparameter:**
+
+-   `id` - Shopify-Bestell-ID oder Bestellname (z. B. `#1001` oder `1001`) (optional)
+-   `sku` - Varianten-SKU, nach der Bestellungen gefiltert werden sollen (optional)
+-   `barcode` - Varianten-Barcode, nach dem Bestellungen gefiltert werden sollen (optional)
+-   `cursor` - Paginierungs-Cursor aus `next_cursor` einer vorherigen Antwort (optional). Ein opaker Cursor-String; wird ein ungültiger Cursor angegeben, wird `400 Bad Request` zurückgegeben.
+
+In einer Anfrage darf nur einer der Parameter `id`, `sku` oder `barcode` angegeben werden. Werden mehrere Filterparameter angegeben, wird `400 Bad Request` zurückgegeben.
+
+Wenn keine Bestellungen den angegebenen Filterkriterien (`id`, `sku` oder `barcode`) entsprechen oder wenn beim Abrufen aktueller Bestellungen ohne Filterkriterien keine Bestellungen innerhalb der letzten 60 Tage vorliegen, wird `200 OK` mit einer leeren Liste (`"orders": []`) zurückgegeben.
+
+**Beispiele mit curl:**
+
+Kürzliche Bestellungen abrufen:
+
+```bash
+curl -H "X-API-Key: YOUR_API_KEY" https://apps.screenstaring.com/ed/api/orders
+```
+
+Bestellungen abfragen, die einer SKU entsprechen:
+
+```bash
+curl -H "X-API-Key: YOUR_API_KEY" "https://apps.screenstaring.com/ed/api/orders?sku=PRODUCT-SKU"
+```
+
+Bestellungen abfragen, die einem Barcode entsprechen:
+
+```bash
+curl -H "X-API-Key: YOUR_API_KEY" "https://apps.screenstaring.com/ed/api/orders?barcode=0123456789012"
+```
+
+**Antwort (200 OK):**
+
+```json
+{
+  "orders": [
+    {
+      "id": 123456789,
+      "external_id": 123456789,
+      "name": "#1001",
+      "created_at": "2026-11-20T14:30:00Z",
+      "updated_at": "2026-11-20T14:30:00Z",
+      "line_items": [
+        {
+          "id": 101,
+          "external_id": 987654321,
+          "quantity": 2,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "inventory": {
+            "id": 789,
+            "sku": "PRODUCT-SKU",
+            "barcode": "0123456789012",
+            "variant_id": 456789
+          },
+          "inventory_batches": [
+            {
+              "id": 1,
+              "batch_number": "BATCH-001",
+              "quantity": 2,
+              "variant_id": 456789,
+              "created_at": "2026-11-20T14:30:00Z",
+              "updated_at": "2026-11-20T14:30:00Z",
+              "location": {
+                "id": 10,
+                "external_id": "123456",
+                "name": "Main Warehouse"
+              },
+              "expires": "2027-01-01"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "next_cursor": "MTAy"
+}
+```
+
+### PATCH `/api/orders/:id`
+
+Bestandschargen für eine oder mehrere Bestellpositionen in einer Bestellung zuweisen oder aktualisieren. Bestellpositionen, die nicht in der Anfrage enthalten sind, bleiben unverändert. Bei Bestellpositionen, die in der Anfrage enthalten sind, stellt `inventory_batches` die vollständige Menge der zugewiesenen Chargen dar; zuvor zugewiesene Chargen, die nicht in der Anfrage enthalten sind, werden freigegeben.
+
+Beachten Sie, dass materialbasierte Produkte und verschachtelte Bundles für die Chargenzuweisung nicht unterstützt werden.
+
+**URL-Parameter:**
+
+-   `:id` - Die Bestell-ID (erforderlich). Beachten Sie, dass Bestellnamen (z. B. `#1001`) nicht unterstützt werden.
+
+**Anforderungsparameter:**
+
+Der Anforderungstext ist ein JSON-Objekt mit:
+
+-   `line_items` - Ein nicht leeres Array von zu aktualisierenden Bestellpositionsobjekten (erforderlich; bis zu 500 Einträge). Jedes Objekt akzeptiert:
+    -   `id` - ID der Product Expiration Dates App für die Bestellposition (erforderlich, wenn `external_id` nicht angegeben wird)
+    -   `external_id` - Shopify-Bestellpositions-ID (erforderlich, wenn `id` nicht angegeben wird)
+    -   `inventory_batches` - Array von Chargenobjekten, die den vollständigen Satz von der Bestellposition zugewiesenen Chargen darstellen. Um alle Chargen von der Bestellposition freizugeben, übergeben Sie ein leeres Array `[]` (erforderlich). Jedes Chargenobjekt akzeptiert:
+        -   `location_id` - Standort-ID der Product Expiration Dates App (erforderlich)
+        -   `batch_number` - Chargennummer (erforderlich, wenn `expires` nicht angegeben wird)
+        -   `expires` - Ablaufdatum, **muss eine Zeichenkette im Format YYYY-MM-DD sein** (erforderlich, wenn `batch_number` nicht angegeben wird)
+        -   `quantity` - Der Bestellposition aus dieser Charge zugewiesene Menge; muss eine nicht-negative ganze Zahl sein (erforderlich)
+        -   `variant_id` - Shopify-Varianten-ID der Bundle-Komponente (erforderlich für Bundle-Bestellpositionen; optional für Standard-Bestellpositionen, muss jedoch bei Angabe mit der Varianten-ID der Bestellposition übereinstimmen)
+
+Werden mehrere Kennungen für eine Bestellposition übergeben (`id`, `external_id`), müssen alle angegebenen Kennungen mit der Bestellposition übereinstimmen.
+
+**Beispiel mit curl:**
+
+```bash
+curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
+  "line_items": [
+    {
+      "external_id": 987654321,
+      "inventory_batches": [
+        {
+          "location_id": 10,
+          "batch_number": "BATCH-001",
+          "quantity": 2
+        }
+      ]
+    }
+  ]
+}' "https://apps.screenstaring.com/ed/api/orders/123456789"
+```
+
+**Antwort (200 OK):**
+
+```json
+{
+  "id": 123456789,
+  "external_id": 123456789,
+  "name": "#1001",
+  "created_at": "2026-11-20T14:30:00Z",
+  "updated_at": "2026-11-20T14:30:00Z",
+  "line_items": [
+    {
+      "id": 101,
+      "external_id": 987654321,
+      "quantity": 2,
+      "created_at": "2026-11-20T14:30:00Z",
+      "updated_at": "2026-11-20T14:30:00Z",
+      "inventory": {
+        "id": 789,
+        "sku": "PRODUCT-SKU",
+        "barcode": "0123456789012",
+        "variant_id": 456789
+      },
+      "inventory_batches": [
+        {
+          "id": 1,
+          "batch_number": "BATCH-001",
+          "quantity": 2,
+          "variant_id": 456789,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}
+```
+
+#### Chargen für ein Bundle festlegen:
+
+Nehmen wir beispielsweise **Mein Bundle** (`variant_id: 200`), das mit den folgenden Komponenten konfiguriert ist:
+
+| Komponente | Varianten-ID | Gebündelte Menge |
+| --- | --- | --- |
+| Produkt A | `201` | 2 |
+| Produkt B | `202` | 1 |
+| Produkt C | `203` | 1 |
+
+In der Bestellung `#1001` (`id: 1234`) hat eine Bestellposition (`external_id: 500`) für 1x **Mein Bundle** derzeit die folgenden Chargenzuweisungen der Komponenten am Hauptlager (`location_id: 10`). Beachten Sie, dass für **Produkt A** eine Chargenzuweisung fehlt – es ist nur 1 zugewiesen, obwohl das Bundle 2 enthält:
+
+| Komponente | Varianten-ID | Zugewiesene Charge | Ablaufdatum | Zugewiesene Menge |
+| --- | --- | --- | --- | --- |
+| Produkt A | `201` | `BATCH-001` | `2027-01-01` | 1 *(1 nicht zugewiesen)* |
+| Produkt B | `202` | `BATCH-005` | `2027-03-15` | 1 |
+| Produkt C | `203` | `BATCH-009` | `2027-02-01` | 1 |
+
+Die folgende Anfrage aktualisiert die Chargenzuweisungen der Bundle-Bestellposition, indem jede Komponente über ihre `variant_id` gezielt angesprochen wird:
+
+-   Aktualisiert **Produkt A** (`variant_id: 201`), um die Menge `2` aus `BATCH-001` zuzuweisen (abgeglichen über `batch_number`), wodurch die fehlende Einheit abgedeckt wird.
+-   Weist **Produkt B** (`variant_id: 202`) von `BATCH-005` auf die am `2027-06-30` ablaufende Charge (`BATCH-002`) mit der Menge `1` um (abgeglichen über `expires`).
+-   Behält die Zuweisung von **Produkt C** (`variant_id: 203`) zu `BATCH-009` mit der Menge `1` bei (enthalten, damit sie nicht freigegeben wird).
+
+```bash
+curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
+  "line_items": [
+    {
+      "external_id": 500,
+      "inventory_batches": [
+        {
+          "variant_id": 201,
+          "location_id": 10,
+          "batch_number": "BATCH-001",
+          "quantity": 2
+        },
+        {
+          "variant_id": 202,
+          "location_id": 10,
+          "expires": "2027-06-30",
+          "quantity": 1
+        },
+        {
+          "variant_id": 203,
+          "location_id": 10,
+          "batch_number": "BATCH-009",
+          "quantity": 1
+        }
+      ]
+    }
+  ]
+}' "https://apps.screenstaring.com/ed/api/orders/1234"
+```
+
+Nach der Anfrage verfügen alle Bundle-Komponenten über ihre vollständigen Chargenzuweisungen:
+
+| Komponente | Varianten-ID | Zugewiesene Charge | Ablaufdatum | Zugewiesene Menge |
+| --- | --- | --- | --- | --- |
+| Produkt A | `201` | `BATCH-001` | `2027-01-01` | 2 |
+| Produkt B | `202` | `BATCH-002` | `2027-06-30` | 1 |
+| Produkt C | `203` | `BATCH-009` | `2027-02-01` | 1 |
+
+**Antwort (200 OK):**
+
+```json
+{
+  "id": 1234,
+  "external_id": 1234,
+  "name": "#1001",
+  "created_at": "2026-11-20T14:30:00Z",
+  "updated_at": "2026-11-20T14:30:00Z",
+  "line_items": [
+    {
+      "id": 101,
+      "external_id": 500,
+      "quantity": 1,
+      "created_at": "2026-11-20T14:30:00Z",
+      "updated_at": "2026-11-20T14:30:00Z",
+      "inventory": {
+        "id": 788,
+        "sku": "BUNDLE-SKU",
+        "barcode": "0123456789000",
+        "variant_id": 200
+      },
+      "inventory_batches": [
+        {
+          "id": 1,
+          "batch_number": "BATCH-001",
+          "quantity": 2,
+          "variant_id": 201,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-01-01"
+        },
+        {
+          "id": 2,
+          "batch_number": "BATCH-002",
+          "quantity": 1,
+          "variant_id": 202,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-06-30"
+        },
+        {
+          "id": 3,
+          "batch_number": "BATCH-009",
+          "quantity": 1,
+          "variant_id": 203,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-02-01"
+        }
+      ]
+    }
+  ]
+}
+```
+
+### PATCH `/api/orders/:id/line_items/:line_item_id`
+
+Alle zugewiesenen Bestandschargen für eine bestimmte Bestellposition in einer Bestellung aktualisieren. Derzeit der Bestellposition zugewiesene Chargen, die nicht in der Anfrage enthalten sind, werden freigegeben. Das Setzen einer Chargen-`quantity` auf `0` gibt diese ebenfalls frei. Um alle Chargen von der Bestellposition freizugeben, übergeben Sie ein leeres Array `[]` für `inventory_batches`.
+
+Es gelten dieselben Regeln für den Chargenabgleich, die atomare Validierung und die internen Mengenprüfungen wie unter [Bestandschargen aktualisieren](#bestandschargen-aktualisieren) beschrieben.
+
+Beachten Sie, dass materialbasierte Produkte und verschachtelte Bundles für die Chargenzuweisung nicht unterstützt werden.
+
+**URL-Parameter:**
+
+-   `:id` - Die Bestell-ID (erforderlich). Beachten Sie, dass Bestellnamen (z. B. `#1001`) nicht unterstützt werden.
+-   `:line_item_id` - Die ID der Product Expiration Dates App für die Bestellposition (erforderlich)
+
+**Anforderungsparameter:**
+
+Der Anforderungstext ist ein JSON-Objekt mit:
+
+-   `inventory_batches` - Array von Chargenobjekten, die den vollständigen Satz von der Bestellposition zugewiesenen Chargen darstellen. Um alle Chargen von der Bestellposition freizugeben, übergeben Sie ein leeres Array `[]` (erforderlich). Jedes Chargenobjekt akzeptiert:
+    -   `location_id` - Standort-ID der Product Expiration Dates App (erforderlich)
+    -   `batch_number` - Chargennummer (erforderlich, wenn `expires` nicht angegeben wird)
+    -   `expires` - Ablaufdatum, **muss eine Zeichenkette im Format YYYY-MM-DD sein** (erforderlich, wenn `batch_number` nicht angegeben wird)
+    -   `quantity` - Der Bestellposition aus dieser Charge zugewiesene Menge; muss eine nicht-negative ganze Zahl sein (erforderlich)
+    -   `variant_id` - Shopify-Varianten-ID der Bundle-Komponente (erforderlich für Bundle-Bestellpositionen; optional für Standard-Bestellpositionen, muss jedoch bei Angabe mit der Varianten-ID der Bestellposition übereinstimmen)
+
+**Beispiel mit curl:**
+
+```bash
+curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
+  "inventory_batches": [
+    {
+      "location_id": 10,
+      "batch_number": "BATCH-001",
+      "quantity": 2
+    }
+  ]
+}' "https://apps.screenstaring.com/ed/api/orders/123456789/line_items/101"
+```
+
+**Antwort (200 OK):**
+
+```json
+{
+  "id": 123456789,
+  "external_id": 123456789,
+  "name": "#1001",
+  "created_at": "2026-11-20T14:30:00Z",
+  "updated_at": "2026-11-20T14:30:00Z",
+  "line_items": [
+    {
+      "id": 101,
+      "external_id": 987654321,
+      "quantity": 2,
+      "created_at": "2026-11-20T14:30:00Z",
+      "updated_at": "2026-11-20T14:30:00Z",
+      "inventory": {
+        "id": 789,
+        "sku": "PRODUCT-SKU",
+        "barcode": "0123456789012",
+        "variant_id": 456789
+      },
+      "inventory_batches": [
+        {
+          "id": 1,
+          "batch_number": "BATCH-001",
+          "quantity": 2,
+          "variant_id": 456789,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}
+```
+
+#### Chargen für ein Bundle festlegen:
+
+Um Komponenten einer Bundle-Bestellposition Chargen zuzuweisen, geben Sie die `variant_id` der jeweiligen Komponente in den Einträgen von `inventory_batches` an. Siehe das Beispiel [Chargen für ein Bundle festlegen](#setting-batches-for-a-bundle) unter `PATCH /api/orders/:id`.
+
+## Beispielhafte Fehlerantworten
+
+Beim Aktualisieren von Bestellungen und Bestellpositionen werden alle Änderungen vor dem Speichern validiert. Schlägt eine Validierung fehl, werden keine Änderungen vorgenommen und die API gibt `422 Unprocessable Entity` mit Fehlerdetails zurück, die beschreiben, welcher Bestellpositionseintrag und welche Charge das Problem verursacht haben.
+
+Nachfolgend zeigen wir einige Beispiele für häufige Fehler.
+
+### Nicht genügend Menge in der Charge
+
+Wenn die angeforderte Menge den verfügbaren Bestand der Charge überschreitet:
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): batch 0: quantity 5 is more than the batch's available quantity 2"
+  ]
+}
+```
+
+Wenn mehrere Bestellpositionseinträge in der Anfrage Mengen aus derselben Charge zuweisen und ihre kumulierte angeforderte Menge den verfügbaren Bestand der Charge überschreitet:
+
+```json
+{
+  "errors": [
+    "Entry 1 (external_id 987654322): batch 0: quantity 8 is more than the batch's available quantity 2"
+  ]
+}
+```
+
+Wenn die verfügbare Menge während des Speicherns gleichzeitig durch eine andere Anfrage beansprucht wurde:
+
+```json
+{
+  "errors": [
+    "batch no longer has enough available quantity"
+  ]
+}
+```
+
+### Mehrere Chargen stimmen überein
+
+Wenn mehr als eine Charge die angegebenen Kriterien erfüllt (wenn beispielsweise nur `expires` angegeben ist und mehrere Chargen an diesem Standort dasselbe Ablaufdatum haben):
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): batch 0: more than one batch matches"
+  ]
+}
+```
+
+### Doppelte Charge in der Bestellposition
+
+Wenn dieselbe Charge für eine Bestellposition mehr als einmal aufgeführt ist:
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): batch 1: duplicate of batch 0: the batch is given more than once"
+  ]
+}
+```
+
+### Gesamtmenge überschreitet Menge der Bestellposition
+
+Wenn die insgesamt zugewiesene Menge über alle Chargen hinweg die bestellte Menge der Bestellposition überschreitet:
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): total assigned quantity 5 is more than the line item quantity 2"
+  ]
+}
+```
+
+Bei Bundle-Bestellpositionen, wenn die insgesamt zugewiesene Menge für eine Komponente `line_item.quantity * component_ratio` überschreitet:
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): total assigned quantity 3 for variant_id 456789 is more than the allowed quantity 2"
+  ]
+}
+```
+
+### Fehler bei Bundle-Komponenten
+
+Wenn bei einer Charge für eine Bundle-Bestellposition die `variant_id` fehlt:
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): batch 0: variant_id is required for bundle components"
+  ]
+}
+```
+
+Wenn eine Charge eine `variant_id` angibt, die nicht zum Bundle gehört:
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): batch 0: variant_id 999999 is not a component of this bundle"
+  ]
+}
+```
+
+### Zu viele Bestellpositionen in der Bestellung
+
+Wenn die Anzahl der übermittelten Bestellpositionseinträge die Gesamtzahl der in der Bestellung vorhandenen Bestellpositionen überschreitet (`422 Unprocessable Entity`):
+
+```json
+{
+  "errors": [
+    "too many line items: order has 1"
+  ]
+}
+```
+
+Wenn die Anfrage die maximal zulässige Nutzlastgröße von 500 Bestellpositionen überschreitet (`400 Bad Request`):
+
+```json
+{
+  "errors": [
+    "line_items cannot have more than 500 items"
+  ]
+}
+```
+
+### Doppelter Bestellpositionseintrag
+
+Wenn eine Bestellposition in derselben Anfrage mehr als einmal übermittelt wird (`422 Unprocessable Entity`):
+
+```json
+{
+  "errors": [
+    "Entry 1 (id 101): duplicate of entry 0: the line item is given more than once"
+  ]
+}
+```
+
+---

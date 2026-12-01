@@ -1,0 +1,3006 @@
+# ScreenStaring Documentation
+
+> ScreenStaringのShopifyアプリ「It's Got」（栄養成分表示・サプリメントラベル）および「Product Expiration Dates」（賞味・消費期限、バッチ番号、生鮮在庫管理）のドキュメントとサポート。
+
+Documentation language: 日本語. Source: https://help.screenstaring.com/ja/docs/
+
+---
+
+# It's Got: The Food Database
+
+## It's Got ユーザーガイド
+
+Source: https://help.screenstaring.com/ja/docs/itsgot/
+
+[It's Got](https://apps.shopify.com/nutrition-facts?utm_source=screenstaring-documention&utm_medium=web&utm_campaign=app-link) は、商品の栄養データを管理し、サプリメント、医薬品、ペットフード、食品の栄養成分表示パネルをサイトに追加できるアプリです。
+複数の国や言語に対応した一般的なフォーマットでラベルを生成できます。
+
+- [サイトへの栄養成分表示ラベルの追加](https://help.screenstaring.com/ja/docs/itsgot/adding-labels)
+- [ラベルの幅の設定](https://help.screenstaring.com/ja/docs/itsgot/label-width)
+- [ラベルのデザインの変更](https://help.screenstaring.com/ja/docs/itsgot/display-settings)
+- [ラベルの栄養素からWebページへリンクする](https://help.screenstaring.com/ja/docs/itsgot/display-settings-links)
+- [ラベルテキストの翻訳](https://help.screenstaring.com/ja/docs/itsgot/translations)
+- [商品の一括インポート](https://help.screenstaring.com/ja/docs/itsgot/importing-products)
+- [複数言語でのラベル作成](https://help.screenstaring.com/ja/docs/itsgot/multi-language)
+- [ミールコンポーネントを組み合わせてラベルを生成する](https://help.screenstaring.com/ja/docs/itsgot/combine-api)
+- [構造化データを使用したSEOとAIOの改善](https://help.screenstaring.com/ja/docs/itsgot/structured-data)
+- [レビュー依頼メールのドメイン認証](https://help.screenstaring.com/ja/docs/itsgot/review-request-email)
+- [API連携](https://help.screenstaring.com/ja/docs/itsgot/api-integration)
+- [アプリのアンインストール](https://help.screenstaring.com/ja/docs/itsgot/uninstalling)
+- [よくある質問](https://help.screenstaring.com/ja/docs/itsgot/faq)
+- [更新履歴](https://help.screenstaring.com/ja/docs/itsgot/changelog)
+
+---
+
+## サイトへの栄養成分表示ラベルの追加
+
+Source: https://help.screenstaring.com/ja/docs/itsgot/adding-labels/
+
+栄養成分表示ラベルをサイトに追加するには、いくつかの方法があります。
+
+## Shopify
+
+Shopifyをご利用の場合は、当社の [Nutrition Facts Shopifyアプリ](https://apps.shopify.com/nutrition-facts?utm_source=screenstaring-documention&utm_medium=web&utm_campaign=app-link) をインストールしてください。
+
+ほとんどのShopifyユーザーには、Shopifyテーマエディタを使用して栄養成分表示ラベルを追加することをお勧めします。
+
+- [Shopifyテーマエディタ](https://help.screenstaring.com/ja/docs/itsgot/adding-labels/shopify/theme-editor)
+- [「商品説明に追加」ボタン](https://help.screenstaring.com/ja/docs/itsgot/adding-labels/shopify/directly-from-app)
+
+## ラベル埋め込みコード
+
+埋め込みコードを使用すると、商品のラベルを任意の場所に表示できます。
+
+- [ラベル埋め込みコード](https://help.screenstaring.com/ja/docs/itsgot/adding-labels/embed-code)
+
+また、[Combine API](https://help.screenstaring.com/ja/docs/itsgot/combine-api) を使用することもできます。
+
+---
+
+## ラベル埋め込みコード
+
+Source: https://help.screenstaring.com/ja/docs/itsgot/adding-labels/embed-code/
+
+ラベル埋め込みコードは、サイト上の任意のページにラベルを追加できるHTMLスニペットです。
+
+埋め込みコードを使用してラベルを追加する手順は以下のとおりです。
+
+1. 商品ラベルを作成します。
+   商品がすでに存在する場合は、マイラベル（My Labels）ページから対象の商品を探し、商品名をクリックします。
+
+2. 「Copy Code（コードをコピー）」ボタンをクリックして、埋め込みコードをクリップボードにコピーします。これにより、後の手順でサイトにコードを貼り付けることができます：
+
+3. スニペットを追加する場所を選択します。以下のスクリーンショットでは「ブログ記事」と「ページ」を使用していますが、この手順は「コレクション」や「商品」にも同様に適用できます：
+
+4. ラベルを追加したい既存のブログ記事（またはページ、コレクション、商品）を選択します。
+   ブログ記事がまだ存在しない場合は、新しく追加します：
+
+5. コンテンツエリア内で商品ラベルを表示したい場所を決めます。埋め込みコードを挿入する際はHTMLモードに切り替えるため、後で置き換えられる目印のテキストを入れておくと便利です。
+   この例では *REPLACE ME* というテキストを追加しています：
+
+6. ボタンをクリックしてHTMLモードで編集します：
+
+7. コンテンツエリアにHTMLコードが表示されます：
+
+8. *REPLACE ME* のテキストを削除し、手順2でコピーした埋め込みコードを貼り付けます：
+
+9. 最後に、「保存」ボタンをクリックして完了です：
+
+これで、商品のラベルがブログ記事の一部として表示されます。
+
+---
+
+## Shopifyテーマエディタ
+
+Source: https://help.screenstaring.com/ja/docs/itsgot/adding-labels/shopify/theme-editor
+
+[Shopifyテーマエディタ](https://help.shopify.com/ja/manual/online-store/themes/customizing-themes/theme-editor/using-the-theme-editor#access-the-theme-editor)（テーマのカスタマイズ）を使用すると、商品テンプレートにラベルを[セクションまたはブロックとして](https://help.shopify.com/ja/manual/online-store/themes/customizing-themes/theme-editor/using-the-theme-editor#sections-and-blocks)追加したり、[メタフィールド（動的ソース）を介して](https://help.shopify.com/ja/manual/custom-data/metafields/displaying-metafields-on-your-online-store#theme-editor-metafields)既存のセクションやブロックに接続したりできます。
+
+## ブロックとしてラベルを追加する
+
+1. テーマエディタでテーマを開きます
+1. テーマエディタで、ラベルを追加したい商品テンプレートを選択します：
+
+1. 商品テンプレート内で追加したい場所を選択します。挿入したいエリアにカーソルを合わせることで選択できます：
+
+1. ブロック追加ボタンをクリックし、「アプリ」セクションから「Nutrition Facts」を選択します：
+
+1. 選択したテンプレートに「Nutrition Facts」ブロックが追加されます：
+
+1. 「Nutrition Facts」ブロックをクリックして、詳細設定オプションを開きます
+1. 「保存」をクリックします
+
+これで、サイト上に商品ラベルが表示されるようになります。
+
+## メタフィールドを介してラベルを追加する
+
+この方法は、対象のセクションまたはブロックが動的ソースをサポートしている場合にのみ機能します。
+
+1. テーマエディタでテーマを開きます
+1. テーマエディタで、ラベルを追加したいセクションまたはブロックを見つけてクリックします。この例では「テキスト」ブロックに追加します：
+
+1. 「テキスト」ブロックの設定内で、「動的ソースを接続」ボタンをクリックします：
+
+1. 商品テンプレートのソースが選択されていることを確認します：
+
+   選択されていない場合は、現在選択されている見出しをクリックし、ソースを商品テンプレートに変更します：
+
+1. 動的ソースの一覧から「Nutrition Facts app label embed code」を検索して選択します：
+
+1. 選択すると、対象のフィールドにソースとして表示されます：
+
+1. 「保存」をクリックします
+
+これで、サイト上に商品ラベルが表示されるようになります。
+
+## その他の場所への追加
+
+商品テンプレート以外の場所やサイト内の他のページにラベルを追加したい場合は、以下のいずれかの方法をお試しください。
+
+- [Liquidスニペット](https://help.screenstaring.com/ja/docs/itsgot/adding-labels/shopify/liquid-snippet)
+- [ラベル埋め込みコード](https://help.screenstaring.com/ja/docs/itsgot/adding-labels/embed-code)
+
+---
+
+## 「商品説明に追加」ボタン
+
+Source: https://help.screenstaring.com/ja/docs/itsgot/adding-labels/shopify/directly-from-app
+
+栄養成分表示ラベルは、商品説明の上部、下部、またはカスタム位置に追加できます。
+これらのいずれかをアカウントの設定ページからデフォルトとして設定できます。
+
+カスタム位置は、主に商品説明にタブやアコーディオンが含まれており、特定のパネル内にラベルを追加したい場合に使用します（詳細は以下の手順をご覧ください）。
+
+商品説明にラベルを追加する手順は以下のとおりです。
+
+1. 商品ラベルを作成します。商品がすでに存在する場合は、マイラベル（My Labels）ページから対象の商品を探し、商品名をクリックします。
+
+2. 商品ページで「商品説明に追加（Add to Product's Description）」セクションを見つけます。
+3. ラベルを追加する場所（上部、下部、またはカスタム）を選択します：
+
+   カスタム位置の値には、[CSSセレクタまたはXPathセレクタ](https://www.awesome-testing.com/2017/05/how-to-find-test-cssselector-using.html)を指定する必要があります。
+
+4. 「Add（追加）」ボタンをクリックします。
+
+ラベルが商品説明に挿入されます。商品ページにラベルが表示されるまで最大1分かかる場合があります。
+
+Shopify管理画面で商品説明を編集する際は、誤ってラベルの埋め込みコードを削除しないようご注意ください。
+
+[商品を一括インポート](https://help.screenstaring.com/ja/docs/itsgot/importing-products)する際にも、商品説明にラベルを追加できます。
+
+---
+
+## テーマへのLiquidスニペット追加による自動表示
+
+Source: https://help.screenstaring.com/ja/docs/itsgot/adding-labels/shopify/liquid-snippet
+
+Shopifyサイトに商品ラベルを追加する最も推奨される方法は、[Shopifyテーマエディタを使用する方法](./theme-editor.mdx)です。
+ここに記載されている手順は、テーマエディタでは対応できない特殊なケースのみを対象としています。
+
+設定は2つのステップで行います。1）当社のLiquidコードスニペットをテーマに追加し、2）ラベルを表示したい場所でそのスニペットをレンダリングします。
+
+## テーマへのスニペットの追加
+
+1.  shopify.toString()}>Shopify管理画面を開きます
+2. [テーマのコードエディタを開きます](https://shopify.dev/docs/storefronts/themes/tools/code-editor#accessing-the-code-editor)
+3. [新しいテーマファイルを追加します](https://shopify.dev/docs/storefronts/themes/tools/code-editor#adding-theme-files)
+   - 「snippets」ディレクトリをクリックします
+   - 「新しいスニペットを追加」をクリックします
+   - ファイル名に `itsgot-product-label-embed-code.liquid` と入力します
+   - 「完了」をクリックします
+4. エディタ内で `snippets/itsgot-product-label-embed-code.liquid` という名前の新しい空のタブが開きます
+5. [当社のLiquidスニペット](https://help.screenstaring.com/ja/itsgot/images/itsgot-product-label-embed-code.txt)からコードをコピーし、そのタブに貼り付けます
+6. 「保存」をクリックします
+7. もう一度[新しいテーマファイルを追加](https://shopify.dev/docs/storefronts/themes/tools/code-editor#adding-theme-files)をクリックします
+   - 「snippets」ディレクトリをクリックします
+   - 「新しいスニペットを追加」をクリックします
+   - ファイル名に `itsgot-product-label.liquid` と入力します
+   - 「完了」をクリックします
+8. エディタ内で `snippets/itsgot-product-label.liquid` という名前の新しい空のタブが開きます
+9. [当社のLiquidスニペット](https://help.screenstaring.com/ja/itsgot/images/itsgot-product-label.txt)からコードをコピーし、そのタブに貼り付けます
+10. 「保存」をクリックします
+
+## 商品ラベルの表示
+
+[テーマにスニペットを追加](#adding-labels-liquid-snippet-theme)したら、次はラベルを表示したい場所でスニペットをレンダリングします。これはShopify管理画面のテーマカスタマイズページから行えます。
+
+1. テーマエディタでテーマを開きます
+1. テーマエディタで「商品」から「デフォルトの商品」（または目的のテンプレート）を選択します
+1. 既存のセクションにラベルを追加したい場合は、そのセクション内のブロック追加ボタンをクリックし、「カスタムLiquid」（利用できない場合は「HTML」）を選択します（※「HTML」ブロックがLiquidをサポートしている必要があります）：
+
+1. 新しいセクションにラベルを追加したい場合は、「セクションを追加」ボタンをクリックし、お使いのテーマで提供されている「カスタムLiquid」または「HTML」を選択します：
+
+1. お使いのテーマに「カスタムLiquid」も「HTML」オプションもない場合は、テーマ内でスニペットを手動でレンダリングする必要があります。
+   これは[テーマコードエディタ](https://shopify.dev/docs/themes/tools/code-editor)から行えます。
+   サポートが必要な場合は、[サポートまでお問い合わせ](https://screenstaring.com/#contact)ください。
+1. 追加した「カスタムLiquid」ブロックまたはセクションをクリックします
+1. 「カスタムLiquid」（または類似の項目）フィールドに以下のコードを貼り付けます：
+
+   `{% render "itsgot-product-label", product: product %}`
+
+1. 「保存」をクリックします
+
+これで、現在のラベルおよび今後作成するラベルが商品ページに自動的に表示されるようになります。
+
+---
+
+## ラベルの幅の設定
+
+Source: https://help.screenstaring.com/ja/docs/itsgot/label-width/
+
+ラベルの幅には以下のいずれかを設定できます。
+
+- 固定ピクセル値
+- 親HTML要素のサイズに対するパーセンテージ
+- ユーザーのデバイス（タブレットやデスクトップなど）に応じた切り替え
+
+固定幅とパーセンテージ幅は、ラベルの「ラベル表示設定（Label Display Settings）」内の「一般（General）」セクションにある「幅（Width）」フィールドから設定できます。
+幅フィールドは、幅の数値とその単位で構成されています：
+
+単位にはピクセル（`px`）またはパーセンテージ（`%`）のいずれかを指定できます。
+
+デフォルトの幅は、アカウントの設定ページで設定できます。
+
+各オプションの詳細については、以下のページをご覧ください。
+
+- [固定ピクセル値](fixed-pixel-value.md)
+- [親HTML要素のサイズに対するパーセンテージ](percentage-of-its-parent-html-elements-size.md)
+- [ユーザーのデバイスに応じた切り替え](vary-by-a-users-device.md)
+
+---
+
+## 固定ピクセル値
+
+Source: https://help.screenstaring.com/ja/docs/itsgot/label-width/fixed-pixel-value
+
+固定幅は、単位メニューから `px` を選択してピクセル単位で設定します。たとえば、ラベルの幅を400ピクセルにする手順は以下のとおりです。
+
+1. 対象の商品を探し、「Edit（編集）」ボタンをクリックします
+1. 「ラベル表示設定（Label Display Settings）」セクションに移動します
+1. 「一般（General）」を選択します
+1. 「幅（Width）」フィールドに希望の幅（例：`400`）を入力します
+1. 単位メニューから `px` を選択します：
+
+1. 「Update（更新）」をクリックします
+
+幅を設定しない場合、ラベルにはアカウントのデフォルト設定が使用されます。デフォルト設定も未指定の場合は、選択したラベルフォーマットの標準幅（縦型フォーマットは400ピクセル、表形式フォーマットは750ピクセル）が使用されます。
+
+固定幅は最大幅として適用されます。ラベルを表示できるスペースがラベルの設定幅よりも狭い場合、ラベルはスペースに収まるよう自動的に縮小されます。スマートフォンの狭いカラムなど、埋め込み先の領域を超えてラベルがはみ出すことはありません。
+
+コンテナに応じた動的な幅を使用したい場合は、[パーセンテージを使用](percentage-of-its-parent-html-elements-size.md)してください。
+
+---
+
+## 親HTML要素のサイズに対するパーセンテージ
+
+Source: https://help.screenstaring.com/ja/docs/itsgot/label-width/percentage-of-its-parent-html-elements-size
+
+パーセンテージ幅を設定すると、テーマブロックや商品ページのカラムなど、ラベルが埋め込まれている要素に対して相対的な幅になります。
+親要素のサイズが変わると、ラベルの幅もそれに合わせて変化します。
+
+ラベルを配置先の要素と同じ幅にする手順は以下のとおりです。
+
+1. 対象の商品を探し、「Edit（編集）」ボタンをクリックします
+1. 「ラベル表示設定（Label Display Settings）」セクションに移動します
+1. 「一般（General）」を選択します
+1. 「幅（Width）」フィールドに希望のパーセンテージを入力します。多くの場合、親要素の幅いっぱいに表示するために `100` を入力します
+1. 単位メニューから `%` を選択します：
+
+1. 「Update（更新）」をクリックします
+
+パーセンテージ幅を設定したラベルも、割り当てられたスペースの範囲内に制限されます。たとえば、幅300ピクセルのカラム内に幅 `100%` のラベルを配置した場合、ラベルの幅も300ピクセルになります。
+
+---
+
+## ユーザーのデバイスに応じた切り替え
+
+Source: https://help.screenstaring.com/ja/docs/itsgot/label-width/vary-by-a-users-device
+
+訪問者が使用しているデバイスに応じて、異なるラベルを表示できます。これは、タブレットやスマートフォンでラベルの文字が小さすぎて読みづらい場合や、デバイスの画面にラベル全体の幅が収まらない場合に便利です。
+
+各ラベルには「対象デバイス（Target device）」の設定があります。設定手順は以下のとおりです。
+
+1. 商品ページから「ラベル（Labels）」ページに移動します
+1. 新しいラベルを作成するか、既存のラベルを編集します
+1. 「表示（Display）」タブに移動します
+1. 「対象デバイス（Target device）」メニューからデバイスを選択します：
+
+   - **Desktop（デスクトップ）** - 幅992ピクセル以上の画面に表示されます
+   - **Tablet（タブレット）** - 幅577〜991ピクセルの画面に表示されます
+   - **Mobile（モバイル）** - 幅576ピクセル以下の画面に表示されます
+   - **Custom（カスタム）** - 「最小画面幅（Min screen width）」と「最大画面幅（Max screen width）」フィールドで指定した範囲内の画面に表示されます
+   - **Everything（すべて・デフォルト）** - サイズを問わず、すべての画面に表示されます
+
+1. 「Update（更新）」をクリックします
+
+デスクトップ用とスマートフォン用など、デバイスごとに異なるラベルを表示するには、それぞれのデバイス用にラベルを作成し、各ラベルの「対象デバイス（Target device）」を設定します。訪問者の画面に適したラベルのみが表示され、それ以外のラベルはスキップされます。
+ラベルの対象デバイスは、商品の「ラベル（Labels）」ページの「Target Device」列で確認できます。
+
+判定にはブラウザウィンドウの幅ではなく、デバイスの画面幅が使用されます。そのため、訪問者がブラウザウィンドウのサイズを変更しても、同じデバイス上では常に同じラベルが表示されます。
+
+---
+
+## ラベルのデザインの変更
+
+Source: https://help.screenstaring.com/ja/docs/itsgot/display-settings/
+
+デザイン設定は以下の2つのレベルで適用されます。
+
+1. 新しく作成するすべてのラベルに適用されるサイト全体のデフォルト設定
+2. ラベル個別の設定値
+
+サイト全体のデフォルト設定は、アカウントの設定ページで構成できます。
+
+ラベル個別の設定値は、ラベルの作成または編集時に「ラベル表示設定（Label Display Settings）」セクションで設定できます。
+これらの設定は以下の3つに分かれています。
+
+1. **一般（General）** - 幅やフォントサイズなど、ラベル全体に適用される基本設定
+2. **栄養成分パネル（Nutrition Panel）** - 枠線のサイズ、色、太さなど、パネル部分に特化した設定
+3. **カスタムCSS（Custom CSS）** - 新しいすべてのラベルに含めるサイト固有のCSS
+
+原材料名や警告文などのテキストフィールドの色やデザインは、各フィールド内のエディタから直接変更できます。
+
+また、栄養成分パネル内の行ごとにも設定を行えます。これには、栄養素のインデント変更、テキストの太字化、サイト内の他の商品やページへのリンク追加などが含まれます。行ごとの設定を行うには、値を入力または選択した後に表示される「表示設定（Display settings）」リンクをクリックします：
+
+---
+
+## 枠線、色、およびインデント
+
+Source: https://help.screenstaring.com/ja/docs/itsgot/display-settings/borders-colors-and-indentation
+
+これらのデフォルト値は、アカウントの設定ページで設定できます。
+
+## 文字色の設定
+
+ラベルおよびそのテキストの色は、「ラベル表示設定（Label Display Settings）」セクションから設定できます。個別のテキストブロックや栄養素ごとに色を設定することも可能です。
+
+1. 対象の商品を探し、「Edit（編集）」ボタンをクリックします
+1. 「ラベル表示設定（Label Display Settings）」セクションに移動します
+1. 「一般（General）」を選択します
+1. 「文字色（Text color）」フィールドに希望の色の16進数カラーコードを入力します：
+
+1. 「Update（更新）」をクリックします
+1. ラベル内のすべてのテキストが選択した色に変更されます
+
+### テキストブロック
+
+1. 商品ページから対象のテキストブロックに移動します
+1. ブロックの「Format（書式）」メニューから「Text color（文字色）」を選択します
+1. 定義済みの色を選択するか、パレットアイコンを選択して任意の色を指定します：
+
+1. 「Update（更新）」をクリックします
+1. 指定した色はそのテキストブロックにのみ適用され、ラベルのデフォルトの文字色には影響しません：
+
+### 栄養素
+
+栄養素の色を変更するには、その栄養素の表示設定を使用します：
+
+1. 「表示設定（Display Settings）」ポップアップで「スタイル（Style）」セクションを見つけます
+1. 「文字色（Text color）」フィールドに希望の色の16進数カラーコードを入力します
+1. 「Ok」をクリックします
+1. 「Update（更新）」をクリックします
+
+## 背景色の設定
+
+デフォルトでは、サイトの背景になじむよう背景色は透明になっています。
+背景色は「ラベル表示設定（Label Display Settings）」セクションから設定できます。個別のテキストブロックや栄養素ごとに背景色を設定することも可能です。
+
+1. 対象の商品を探し、「Edit（編集）」ボタンをクリックします
+1. 「ラベル表示設定（Label Display Settings）」セクションに移動します
+1. 「一般（General）」を選択します
+1. 「文字色（Text color）」または背景色フィールドに希望の色の16進数カラーコードを入力します
+   
+1. 「Update（更新）」をクリックします
+1. ラベル全体の背景に選択した色が適用されます
+
+---
+
+## パネル見出し
+
+Source: https://help.screenstaring.com/ja/docs/itsgot/display-settings/panel-heading
+
+パネル見出しとは、「Nutrition Facts」、「Supplement Facts」、「Drug Facts」、「Guaranteed Analysis」など、ラベルの最上部に表示されるテキストのことです。
+
+デフォルトの見出しは、アカウントの設定ページで設定できます。
+
+ラベルの見出しは、「ラベル表示設定（Label Display Settings）」セクションから設定できます。
+
+1. 対象の商品を探し、「Edit（編集）」ボタンをクリックします
+1. 「ラベル表示設定（Label Display Settings）」セクションに移動します
+1. 「栄養成分パネル（Nutrition Panel）」を選択します
+1. 「見出し（Heading）」フィールドに希望のテキストを入力します
+   
+1. 「Update（更新）」をクリックします
+
+ラベルのフォーマットによっては、`` や `` などのHTMLタグや異なるフォントサイズを使用して見出しを書式設定することもできます。
+
+---
+
+## 栄養素の並び順
+
+Source: https://help.screenstaring.com/ja/docs/itsgot/display-settings/nutrient-order
+
+栄養素は、ラベルフォーマットの標準順序ではなく、任意の順序で並べて表示できます。
+
+1. 対象の商品を探し、「Edit（編集）」ボタンをクリックします
+1. ラベルエディタで「栄養素（Nutrients）」セクションに移動します
+1. 「カスタマイズした順序を使用（Use customized order）」にチェックを入れます
+1. 行のハンドル（⋮⋮）をドラッグして上下に移動します
+   
+1. 「Update（更新）」をクリックします
+
+この並び順はそのラベルでのみ使用され、他の場所での栄養素の表示順は変更されません。
+
+「表形式（Tabular）」のラベルフォーマットでは、カスタム順序は利用できません。
+
+---
+
+## フォント
+
+Source: https://help.screenstaring.com/ja/docs/itsgot/display-settings/font
+
+ラベルには、埋め込み先ページのフォントではなく、独自のフォントを使用させることができます。
+
+これらのデフォルト値は、アカウントの設定ページで設定できます。
+
+1. 対象の商品を探し、「Edit（編集）」ボタンをクリックします
+1. 「ラベル表示設定（Label Display Settings）」セクションに移動します
+1. 「一般（General）」を選択します
+1. 「フォントURL（Font URL）」フィールドに、CSSフォント定義へのリンク（例：`https://fonts.googleapis.com/css2?family=Open+Sans`）を入力します
+1. 「フォントファミリー（Font family）」フィールドに、フォントのファミリー名（例：`Open Sans`）を入力します
+   
+1. 「Update（更新）」をクリックします
+
+URLにはフォントファイル自体ではなく、HTMLの `link` タグで読み込めるCSSフォント定義を指定する必要があります。
+
+---
+
+## カスタムCSS
+
+Source: https://help.screenstaring.com/ja/docs/itsgot/display-settings/custom-css
+
+
+
+---
+
+## 栄養素、原材料名、その他のテキスト
+
+Source: https://help.screenstaring.com/ja/docs/itsgot/display-settings/nutrients-ingredients-and-other-text/
+
+表示設定はパネル全体だけにとどまりません。栄養素、原材料名、その他のテキストもそれぞれ個別に設定できます。
+
+- **栄養素** - パネル内の各行には「表示設定（Display settings）」リンクがあり、インデント、フォント、色、その他のスタイルを設定できます。
+- **原材料名とその他のテキスト** - テキストフィールド、警告文、テキストブロックは、各フィールド内の「Format（書式）」メニューから直接書式設定できます。
+
+以下のページで説明するオプションは、これらの領域に適用されます。
+
+- [数量の単位とパーセンテージ](quantity-unit-and-percentage.md)
+- [葉酸塩（Folate）と葉酸（Folic Acid）](folate-folic-acid.md)
+- [アミノ酸](amino-acids.md)
+
+---
+
+## 数量の単位とパーセンテージ
+
+Source: https://help.screenstaring.com/ja/docs/itsgot/display-settings/nutrients-ingredients-and-other-text/quantity-unit-and-percentage
+
+デフォルトでは、栄養素の値は `5g` や `10%` のようにスペースなしで表示されます。以下のようにスペースを追加できます。
+
+これらのデフォルト値は、アカウントの設定ページで設定できます。
+
+1. 対象の商品を探し、「Edit（編集）」ボタンをクリックします
+1. 「ラベル表示設定（Label Display Settings）」セクションに移動します
+1. 「栄養成分パネル（Nutrition Panel）」を選択します
+1. `5 g` のように表示するには、「数量と単位の間にスペースを追加（Add space between quantity and unit）」にチェックを入れます
+1. `10 %` のように表示するには、「数値とパーセンテージの間にスペースを追加（Add space between value and percentage）」にチェックを入れます
+   
+1. 「Update（更新）」をクリックします
+
+同じセクションにある「1日あたりの摂取基準値のパーセンテージを表示しない（Do not show daily value percentages）」オプションを選択すると、ラベルからパーセンテージの列全体を削除できます。
+
+---
+
+## 葉酸塩（Folate）と葉酸（Folic Acid）
+
+Source: https://help.screenstaring.com/ja/docs/itsgot/display-settings/nutrients-ingredients-and-other-text/folate-folic-acid
+
+葉酸塩（Folate）と葉酸（Folic Acid）の両方が含まれている場合、葉酸塩のすぐ下に葉酸を表示できます。
+
+このオプションは「US Nutrition Facts – Vertical」および「US Supplement Facts – Vertical」ラベルフォーマットで利用できます。ラベルに葉酸塩（Folate）と葉酸（Folic Acid）の両方が記載されている場合にのみ有効です。
+
+1. 対象の商品を探し、「Edit（編集）」ボタンをクリックします
+1. 「ラベル表示設定（Label Display Settings）」セクションに移動します
+1. 「栄養成分パネル（Nutrition Panel）」を選択します
+1. 「葉酸塩と葉酸をグループ化する（Group folate and folic acid）」にチェックを入れます
+   
+1. 「Update（更新）」をクリックします
+
+この表示は、FDA（米国食品医薬品局）の葉酸塩および葉酸の表示ガイダンスに準拠しています。
+
+---
+
+## アミノ酸
+
+Source: https://help.screenstaring.com/ja/docs/itsgot/display-settings/nutrients-ingredients-and-other-text/amino-acids
+
+アミノ酸を通常の栄養素リストから切り離し、パネル下部の独立したセクションに移動させることができます。
+
+このオプションは Supplement Facts のラベルフォーマットでのみ利用できます。デフォルト設定はアカウントの設定ページで行えます。
+
+1. 対象の商品を探し、「Edit（編集）」ボタンをクリックします
+1. 「ラベル表示設定（Label Display Settings）」セクションに移動します
+1. 「栄養成分パネル（Nutrition Panel）」を選択します
+1. 「アミノ酸用の個別セクションを作成する（Create separate section for amino acids）」にチェックを入れます
+   
+1. 「Update（更新）」をクリックします
+
+このセクションには「Amino Acids」という見出しが付き、商品にアミノ酸が含まれている場合にのみ表示されます。
+
+---
+
+## ラベルの栄養素からWebページへリンクする
+
+Source: https://help.screenstaring.com/ja/docs/itsgot/display-settings-links
+
+ご契約プランにPremiumプランの機能が含まれている場合、ラベル上の栄養素や栄養補助成分を任意のWebページへのリンクにすることができます。
+
+リンクを作成する手順は以下のとおりです。
+
+1. 商品ラベルを新規作成するか、既存のラベルを編集します
+2. 「栄養素（Nutrients）」または「栄養補助成分（Dietary Ingredients）」セクションで値を追加または編集します
+3. 値を入力すると、「表示設定（Display settings）」リンクが表示されます：
+
+4. リンクをクリックして「表示設定（Display Settings）」ダイアログを開きます。「リンク（Link）」セクションのURLフィールドにリンク先のページを入力します。
+5. デフォルトではリンクは同じページで開きます。「新しいウィンドウ／タブで開く（Open in new window/tab）」を選択すると、新しいウィンドウまたはタブで開くように設定できます。
+6. 「Save（保存）」または「Update（更新）」をクリックして保存します
+7. これで、サイト上にラベルが表示された際、その栄養素または栄養補助成分から指定したURLへのリンクが表示されます：
+
+リンクの色を変更する方法については、[ラベルのデザインの変更](https://help.screenstaring.com/ja/docs/itsgot/display-settings)セクションをご覧ください。
+
+---
+
+## ラベルテキストの翻訳
+
+Source: https://help.screenstaring.com/ja/docs/itsgot/translations
+
+ラベル上のテキストは、翻訳を作成することで変更できます。
+翻訳機能はラベル上のあらゆるテキストの変更に使用でき、異なる言語間の翻訳だけに限定されません。
+
+翻訳機能を使用するには、まず[ラベルのロケールを設定](https://help.screenstaring.com/ja/docs/itsgot/multi-language#multi-language-label-locale)する必要があります。
+ロケールを設定したら、そのロケールに対して元のテキストに一致する翻訳を作成し、任意のテキストに置き換えることができます。
+
+原材料名や警告文などのブロックテキストの翻訳は、ラベルの編集ページにある「翻訳（Translations）」セクションから行えます。
+詳しくは、[原材料名およびその他のブロックテキストの翻訳](https://help.screenstaring.com/ja/docs/itsgot/multi-language#multi-language-label-translations)をご覧ください。
+
+---
+
+## 商品の一括インポート
+
+Source: https://help.screenstaring.com/ja/docs/itsgot/importing-products
+
+商品を一括インポートする手順は以下のとおりです。
+
+1. [当社のCSVテンプレートをダウンロード](https://help.screenstaring.com/ja/itsgot/images/product-import-template.csv)します
+2. 商品データと栄養データを入力します
+3. 商品インポート（Product Import）ページに移動し、CSVファイルをアップロードします
+4. サンプルのスプレッドシートにはすべての栄養素が含まれているわけではない点にご注意ください。詳しくは[スプレッドシートへの栄養素の追加](#adding-nutrients-to-the-spreadsheet)をご覧ください。
+
+CSVテンプレートでは、以下の列に値を入力する必要があります。
+
+- **Label Format（ラベルフォーマット）**
+  以下のいずれかを指定してください：
+
+  - `ca:legacy:nutrition_facts:vertical`
+  - `de:eu:nutrition_facts:vertical`
+  - `dk:eu:nutrition_facts:vertical`
+  - `se:eu:nutrition_facts:vertical`
+  - `uk:eu:nutrition_facts:vertical`
+  - `us:2016:nutrition_facts:tabular`
+  - `us:2016:nutrition_facts:vertical`
+  - `us:2016:nutrition_facts:emblems`
+  - `us:legacy:nutrition_facts:vertical`
+  - `us:legacy:supplement_facts:vertical_columns`
+  - `us:legacy:supplement_facts:vertical`
+  - `us:2016:supplement_facts:vertical_columns`
+  - `us:2016:supplement_facts:vertical`
+
+- **商品識別子の列**
+  Product ID / Variant ID または SKU のいずれかを指定する必要があります。これらは、一致するShopify商品と関連付けるために使用されます。
+
+## スプレッドシートへの栄養素の追加
+
+あらゆる栄養素をインポートできます。たとえば、Omega 3 を 1000mg の量でインポートするには、`Omega 3` 列を追加し、対象商品の行に `1000mg` と入力します。
+摂取基準値に対する割合（%）も指定したい場合は、`Omega 3 %` 列を追加します：
+
+## 複数の摂取量単位がある栄養データ
+
+同じ商品に対して複数セットの栄養データを区切るには、`Comments` 列を使用します。
+たとえば、「1食あたり（Per serving）」と「100gあたり（Per 100g）」の栄養データがある場合は、`Comments` 列を使って各データセットを区切ります：
+
+---
+
+## 複数言語でのラベル作成
+
+Source: https://help.screenstaring.com/ja/docs/itsgot/multi-language
+
+商品には複数のラベルを設定できます。各ラベルには表示言語を含む個別の設定があります。この言語設定はラベルの「ロケール（locale）」と呼ばれ、言語と国の組み合わせで表されます。
+たとえば、スペイン向けのスペイン語でラベルを表示する場合、ロケールは `es-ES` になります。メキシコ向けのスペイン語であれば `es-MX` になります。
+デフォルトでは、ラベルはそのフォーマットのロケールを継承します。米国の Supplement Facts ラベルの場合、アメリカ英語を表す `en-US` がロケールになります。
+
+## ラベルのロケールの設定
+
+ラベルを別の言語で表示するための最初のステップは、ロケールを変更することです。
+
+1. アプリ内の「商品（Product）」ページから「ラベル（Labels）」を選択します：
+
+2. 対象のラベルの「Edit（編集）」を選択します：
+
+3. ラベルの編集ページで「翻訳（Translations）」を選択します。ロケールフィールドが表示されます：
+
+4. 希望のロケールを選択します。希望のロケールが見つからない場合は、[サポートまでお問い合わせ](https://screenstaring.com/#contact)いただければ追加いたします。
+5. 「Update（更新）」をクリックして保存します
+
+これで、選択したロケールの言語でラベルが表示されるようになります。
+ラベルのデザイン自体はそのまま維持されますが、新しいロケールによって以下の変更が適用されます。
+
+- ラベル上の編集不可テキスト（例：「Per serving」など）が翻訳されます
+- システムで定義されている栄養素名が翻訳されます
+- ユーザー定義の栄養素や原材料名などは、対応する翻訳が定義されていれば翻訳されます（以下の「原材料名およびその他のブロックテキストの翻訳」を参照してください）
+
+続いて、2つ目のラベルを作成してみましょう。これには別のロケールを設定し、他の言語に翻訳します。
+
+## 原材料名およびその他のブロックテキストの翻訳
+
+1. アプリ内の「商品（Product）」ページから「ラベル（Labels）」を選択します：
+
+2. ラベル一覧ページで「新しいラベル（New Label）」を選択します：
+
+3. デフォルトでは、新しいラベルのフォーマットは既存のラベルと同じになります。必要に応じて変更できます。
+4. 「翻訳（Translations）」を選択し、ロケールフィールドから希望の値を選択します：
+
+5. 原材料名、警告文、脚注などの翻訳を追加できます。これらの値は、選択したロケールでラベルを表示する際に使用されます。元のラベルのテキストには影響しません。
+6. 「Update（更新）」をクリックして保存します
+
+これで、それぞれ異なるロケールを持つ2つのラベルが作成されました：
+
+## サイトでの翻訳の有効化
+
+[Shopifyテーマエディタ](https://help.screenstaring.com/ja/docs/itsgot/adding-labels/shopify/theme-editor)を使用している場合は、「翻訳（Translations）」セクションの下にある「有効にする（Enable）」を選択することで翻訳を有効化できます：
+
+Shopifyテーマエディタを使用していない場合は、埋め込みコードの `script` タグに `data-localize="true"` 属性を追加します。例：
+
+```html
+<div data-itsgot-user="1234" data-itsgot-label="9999"></div>
+<script src="//itsgot.com/embed.js" data-localize="true" async></script>
+```
+
+デフォルトでは、ページの `html` タグにある `lang` 属性と一致する言語のラベルがユーザーに表示されます。ほとんどのサイトではこの方法で動作します。
+別の方法を使用する必要がある場合は、[サポートまでお問い合わせ](https://screenstaring.com/#contact)ください。
+
+---
+
+## ミールコンポーネントを組み合わせてラベルを生成する
+
+Source: https://help.screenstaring.com/ja/docs/itsgot/combine-api
+
+惣菜・宅配食サイトやレストランのサイトを運営している場合、各ミールコンポーネント（料理の構成要素）の栄養情報を一度だけ登録し、顧客の選択内容に応じたラベルを表示したいケースがよくあります。たとえば、タンパク質と炭水化物を組み合わせて提供するメニューで、顧客が「チキン」と「ライス」を選択した場合はチキンとライスの栄養素を合算したラベルを、「チキン」と「ベイクドポテト」を選択した場合はチキンとベイクドポテトの栄養素を合算したラベルを生成するといった使い方です。
+
+これは以下の手順で実現できます。
+
+1. [Shopify商品と関連付けないラベルを作成する](#combine-api-create-component-label)
+2. [親となるShopify商品のラベルを作成する](#combine-api-create-product-label)
+3. [サイトに Combine API コードを追加する](#combine-api-add-code)
+
+## Shopify商品と関連付けないラベルの作成
+
+ミールコンポーネントを使用できるようにするには、「Shopify商品と関連付けない（Not associated with a Shopify product）」にチェックを入れてラベルを作成する必要があります：
+
+「名前（Name）」には、*Sweet Potato Fries (Large)* のように、サイト上に表示されるミールコンポーネント名と**完全に一致する**名前を入力します。
+その後、栄養情報を入力してラベルを保存します。
+
+## 親となるShopify商品のラベル作成
+
+親商品がバンドルや器（例：*10日間ランチプラン* など、それ自体に栄養データを含まないもの）である場合、このステップはスキップできます。
+親商品自体も1つの料理やミールコンポーネントである場合は、その商品の栄養情報も入力する必要があります。
+
+この場合は、「Shopify商品と関連付けない（Not associated with a Shopify product）」にチェックを入れないでください。代わりに、商品名の最初の数文字を入力してリストから対象の商品を選択し、栄養情報を入力して保存します。
+
+## サイトへの Combine API コードの追加
+
+アプリに栄養情報を入力したら、顧客の選択内容に応じてラベルを取得・挿入するためのコードをサイトに追加する必要があります。
+このコードでは、選択されたバリエーションを取得し、It's Got の Combine API に渡します。これには以下の2つのステップが含まれます。
+
+### 1. Combine API とスニペットを読み込む
+
+スニペットは設定ページで確認できます。このスニペットを配置した場所にラベルが表示されます。サイト内のどこにでも挿入可能です。[こちらの例](https://help.screenstaring.com/ja/docs/itsgot/adding-labels/embed-code)も参考にしてください。
+
+### 2. 選択されたバリエーションを取得して Combine API を呼び出す
+
+これにより、選択されたバリエーションに基づくラベルが、上記ステップ1で追加したスニペット内に読み込まれます。
+選択されたバリエーションを取得する方法はお使いのテーマによって異なり、すべてのテーマに共通する単一の方法はありません。
+まずは[以下の使用例](#combine-api-example)をお試しいただき、サポートが必要な場合は[サポートまでお問い合わせ](https://screenstaring.com/#contact)ください。
+
+Combine API では、以下の JavaScript 呼び出しを行います。
+
+`ItsGot.combine(components, options)`
+
+| 引数 | 説明 |
+| ----------- | ----------- |
+| `components` | ラベルを生成するミールコンポーネント名を含む文字列の配列。これらの値は現在選択されているバリエーションから取得します。 |
+| `options`   | 任意。以下のプロパティを含むオブジェクトを指定できます： |
+|             | `format` - レンダリングするラベルのフォーマット。デフォルトは `us:2016:nutrition_facts:emblems` です。その他にサポートされているフォーマット：`ca:legacy:nutrition_facts:vertical`、`de:eu:nutrition_facts:vertical`、`dk:eu:nutrition_facts:vertical`、`se:eu:nutrition_facts:vertical`、`uk:eu:nutrition_facts:vertical`、`us:2016:nutrition_facts:tabular`、`us:2016:nutrition_facts:vertical`、`us:legacy:nutrition_facts:vertical`、`us:legacy:supplement_facts:vertical_columns`、`us:legacy:supplement_facts:vertical`、`us:2016:supplement_facts:vertical_columns`、`us:2016:supplement_facts:vertical` |
+|             | `only` - 表示する栄養素の配列。指定すると、指定した栄養素（例：`sodium`、`calories`）の栄養価のみが表示されます。`us:2016:nutrition_facts:emblems` フォーマットでのみ有効です。 |
+
+### Combine API の使用例
+
+ラベルを表示したい場所の商品説明、または適切な Liquid ファイルに以下のコードを追加します（アカウント専用のスニペットは設定ページで確認できます）：
+
+```html
+<script async="async" src="//itsgot.com/embed.js"></script>
+<div data-itsgot-user="YOUR_ID" data-itsgot-combine></div>
+```
+
+次に、商品テンプレート（または類似の Liquid テンプレート）に以下のコードを追加します：
+
+```html
+<script>
+  document.addEventListener('DOMContentLoaded', _ => {
+    // ====================
+    // 注意: getSelectedVariants() は一例であり、すべての Shopify テーマで動作するわけではありません。
+    // 選択されたバリエーションの取得方法はテーマによって異なります。
+    // ====================
+    function getSelectedVariants() {
+      return document.querySelectorAll('[class^=single-option-selector]');
+    }
+
+    function showLabel() {
+      const components = [];
+
+      getSelectedVariants().forEach(element => {
+        if(element.value) components.push(element.value);
+      });
+
+      ItsGot.combineLabels(components, {
+        format: 'us:2016:nutrition_facts:emblems',
+        only: ['calories', 'protein', 'total carbohydrate', 'total fat', 'dietary fiber', 'total sugars']
+      });
+    }
+
+    getSelectedVariants().forEach(element => element.addEventListener('change', showLabel));
+  });
+</script>
+```
+
+---
+
+## 構造化データを使用したSEOとAIOの改善
+
+Source: https://help.screenstaring.com/ja/docs/itsgot/structured-data
+
+構造化データは、価格、在庫状況、商品属性などの重要な詳細情報を検索エンジンやAIアシスタントが即座に理解できるよう、ストアのページに商品の背景情報を提供します。
+これにより、検索結果で目を引くリッチスニペットが表示されたり、AIの回答内で商品が正確に引用されたりしやすくなり、検索での視認性とクリック率の向上につながります。
+
+It's Got は、商品の構造化データの一部として栄養データを出力できます。商品レビュー機能をご利用の場合は、レビューデータもあわせて出力されます。
+
+## Shopify
+
+Shopifyをご利用の場合は、テーマ内で「Structured Data for SEO」アプリ埋め込みを有効化する必要があります。有効化すると、アプリの商品およびバリエーションの構造化データが商品ページに自動的に出力されます。
+
+### 商品識別子
+
+識別子は、構造化データスニペット同士を関連付けるために使用されます。
+お使いのShopifyテーマに既存の商品構造化データが含まれている場合、アプリが出力する栄養情報やレビュー情報は自動的にそれにリンクされるはずです。
+自動的にリンクされない場合は、使用する識別子を定義する必要があります。
+
+識別子を明示的に指定する必要があるかどうかは、Googleの[リッチリザルト テスト](https://search.google.com/test/rich-results)を使用して確認できます。
+
+1. [リッチリザルト テスト](https://search.google.com/test/rich-results)にアクセスします
+1. 商品ページのURLを入力します
+1. 「テスト」をクリックします
+
+以下のように同じ商品が複数回リストされている場合：
+
+[アプリ内で商品識別子を設定](#setting-a-default-product-identifier)する必要があります。
+
+### デフォルトの商品識別子の設定
+
+商品識別子の設定が必要になるのは、[Shopifyのデフォルトの商品／バリエーション識別子](#product-identifiers)を使用していない場合のみです。
+
+アプリ内で商品識別子を設定するには、まずお使いのテーマが現在どの識別子を使用しているかを確認する必要があります。
+
+1. [Googleのリッチリザルト テスト](https://search.google.com/test/rich-results)にアクセスします
+1. 商品ページのURLを入力します
+1. 「テスト」をクリックします
+1. 結果ページで商品名をクリックします。商品名が表示されない場合は、先に「商品スニペット」をクリックする必要がある場合があります
+1. 商品名の下にある「id」項目を見つけます：
+
+1. この例では、識別子は `#product-ID`（`ID` はShopify商品ID）となっています。ドメイン部分（`https://example.com`）は無視して構いません。
+1. 設定ページの「構造化データ（Structured Data）」セクションに移動します
+1. 「商品識別子（Product identifier）」フィールドに `#product-{{product_id}}` と入力します
+1. 「Save（保存）」をクリックします
+
+これで、アプリが生成する構造化データがお使いのテーマの既存の出力と一致するようになります。
+
+バリエーションについても同様の手順で設定できますが、リッチリザルト テストの最初の「id」項目ではなく、「hasVariant」の下にある「id」を使用してください：
+
+---
+
+## レビュー依頼メールのドメイン認証
+
+Source: https://help.screenstaring.com/ja/docs/itsgot/review-request-email
+
+ご自身のメールアドレスとドメインを使用してレビュー依頼メールを送信するには、まずそのドメインを所有していることを認証する必要があります。
+ドメインを認証すると、メールがあなたから直接送信されたことが受信者に伝わり、メールプロバイダからの信頼性も高まります。
+これによりメールの到達率が向上し、迷惑メールとして処理されることなく受信トレイに届く可能性が高くなります。
+以下のスクリーンショットは、ドメイン認証を行っていない場合と行った場合のメールの違いを示しています。
+
+**認証済みドメインなしの場合**
+
+差出人（From）アドレスにはアプリのアドレスが使用され、サイトのメールアドレスは返信先（Reply-to）アドレスとして使用されている点に注目してください。
+
+**認証済みドメインありの場合**
+
+認証済みドメインを使用すると、差出人（From）フィールドに独自のカスタムアドレスを使用できるため、返信先（Reply-to）アドレスを別途指定する必要がなくなります。
+
+メールのドメイン認証は、当社の送信インフラストラクチャを許可するDNSレコードをサイトのDNS設定に追加することで行います。
+ドメインが認証されると、レビュー依頼メールの設定ページにある「送信元メール（From email）」フィールドが有効になります。
+
+## ドメインを認証する
+
+1. レビュー依頼メールの設定ページに移動します
+2. 「送信元メール（From email）」フィールドの横にある「Verify（認証）」ボタンをクリックします
+3. 送信ドメイン（例：`mail.example.com`）を入力し、「Register domain（ドメインを登録）」をクリックします
+4. ドメインのDNS設定に追加する必要がある複数のDNSレコードが生成されます。
+   レコードは、メール設定ページの「Verify domain（ドメインを認証）」ボタンをクリックすると確認できます。
+5. 生成されたレコードをサイトのDNS設定に追加します。
+   詳しくは、[サイトのDNS設定へのレコードの追加](#adding-dns-records)をご覧ください。
+6. レコードを追加したら、認証ページにある「Records Added（レコード追加済み）」ボタンをクリックします
+7. DNSの変更が反映され、認証が完了するまで待ちます。これには最大24時間かかる場合があります。
+   認証が完了すると、「From」メールフィールドが有効になり、カスタム送信アドレスを設定できるようになります。
+8. 認証ステータスは、レビュー依頼メールの設定ページから確認できます
+
+## サイトのDNS設定へのレコードの追加
+
+ドメイン認証では、送信元ドメインの管理権限を証明するためのいくつかのDNSエントリを使用します。
+値をコピー＆ペーストして行き来するため、このアプリを別のタブで開いたまま、DNSプロバイダのコントロールパネルでこれらのレコードを追加してください。
+
+DNSプロバイダごとに管理画面の表示は少しずつ異なるため、ここに記載されているフィールド名が実際の画面と完全に一致しない場合があります。
+普段ご自身で組織のDNSを管理されていない場合は、IT担当者やホスティングプロバイダにご依頼ください。通常は数分でこれらのレコードを追加できます。
+
+追加後、変更が反映されるまで数分ほど待ってから、レビュー依頼メールの設定ページにある「Verify records（レコードを確認）」をクリックしてください。
+
+レコードが正しく設定されていることがアプリで確認されたら、「Done（完了）」をクリックしてセットアップを完了します。
+
+---
+
+## API連携
+
+Source: https://help.screenstaring.com/ja/docs/itsgot/api-integration
+
+**API連携はPremiumプランでのみご利用いただけます。**
+
+APIリクエストはAPIキーを使用して認証されます。
+各リクエストの `X-API-Key` ヘッダーにAPIキーを含めてください。
+APIキーを取得するには、サポートまでお問い合わせください。
+
+## ベースURL
+
+すべてのAPIエンドポイントは以下を基準としています：`https://itsgot.com`
+
+## ページネーション
+
+ページネーションをサポートするエンドポイントでは、次のページおよび前のページのURLがHTTPの `Link` ヘッダーに含まれます。
+
+## 商品の取得
+
+### GET /api/products
+
+**クエリパラメータ：**
+
+- `sku` - バリエーションのSKU（任意）
+- `barcode` - バリエーションのバーコード（任意）
+- `external_product_id` - Shopify商品ID（任意）
+- `external_variant_id` - ShopifyバリエーションID（任意）
+- `page` - 取得するページ番号（任意）
+- `per_page` - 1ページあたりに返される商品数。`10`、`25`、`50`、`100` のいずれかを指定する必要があります（任意、デフォルトは10）
+
+**curl を使用した例：**
+
+```bash
+curl -H 'X-API-Key: ***' 'https://itsgot.com/api/products?sku=JARFOOD'
+```
+
+**レスポンス（200 OK）：**
+
+```json
+[
+  {
+    "id": 1,
+    "name": "Jar of Food",
+    "rating": 0.0,
+    "external_product_id": 123123123,
+    "variants": [
+      {
+        "name": "Spicy",
+        "size": null,
+        "servings_per_container": "1",
+        "serving_size": null,
+        "ingredients": null,
+        "barcode": "834325",
+        "external_variant_id": 789789789,
+        "warnings": null,
+        "instructions": null,
+        "claims": null,
+        "sku": "JARFOOD",
+        "origin_countries": null,
+        "allergens": null,
+        "created_at": "2026-07-30T13:32:38Z",
+        "updated_at": "2026-07-30T13:36:08Z",
+        "kosher": false,
+        "halal": false,
+        "glatt_kosher": true,
+        "organic": false,
+        "dairy": false,
+        "parve": true,
+        "vegan": true,
+        "vegetarian": true,
+        "gmos": null,
+        "gluten": null,
+        "wheat": null,
+        "preservatives": null,
+        "artificial_colors": null,
+        "artificial_flavors": null,
+        "casein": null,
+        "egg": null,
+        "soy": null,
+        "shellfish": null,
+        "tree_nuts": null,
+        "peanuts": null,
+        "fish": null,
+        "seeds": null,
+        "milk": null,
+        "nitrates": null,
+        "nitrites": null,
+        "sesame": null,
+        "coconut": null,
+        "rbst": null,
+        "rbgh": null,
+        "celery": null,
+        "translations": {},
+        "nutrition": [
+          {
+            "id": 1,
+            "calories": 28,
+            "calories_from_fat": null,
+            "calories_from_saturated_fat": null,
+            "comments": "Per 100g",
+            "number": 1,
+            "kilojoules": 114,
+            "created_at": "2026-08-04T18:48:07Z",
+            "updated_at": "2026-08-04T18:48:07Z",
+            "data": [
+              {
+                "id": 1,
+                "percent_allowance": null,
+                "comments": null,
+                "components": null,
+                "quantity": {
+                  "value": "1",
+                  "unit": "mg"
+                },
+                "type": "nutrient",
+                "source": {
+                  "id": 10,
+                  "name": "Iron",
+                  "translations": []
+                },
+                "created_at": "2026-08-04T18:48:07Z",
+                "updated_at": "2026-08-04T18:48:07Z"
+              },
+              {
+                "id": 2,
+                "percent_allowance": null,
+                "comments": null,
+                "components": null,
+                "quantity": {
+                  "value": "2",
+                  "unit": "g"
+                },
+                "type": "nutrient",
+                "source": {
+                  "id": 8,
+                  "name": "Protein",
+                  "translations": []
+                },
+                "created_at": "2026-08-04T18:48:07Z",
+                "updated_at": "2026-08-04T18:48:07Z"
+              }
+            ]
+          }
+        ],
+        "labels": [
+          {
+            "id": 10,
+            "format": "au_nutrition_facts_vertical",
+            "locale": "en-AU",
+            "target_device": null
+          }
+        ]
+      }
+    ]
+  }
+]
+```
+
+## 指定したフォーマットへのラベルのエクスポート
+
+### GET /api/products/PRODUCT_ID/labels/LABEL_ID/export.FORMAT
+
+**必須パラメータ：**
+
+- `PRODUCT_ID` - エクスポートしたいラベルの商品ID
+- `LABEL_ID` - エクスポートしたいラベルのID
+- `FORMAT` - エクスポートするフォーマット。`png`、`jpg`、`pdf`、`html` のいずれか
+
+**任意のクエリパラメータ：**
+
+- `width` - 画像のみ。指定した幅でラベルをエクスポートします。デフォルトはラベルの幅 × 2 です。
+- `height` - 画像のみ。指定した高さでラベルをエクスポートします。デフォルトではアスペクト比が維持され、指定された幅に基づいて高さが決定されます。
+- `background_color` - 画像のみ。ラベルがリサイズされてアスペクト比が維持されなくなった場合に使用する背景色。
+
+**curl を使用した例：**
+
+```bash
+curl -H 'X-API-Key: ***' 'https://itsgot.com/api/products/123/labels/789/export.jpg' > product.jpg
+```
+
+---
+
+## よくある質問
+
+Source: https://help.screenstaring.com/ja/docs/itsgot/faq
+
+お探しの質問が見つかりませんか？お気軽にお問い合わせください。喜んでサポートいたします。
+
+## 希望する言語や国のフォーマットのラベルがありません
+
+[サポートチームまでお問い合わせ](https://screenstaring.com/#contact)ください。必要な翻訳やフォーマットを追加いたします。
+
+## ラベルが一部しか表示されない、または完全に読み込まれない
+
+この現象は通常、タブやアコーディオンなどのウィジェット内にラベルが挿入されている場合に発生します。多くの場合、設定ページにある「デフォルトの挿入遅延（Default insertion delay）」フィールドを設定することで解決できます。
+
+適切な遅延時間はサイトによって異なりますが、通常は 3.5 秒に設定すると改善されます。
+
+---
+
+## アプリのアンインストール
+
+Source: https://help.screenstaring.com/ja/docs/itsgot/uninstalling
+
+アプリをアンインストールする前に、既存の商品ラベルを削除する必要があります。
+これには以下のものが含まれます。
+
+1. 商品説明に自動的に追加されたラベル
+2. 埋め込みコードによって手動で追加されたラベル
+
+## 商品説明に自動的に追加されたラベル
+
+これらのラベルは、すべてのラベルを削除することで取り除くことができます。手順は以下のとおりです。
+
+1. マイラベル（My Labels）ページにアクセスします
+2. 自動的に追加された各ラベルの「Delete（削除）」ボタンをクリックします：
+
+サポートが必要な場合は、サポートチームまでお問い合わせください。
+
+## 埋め込みコードによって手動で追加されたラベル
+
+サイトに手動で追加した埋め込みコードは自動的には削除されません。ご自身で削除していただく必要があります。
+サポートが必要な場合は、サポートチームまでお問い合わせください。
+
+---
+
+## 更新履歴
+
+Source: https://help.screenstaring.com/ja/docs/itsgot/changelog
+
+It's Got の主な変更点のまとめです。
+
+## 2026年
+
+### 8月25日
+
+- 特定のラベルフォーマットにユーザー定義のカスタムテキストブロックを追加する機能をサポート
+- ラベルの栄養素および栄養補助成分の背景色を変更する機能をサポート
+- リッチテキストエディタでのテキストピル（ピル型バッジ）の追加をサポート
+- リッチテキストエディタでの画像アップロード対応フォーマットを拡充
+- Shopifyテーマエディタ拡張機能に、商品ラベルをポップアップで開くオプションを追加
+
+### 8月12日
+
+- 商品データと栄養データを取得するためのAPIエンドポイントを追加
+- ラベルを多様なフォーマットでエクスポートするAPIエンドポイントを追加
+- カナダ向けラベルへの商品名の記載をサポート
+- 米国（US）およびオーストラリア（AU）向けラベルで「Servings per」オプションをサポート
+
+### 8月5日
+
+- 栄養素の表示設定オプションの対応ラベルフォーマットを拡充
+- オーストラリア（AU）向けのアレルゲン、強調表示（クレーム）、警告文の入力フィールドにリッチテキストエディタを採用
+- リッチテキストエディタでのリンク挿入をサポート
+- リッチテキストエディタでの特殊文字および水平線の挿入をサポート
+
+### 7月30日
+
+- リッチテキストエディタに、選択したテキストを大文字に変換するメニュー項目を追加
+- 商品レビューの収集機能をサポート
+- ユーザー定義の栄養素並び替え機能をほとんどのラベルフォーマットに拡大
+
+### 7月16日
+
+- 摂取基準値に対する割合（%）やその他のラベル要素にスペース調整オプションを追加
+- 原材料名および強調表示（クレーム）フィールドでテキストを枠で囲む機能をサポート
+
+### 6月17日
+
+- 新しいラベルのデフォルト設定を既存のラベルに適用する機能をサポート
+- パネル全体のフォントサイズと色のグローバルデフォルト設定をサポート
+
+### 3月20日
+
+- リッチテキストエディタでの画像アップロードをサポート
+
+### 2月25日
+
+- すべての脚注入力フィールドをリッチテキストエディタに変更
+- 栄養素および栄養補助成分からWebページへのリンク設定をサポート
+- 栄養補助成分の外観変更をサポート
+- 欧州（EU）向け Supplement Facts でユーザー定義のラベル見出し設定をサポート
+- 栄養成分パネルのフォントサイズ設定をサポート
+- Nutrition Facts ラベルへのカスタム栄養素の追加をサポート
+- %DV / Daily Value の見出しへのアスタリスク追加をサポート
+
+### 1月29日
+
+- 栄養成分パネルの追加スタイル設定（枠線のスタイル、枠線の色、余白）をサポート
+- ほとんどのラベルフォーマットへのリッチテキスト見出しの追加をサポート
+
+## 2025年
+
+### 12月11日
+
+- 米国（US）、サプリメント、英国（UK）、オーストラリア（AU）、カナダ向けラベルでユーザー定義の脚注をサポート
+- 葉酸塩（Folate）と葉酸（Folic Acid）のグループ化表示をサポート
+- ユーザー定義の栄養素を管理するUIを追加
+
+### 10月8日
+
+- ユーザー定義の栄養補助成分の並び順をサポート
+- 英国（UK）およびオーストラリア（AU）向けラベルでユーザー定義の脚注をサポート
+- 商品ラベル翻訳の一括インポートをサポート
+
+### 7月30日
+
+- ユーザー定義の栄養素の並び順をサポート
+- Shopifyテーマ拡張機能でユーザー定義のバリエーションセレクタ指定をサポート
+
+### 5月22日
+
+- テーマのカスタマイズからラベルをブロックとして追加できるShopifyテーマ拡張機能を追加
+- 商品ラベルの画像エクスポート機能をサポート
+
+### 4月20日
+
+- 商品ラベルの幅をパーセンテージで設定する機能をサポート
+- 英国（UK）およびオーストラリア（AU）フォーマットでユーザー定義の栄養素をサポート
+- 多数のロケールおよびラベルフォーマットにわたるラベルテキストの翻訳をサポート
+
+### 1月30日
+
+- ラベル上への商品名の表示をサポート
+
+## 2024年
+
+### 12月31日
+
+- 商品ラベルスタイルのデフォルト設定をサポート
+- ラベルの見出し変更にリッチテキストエディタを採用
+- 米国（US）向けラベルの摂取回数（Servings）表示を任意項目に変更
+
+...
+
+---
+
+# Product Expiration Dates
+
+## Product Expiration Dates ユーザーガイド
+
+Source: https://help.screenstaring.com/ja/docs/product-expiration-dates/
+
+[Product Expiration Datesアプリ](https://apps.shopify.com/expiration-dates?utm_source=screenstaring-documention&utm_medium=web&utm_campaign=app-link)は、生鮮食品や期限管理が必要な商品のためのフル機能の在庫管理システムです。入荷から販売に至るまで、賞味・消費期限、バッチ番号、素材を追跡管理できます。
+有効期限情報は様々な方法で消費者に提示できます。FEFO、FIFO、およびカスタムの在庫管理方法をサポートしています。
+
+- [在庫管理方法の選択](https://help.screenstaring.com/ja/docs/product-expiration-dates/selecting-inventory-management-method)
+- [商品への有効期限データの追加](https://help.screenstaring.com/ja/docs/product-expiration-dates/adding-expiration-data)
+- [有効期限データの一括インポート](https://help.screenstaring.com/ja/docs/product-expiration-dates/batch-import)
+- [日付・時刻の表示形式の変更](https://help.screenstaring.com/ja/docs/product-expiration-dates/date-format)
+- [期限切れ間近の在庫バッチの自動削除](https://help.screenstaring.com/ja/docs/product-expiration-dates/removing-expiring-batches)
+- [メール通知](https://help.screenstaring.com/ja/docs/product-expiration-dates/notifications)
+- [サイトへの有効期限データの追加](https://help.screenstaring.com/ja/docs/product-expiration-dates/shopify-pages)
+- [期限切れ間近の商品の割引販売](https://help.screenstaring.com/ja/docs/product-expiration-dates/discounts)
+- [選択された国に応じた日付形式の切り替え](https://help.screenstaring.com/ja/docs/product-expiration-dates/localizing-dates)
+- [注文への在庫バッチのロケーション割り当て](https://help.screenstaring.com/ja/docs/product-expiration-dates/order-batch-location-assignment)
+- [在庫振替](https://help.screenstaring.com/ja/docs/product-expiration-dates/inventory-transfers)
+- [在庫プッシュ](https://help.screenstaring.com/ja/docs/product-expiration-dates/inventory-push)
+- [通知、注文印刷、および納品書](https://help.screenstaring.com/ja/docs/product-expiration-dates/notifications-and-packing-slip)
+- [Shopify POS（販売時点情報管理）連携](https://help.screenstaring.com/ja/docs/product-expiration-dates/pos-integration)
+- [バーコードスキャナーによる入力](https://help.screenstaring.com/ja/docs/product-expiration-dates/barcode-scanner)
+- [Shopifyでの注文有効期限およびバッチ番号の確認](https://help.screenstaring.com/ja/docs/product-expiration-dates/viewing-order-expiry-dates-and-batch-numbers)
+- [複数ストア間での在庫共有](https://help.screenstaring.com/ja/docs/product-expiration-dates/sharing-inventory)
+- [無効化された商品](https://help.screenstaring.com/ja/docs/product-expiration-dates/disabled-products)
+- [有効期限データのメタフィールド](https://help.screenstaring.com/ja/docs/product-expiration-dates/expiration-data-metafields)
+- [注文に割り当てられた有効期限データ](https://help.screenstaring.com/ja/docs/product-expiration-dates/expiration-data-orders)
+- [API連携](https://help.screenstaring.com/ja/docs/product-expiration-dates/api-integration)
+
+---
+
+## 在庫管理方法の選択
+
+Source: https://help.screenstaring.com/ja/docs/product-expiration-dates/selecting-inventory-management-method
+
+在庫管理方法は、注文に在庫バッチをどのように割り当てるかを決定します。設定ページの「在庫」タブにある「在庫管理方法」項目から、在庫管理方法を選択できます。
+
+デフォルトでは先入先出（FEFO）が使用されますが、複数の管理方法がサポートされています。
+
+## 先入先出（FEFO: First Expired, First Out）
+
+入荷時期に関係なく、有効期限または消費期限が最も早い品目が優先的に販売または使用されます。
+
+最適な用途：生鮮食品、医薬品、食品、および賞味・消費期限が主なリスクとなる厳格な有効期限制限のあるすべての在庫。
+
+### 例
+
+- バッチ番号A: 入荷日 2026-01-10, 有効期限 2026-12-15
+- バッチ番号B: 入荷日 2026-02-05, 有効期限 2026-05-20
+- バッチ番号C: 入荷日 2026-03-01, 有効期限 2027-07-10
+
+FEFOでは、有効期限が最も早いバッチ番号B（有効期限 2026-05-20）が最初に選択されます。
+
+## 先入先出（FIFO: First In, First Out）
+
+最も古い在庫（最も早く入荷したもの）が最初に販売または使用されます。これは、先に入荷した品目が新しい在庫よりも先に出荷されるべきであるという前提に基づいています。
+
+最適な用途：非生鮮品、陳腐化のリスクが緩やかな商品、および時系列フローを維持することで追跡を簡素化し、長期滞留在庫の発生を抑える運用。
+
+### 例
+
+- バッチ番号A: 入荷日 2026-01-10, 有効期限 2026-06-15
+- バッチ番号B: 入荷日 2026-02-05, 有効期限 2028-05-20
+- バッチ番号C: 入荷日 2026-03-01, 有効期限 2027-07-10
+
+FIFOでは、入荷日が最も早いバッチ番号A（入荷日 2026-01-10）が最初に選択されます。
+
+## カスタム
+
+カスタムの在庫管理方法では、独自のビジネスルールに基づいて在庫バッチを注文にどのように割り当てるかを決定します。
+FIFOとFEFOの組み合わせや、まったく異なるロジックを使用することも可能です。
+
+カスタム方法のご利用については、[サポートにお問い合わせ](https://screenstaring.com/#contact)ください。
+
+---
+
+## 商品への有効期限データの追加
+
+Source: https://help.screenstaring.com/ja/docs/product-expiration-dates/adding-expiration-data/
+
+有効期限データは、商品の在庫バッチページで商品に追加できます。また、[有効期限データの一括インポート](https://help.screenstaring.com/ja/docs/product-expiration-dates/batch-import)や[商品のバーコードのスキャン](https://help.screenstaring.com/ja/docs/product-expiration-dates/barcode-scanner)によって追加することも可能です。登録できるデータには以下の3種類があります：
+
+-   在庫バッチ
+-   使用期限（開封後）の値
+-   商品の割引
+
+紹介動画は[こちら](https://youtu.be/vjLB_v1OHpw)からご覧いただけます。
+
+## 在庫バッチ
+
+在庫バッチは、有効期限データの基本となる主要データです。設定された値は注文に割り当てられ、有効期限通知の送信や、商品の割引開始タイミングの判定に使用されます。
+また、[サイト上に在庫バッチ情報を表示](https://help.screenstaring.com/ja/docs/product-expiration-dates/shopify-pages)して、顧客に商品の賞味・消費期限や開封後の使用期限の目安を案内することもできます。
+
+バッチを作成する前に、必ず[在庫管理方法を選択](https://help.screenstaring.com/ja/docs/product-expiration-dates/selecting-inventory-management-method)してください。
+
+### 在庫バッチを割り当てるタイミング
+
+「在庫バッチを割り当てるタイミング」項目では、在庫バッチを注文にいつ割り当てるかを指定します。「注文が行われたとき」または「注文アイテムのフルフィルメント完了時」のいずれかを選択できます。デフォルトは「注文が行われたとき」です。例えば、先入先出（FEFO）の在庫管理方法を使用している場合、新規注文には有効期限が最も近いバッチが割り当てられます。どのロケーションが選択されるかの設定については、[注文への在庫バッチのロケーション割り当て](https://help.screenstaring.com/ja/docs/product-expiration-dates/order-batch-location-assignment)をご覧ください。
+
+### 有効期限、バッチ番号、数量、ロケーション
+
+「有効期限（Expires）」はそのバッチの賞味・消費期限です。「数量（Quantity）」は利用可能数量です（下記の「*利用可能数量と手元在庫数量*」も参照してください）。「ロケーション（Location）」はバッチが存在するShopifyのロケーションです。「バッチ番号（Batch）」はバッチ番号です（省略可能）。「Quantity」リンクをクリックすると、該当商品またはバリエーションのShopifyでの利用可能数量を確認できます：
+
+例えば、商品AがShopifyの「Warehouse」ロケーションに10個あるとします。この10個のうち、6個が2025年期限、4個が2024年期限である場合、アプリには以下のように登録します：
+
+-   有効期限: `2025-01-01`, 数量: `6`, ロケーション: `Warehouse`
+-   有効期限: `2024-11-21`, 数量: `4`, ロケーション: `Warehouse`
+
+### 請求書番号、ロット番号、入荷日、製造日、メモなど...
+
+各在庫バッチには追加データを関連付けることができます。歯車アイコンをクリックして「バッチ」タブでの表示を有効にすることで、これらの項目に値を設定できるようになります：
+
+必要な項目を選択し、「保存」ボタンをクリックします。
+
+### 利用可能数量と手元在庫数量
+
+在庫プッシュを使用している場合、「手元在庫数量（On Hand）」または「利用可能数量（Available）」のいずれかを設定できます。詳細については[在庫プッシュ](https://help.screenstaring.com/ja/docs/product-expiration-dates/inventory-push)のドキュメントをご覧ください。
+
+### フルフィルメントロケーションの設定
+
+[注文への在庫バッチのロケーション割り当て](https://help.screenstaring.com/ja/docs/product-expiration-dates/order-batch-location-assignment)をご覧ください。
+
+### その後の動作
+
+先入先出（FEFO）の在庫管理方法を使用し、商品の在庫バッチデータを入力し、「在庫バッチを割り当てるタイミング」で「注文が行われたとき」を選択しているとします。この商品に対する注文が入ると、アプリは注文に割り当てられたロケーション（店舗注文の場合）から有効期限が最も近い在庫バッチを自動で割り当てます。注文にロケーションが割り当てられていない場合は、登録された全データの中から最も有効期限が近い在庫バッチを割り当てます。注文品目が在庫に戻された（再入荷）場合や返金された場合など、有効期限が最も近い在庫バッチの割り当てが解除され、今後の注文に再割り当てできるようになります。
+
+注文にどの在庫バッチが割り当てられたかは、アプリの注文ページで確認できます。
+
+また、[有効期限関連の情報をサイト上に表示](https://help.screenstaring.com/ja/docs/product-expiration-dates/shopify-pages)したり、[納品書や通知に追加](https://help.screenstaring.com/ja/docs/product-expiration-dates/notifications-and-packing-slip)したりすることもできます。
+
+## 使用期限の値
+
+これはサイト上に表示できる補足情報です。開封後に商品を消費・使用することが推奨されるメーカー推奨期間を表します。例えば、在庫バッチからの「賞味期限：2025年7月1日」と合わせて、ここから「開封後30日以内にお使いください」といった表示が可能です。
+
+## 商品の割引
+
+***商品の割引機能はPremiumプラン以上でご利用いただけます***
+
+商品の割引を設定する際は、[ルールセット](https://help.screenstaring.com/ja/docs/product-expiration-dates/discounts#rulesets)の使用をお勧めします。
+ルールセットを使用すると段階的な割引を設定できますが、設定画面や「割引」タブで指定する従来方式の割引では段階的な設定はできません。
+
+商品ごとの個別の割引は「割引」タブで設定できます。在庫バッチの有効期限が近づくと、指定された割合で商品の価格が自動的に引き下げられます。
+
+これらの項目のデフォルト値は、割引設定ページの「商品のデフォルト設定」セクションで設定できます。アプリに新しい商品を追加する際、ここで設定した値が「割引」タブの項目に自動で入力されます。
+
+全商品に適用するグローバルな割引を設定する方法については、[期限切れ間近の商品の割引販売](https://help.screenstaring.com/ja/docs/product-expiration-dates/discounts)をご覧ください。
+
+---
+
+## バッチ単価の追跡
+
+Source: https://help.screenstaring.com/ja/docs/product-expiration-dates/adding-expiration-data/batch-unit-cost
+
+Shopifyの「商品ごとの費用」項目は、バリエーションごとに1つの原価しか保存できません。これを更新すると、異なる価格で仕入れた納品バッチごとの区別が失われてしまいます。
+Product Expiration Datesアプリを使用すると、バッチ番号ごとに原価を入力できるため、仕入れ原価の履歴を正確に追跡できます。
+
+「バッチ単価」項目を使用して、仕入れごとに値を割り当てることができます：
+
+1. 在庫バッチページに移動します
+1. 「バッチ」タブで歯車アイコンをクリックします：
+
+1. 追加項目のメニューが表示されます
+1. 「バッチ単価」を選択します
+1. 「保存」をクリックします
+
+これで、バッチ番号を追加するたびに「バッチ単価」項目が表示されるようになります。
+
+同様の手順に従うことで、在庫バッチのホームページ（一覧画面）にもバッチ単価を表示できます。
+
+---
+
+## バッチへのドキュメントのアップロード
+
+Source: https://help.screenstaring.com/ja/docs/product-expiration-dates/adding-expiration-data/uploading-documents-to-a-batch
+
+***Basicプランではドキュメントのアップロード機能はご利用いただけません***
+
+PDF、画像などのファイルをアップロードすることで、分析証明書（COA）、オーガニック認証、賞味期限データ、安全性・規制関連シートなどを商品の在庫バッチに関連付けることができます。
+各バッチには複数のドキュメントを追加できます。バッチ用にアップロードされたドキュメントは注文に自動的に関連付けられ、アプリ内の注文ページから確認できます。
+
+ドキュメントをアップロードする手順：
+
+1. アプリの在庫バッチページに移動します
+1. ドキュメントをアップロードしたいバッチを持つ商品を検索します
+1. 「バッチ」タブで対象のバッチを見つけます
+1. 「表示」>「ドキュメント」をクリックします
+1. 「ファイルを選択」をクリックし、アップロードするドキュメントを選択します
+
+これで、選択したドキュメントがバッチに関連付けられます。
+
+## 商品ページへのバッチドキュメントの追加
+
+[Shopifyテーマエディタ](https://help.shopify.com/ja/manual/online-store/themes/customizing-themes/theme-editor/using-the-theme-editor#access-the-theme-editor)連携機能を使用することで、商品ページにバッチドキュメントを追加し、ユーザーがアクセスできるようにすることができます。これにより、該当商品で利用可能なバッチドキュメントをユーザーが閲覧できるようにする[セクションまたはブロック](https://help.shopify.com/ja/manual/online-store/themes/customizing-themes/theme-editor/using-the-theme-editor#sections-and-blocks)を追加できます。
+
+公開設定が「公開」になっているドキュメントのみが表示されます。公開設定は、アプリでバッチのドキュメントを表示している際に、「公開設定」フィールドから「公開」を選択することで設定できます。
+
+購入できなくなったバッチに関連付けられているドキュメントは表示されません。
+
+商品ページにバッチドキュメントを追加する手順：
+
+1.  Shopifyテーマエディタでテーマを開きます
+1.  テーマエディタで商品テンプレートを選択します：
+
+1.  商品テンプレート内で希望の表示場所を選択します。挿入したいエリアにカーソルを合わせることで選択できます：
+
+1.  ブロック追加ボタンをクリックし、「アプリ」セクションから「在庫バッチのドキュメント」を選択します：
+
+1.  これにより、商品テンプレートに「在庫バッチのドキュメント」ブロックが追加されます：
+
+1.  ブロックをクリックして設定オプションを開きます。アプリでバッチのドキュメントを表示している際に、「説明」フィールドからドキュメントの説明を追加できる点にご注意ください。
+
+1.  保存をクリックします
+
+これで、ユーザーは商品の現在の在庫バッチに関連付けられたドキュメントを閲覧できるようになります。
+
+## 注文明細のバッチドキュメントの確認
+
+注文明細に割り当てられたバッチに関連付けられているドキュメントを確認する手順：
+
+1. アプリの注文ページに移動します
+1. アップロードされたドキュメントを確認したい注文を検索します
+1. 注文をクリックし、対象の注文明細を見つけます
+1. 「アクション」>「ドキュメントを表示」をクリックします
+1. 確認したいドキュメント名をクリックします
+
+---
+
+## 有効期限データの一括インポート
+
+Source: https://help.screenstaring.com/ja/docs/product-expiration-dates/batch-import
+
+一括インポート用CSVファイルを使用して、複数の有効期限と数量をまとめてインポートできます。サンプルファイルは[こちら](https://help.screenstaring.com/ja/product-expiration-dates/images/product-expiration-dates-import-template.csv)からダウンロードできます。
+
+「SKU」、「Expiration Date（有効期限）」、「Quantity（数量）」、「Location Name（ロケーション名）」の各列は必須です。**有効期限は必ず `YYYY-MM-DD` 形式で指定してください。**「SKU」の代わりに「バーコード」を使用する場合は、一括インポートページで「行をバーコードで識別（Identify rows by Barcode）」を選択してください。
+
+「Allocate Quantities to Orders When（注文への数量割り当てタイミング）」列の詳細については、[商品への有効期限データの追加](https://help.screenstaring.com/ja/docs/product-expiration-dates/adding-expiration-data)をご覧ください。
+
+CSVファイルはUTF-8エンコーディングを使用し、フィールド区切り文字としてカンマ（","）を使用する必要があります。
+
+準備が整ったら、インポートページからファイルをアップロードしてください。
+
+---
+
+## 日付・時刻の表示形式の変更
+
+Source: https://help.screenstaring.com/ja/docs/product-expiration-dates/date-format
+
+アプリ内で表示される日付の形式は、ロケールによって決定されます。ロケールは設定ページの「一般」タブで変更できます。デフォルトでは、Shopifyから提供されるロケールが使用されます。ロケールを変更しても、在庫バッチの有効期限そのものには影響しません。表示に使用される形式のみが変更されます。
+
+サイト上に表示される日付形式の設定については、[サイトへの有効期限データの追加](https://help.screenstaring.com/ja/docs/product-expiration-dates/shopify-pages)をご覧ください。
+
+---
+
+## 期限切れ間近の在庫バッチの自動削除
+
+Source: https://help.screenstaring.com/ja/docs/product-expiration-dates/removing-expiring-batches
+
+有効期限に基づいて在庫バッチを自動削除するには、設定ページの「在庫」タブから「Shopifyから有効期限が切れる在庫を削除する」を選択するか、[ルールセット](https://help.screenstaring.com/ja/docs/product-expiration-dates/discounts#rulesets)の一部として「在庫バッチを削除」アクションを設定します。
+
+---
+
+## メール通知
+
+Source: https://help.screenstaring.com/ja/docs/product-expiration-dates/notifications
+
+商品の有効期限を迎える前に、メール通知を送信するように設定できます。アプリに登録されたすべての有効期限に適用される全体共通の設定のほか、商品のコレクション別や商品タイプ別に設定することも可能です。
+
+## 有効化の手順
+
+1.  アプリの設定画面でメール通知に移動します
+2.  「通知の送信先」項目に、通知を受信したいメールアドレスを入力します。複数のメールアドレスはカンマで区切ることができます。
+3.  「商品の有効期限の何日前に通知を受け取りますか？」項目に、有効期限の何日前に通知を受け取りたいかの日数を入力します。
+    例えば、商品の有効期限が1月15日で「10」と入力した場合、その商品に関する通知が1月5日から送信されるようになります。
+4.  「更新」ボタンをクリックして設定を保存します
+
+通知は1日1回送信されます。有効期限の対象期間内に該当する商品がない場合、通知は送信されません。
+
+商品のコレクションや商品タイプに基づいて通知を受け取りたい場合は、「商品の有効期限の何日前に通知を受け取りますか？」に値を入力せず、「コレクション別」または「商品タイプ別」セクションで該当するコレクションや商品タイプごとに日数を追加してください。これらの項目には、アプリに登録されている商品の値のみが表示されます。
+
+## 無効化の手順
+
+1.  アプリの設定画面でメール通知に移動します
+2.  「商品の有効期限の何日前に通知を受け取りますか？」項目の値を空にします。
+3.  コレクション別または商品タイプ別の通知設定がある場合は、各通知設定の横にある赤い 「X」 ボタンを押して削除します
+4.  「更新」ボタンをクリックして設定を保存します
+
+これで通知は送信されなくなります。
+
+---
+
+## サイトへの有効期限データの追加
+
+Source: https://help.screenstaring.com/ja/docs/product-expiration-dates/shopify-pages
+
+サイト上から有効期限データにアクセスし、表示することができます。これには有効期限、数量、開封後の使用期限データが含まれます。この情報を表示する最も簡単な方法は、当社の[Shopifyテーマエディタ](https://help.shopify.com/ja/manual/online-store/themes/customizing-themes/theme-editor/using-the-theme-editor#access-the-theme-editor)連携機能を使用することです。これにより、有効期限データを[セクションまたはブロックとして](https://help.shopify.com/ja/manual/online-store/themes/customizing-themes/theme-editor/using-the-theme-editor#sections-and-blocks)追加できます。
+
+1.  テーマエディタでテーマを開きます
+1.  テーマエディタで、有効期限データを追加したいテンプレートを選択します：
+
+1.  テンプレート内で追加したい場所を選択します。挿入したいエリアにカーソルを合わせることで選択できます：
+
+1.  ブロック追加ボタンをクリックし、「アプリ」セクションから「Expiration Data」を選択します：
+
+1.  選択したテンプレートに「Expiration Data」ブロックが追加されます：
+
+1.  「Expiration Data」ブロックをクリックして、詳細設定オプションを開きます。複数のバリエーションがある商品の場合、選択されたバリエーションの有効期限データが表示されます。異なるユースケースに合わせて複数のブロックを追加することも可能です。例えば、有効期限を表示するブロックを1つ、使用期限データを表示するブロックをもう1つ追加することができます。
+1.  「保存」をクリックします
+
+## テーマへの独自スニペットの追加
+
+**有効期限データの追加は、通常[Shopifyテーマエディタ連携](https://help.screenstaring.com/ja/docs/product-expiration-dates/shopify-pages)を使用して行ってください。スニペットを明示的に追加するのは、特殊なカスタマイズが必要な場合のみです。**
+
+1.   shopify.toString()}>Shopify管理画面を開きます
+2.  [テーマのコードエディタを開きます](https://shopify.dev/docs/storefronts/themes/tools/code-editor#accessing-the-code-editor)
+3.  [新しいテーマファイルを追加します](https://shopify.dev/docs/storefronts/themes/tools/code-editor#adding-theme-files)
+    -   「snippets」ディレクトリをクリックします
+    -   「新しいスニペットを追加」をクリックします
+    -   ファイル名に `ss-product-expiration-dates` と入力します
+    -   「完了」をクリックします
+4.  エディタ内で `snippets/ss-product-expiration-dates.liquid` という名前の新しい空のタブが開きます
+5.  [当社のLiquidスニペット](https://help.screenstaring.com/ja/product-expiration-dates/images/ss-product-expiration-dates.txt)からコードをコピーし、そのタブに貼り付けます
+6.  「保存」をクリックします
+
+## 有効期限データの表示
+
+[テーマにスニペットを追加](https://help.screenstaring.com/ja/docs/product-expiration-dates/shopify-pages#adding-liquid-snippet)したら、次は有効期限データを表示したい場所にレンダリングします。これは、Shopify管理画面のテーマカスタマイズページから行えます。
+
+1.  テーマエディタでテーマを開きます
+1.  テーマエディタで「商品」から「デフォルトの商品」（または対象のテンプレート）を選択します
+1.  テンプレートセクションで「ブロックを追加」をクリックします
+1.  「カスタムLiquid」（利用できない場合は「HTML」）を選択します（※「HTML」ブロックがLiquidをサポートしている必要があります）
+
+-   お使いのテーマに「カスタムLiquid」も「HTML」オプションもない場合は、テーマのコード内に手動でスニペットを記述してレンダリングする必要があります
+-   これは[テーマコードエディタ](https://shopify.dev/docs/themes/tools/code-editor)から行えます
+-   サポートが必要な場合は、[お問い合わせ](https://screenstaring.com/#contact)ください
+
+1.  選択後、カスタムLiquidブロックを有効期限データを表示したい位置に移動します
+1.  追加したカスタムLiquidブロックをクリックします
+1.  「カスタムLiquid」（または類似の項目）フィールドに、表示用のレンダリングコードを貼り付けます（例については以下の表示オプションを参照）
+1.  「保存」をクリックします
+
+## ユーザーの言語・地域に応じた有効期限の表示
+
+サイトを多言語で表示している場合、現在選択されている言語や地域に応じて、有効期限の表示形式やテキストを変更できます。デフォルトのコードで有効期限をレンダリングする代わりに：
+
+```liquid
+{% render "ss-product-expiration-dates", product: product, prefix: "Best by:", format: "%B %d, %Y" %}
+```
+
+以下のコードを使用すると、選択された言語や地域を判定して、特定の形式で有効期限とテキストを表示できます：
+
+```liquid
+{% assign locale = request.locale.iso_code %}
+{% assign lang = locale | split: "-" | first %}
+{% if lang == "es" %}
+  {% render "ss-product-expiration-dates", product: product, prefix: "Consúmase antes de:", format: "%d/%m/%Y" %}
+{% elsif lang == "de" %}
+  {% render "ss-product-expiration-dates", product: product, prefix: "Mindestens haltbar bis:", format: "%d.%m.%Y" %}
+{% else %}
+  {% render "ss-product-expiration-dates", product: product, prefix: "Best by:", format: "%B %d, %Y" %}
+{% endif %}
+```
+
+ここでは、言語がスペイン語（`"es"`）の場合はテキスト「`Consúmase antes de:`」が表示され、日付は `DD/MM/YYYY` 形式で表示されます。言語がドイツ語（`"de"`）の場合はドイツ語話者に適した形式でテキストと日付が表示されます。そして、どちらでもない場合は英語話者に適した形式で日付が表示されます。
+
+ユーザーの言語**および**国に基づいてテキストを表示したい場合は、`locale` 変数を判定する条件分岐を追加できます。以下の例では、ユーザーがスペインにいる場合は `YYYY/MM/DD` 形式で日付を表示し、他のスペイン語圏にいる場合は `DD/MM/YYYY` で表示します：
+
+```liquid
+{% assign locale = request.locale.iso_code %}
+{% assign lang = locale | split: "-" | first %}
+{% if locale == "es-ES" %}
+ {% render "ss-product-expiration-dates", product: product, prefix: "Consúmase antes de:", format: "%Y/%m/%d" %}
+{% elsif lang == "es" %}
+  {% render "ss-product-expiration-dates", product: product, prefix: "Consúmase antes de:", format: "%d/%m/%Y" %}
+{% elsif lang == "de" %}
+  {% render "ss-product-expiration-dates", product: product, prefix: "Mindestens haltbar bis:", format: "%d.%m.%Y" %}
+{% else %}
+  {% render "ss-product-expiration-dates", product: product, prefix: "Best by:", format: "%B %d, %Y" %}
+{% endif %}
+```
+
+---
+
+## 期限切れ間近の商品の割引販売
+
+Source: https://help.screenstaring.com/ja/docs/product-expiration-dates/discounts
+
+商品に設定された有効期限の対象期間内に在庫バッチがある場合、商品を自動的に割引できます。割引の設定には、1) [従来方式](https://help.screenstaring.com/ja/docs/product-expiration-dates/discounts#legacy-discounts)、2) [ルールセット](https://help.screenstaring.com/ja/docs/product-expiration-dates/discounts#rulesets) の2つの方法があります。ルールセットは推奨される設定方法で、複数段階（ティア別）の割引を設定できます。例えば、有効期限の100日前に10%割引し、5日前には30%割引するといった設定が可能です。
+
+各方式の詳細については、以下のドキュメントをご覧ください。
+
+## ルールセット
+
+***ルールセットはPlatinumプランでのみご利用いただけます***
+
+ルールセットを使用すると、商品に適用する条件を定義し、その条件に一致したときに特定のアクションを実行できます。ルールセットは割引のためだけではなく、タグの追加・削除や商品タイトルの変更など、さまざまな用途に利用できます。例えば、以下のような割引を行いたいとします：
+
+-   有効期限の100日前：10%割引
+-   有効期限の14日前：30%割引
+-   有効期限の当日：50%割引
+-   有効期限の5日後：期限切れバッチを削除
+
+これは、4つのルールを含む1つのルールセットを作成することで実現できます。各ルールには希望する条件（100日前、14日前など）とアクション（10%割引、30%割引など）を設定します。ルールの条件に一致すると、関連付けられたアクションが実行されます。
+
+**注意：** 割引率は、割引が適用された時点での商品価格に基づきます。割引前の元の定価を基準にしたい場合は、各段階で「割引を追加」アクションと同時に「割引を解除」アクションも追加する必要があります。
+
+### 有効期限の100日前：10%割引
+
+1.  ルールセットページに移動します
+2.  「ルールセットを追加」をクリックします
+3.  新規在庫ルールセットページで、ルールセットに名前を付けます
+4.  「保存」をクリックします
+5.  新しいルールセットの詳細ページに移動し、割引ルールを追加できるようになります
+6.  「ルールを追加」をクリックします
+7.  条件項目で「在庫バッチの有効期限前」を選択します
+8.  「有効期限までの日数」項目に「100」と入力します
+9.  下部のアクションセクションで「割引を追加」を選択します
+10. 「割引率」項目に「10」と入力します。Shopifyの割引前価格に割引前の通常価格を設定したい場合は、「通常価格を割引前価格として使用する」にチェックを入れます
+11. 「保存」をクリックします
+12. これでルールセットに1つのルールが追加されました。残り3つのルールを追加します
+
+### 有効期限の14日前：30%割引
+
+1.  ルールセットの編集ページで、「ルールを追加」をクリックします
+2.  条件項目で「在庫バッチの有効期限前」を選択します
+3.  「有効期限までの日数」項目に「14」と入力します
+4.  アクションセクションで「割引を追加」を選択します
+5.  「割引率」項目に「30」と入力します
+6.  「保存」をクリックします
+7.  これでルールセットに2つのルールが追加されました。あと2つ追加します
+
+### 有効期限の当日：50%割引
+
+1.  ルールセットの編集ページで、「ルールを追加」をクリックします
+2.  条件項目で「在庫バッチの有効期限後」を選択します
+3.  「有効期限切れ後の日数」項目に「0」と入力します。これにより、商品の有効期限当日が条件として設定されます
+4.  アクションセクションで「割引を追加」を選択します
+5.  「割引率」項目に「50」と入力します
+6.  「保存」をクリックします
+7.  ルールセットに3つのルールが追加されました。最後にもう1つ追加します！
+
+### 有効期限の5日後：期限切れバッチを削除
+
+1.  ルールセットの編集ページで、「ルールを追加」をクリックします
+2.  条件項目で「在庫バッチの有効期限後」を選択します
+3.  「有効期限切れ後の日数」項目に「5」と入力します
+4.  アクションセクションで「在庫バッチを削除」を選択します
+5.  「保存」をクリックします
+
+完成したルールセットは以下のようになります：
+
+このルールセットはストア内のすべての商品に適用されます。ルール作成時に「商品」条件を選択することで、特定の商品やバリエーションに限定することも可能です。期限切れ間近のバッチ数量が完売した場合、ルールセットは解除され、商品/バリエーションはルール1が一致した時点の価格に戻されます。
+
+「過去に遡って適用する」オプションを選択しない限り、**ルールセットのルールは定義された順序で一致する必要があります。** 例えば、ルール1と2が一致していない限り、ルール3が一致することはありません。
+
+## 遡及一致
+
+通常、ルールセットは最初のルールに一致することでのみ在庫バッチへの適用を開始できます。バッチがすでにそのルールのタイミングを過ぎている場合（例えば、バッチを追加した後にルールセットを作成した場合など）、そのルールセットがそのバッチに適用されることはありません。
+
+「過去に遡って適用する」オプションを選択すると、バッチの現在の日付に一致するルールからルールセットの適用を開始でき、それ以前のすべてのルールの各アクションも同時に適用されます。上記の例のルールセットの場合、有効期限まであと10日の商品は、1回の処理でルール1と2およびそれぞれの関連アクションが適用されます。2日前に期限切れとなったバッチには、ルール1と2が単独では一致しなくなっていても、ルール1、2、3が適用されます。
+
+この初期一致が行われた後は、通常通りルールが適用されます（つまり、「過去に遡って適用する」が選択されていない場合と同じ動作になります）。
+
+## 従来の割引方法
+
+***従来の割引方法はProプラン以上でご利用いただけます***
+
+従来の割引方法は、商品のコレクション、商品タイプ、または商品ごとに直接設定できます。割引が有効になると、期限切れ間近の在庫数量がすべて売り切れるか、該当する有効期限が変更されて設定した割引対象期間から外れるまで割引が継続します。
+
+**デフォルトでは、割引はすべての利用可能数量に適用されます。** 例えば、商品が10個あり、そのうち3個のみが期限切れ間近である場合でも、割引を提供するとユーザーは**10個すべて**を割引価格で購入できるようになります。これはShopifyの製品価格設定の仕様によるものです。期限切れ間近の数量のみを割引価格で提供したい場合は、いくつかの対応策があります。[サポートにお問い合わせ](https://screenstaring.com/#contact)いただき、貴店のストアに最適な方法をご相談ください。
+
+サイト上に割引や元の価格への復元が反映されるまで、数分かかる場合があります。
+
+## 商品ごとに有効化する
+
+1.  割引したい商品について、アプリに[有効期限を入力](https://help.screenstaring.com/ja/docs/product-expiration-dates/adding-expiration-data)します
+2.  アプリ内の商品ページで「割引」タブをクリックします
+3.  「割引」タブで「在庫バッチが有効期限範囲内にある場合に割引を提供する」にチェックを入れます
+4.  「割引率」項目に、商品の通常価格から割り引く割合（%）を入力します。
+    例えば、商品の価格が50で「10」と入力した場合、割引が有効な間は45で販売されます。
+5.  「割引開始までの日数（有効期限前）」項目に、商品の有効期限の何日前に割引を有効化するかを入力します。
+    例えば、商品の有効期限が1月15日で「10」と入力した場合、1月5日から割引が開始されます。
+6.  「保存」ボタンをクリックします
+
+## コレクションごとに有効化する
+
+1.  割引したい商品について、アプリに[有効期限を入力](https://help.screenstaring.com/ja/docs/product-expiration-dates/adding-expiration-data)します
+2.  アプリ内の商品ページで「割引」タブをクリックします
+3.  「割引」タブで「在庫バッチが有効期限範囲内にある場合に割引を提供する」にチェックを入れます
+4.  「割引率」項目に、商品の通常価格から割り引く割合（%）を入力します。
+    例えば、商品の価格が50で「10」と入力した場合、割引が有効な間は45で販売されます。
+5.  「割引開始までの日数（有効期限前）」項目には値を入力しないでください。これは後ほどコレクションを設定する際に入力します
+6.  「保存」ボタンをクリックします
+7.  アプリの設定画面で割引に移動します
+8.  「コレクション別」セクションに移動します
+9.  「タイトル」項目で、割引を設定したいコレクションを選択します
+10. 「有効期限前の日数」項目に、コレクション内の商品の有効期限の何日前に割引を有効化するかを入力します。
+    例えば、商品の有効期限が1月15日で「10」と入力した場合、1月5日から割引が開始されます。
+11. 別のコレクションを追加するには、「さらに追加」リンクをクリックします
+12. 「更新」ボタンをクリックします
+
+## 商品タイプごとに有効化する
+
+1.  割引したい商品について、アプリに[有効期限を入力](https://help.screenstaring.com/ja/docs/product-expiration-dates/adding-expiration-data)します
+2.  アプリ内の商品ページで「割引」タブをクリックします
+3.  「割引」タブで「在庫バッチが有効期限範囲内にある場合に割引を提供する」にチェックを入れます
+4.  「割引率」項目に、商品の通常価格から割り引く割合（%）を入力します。
+    例えば、商品の価格が50で「10」と入力した場合、割引が有効な間は45で販売されます。
+5.  「割引開始までの日数（有効期限前）」項目には値を入力しないでください。これは後ほど商品タイプを設定する際に入力します
+6.  「保存」ボタンをクリックします
+7.  アプリの設定画面で割引に移動します
+8.  「商品タイプ別」セクションに移動します
+9.  「タイトル」項目で、割引を設定したい商品タイプを選択します。アプリに登録済みの商品タイプのみが表示されます。
+10. 「有効期限前の日数」項目に、その商品タイプを持つ商品の有効期限の何日前に割引を有効化するかを入力します。
+    例えば、商品の有効期限が1月15日で「10」と入力した場合、1月5日から割引が開始されます。
+11. 別の商品タイプを追加するには、「さらに追加」リンクをクリックします
+12. 「更新」ボタンをクリックします
+
+---
+
+## 選択された国に応じた日付形式の切り替え
+
+Source: https://help.screenstaring.com/ja/docs/product-expiration-dates/localizing-dates
+
+有効期限の日付フォーマットは、ユーザーが選択した国や地域に合わせて変更できます。これは、Shopify管理画面の[テーマコンテンツエディタ（言語エディタ）](https://help.shopify.com/ja/manual/online-store/themes/customizing-themes/language/change-wording#overview-of-the-language-editor)で設定された日付フォーマットに依存します。
+
+[Shopifyテーマ連携機能](https://help.screenstaring.com/ja/docs/product-expiration-dates/shopify-pages)を使用している場合、「日付フォーマット」項目から「Custom」を選択し、Shopifyのロケール対応日付フォーマット名を入力することで設定できます。例えば、使用したいフォーマットの名前が `abbreviated_date` の場合、以下のように設定します：
+
+Shopifyでは、使用できる日付フォーマット名が以下に制限されています：
+
+-   `abbreviated_date`
+-   `basic`
+-   `date`
+-   `date_at_time`
+-   `default`
+-   `on_date`
+-   `short`
+-   `long`
+
+独自のカスタムフォーマット名も使用できますが、Shopifyテーマエディタ連携ブロックでは動作しません。この場合は、[テーマにスニペットを手動で追加](https://help.screenstaring.com/ja/docs/product-expiration-dates/shopify-pages#adding-liquid-snippet)し、`{{ allocation.time | date: format: "your_format_name" }}` のように形式を明示的に指定する必要があります。
+
+---
+
+## 注文への在庫バッチのロケーション割り当て
+
+Source: https://help.screenstaring.com/ja/docs/product-expiration-dates/order-batch-location-assignment
+
+Product Expiration Datesアプリでは、在庫バッチを注文に割り当てるタイミングを「注文が行われたとき」または「注文明細がフルフィルメントされたとき」のいずれかに設定できます。[商品への有効期限データの追加](https://help.screenstaring.com/ja/docs/product-expiration-dates/adding-expiration-data)をご覧ください。
+
+デフォルトでは、すべてのロケーションを対象に、商品の最も有効期限が近い在庫バッチが注文明細に割り当てられます（FEFO: 先入先出管理戦略）。入ってきた注文にロケーションが割り当てられている場合（通常は[Shopify POS注文](https://help.screenstaring.com/ja/docs/product-expiration-dates/pos-integration)など）、そのロケーションが使用されます。
+
+在庫管理戦略は、設定ページの「在庫」タブで先入先出（FIFO）に変更できます。
+
+## Shopify注文ルーティングルール
+
+***Shopify注文ルーティングルールのサポートはProプラン以上でのみご利用いただけます***
+
+Shopifyの注文ルーティングルールによって決定されたロケーションから在庫バッチを割り当てるには、設定ページの「在庫」タブで「Shopifyの注文ルーティングに基づいて在庫バッチを割り当てる」を選択します。Shopify注文ルーティングは、 shopify.toString() + '/settings/shipping/order_routing'}>Shopify管理画面で設定できます。
+
+## 特定のロケーションから在庫バッチを割り当てる
+
+**[優先フルフィルメントロケーション](https://help.shopify.com/ja/manual/locations/setting-up-your-location-fulfillments#set-locations-for-order-fulfillment-priority)を使用している場合は、この設定を行わないでください。**
+
+商品の[「在庫バッチを割り当てるタイミング」](https://help.screenstaring.com/ja/docs/product-expiration-dates/adding-expiration-data)設定で「注文が行われたとき」を使用しており、Shopifyに複数のロケーションがあるものの**フルフィルメントは1か所からしか行わない**場合は、「このロケーションから在庫バッチを割り当てる」項目をShopifyのデフォルトロケーションに合わせて設定する必要があります。これを設定すると、ロケーションが指定されていない注文が入った場合、Product Expiration Datesアプリはこのロケーションからのみ最も期限の近い有効期限を割り当てます。設定されていない場合、アプリは全ロケーションから最も期限の近い有効期限を割り当てます。
+
+なお、Shopifyはストアのデフォルトロケーションをサードパーティアプリと共有しないため、明示的に設定する必要があります。
+
+---
+
+## 在庫振替
+
+Source: https://help.screenstaring.com/ja/docs/product-expiration-dates/inventory-transfers
+
+***在庫振替機能はPremiumおよびPlatinumプランでのみご利用いただけます***
+
+[Shopifyの在庫振替（移動）](https://help.shopify.com/ja/manual/products/inventory/transfers)のサポートを有効にする手順：
+
+-   設定ページの「在庫」タブに移動します
+-   「Shopifyでの在庫振替が行われた際に、在庫バッチを移動する」にチェックを入れます
+-   「更新」をクリックします
+
+これで、Shopifyで在庫振替が行われた際に、振替された数量分の在庫バッチが移動元ロケーションから移動先ロケーションへ移動するようになります。数量の移動は、有効期限が最も近い在庫バッチから順に行われます。別のアルゴリズムが必要な場合は、サポートにお問い合わせください。
+
+---
+
+## 在庫プッシュ（同期）
+
+Source: https://help.screenstaring.com/ja/docs/product-expiration-dates/inventory-push
+
+***在庫プッシュはProプラン以上でご利用いただけます***
+
+在庫プッシュ機能を使用すると、Product Expiration Datesアプリがストア在庫の「信頼できる唯一の情報源（Source of Truth）」になります。Shopify管理画面で在庫を入力した後に、アプリ側で有効期限や数量の内訳を二重入力する手間を省くことができます。
+
+在庫プッシュを有効にすると、Product Expiration Datesアプリで[在庫数量を一度入力](https://help.screenstaring.com/ja/docs/product-expiration-dates/adding-expiration-data)するだけで、Shopify内の商品の在庫数が自動的に調整されます。アプリ内で数量を追加、更新、または削除すると、アプリがShopify側で適切な調整を行います。
+
+新規注文や注文ステータスの変更（返金、在庫に戻す（再入荷）など）に伴う商品在庫の変更は、Product Expiration Datesアプリの標準の動作に含まれています。**これを利用するためにProプランのサブスクリプションは必要ありません。**
+
+在庫プッシュが有効になっている場合、**在庫の入力は必ずProduct Expiration Datesアプリ内でのみ行ってください。Shopify管理画面から在庫を変更しないでください。** Shopify管理画面では有効期限やバッチ番号を入力できないため、Shopify管理画面で入力された値はアプリ側で認識されません。例えば、商品Aに対してProduct Expiration Datesアプリで以下のデータを入力したとします：
+
+-   有効期限: `2021-11-10`, 数量: `7`
+-   有効期限: `2022-01-01`, 数量: `12`
+
+これらの値がShopifyにプッシュされ、Shopify管理画面には合計**利用可能数量**として「19」が表示されます。もしShopify管理画面でこれを「30」に変更した場合、Product Expiration Datesアプリ側では新しく増えた11個がどの日付に関連付けられるべきか判断できません（11月10日なのか、1月1日なのか、それとも別の日付なのか）。これが、在庫プッシュがShopify管理画面で入力された数量を同期できない理由です。
+
+## 有効化の手順
+
+1.  Proプラン以上に加入していることを確認します
+1.  設定ページを開きます
+1.  「在庫バッチ数量に対する編集内容をShopifyに反映する」を選択します
+1.  [バンドルの同期](#bundles)を行わない場合は、「コンポーネントの在庫状況に基づいてバンドル数量を設定する」のチェックを外します
+1.  「更新」ボタンをクリックして設定を保存します
+
+在庫をShopifyにプッシュするには、有効期限にロケーションが設定されている必要があります。
+
+## 利用可能数量と手元在庫数量
+
+デフォルトでは、在庫プッシュはShopifyの「利用可能数量（Available）」を設定します。Premiumプランをご利用の場合は、代わりに「手元在庫数量（On Hand）」を設定するように構成できます。これを行うには、設定ページの「在庫」タブで「利用可能数量の代わりに手元在庫数量を設定する」を選択します。
+
+## 在庫バッチの割り当て
+
+在庫プッシュを使用する場合、注文明細がフルフィルメント（発送完了）されたタイミングで商品に[在庫バッチを割り当てる](https://help.screenstaring.com/ja/docs/product-expiration-dates/adding-expiration-data)ことはできません。「注文が行われたとき」のみ設定可能です。これはShopifyの在庫数量の管理方法によるもので、Shopifyは注文が行われた時点で注文明細に在庫を引き当てます。以下の例を見てみましょう。
+
+アプリに数量10を入力すると、Shopifyの利用可能数量に10が設定されます。数量2の注文が入ると、Shopify側は数量を8に減らしますが、アプリ内では商品がフルフィルメントされるまでこの数量は10のまま維持されます。この処理が行われる前にアプリ側で数量を12に変更してしまうと、Shopifyの利用可能数量を12に更新してしまい、不整合が生じます。
+
+## バリエーション
+
+バリエーションを持つ商品で在庫プッシュを有効にした場合、Product Expiration Datesアプリに入力されていないバリエーションは、Shopifyでの在庫数が0に設定されます。
+
+## ロケーション
+
+商品にあるロケーションでの在庫バッチが存在しない場合、そのロケーションでは在庫切れとみなされ、数量は0に設定されます。これを防ぐには、設定ページの「在庫」タブにある「無視する未設定のロケーション」から該当のロケーションを選択してください。このオプションは在庫プッシュが有効な場合にのみ表示されます。
+
+## バンドル
+
+バンドル商品の場合、在庫プッシュはその構成コンポーネント商品の数量に基づいてバンドルの数量を設定します。例えば、以下のような商品があるとします：
+
+| 商品 | SKU | 利用可能在庫 |
+| --- | --- | --- |
+| 商品A | X123 | 5 |
+| 商品B | Y456 | 10 |
+
+これらの商品を含むバンドルを以下の構成で作成した場合：
+
+| 商品 | SKU | バンドル数量 |
+| --- | --- | --- |
+| 商品A | X123 | 1 |
+| 商品B | Y456 | 3 |
+
+結果は以下のようになります：
+
+| 商品 | SKU | 利用可能在庫 |
+| --- | --- | --- |
+| マイバンドル | B999 | 3 |
+| 商品A | X123 | 5 |
+| 商品B | Y456 | 10 |
+
+バンドルの数量は、バンドルに含まれる商品の数量に基づいて購入可能な最小数量に設定されます。顧客が商品Bを数量6で購入した場合、在庫は以下のように同期されます：
+
+| 商品 | SKU | 利用可能在庫 |
+| --- | --- | --- |
+| マイバンドル | B999 | 1 |
+| 商品A | X123 | 5 |
+| 商品B | Y456 | 4 |
+
+「マイバンドル」には商品Bが3個必要ですが、商品Bの利用可能在庫が4個しかないため、「マイバンドル」の利用可能在庫は1に設定されます。
+
+---
+
+## 通知、注文印刷、および納品書
+
+Source: https://help.screenstaring.com/ja/docs/product-expiration-dates/notifications-and-packing-slip
+
+以下のような各種テンプレートに有効期限やバッチ番号を追加できます：
+
+-   [Shopifyの通知](https://www.shopify.com/admin/settings/notifications)（デフォルトでは、バッチが割り当てられる前にメールが送信されるため注文確認メールには適用されません）
+-   [Order Printer](https://apps.shopify.com/order-printer) および [Shopify Order Printer](https://apps.shopify.com/shopify-order-printer)
+-   [Order Printer Pro](https://apps.shopify.com/order-printer-pro)
+-   [Multi-Label Barcodes アプリ](https://apps.shopify.com/multi-label-barcodes)
+-   その他多数！
+
+始めるには、まず設定ページで「サードパーティアプリ連携用の注文の『追加の詳細』エントリを作成する」を選択して注文メモを有効にする必要があります。有効にした後、以下のジェネレーターでお使いの連携ツールに応じたコードスニペットを生成してください。
+
+## コードスニペット
+
+生成されたコードスニペットは、お使いの連携ツールの該当するLiquidテンプレート内で、有効期限データを表示したい場所に追加できます。このスニペットは既存のテンプレートと**連携して**有効期限データを表示するものであり、テンプレート全体を置き換えるものではありません。
+
+リストにお使いの連携ツールが見当たらない場合やサポートが必要な場合は、お気軽にお問い合わせください。
+
+### 使用している連携ツールが一覧にない場合
+
+```liquid
+{% comment %}
+  通知、注文印刷、納品書に商品の有効期限および関連情報を
+  表示するためのProduct Expiration Datesアプリ用コード。
+
+  特定の日数に近づくまで有効期限を非表示にしたい場合は、
+  以下の expires_window_days 変数に空白の代わりに希望する日数を設定してください。
+  例:
+
+    {% assign expires_window_days = 30 %}
+
+  サポートが必要な場合は help@screenstaring.com までお問い合わせください。
+{% endcomment %}
+
+{% assign expires_window_days = blank %}
+
+{% capture key %}Expiration Dates {{ line_item.sku }}{% endcapture %}
+{% if attributes[key] != blank %}
+    {% assign batches = attributes[key] | split: "|" %}
+    {% for batch in batches %}
+        {% assign batch_data = batch | split: "," %}
+        {% assign expires_date = batch_data[0] %}
+        {% assign expires_qty = batch_data[1] %}
+        {% assign expires_batch = batch_data[2] %}
+
+        {% assign now = "now" | date: "%s" %}
+        {% assign seconds_in_a_day = 86400 %}
+        {% assign expires_at = expires_date | date: "%s" | plus: seconds_in_day | minus: 1 %}
+        {% assign diff = expires_at | minus: now | divided_by: seconds_in_a_day %}
+        {% assign show_date = false %}
+
+        {% if expires_window_days == blank  %}
+          {% assign show_date = true %}
+        {% elsif diff >= 0 and diff < expires_window_days %}
+          {% assign show_date = true %}
+        {% endif %}
+
+        {% if show_date %}
+          {% comment %}
+            日付フォーマットは、以下の '%d/%m/%Y' 部分を希望するフォーマットコードに変更することで調整できます。
+            参照: https://shopify.dev/api/liquid/filters#date
+            翻訳済みの日付を使用する方法については以下をご覧ください:
+            https://shopify.dev/docs/storefronts/themes/architecture/locales/storefront-locale-files
+          {% endcomment %}
+          Expires:
+          {{ expires_date | date: "%d/%m/%Y" }}
+
+          {% comment %}
+            数量やバッチ名を表示したくない場合は、以下を削除してください
+          {% endcomment %}
+          ({{ expires_qty }})
+          {% if expires_batch != blank %}
+              {{ expires_batch }}
+          {% endif %}
+        {% endif %}
+    {% endfor %}
+{% endif %}
+```
+
+既存のコードで使用されている変数名に合わせて、`line_item` や `line` 変数の変更が必要になる場合があります。
+
+日付の表示形式は [Liquidの `date` フィルター](https://shopify.dev/api/liquid/filters#date) に基づいています。`"%d/%m/%Y"` の部分を変更することで、希望する日付フォーマットコードに調整できます。指定できるコードの一覧は `date` フィルターのドキュメントをご覧ください。翻訳された日付形式を使用するには、[テーマのロケールファイル](https://shopify.dev/docs/storefronts/themes/architecture/locales/storefront-locale-files)で定義されている日付フォーマットを指定します。例えば、`month_day_year` というフォーマットが存在する場合（テーマによって異なります）、上記スニペット内の：
+
+```liquid
+{{ expires_date | date: "%d/%m/%Y" }}
+```
+
+を以下のように変更できます：
+
+```liquid
+{{ expires_date | date: format: "month_day_year" }}
+```
+
+## 技術的な詳細
+
+注文の明細品目ごとに属性が1つ追加されます。この属性には `"Expiration Dates [ID]"` という名前が付けられます。ここで `[ID]` は明細品目のSKU、バーコード、またはShopifyバリエーションIDのいずれかになります。どれが使用されるかはストアの設定によって異なります。SKUを使用している場合は常にSKUになります。バーコードのみを使用している場合はバーコードになります。
+
+属性の値は、割り当てられた有効期限、数量、バッチ番号を含むカンマ区切りの文字列です：
+
+```
+2023-04-22,2,BATCH-NUMBER
+```
+
+明細品目に複数の割り当てがある場合、各割り当てはパイプ文字（`|`）で区切られます：
+
+```
+2023-04-22,2,BATCH-NUMBER-1|2023-12-25,1,BATCH-NUMBER-2
+```
+
+---
+
+## Shopify POS（販売時点情報管理）連携
+
+Source: https://help.screenstaring.com/ja/docs/product-expiration-dates/pos-integration
+
+***Shopify POS連携はPlatinumプランでのみご利用いただけます***
+
+Shopify POS連携を使用すると、Shopify POS内から直接注文に在庫バッチを割り当てることができます。インストールするには、POSホーム画面にタイルとしてProduct Expiration Datesアプリを追加します：
+
+1.  POSホーム画面で「タイルを追加」をタップし、「アプリ」を選択します：
+
+2.  アプリ一覧から「SS: Product Expiration Dates」を選択します：
+
+3.  「Assign expiration data to products」の横にある「追加」をクリックします：
+
+4.  これにより、ホーム画面に「SS: Product Expiration Dates」タイルが表示されます：
+
+5.  「保存」をタップします
+
+これで、カートに商品が入っているときに「SS: Product Expiration Dates」タイルをタップして、在庫バッチを割り当てることができるようになります。表示されるバッチは、そのPOSのロケーションの在庫にあるものになります。
+
+---
+
+## バーコードスキャナーによる入力
+
+Source: https://help.screenstaring.com/ja/docs/product-expiration-dates/barcode-scanner
+
+商品名、SKU、またはバーコードを手入力して検索する代わりに、商品のバーコードをスキャンすることで、在庫受入（入庫）や在庫バッチの割り当て作業の効率を大幅に向上させることができます。
+利用を開始するには、[Barcode Scannerアプリ](https://apps.shopify.com/barcode-scanner-1?utm_source=screenstaring-documention&utm_medium=web&utm_campaign=app-link)をインストールしてください。
+Barcode Scannerアプリは、[Shopifyモバイルアプリ](https://www.shopify.com/mobile)内から使用する必要があります。
+
+---
+
+## Shopifyでの注文有効期限およびバッチ番号の確認
+
+Source: https://help.screenstaring.com/ja/docs/product-expiration-dates/viewing-order-expiry-dates-and-batch-numbers
+
+[Shopify管理画面の注文ページ](https://help.shopify.com/ja/manual/orders/manage-orders#view-an-order)から、注文に割り当てられたバッチ番号と有効期限を確認する方法は複数あります。
+
+## 管理画面ブロック
+
+注文ページに「Expiration Dates」ブロックを追加する手順：
+
+1.  [Shopify管理画面](https://help.shopify.com/ja/manual/orders/manage-orders#view-an-order)で対象の注文を開きます
+2.  注文ページの一番下までスクロールし、「ブロックを追加」を選択します
+
+3.  ポップアップメニューから「Expiration Dates」を選択します
+4.  これにより、注文明細に割り当てられている有効期限（存在する場合）が表示されます。なお、日付が表示されるのは2026年9月11日**以降**の注文のみとなりますのでご注意ください：
+
+5.  注文ページで常にこのブロックが表示されるようにするには、ピン留めアイコンをクリックします：
+
+## 「追加の詳細」セクション
+
+バッチ番号は、注文ページの「追加の詳細」セクションに追加することもできます：
+
+1.  アプリの設定画面で「注文」タブに移動します
+1.  「注文の在庫バッチ情報を含む注文の『追加の詳細』エントリを作成する」を選択します
+1.  「更新」ボタンをクリックして設定を保存します
+
+これで、新規注文の在庫バッチ情報がShopify管理画面の注文の「追加の詳細」セクションに追加されるようになります：
+
+以下の情報が含まれます：
+
+- `PB123`: 明細品目のSKU
+- `B9001`: 明細品目に割り当てられたバッチ番号
+- `(2)`: 数量
+
+## アプリ内で注文を表示する
+
+アプリ内で注文詳細ページを開く手順：
+
+1.  Shopify管理画面で対象の注文を開きます
+2.  注文ページで「その他の操作（More actions）」を選択します
+3.  「Expiration Dates」を選択します
+
+---
+
+## 複数ストア間での在庫共有
+
+Source: https://help.screenstaring.com/ja/docs/product-expiration-dates/sharing-inventory
+
+保有する在庫を複数のストアに供給している場合、それらのストアを連携させることができます。ストア同士を連携させることで、単一の有効期限データを複数のストア間で共有できるようになります。
+
+ストアを連携させるための要件：
+
+-   各ストアにアプリをインストールすること（トライアル期間終了後は、すべてのストアで有効なサブスクリプションが必要です）
+-   各ストアで同一の商品SKUを使用すること（ご希望の場合は、代わりにバーコードを使用することも可能です）
+-   ロケーションを使用する場合は、各ストアで同一のロケーション名を使用すること
+-   連携を設定するために[サポートにお問い合わせ](https://screenstaring.com/#contact)すること
+
+---
+
+## 無効化された商品
+
+Source: https://help.screenstaring.com/ja/docs/product-expiration-dates/disabled-products
+
+Shopifyで商品が削除された場合でも、その商品に在庫バッチが割り当てられた注文が存在する場合、アプリ内ではその商品が「無効」状態になります。これにより、過去の在庫バッチ割り当て履歴を保持しつつ、今後の注文で処理されるのを防ぐことができます。Shopifyで商品が削除され、かつ在庫バッチが一切割り当てられていない場合は、アプリからも削除されます。
+
+## 複数ストア間での在庫共有
+
+複数ストア間での在庫共有では、在庫バッチの割り当てに一意のSKUまたはバーコードが使用されます。アプリ内に重複した商品が存在する場合、不要な商品を無効化して処理対象外にすることができます。無効化するには、アプリ内の商品ページにある「無効化」ボタンをクリックします。
+
+---
+
+## 有効期限データのメタフィールド
+
+Source: https://help.screenstaring.com/ja/docs/product-expiration-dates/expiration-data-metafields
+
+関連ドキュメント：***[通知、注文印刷、および納品書](https://help.screenstaring.com/ja/docs/product-expiration-dates/notifications-and-packing-slip)***
+
+Product Expiration Datesアプリは、商品のバリエーションに `expiration_dates` 名前空間のメタフィールドを追加します。商品にバリエーションがない場合は、デフォルトのバリエーションが使用されます。
+
+**Shopify管理画面で、以下のキーを使用して `expiration_dates` 名前空間のメタフィールド定義を追加しないでください。** これは不要であり、アプリが正常に動作しなくなる原因となります。アプリによって設定されるメタフィールドは読み取り専用であり、Shopify管理画面から設定することはできません。
+
+メタフィールド連携のみをサポートしている外部アプリケーション（JSONメタフィールドをサポートしていないもの）に有効期限を出力する必要がある場合は、`soonest_expiring` キーを参照してください。
+
+利用可能なメタフィールドは以下のとおりです：
+
+| キー | 説明 |
+| --- | --- |
+| `allocations` | バリエーションに割り当てられた有効期限と数量の配列。配列は有効期限が近い順（昇順）に並べ替えられているため、`allocations[0]` は最も期限が近いデータを返します。 |
+| `allocations[N].time` | 有効期限。フォーマットは `YYYY-MM-DDT00:00` です（例: `2025-01-22T00:00`）。現在、時刻は常に `00:00` です。この値は [Liquidの `date` フィルター](https://shopify.dev/api/liquid/filters#date) を使用して整形できます。 |
+| `allocations[N].quantity` | 残りの在庫数量。 |
+| `allocations[N].batch_number` | 割り当てられたバッチ番号。 |
+| `allocations[N].location_id` | 割り当てられたロケーションのShopify ID。 |
+| `use_within` | 使用期限（開封後）の情報を含むオブジェクト。 |
+| `use_within.use_within_value` | 使用期限データの数値部分。例えば「30 days」が割り当てられている場合、ここには `30` が入ります。 |
+| `use_within.use_within_unit` | 使用期限データの時間単位部分。例えば「30 days」が割り当てられている場合、ここには `days` が入ります。 |
+| `use_within.use_within_value_in_days` | 日数換算の使用期限の値。例えば「6 months」が設定されている場合、ここには `180` が入ります（1か月あたり30日として計算: 6 \* 30 = 180）。 |
+| `bundled_inventory` | バンドルに含まれる商品とその有効期限データ/バッチ番号の配列。商品がバンドルの場合にのみ設定されます。 |
+| `bundled_inventory[N].title` | バンドル商品のタイトル。 |
+| `bundled_inventory[N].allocations` | バリエーションに割り当てられた有効期限と数量の配列。`allocations[N]` のドキュメントを参照してください。 |
+| `soonest_expiring` | 最も有効期限が近い在庫バッチの文字列表現。メタフィールド連携のみをサポートする外部アプリに有効期限を出力する必要がある場合に役立ちます。日付形式は設定ページで設定できます。  ***Premiumプランでのみご利用いただけます*** |
+
+---
+
+## 注文に割り当てられた有効期限データ
+
+Source: https://help.screenstaring.com/ja/docs/product-expiration-dates/expiration-data-orders
+
+注文に割り当てられた有効期限データは、注文プロパティ（属性）として外部システムに公開できます。Shopifyが注文明細品目のメタフィールドをサポートしていないため、注文プロパティが使用されます。このプロパティを有効にするには、設定ページの「注文」タブで「注文の在庫バッチに対して注文属性を作成する」にチェックを入れます。
+
+このオプションを有効にする前に行われた注文には、このプロパティは含まれません。
+
+## 注文プロパティのフォーマット
+
+有効にすると、有効期限データを含む注文に `Expiration Dates SKU` という名前の注文属性が追加されます。`SKU` の部分は商品のSKUの値に置き換えられます。属性の値は `BATCH 1|BATCH 2|BATCH 3` という形式になります。
+
+例えば、SKUが `123` の商品に単一のバッチが割り当てられている場合、`Expiration Dates 123` という名前の属性が作成され、その値は `2024-01-01,1,B123` のようになります。ここでは、`2024-01-01` が割り当てられた有効期限、`1` が割り当てられた数量、`B123` がバッチ番号です。
+
+注文明細に複数のバッチがある場合、それらも含まれます。例えば、SKU `123` に2つのバッチが割り当てられている場合、値は `2024-01-01,1,B123|2024-11-21,2,X999` のようになります。ここでは、`2024-01-01` が2つのうちの1つ目の有効期限、`1` がその割り当て数量、`B123` がそのバッチ番号です。`2024-11-21` がもう1つの有効期限、`2` がその割り当て数量、`X999` がそのバッチ番号です。
+
+バッチ番号（またはその他の値）が存在しない場合、その値は省略されます。バッチ番号がない複数バッチの例は `2024-01-01,1,|2024-11-21,2,` のようになります。
+
+## プロパティ値の解析（パース）
+
+値の解析は、[Shopify Admin API](https://shopify.dev/docs/api/admin-graphql/unstable/queries/order) 経由で注文の属性を取得することにより、任意の言語で行うことができます。Liquidを使用した例を以下に示します：
+
+```liquid
+{% assign batches = order.attributes["Expiration Dates 123"] | split: "|" %}
+{% for batch in batches %}
+    {% assign batch_data = batch | split: "," %}
+    {% assign expires_date = batch_data[0] %}
+    {% assign expires_qty = batch_data[1] %}
+    {% assign expires_batch = batch_data[2] %}
+
+    Expires: {{ expires_date | date: "%d/%m/%Y" }} ({{expires_quantity}})
+    Batch {{ expires_batch }}
+{% endfor %}
+```
+
+---
+
+## API連携
+
+Source: https://help.screenstaring.com/ja/docs/product-expiration-dates/api-integration/
+
+***API連携はPlatinumプランでのみご利用いただけます***
+
+Product Expiration Datesアプリは、在庫バッチおよび注文のバッチ割り当てをプログラムから管理できるAPIを提供しています。
+
+APIリクエストは、ストアのAPIキーを使用して認証されます。APIキーは設定ページの「一般」タブで確認できます。各リクエストの `X-API-Key` ヘッダーにAPIキーを含めてください。
+
+## ベースURL
+
+すべてのAPIエンドポイントは以下を基準としています：`https://apps.screenstaring.com/ed`
+
+## リソース
+
+- [在庫バッチ](https://help.screenstaring.com/ja/docs/product-expiration-dates/api-integration/inventory-batches) - 商品またはバリエーションの在庫バッチを取得、作成、更新、削除します。
+- [注文](https://help.screenstaring.com/ja/docs/product-expiration-dates/api-integration/orders) - 注文を取得し、注文明細品目の在庫バッチを割り当てまたは更新します。
+
+## エラーレスポンス
+
+APIは適切なHTTPステータスコードとエラーメッセージを返します：
+
+| ステータスコード | 説明 | レスポンス例 |
+| --- | --- | --- |
+| `400` | Bad Request - パラメータの不足、無効、競合、または不正なJSON | `{"errors": ["only one of id, sku, or barcode may be given"]}` |
+| `401` | Unauthorized - APIキーが無効であるか不足しています | `{"errors": ["Missing credentials"]}` |
+| `403` | Forbidden - アカウントの停止、トライアル期限切れ、またはプランでAPIアクセスが許可されていません | `{"errors": ["API access not available for your subscription"]}` |
+| `404` | Not Found - 商品、バリエーション、ロケーション、注文、明細品目、または在庫バッチが見つかりません | `{"errors": ["Order not found"]}` |
+| `422` | Unprocessable Entity - バリデーションエラー | `{"errors": ["Quantity must be greater than 0"]}` |
+
+---
+
+## 在庫バッチ
+
+Source: https://help.screenstaring.com/ja/docs/product-expiration-dates/api-integration/inventory-batches
+
+## 属性
+
+-   `id` - 在庫バッチのProduct Expiration DatesアプリID（ロケーションおよび在庫にも使用されます）
+-   `expires` - `YYYY-MM-DD` 形式の有効期限
+-   `quantity` - バッチ内の利用可能数量
+-   `batch_number` - バッチ番号
+-   `location` - バッチが保管されているロケーション。Product Expiration DatesアプリID（`id`）、ShopifyロケーションID（`external_id`）、およびロケーション名（`name`）が含まれます
+-   `inventory` - 商品/バリエーションの在庫詳細。Product Expiration DatesアプリID（`id`）、SKU（`sku`）、バーコード（`barcode`）、ShopifyバリエーションID（`variant_id`）、およびShopify商品ID（`product_id`）が含まれます
+
+## APIエンドポイント
+
+### GET `/api/inventories/expiration_dates`
+
+商品またはバリエーションの在庫バッチを取得します。リクエストには商品またはバリエーションの識別子（`sku`、`barcode`、または `variant_id`）が必要です。
+
+**クエリパラメーター：**
+
+-   `sku` - バリエーションのSKU（省略可能）
+-   `barcode` - バリエーションのバーコード（省略可能）
+-   `variant_id` - ShopifyバリエーションID。商品にバリエーションがない場合はデフォルトのバリエーションIDを使用（省略可能）
+-   `external_location_id` - ShopifyロケーションIDで結果を絞り込み（省略可能）
+
+**curlによるリクエスト例：**
+
+```bash
+curl -H "X-API-Key: YOUR_API_KEY" https://apps.screenstaring.com/ed/api/inventories/expiration_dates?sku=PRODUCT-SKU
+```
+
+**レスポンス (200 OK)：**
+
+```json
+[
+  {
+    "id": 1,
+    "expires": "2026-12-31",
+    "quantity": 10,
+    "batch_number": "BATCH-001",
+    "location": {
+      "id": 10,
+      "external_id": "123456",
+      "name": "Main Warehouse"
+    },
+    "inventory": {
+      "id": 789,
+      "sku": "PRODUCT-SKU",
+      "barcode": "0123456789012",
+      "variant_id": "456789",
+      "product_id": "123456"
+    }
+  },
+  {
+    "id": 2,
+    "expires": "2027-01-15",
+    "quantity": 20,
+    "batch_number": "BATCH-002",
+    "location": {
+      "id": 10,
+      "external_id": "123456",
+      "name": "Main Warehouse"
+    },
+    "inventory": {
+      "id": 789,
+      "sku": "PRODUCT-SKU",
+      "barcode": "0123456789012",
+      "variant_id": "456789",
+      "product_id": "123456"
+    }
+  }
+]
+```
+
+### POST `/api/inventories/expiration_dates`
+
+在庫バッチを作成または更新します。リクエストには商品またはバリエーションの識別子（`sku`、`barcode`、または `variant_id`）が必要です。更新は、SKU/バーコードと以下のいずれかの組み合わせに基づいて行われます：a) 有効期限とロケーション、または b) バッチ番号とロケーション。それ以外の場合は、新しいバッチが作成されます。
+
+**リクエストパラメーター：**
+
+-   `sku` - バリエーションのSKU（省略可能）
+-   `barcode` - バリエーションのバーコード（省略可能）
+-   `variant_id` - ShopifyバリエーションID。商品にバリエーションがない場合はデフォルトのバリエーションIDを使用（省略可能）
+-   `expires` - 有効期限、**YYYY-MM-DD形式必須**（必須）
+-   `quantity` - 利用可能数量（必須）
+-   `batch_number` - バッチ番号（省略可能）
+-   `external_location_id` - ShopifyロケーションID（`location_id` を指定しない場合は必須）
+-   `location_id` - Product Expiration DatesアプリのロケーションID（`external_location_id` を指定しない場合は必須）
+-   `inventory_batch_assignment_event` - 在庫バッチを注文に割り当てるタイミング。商品作成時のみ有効。`"order_placed"`（注文時）または `"order_item_fulfilled"`（フルフィルメント時）のいずれか。[在庫プッシュ](https://help.screenstaring.com/ja/docs/product-expiration-dates/inventory-push)を使用している場合は常に `"order_placed"` になります。
+-   `invoice_number` - 請求書番号（省略可能）
+-   `lot_number` - ロット番号（省略可能）
+-   `manufactured_at` - 製造日、**YYYY-MM-DD形式必須**（省略可能）
+-   `received_at` - 入荷日、**YYYY-MM-DD形式必須**（省略可能）
+-   `comments` - 自由記述のメモ（省略可能）
+-   `batch_unit_cost` - バッチ単価（省略可能）
+
+**curlによるリクエスト例：**
+
+```bash
+curl -X POST -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
+    "sku": "PRODUCT-SKU",
+    "barcode": "0123456789012",
+    "expires": "2026-12-31",
+    "quantity": 10,
+    "batch_number": "BATCH-001",
+    "id": "9876",
+    "external_location_id": "123456"
+  }' "https://apps.screenstaring.com/ed/api/inventories/expiration_dates"
+```
+
+**レスポンス (200 OK)：**
+
+```json
+{
+  "id": 1,
+  "expires": "2026-12-31",
+  "quantity": 10,
+  "batch_number": "BATCH-001",
+  "location": {
+    "id": "9876",
+    "external_id": "123456",
+    "name": "Main Warehouse"
+  },
+  "inventory": {
+    "id": 789,
+    "sku": "PRODUCT-SKU",
+    "barcode": "0123456789012",
+    "variant_id": "456789",
+    "product_id": "123456"
+  }
+}
+```
+
+### PATCH `/api/inventories/expiration_dates/:id`
+
+既存の在庫バッチを更新します。
+
+**URLパラメーター：**
+
+-   `:id` - 在庫バッチのProduct Expiration DatesアプリID（必須）
+
+**リクエストパラメーター：**
+
+-   `expires` - 有効期限、**YYYY-MM-DD形式必須**（省略可能）
+-   `quantity` - 利用可能数量（省略可能）
+-   `external_location_id` - ShopifyロケーションID（省略可能）
+-   `location_id` - Product Expiration DatesアプリのロケーションID（省略可能）
+-   `batch_number` - バッチ番号（省略可能）
+-   `invoice_number` - 請求書番号（省略可能）
+-   `lot_number` - ロット番号（省略可能）
+-   `manufactured_at` - 製造日、**YYYY-MM-DD形式必須**（省略可能）
+-   `received_at` - 入荷日、**YYYY-MM-DD形式必須**（省略可能）
+-   `comments` - 自由記述のメモ（省略可能）
+-   `batch_unit_cost` - バッチ単価（省略可能）
+
+**curlによるリクエスト例：**
+
+```bash
+curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
+  "expires": "2027-01-15",
+  "quantity": 20,
+  "batch_number": "BATCH-002"
+}' "https://apps.screenstaring.com/ed/api/inventories/expiration_dates/1"
+```
+
+**レスポンス (200 OK)：**
+
+```json
+{
+  "id": 1,
+  "expires": "2027-01-15",
+  "quantity": 20,
+  "batch_number": "BATCH-002",
+  "location": {
+    "id": 10,
+    "external_id": "123456",
+    "name": "Main Warehouse"
+  },
+  "inventory": {
+    "id": 789,
+    "sku": "PRODUCT-SKU",
+    "barcode": "0123456789012",
+    "variant_id": "456789",
+    "product_id": "123456"
+  }
+}
+```
+
+### DELETE `/api/inventories/expiration_dates/:id`
+
+IDを指定して在庫バッチを削除します。
+
+**URLパラメーター：**
+
+-   `:id` - 在庫バッチのProduct Expiration DatesアプリID
+
+**curlによるリクエスト例：**
+
+```bash
+curl -X DELETE -H "X-API-Key: YOUR_API_KEY" https://apps.screenstaring.com/ed/api/inventories/expiration_dates/1
+```
+
+**レスポンス (200 OK)：**
+
+```json
+{
+  "id": 1,
+  "expires": "2026-12-31",
+  "quantity": 10,
+  "batch_number": "BATCH-001",
+  "location": {
+    "id": 10,
+    "external_id": "123456",
+    "name": "Main Warehouse"
+  },
+  "inventory": {
+    "id": 789,
+    "sku": "PRODUCT-SKU",
+    "barcode": "0123456789012",
+    "variant_id": "456789",
+    "product_id": "123456"
+  }
+}
+```
+
+---
+
+## 注文
+
+Source: https://help.screenstaring.com/ja/docs/product-expiration-dates/api-integration/orders
+
+## 属性
+
+-   `id` - 注文のProduct Expiration DatesアプリID（明細品目、バッチ割り当て、ロケーションにも使用されます）
+-   `external_id` - 注文、明細品目、またはロケーションのShopify ID
+-   `name` - Shopifyの注文名（例：`#1001`）
+-   `created_at` - 注文が作成された日時のタイムスタンプ
+-   `updated_at` - 注文が最後に更新された日時のタイムスタンプ
+-   `line_items` - 注文の明細品目。各明細品目には、Product Expiration DatesアプリID（`id`）、Shopify明細品目ID（`external_id`）、注文数量（`quantity`）、タイムスタンプ（`created_at`、`updated_at`）、商品/バリエーションの在庫詳細（`inventory`）、および割り当てられた在庫バッチ（`inventory_batches`）が含まれます
+-   `inventory_batches` - 注文明細品目に割り当てられた在庫バッチ。各バッチには、割り当てID（`id`）、バッチ番号（`batch_number`）、割り当て数量（`quantity`）、有効期限（`expires`）、Shopifyコンポーネント/バリエーションID（`variant_id`）、タイムスタンプ（`created_at`、`updated_at`）、およびロケーション詳細（`location`）が含まれます
+
+## 在庫バッチの更新
+
+### バッチの一致とバリデーション
+
+`inventory_batches` 内の各バッチは、`location_id` と `batch_number`、`expires`、またはその両方の組み合わせを使用して照合されます：
+
+-   **一致するバッチがない場合**：バッチが商品の在庫内の既存バッチまたは明細品目の既存の割り当てと一致しない場合、リクエストは `batch not found` エラーで失敗します。
+-   **複数のバッチが一致する場合**：指定された条件に複数のバッチが一致する場合（例えば、`expires` のみが指定され、そのロケーションで複数のバッチが同じ有効期限を共有している場合）、リクエストは `more than one batch matches` エラーで失敗します。
+-   **重複バッチ**：同一の明細品目（またはバンドル明細品目の同一コンポーネント）に対して、同じバッチを複数回指定することはできません。
+-   **日付形式**：指定する場合、`expires` は `YYYY-MM-DD` 形式の文字列である必要があります。
+-   **アトミックなバリデーション**：複数の明細品目またはバッチが送信された場合、変更が保存される前にすべてのエントリが検証されます。いずれかのバッチのバリデーションに失敗した場合（例：見つからない、複数のバッチに一致する、または利用可能な在庫を超えるなど）、注文やその明細品目への変更は**一切行われず**、APIは失敗の原因となったエントリとバッチのインデックスを示す `422 Unprocessable Entity` を返します。
+
+### 数量チェック
+
+APIは内部でいくつかの数量バリデーションを実行します：
+
+-   **非負の整数**：各バッチの `quantity` は非負の整数（`>= 0`）である必要があります。浮動小数点数、ブール値、および負の数は拒否されます。バッチの `quantity` を `0` に設定する（または以前に割り当てられていたバッチを省略する）と、そのバッチの割り当てが解除されます。
+-   **明細品目の合計数量**：標準商品の場合、明細品目に割り当てられた全バッチの数量の合計は、その明細品目の注文数量を超えることはできません。
+-   **バッチの利用可能在庫**：各バッチについて、割り当て数量はそのロケーションにおけるバッチの利用可能な在庫（およびこの明細品目にそのバッチからすでに割り当てられている数量）を超えることはできません。
+-   **明細品目間の累積消費**：1つのリクエスト内の複数の明細品目が同一の在庫バッチから割り当てを行う場合、APIは送信されたすべてのエントリにわたって累積消費量を追跡します。エントリ全体で要求された合計数量は、そのバッチの利用可能な在庫を超えることはできません。なお、処理の順序は保証されないため、同一リクエスト内でのバッチ割り当て解除は、同一リクエスト内の新しい割り当て枠としては加算されません。
+
+### バンドル商品
+
+一部のバンドルアプリはバンドルされた商品を使用して注文明細品目を作成しますが、バンドル商品自体を使用して作成するアプリもあります。お使いのアプリがバンドル商品自体を使用して明細を作成している場合は、バッチを割り当てる際に適切なバンドルコンポーネント商品をターゲットにする必要があります。以下の*コンポーネントの指定*を参照してください。
+
+-   **コンポーネントの指定**：バンドル明細品目の `inventory_batches` 内の各バッチオブジェクトには、コンポーネントのバリエーションを特定する `variant_id` を含める必要があります。
+-   **数量制限**：コンポーネント数量は `line_item.quantity * component_ratio` に対して検証されます（`component_ratio` はバンドル内で設定されているそのコンポーネントの数量です）。
+-   **コンポーネントバッチの割り当て解除**：以前に割り当てられていたコンポーネントバッチのうち、リクエストに含まれていないものは解除されます。空の配列（`"inventory_batches": []`）を指定すると、そのバンドル明細品目の全コンポーネントにわたるすべてのバッチ割り当てが解除されます。
+-   **標準商品**：標準（非バンドル）明細品目の場合、バッチオブジェクトの `variant_id` は任意です。指定する場合は明細品目のバリエーションIDと一致する必要があります。
+-   **サポートされていない商品**：原材料ベースの商品およびネストされたバンドルは、バッチ割り当ての対象外です。
+
+## APIエンドポイント
+
+### GET `/api/orders`
+
+最近の注文とそれに割り当てられた在庫バッチを取得するか、注文ID/名前、バリエーションSKU、またはバーコードで注文を絞り込みます。SKUやバーコードで絞り込まずに最近の注文を取得する場合、過去60日以内の注文を1ページあたり最大10件、新しい順に返します。`sku` または `barcode` で絞り込む場合は、全期間の注文が返されます（過去60日間に限定されません）。一致した各注文に属するすべての明細品目がレスポンスに含まれます。
+
+**クエリパラメータ：**
+
+-   `id` - Shopify注文IDまたは注文名（例：`#1001` または `1001`）（任意）
+-   `sku` - 注文を絞り込むバリエーションSKU（任意）
+-   `barcode` - 注文を絞り込むバリエーションバーコード（任意）
+-   `cursor` - 前回のレスポンスの `next_cursor` から取得したページネーションカーソル（任意）。不透明なカーソル文字列です。無効なカーソルが指定された場合、`400 Bad Request` が返されます。
+
+1回のリクエストで指定できる絞り込みパラメータは、`id`、`sku`、`barcode` のいずれか1つのみです。複数のフィルターパラメータが指定された場合、`400 Bad Request` が返されます。
+
+指定された条件（`id`、`sku`、または `barcode`）に一致する注文がない場合、または絞り込み条件なしで最近の注文を取得する際に過去60日以内に注文が存在しない場合は、空のリスト（`"orders": []`）とともに `200 OK` が返されます。
+
+**curlを使用したリクエスト例：**
+
+最近の注文を取得：
+
+```bash
+curl -H "X-API-Key: YOUR_API_KEY" https://apps.screenstaring.com/ed/api/orders
+```
+
+SKUに一致する注文を照会：
+
+```bash
+curl -H "X-API-Key: YOUR_API_KEY" "https://apps.screenstaring.com/ed/api/orders?sku=PRODUCT-SKU"
+```
+
+バーコードに一致する注文を照会：
+
+```bash
+curl -H "X-API-Key: YOUR_API_KEY" "https://apps.screenstaring.com/ed/api/orders?barcode=0123456789012"
+```
+
+**レスポンス (200 OK):**
+
+```json
+{
+  "orders": [
+    {
+      "id": 123456789,
+      "external_id": 123456789,
+      "name": "#1001",
+      "created_at": "2026-11-20T14:30:00Z",
+      "updated_at": "2026-11-20T14:30:00Z",
+      "line_items": [
+        {
+          "id": 101,
+          "external_id": 987654321,
+          "quantity": 2,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "inventory": {
+            "id": 789,
+            "sku": "PRODUCT-SKU",
+            "barcode": "0123456789012",
+            "variant_id": 456789
+          },
+          "inventory_batches": [
+            {
+              "id": 1,
+              "batch_number": "BATCH-001",
+              "quantity": 2,
+              "variant_id": 456789,
+              "created_at": "2026-11-20T14:30:00Z",
+              "updated_at": "2026-11-20T14:30:00Z",
+              "location": {
+                "id": 10,
+                "external_id": "123456",
+                "name": "Main Warehouse"
+              },
+              "expires": "2027-01-01"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "next_cursor": "MTAy"
+}
+```
+
+### PATCH `/api/orders/:id`
+
+注文内の1つ以上の明細品目に対して在庫バッチを割り当てまたは更新します。リクエストに含まれていない明細品目は変更されません。リクエストに含まれる明細品目の場合、`inventory_batches` は割り当てられるバッチの完全なセットを表します。リクエストに含まれていない既存の割り当てバッチは解除されます。
+
+原材料ベースの商品およびネストされたバンドルは、バッチ割り当ての対象外ですのでご注意ください。
+
+**URLパラメータ：**
+
+-   `:id` - 注文ID（必須）。注文名（例：`#1001`）はサポートされていませんのでご注意ください。
+
+**リクエストパラメータ：**
+
+リクエストボディは以下のJSONオブジェクトです：
+
+-   `line_items` - 更新する明細品目オブジェクトの空でない配列（必須、最大500項目）。各オブジェクトで受け付ける項目：
+    -   `id` - 注文明細品目のProduct Expiration DatesアプリID（`external_id` を指定しない場合は必須）
+    -   `external_id` - Shopify明細品目ID（`id` を指定しない場合は必須）
+    -   `inventory_batches` - 明細品目に割り当てるバッチの完全なセットを表すバッチオブジェクトの配列。明細品目からすべてのバッチを解除するには、空の配列 `[]` を指定します（必須）。各バッチオブジェクトで受け付ける項目：
+        -   `location_id` - Product Expiration DatesアプリのロケーションID（必須）
+        -   `batch_number` - バッチ番号（`expires` を指定しない場合は必須）
+        -   `expires` - 有効期限、**YYYY-MM-DD形式の文字列である必要があります**（`batch_number` を指定しない場合は必須）
+        -   `quantity` - このバッチから明細品目に割り当てる数量。非負の整数である必要があります（必須）
+        -   `variant_id` - バンドルコンポーネントのShopifyバリエーションID（バンドル明細品目の場合は必須。標準明細品目の場合は任意ですが、指定する場合は明細品目のバリエーションIDと一致する必要があります）
+
+複数の明細品目識別子（`id`、`external_id`）を指定する場合、指定したすべての識別子がその明細品目と一致する必要があります。
+
+**curlを使用したリクエスト例：**
+
+```bash
+curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
+  "line_items": [
+    {
+      "external_id": 987654321,
+      "inventory_batches": [
+        {
+          "location_id": 10,
+          "batch_number": "BATCH-001",
+          "quantity": 2
+        }
+      ]
+    }
+  ]
+}' "https://apps.screenstaring.com/ed/api/orders/123456789"
+```
+
+**レスポンス (200 OK):**
+
+```json
+{
+  "id": 123456789,
+  "external_id": 123456789,
+  "name": "#1001",
+  "created_at": "2026-11-20T14:30:00Z",
+  "updated_at": "2026-11-20T14:30:00Z",
+  "line_items": [
+    {
+      "id": 101,
+      "external_id": 987654321,
+      "quantity": 2,
+      "created_at": "2026-11-20T14:30:00Z",
+      "updated_at": "2026-11-20T14:30:00Z",
+      "inventory": {
+        "id": 789,
+        "sku": "PRODUCT-SKU",
+        "barcode": "0123456789012",
+        "variant_id": 456789
+      },
+      "inventory_batches": [
+        {
+          "id": 1,
+          "batch_number": "BATCH-001",
+          "quantity": 2,
+          "variant_id": 456789,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}
+```
+
+#### バンドルのバッチを設定する：
+
+例えば、以下のコンポーネントで構成される **My Bundle**（`variant_id: 200`）を考えます：
+
+| コンポーネント | バリエーションID | バンドル数量 |
+| --- | --- | --- |
+| 商品A | `201` | 2 |
+| 商品B | `202` | 1 |
+| 商品C | `203` | 1 |
+
+注文 `#1001`（`id: 1234`）において、1x **My Bundle** の明細品目（`external_id: 500`）には現在、Main Warehouse（`location_id: 10`）で以下のコンポーネントバッチが割り当てられています。**商品A** にはバッチ割り当てが不足している点にご注意ください。バンドルには2点含まれていますが、1点しか割り当てられていません：
+
+| コンポーネント | バリエーションID | 割り当てられたバッチ | 有効期限 | 割り当て数量 |
+| --- | --- | --- | --- | --- |
+| 商品A | `201` | `BATCH-001` | `2027-01-01` | 1 *(未割り当て 1)* |
+| 商品B | `202` | `BATCH-005` | `2027-03-15` | 1 |
+| 商品C | `203` | `BATCH-009` | `2027-02-01` | 1 |
+
+以下のリクエストは、各コンポーネントの `variant_id` を指定してバンドル明細品目のバッチ割り当てを更新します：
+
+-   **商品A**（`variant_id: 201`）を更新して、`BATCH-001`（`batch_number` で一致）から数量 `2` を割り当て、不足していたユニットを補充します。
+-   **商品B**（`variant_id: 202`）を `BATCH-005` から `2027-06-30` に期限切れとなるバッチ（`BATCH-002`、`expires` で一致）に数量 `1` で再割り当てします。
+-   **商品C**（`variant_id: 203`）は `BATCH-009` に数量 `1` で割り当てられたまま維持します（解放されないようにリクエストに含めています）。
+
+```bash
+curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
+  "line_items": [
+    {
+      "external_id": 500,
+      "inventory_batches": [
+        {
+          "variant_id": 201,
+          "location_id": 10,
+          "batch_number": "BATCH-001",
+          "quantity": 2
+        },
+        {
+          "variant_id": 202,
+          "location_id": 10,
+          "expires": "2027-06-30",
+          "quantity": 1
+        },
+        {
+          "variant_id": 203,
+          "location_id": 10,
+          "batch_number": "BATCH-009",
+          "quantity": 1
+        }
+      ]
+    }
+  ]
+}' "https://apps.screenstaring.com/ed/api/orders/1234"
+```
+
+リクエスト後、すべてのバンドルコンポーネントに完全なバッチ割り当てが適用されます：
+
+| コンポーネント | バリエーションID | 割り当てられたバッチ | 有効期限 | 割り当て数量 |
+| --- | --- | --- | --- | --- |
+| 商品A | `201` | `BATCH-001` | `2027-01-01` | 2 |
+| 商品B | `202` | `BATCH-002` | `2027-06-30` | 1 |
+| 商品C | `203` | `BATCH-009` | `2027-02-01` | 1 |
+
+**レスポンス (200 OK):**
+
+```json
+{
+  "id": 1234,
+  "external_id": 1234,
+  "name": "#1001",
+  "created_at": "2026-11-20T14:30:00Z",
+  "updated_at": "2026-11-20T14:30:00Z",
+  "line_items": [
+    {
+      "id": 101,
+      "external_id": 500,
+      "quantity": 1,
+      "created_at": "2026-11-20T14:30:00Z",
+      "updated_at": "2026-11-20T14:30:00Z",
+      "inventory": {
+        "id": 788,
+        "sku": "BUNDLE-SKU",
+        "barcode": "0123456789000",
+        "variant_id": 200
+      },
+      "inventory_batches": [
+        {
+          "id": 1,
+          "batch_number": "BATCH-001",
+          "quantity": 2,
+          "variant_id": 201,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-01-01"
+        },
+        {
+          "id": 2,
+          "batch_number": "BATCH-002",
+          "quantity": 1,
+          "variant_id": 202,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-06-30"
+        },
+        {
+          "id": 3,
+          "batch_number": "BATCH-009",
+          "quantity": 1,
+          "variant_id": 203,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-02-01"
+        }
+      ]
+    }
+  ]
+}
+```
+
+### PATCH `/api/orders/:id/line_items/:line_item_id`
+
+注文内の特定の明細品目に対して、割り当てられたすべての在庫バッチを更新します。現在明細品目に割り当てられているバッチのうち、リクエストに含まれていないものは解除されます。バッチの `quantity` を `0` に設定することでも解除されます。明細品目からすべてのバッチを解除するには、`inventory_batches` に空の配列 `[]` を指定します。
+
+[在庫バッチの更新](#在庫バッチの更新) で説明されているものと同じバッチ照合ルール、アトミックなバリデーション、および内部の数量チェックが適用されます。
+
+原材料ベースの商品およびネストされたバンドルは、バッチ割り当ての対象外ですのでご注意ください。
+
+**URLパラメータ：**
+
+-   `:id` - 注文ID（必須）。注文名（例：`#1001`）はサポートされていませんのでご注意ください。
+-   `:line_item_id` - 注文明細品目のProduct Expiration DatesアプリID（必須）
+
+**リクエストパラメータ：**
+
+リクエストボディは以下のJSONオブジェクトです：
+
+-   `inventory_batches` - 明細品目に割り当てるバッチの完全なセットを表すバッチオブジェクトの配列。明細品目からすべてのバッチを解除するには、空の配列 `[]` を指定します（必須）。各バッチオブジェクトで受け付ける項目：
+    -   `location_id` - Product Expiration DatesアプリのロケーションID（必須）
+    -   `batch_number` - バッチ番号（`expires` を指定しない場合は必須）
+    -   `expires` - 有効期限、**YYYY-MM-DD形式の文字列である必要があります**（`batch_number` を指定しない場合は必須）
+    -   `quantity` - このバッチから明細品目に割り当てる数量。非負の整数である必要があります（必須）
+    -   `variant_id` - バンドルコンポーネントのShopifyバリエーションID（バンドル明細品目の場合は必須。標準明細品目の場合は任意ですが、指定する場合は明細品目のバリエーションIDと一致する必要があります）
+
+**curlを使用したリクエスト例：**
+
+```bash
+curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
+  "inventory_batches": [
+    {
+      "location_id": 10,
+      "batch_number": "BATCH-001",
+      "quantity": 2
+    }
+  ]
+}' "https://apps.screenstaring.com/ed/api/orders/123456789/line_items/101"
+```
+
+**レスポンス (200 OK):**
+
+```json
+{
+  "id": 123456789,
+  "external_id": 123456789,
+  "name": "#1001",
+  "created_at": "2026-11-20T14:30:00Z",
+  "updated_at": "2026-11-20T14:30:00Z",
+  "line_items": [
+    {
+      "id": 101,
+      "external_id": 987654321,
+      "quantity": 2,
+      "created_at": "2026-11-20T14:30:00Z",
+      "updated_at": "2026-11-20T14:30:00Z",
+      "inventory": {
+        "id": 789,
+        "sku": "PRODUCT-SKU",
+        "barcode": "0123456789012",
+        "variant_id": 456789
+      },
+      "inventory_batches": [
+        {
+          "id": 1,
+          "batch_number": "BATCH-001",
+          "quantity": 2,
+          "variant_id": 456789,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}
+```
+
+#### バンドルのバッチを設定する：
+
+バンドル明細品目のコンポーネントにバッチを割り当てるには、`inventory_batches` エントリに各コンポーネントの `variant_id` を含めます。`PATCH /api/orders/:id` の[バンドルのバッチを設定する](#setting-batches-for-a-bundle)の例を参照してください。
+
+## エラーレスポンスの例
+
+注文および明細品目を更新する際、変更が保存される前にすべての内容が検証されます。バリデーションに失敗した場合、変更は一切行われず、問題の原因となった明細品目エントリおよびバッチを説明する詳細情報とともに API は `422 Unprocessable Entity` を返します。
+
+以下に一般的なエラーの例を示します。
+
+### バッチの数量不足
+
+要求された数量がバッチの利用可能な在庫を超えている場合：
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): batch 0: quantity 5 is more than the batch's available quantity 2"
+  ]
+}
+```
+
+リクエスト内の複数の明細品目エントリが同一のバッチから割り当てを行い、それらの累積要求数量がバッチの利用可能な在庫を超える場合：
+
+```json
+{
+  "errors": [
+    "Entry 1 (external_id 987654322): batch 0: quantity 8 is more than the batch's available quantity 2"
+  ]
+}
+```
+
+保存中に別のリクエストによって利用可能数量が同時に取得された場合：
+
+```json
+{
+  "errors": [
+    "batch no longer has enough available quantity"
+  ]
+}
+```
+
+### 複数のバッチが一致
+
+指定された条件に複数のバッチが一致する場合（例えば、`expires` のみが指定され、そのロケーションで複数のバッチが同じ有効期限を共有している場合）：
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): batch 0: more than one batch matches"
+  ]
+}
+```
+
+### 明細品目内でのバッチの重複
+
+同一の明細品目に対して同じバッチが複数回指定されている場合：
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): batch 1: duplicate of batch 0: the batch is given more than once"
+  ]
+}
+```
+
+### 合計数量が明細品目の数量を超過
+
+すべてのバッチで割り当てられた合計数量が、明細品目の注文数量を超える場合：
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): total assigned quantity 5 is more than the line item quantity 2"
+  ]
+}
+```
+
+バンドル明細品目の場合、コンポーネントに割り当てられた合計数量が `line_item.quantity * component_ratio` を超える場合：
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): total assigned quantity 3 for variant_id 456789 is more than the allowed quantity 2"
+  ]
+}
+```
+
+### バンドルコンポーネントのエラー
+
+バンドル明細品目のバッチに `variant_id` が不足している場合：
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): batch 0: variant_id is required for bundle components"
+  ]
+}
+```
+
+バッチにバンドルに属さない `variant_id` が指定されている場合：
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): batch 0: variant_id 999999 is not a component of this bundle"
+  ]
+}
+```
+
+### 注文内の明細品目が多すぎる場合
+
+送信された明細品目エントリの数が、注文内に存在する明細品目の総数を超える場合（`422 Unprocessable Entity`）：
+
+```json
+{
+  "errors": [
+    "too many line items: order has 1"
+  ]
+}
+```
+
+リクエストが許可されている最大ペイロードサイズである500明細品目を超える場合（`400 Bad Request`）：
+
+```json
+{
+  "errors": [
+    "line_items cannot have more than 500 items"
+  ]
+}
+```
+
+### 重複した明細品目エントリ
+
+同一のリクエスト内で明細品目が複数回送信された場合（`422 Unprocessable Entity`）：
+
+```json
+{
+  "errors": [
+    "Entry 1 (id 101): duplicate of entry 0: the line item is given more than once"
+  ]
+}
+```
+
+---

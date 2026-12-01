@@ -183,7 +183,7 @@ You can also add to your products' descriptions when [importing products in bulk
 
 Source: https://help.screenstaring.com/docs/itsgot/adding-labels/shopify/liquid-snippet
 
-The best way to add product labels to your Shopify site is [via the Shopify theme editor](theme-editor).
+The best way to add product labels to your Shopify site is [via the Shopify theme editor](./theme-editor.mdx).
 The instructions here are only for cases that cannot be handled by the theme editor.
 
 This is a two step process: 1) add our Liquid code snippet to your theme and 2) render the snippet in the location you want the label displayed.
