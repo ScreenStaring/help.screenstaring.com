@@ -25,6 +25,8 @@ const config = {
   // Set the /<baseUrl>/ pathname under which your site is served
   // For GitHub pages deployment, it is often '/<projectName>/'
   baseUrl: '/',
+  // GitHub Pages serves <path>/index.html at <path>/ and 301-redirects <path> -> <path>/.
+  trailingSlash: true,
 
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
@@ -91,6 +93,10 @@ const config = {
           // editUrl: 'https://github.com/ScreenStaring/help.screenstaring.com/tree/master/',
         },
         blog: false,
+        sitemap: {
+          // Exclude noindex search pages.
+          ignorePatterns: ['/search/', '/*/search/'],
+        },
         theme: {
           customCss: './src/css/custom.css',
         },
