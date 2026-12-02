@@ -1,0 +1,3032 @@
+# ScreenStaring Documentation
+
+> ScreenStaring'in Shopify uygulamaları için belgeler ve destek: It's Got (besin değerleri ve takviye etiketleri) ve Product Expiration Dates (son kullanma tarihleri, parti numaraları ve bozulabilir ürün envanteri).
+
+Documentation language: Türkçe. Source: https://help.screenstaring.com/tr/docs/
+
+---
+
+# It's Got: The Food Database
+
+## It's Got Kullanım Kılavuzu
+
+Source: https://help.screenstaring.com/tr/docs/itsgot/
+
+[It's Got](https://apps.shopify.com/nutrition-facts?utm_source=screenstaring-documention&utm_medium=web&utm_campaign=app-link) ürün besin değerleri verilerini yönetir ve sitenize
+takviye, ilaç, evcil hayvan maması ve besin değerleri bilgi panelleri eklemenizi sağlar.
+Etiketler birden fazla ülke ve dil için bilinen standart formatlarda oluşturulabilir.
+
+- [Sitenize Besin Değerleri Etiketleri Ekleme](https://help.screenstaring.com/tr/docs/itsgot/adding-labels)
+- [Etiket Genişliğini Ayarlama](https://help.screenstaring.com/tr/docs/itsgot/label-width)
+- [Etiket Tasarımını Değiştirme](https://help.screenstaring.com/tr/docs/itsgot/display-settings)
+- [Etiket Besin Öğelerinden Web Sayfalarına Bağlantı Verme](https://help.screenstaring.com/tr/docs/itsgot/display-settings-links)
+- [Etiket Metnini Çevirme](https://help.screenstaring.com/tr/docs/itsgot/translations)
+- [Ürünleri Toplu Olarak İçe Aktarma](https://help.screenstaring.com/tr/docs/itsgot/importing-products)
+- [Birden Fazla Dilde Etiket Oluşturma](https://help.screenstaring.com/tr/docs/itsgot/multi-language)
+- [Etiket Oluşturmak İçin Öğün Bileşenlerini Birleştirme](https://help.screenstaring.com/tr/docs/itsgot/combine-api)
+- [Gelişmiş SEO İçin Yapılandırılmış Veri Kullanma](https://help.screenstaring.com/tr/docs/itsgot/structured-data)
+- [Değerlendirme İsteği E-postası Alan Adı Doğrulaması](https://help.screenstaring.com/tr/docs/itsgot/review-request-email)
+- [API Entegrasyonu](https://help.screenstaring.com/tr/docs/itsgot/api-integration)
+- [Uygulamayı Kaldırma](https://help.screenstaring.com/tr/docs/itsgot/uninstalling)
+- [Sıkça Sorulan Sorular](https://help.screenstaring.com/tr/docs/itsgot/faq)
+- [Değişiklik Günlüğü](https://help.screenstaring.com/tr/docs/itsgot/changelog)
+
+---
+
+## Sitenize Besin Değerleri Etiketleri Ekleme
+
+Source: https://help.screenstaring.com/tr/docs/itsgot/adding-labels/
+
+Sitenize besin değerleri etiketleri eklemenin birkaç yolu vardır.
+
+## Shopify
+
+Shopify kullanıyorsanız [Nutrition Facts Shopify Uygulamamızı](https://apps.shopify.com/nutrition-facts?utm_source=screenstaring-documention&utm_medium=web&utm_campaign=app-link) yükleyin.
+
+Shopify kullanıcılarının büyük çoğunluğu besin değerleri etiketlerini eklemek için Shopify tema düzenleyiciyi kullanmalıdır.
+
+- [Shopify Tema Düzenleyici](https://help.screenstaring.com/tr/docs/itsgot/adding-labels/shopify/theme-editor)
+- [Ürün Açıklamasına Ekle düğmesi](https://help.screenstaring.com/tr/docs/itsgot/adding-labels/shopify/directly-from-app)
+
+## Etiket Yerleştirme Kodu
+
+Yerleştirme kodu, bir ürünün etiketinin istediğiniz her yerde görünmesini sağlamak için kullanılabilir.
+
+- [Etiket Yerleştirme Kodu](https://help.screenstaring.com/tr/docs/itsgot/adding-labels/embed-code)
+
+Ayrıca [Combine API](https://help.screenstaring.com/tr/docs/itsgot/combine-api) özelliğini de kullanabilirsiniz.
+
+---
+
+## Etiket Yerleştirme Kodu
+
+Source: https://help.screenstaring.com/tr/docs/itsgot/adding-labels/embed-code/
+
+Etiket yerleştirme kodu, sitenizdeki herhangi bir sayfaya etiket eklemenizi sağlayan bir HTML kod parçacığıdır.
+
+Yerleştirme kodunu kullanarak bir etiket eklemek için:
+
+1. Bir ürün etiketi oluşturun.
+   Ürün zaten mevcutsa Etiketlerim sayfasından ürünü bulun ve adına tıklayın.
+
+2. Yerleştirme kodunu panoya kopyalamak için Kodu kopyala düğmesine tıklayın. Bu sayede
+   sonraki bir adımda kodu sitenize yapıştırabileceksiniz:
+
+3. Kod parçacığınızı nereye eklemek istediğinizi seçin. Aşağıdaki ekran görüntüsünde Blog gönderileri ve Sayfalar kullanılmıştır
+   ancak bu talimatlar Koleksiyonlar ve Ürünler için de geçerlidir:
+
+4. Etiketi eklemek istediğiniz mevcut bir blog gönderisini (veya sayfayı, koleksiyonu ya da ürünü) seçin.
+   Blog gönderisi mevcut değilse yeni bir tane ekleyin:
+
+5. İçerik alanında ürün etiketinizin görüntülenmesini istediğiniz konumu bulun. Yerleştirme kodunu eklemek için
+   HTML moduna geçeceğinizden, daha sonra değiştirebileceğiniz bir işaretleyici metin eklemeniz iyi bir fikirdir.
+   Bu örnekte *REPLACE ME* metnini ekledik:
+
+6. HTML modunda düzenlemek için ilgili düğmeye tıklayın:
+
+7. İçerik alanı artık HTML kodunu gösterir:
+
+8. *REPLACE ME* metnini silin ve 2. adımda kopyaladığınız yerleştirme kodunu yapıştırın:
+
+9. İşlemi tamamlamak için Kaydet düğmesine tıklayın:
+
+Ürünün etiketi artık blog gönderisinin bir parçasıdır.
+
+---
+
+## Shopify Tema Düzenleyici
+
+Source: https://help.screenstaring.com/tr/docs/itsgot/adding-labels/shopify/theme-editor
+
+[Shopify tema düzenleyiciyi](https://help.shopify.com/tr/manual/online-store/themes/customizing-themes/theme-editor/using-the-theme-editor#access-the-theme-editor)
+(tema özelleştirme) kullanarak bir ürün şablonuna etiketleri
+[bölüm veya blok olarak](https://help.shopify.com/tr/manual/online-store/themes/customizing-themes/theme-editor/using-the-theme-editor#sections-and-blocks)
+ekleyebilir ya da mevcut bir bölüme veya bloğa
+[bir meta alan aracılığıyla](https://help.shopify.com/tr/manual/custom-data/metafields/displaying-metafields-on-your-online-store#theme-editor-metafields)
+(dinamik kaynak) bağlayabilirsiniz.
+
+## Etiketi Blok Olarak Ekleme
+
+1. Tema düzenleyicide temanızı açın
+1. Tema düzenleyicide etiket eklemek istediğiniz ürün şablonunu seçin:
+
+1. Ürün şablonu içinde istediğiniz konumu seçin. Bunun için imlecinizi istediğiniz ekleme alanının üzerine getirebilirsiniz:
+
+1. Blok ekle düğmesine tıklayın ve *Uygulamalar* (*Apps*) bölümünden *Besin Değerleri* (*Nutrition Facts*) seçeneğini belirleyin:
+
+1. Bu işlem seçili şablona bir *Besin Değerleri* bloğu ekleyecektir:
+
+1. Ek yapılandırma seçeneklerine erişmek için *Besin Değerleri* bloğuna tıklayın
+1. Kaydet düğmesine tıklayın
+
+Ürün etiketleri artık sitenizde gösterilecektir.
+
+## Meta Alan Aracılığıyla Etiket Ekleme
+
+Bu yöntem yalnızca hedef bölüm veya blok dinamik kaynakları destekliyorsa çalışır.
+
+1. Tema düzenleyicide temanızı açın
+1. Tema düzenleyicide etiket eklemek istediğiniz bölümü veya bloğu bulun ve üzerine tıklayın. Bu örnekte etiketleri bir *Metin* (*Text*) bloğuna ekliyoruz:
+
+1. *Metin* bloğunun yapılandırma panelinden Dinamik kaynak bağla düğmesine tıklayın:
+
+1. Ürün şablonunun kaynaklarının seçili olduğundan emin olun:
+
+   Seçili değilse mevcut başlığa tıklayın ve kaynağı ürün şablonu olarak değiştirin:
+
+1. Dinamik kaynaklar listesinde *Nutrition Facts app label embed code* öğesini arayın ve seçin:
+
+1. Seçildikten sonra ilgili alanda kaynak olarak göründüğünü göreceksiniz:
+
+1. Kaydet düğmesine tıklayın
+
+Ürün etiketleri artık sitenizde gösterilecektir.
+
+## Diğer Konumlar
+
+Etiketleri ürün şablonunun dışındaki bir konuma veya sitenizin başka herhangi bir yerine eklemek isterseniz aşağıdakilerden birini deneyin:
+
+- [Liquid kod parçacığı](https://help.screenstaring.com/tr/docs/itsgot/adding-labels/shopify/liquid-snippet)
+- [Etiket yerleştirme kodu](https://help.screenstaring.com/tr/docs/itsgot/adding-labels/embed-code)
+
+---
+
+## Ürün Açıklamasına Ekle Düğmesi
+
+Source: https://help.screenstaring.com/tr/docs/itsgot/adding-labels/shopify/directly-from-app
+
+Bir besin değerleri etiketi ürün açıklamanızın üstüne, altına veya özel bir konumuna eklenebilir.
+Bunlardan birini hesabınızın ayarlar sayfasından varsayılan olarak belirleyebilirsiniz.
+
+Özel konum genellikle açıklama sekmeler (tabs) veya akordeon içerdiğinde ve etiketin belirli bir panele
+eklenmesini istediğinizde kullanılır (daha fazla bilgi için aşağıdaki talimatlara bakın).
+
+Ürün açıklamasına etiket eklemek için:
+
+1. Bir ürün etiketi oluşturun. Ürün zaten mevcutsa Etiketlerim sayfasından ürünü bulun ve adına tıklayın.
+
+2. Ürünün sayfasında *Ürün açıklamasına ekle* bölümünü bulun
+3. Etiketi nereye eklemek istediğinizi seçin: *Üst*, *Alt* veya *Özel konum*:
+
+   *Özel konum* için girilen değer [bir CSS veya XPath seçicisi](https://www.awesome-testing.com/2017/05/how-to-find-test-cssselector-using.html) olmalıdır.
+
+4. Ekle düğmesine tıklayın
+
+Etiket ürün açıklamanıza eklenecektir. Etiketin ürün sayfasında görünmesi 1 dakikaya kadar sürebilir.
+
+Shopify yöneticisinde ürün açıklamasını düzenlerken etiketin yerleştirme kodunu silmemeye dikkat edin
+
+[Ürünleri toplu olarak içe aktarırken](https://help.screenstaring.com/tr/docs/itsgot/importing-products) de etiketleri ürün açıklamalarınıza ekleyebilirsiniz.
+
+---
+
+## Liquid Kod Parçacığımızı Temanıza Ekleyerek Otomatik Gösterim
+
+Source: https://help.screenstaring.com/tr/docs/itsgot/adding-labels/shopify/liquid-snippet
+
+Shopify sitenize ürün etiketleri eklemenin en iyi yolu [Shopify tema düzenleyiciyi kullanmaktır](./theme-editor.mdx).
+Buradaki talimatlar yalnızca tema düzenleyici ile çözülemeyen durumlar içindir.
+
+Bu işlem iki adımdan oluşur: 1) Liquid kod parçacığımızı temanıza eklemek ve 2) kod parçacığını etiketin görüntülenmesini istediğiniz konumda oluşturmak (render etmek).
+
+## Kod Parçacığımızı Temanıza Ekleme
+
+1.  shopify.toString()}>Shopify yöneticisine gidin
+2. [Temanızın kod düzenleyicisini açın](https://shopify.dev/docs/storefronts/themes/tools/code-editor#accessing-the-code-editor)
+3. [Yeni bir tema dosyası ekleyin](https://shopify.dev/docs/storefronts/themes/tools/code-editor#adding-theme-files)
+   - *snippets* dizinine tıklayın
+   - Yeni snippet ekle (*Add new snippet*) düğmesine tıklayın
+   - Dosya adı olarak `itsgot-product-label-embed-code.liquid` kullanın
+   - Bitti (*Done*) düğmesine tıklayın
+4. Bu işlem düzenleyicide `snippets/itsgot-product-label-embed-code.liquid` adında yeni bir boş sekme açacaktır
+5. [Liquid kod parçacığımızdaki](https://help.screenstaring.com/tr/itsgot/images/itsgot-product-label-embed-code.txt) kodu kopyalayıp sekmeye yapıştırın
+6. Kaydet düğmesine tıklayın
+7. Tekrar [Yeni bir tema dosyası ekleyin](https://shopify.dev/docs/storefronts/themes/tools/code-editor#adding-theme-files)
+   - *snippets* dizinine tıklayın
+   - Yeni snippet ekle (*Add new snippet*) düğmesine tıklayın
+   - Dosya adı olarak `itsgot-product-label.liquid` kullanın
+   - Bitti (*Done*) düğmesine tıklayın
+8. Bu işlem düzenleyicide `snippets/itsgot-product-label.liquid` adında yeni bir boş sekme açacaktır
+9. [Liquid kod parçacığımızdaki](https://help.screenstaring.com/tr/itsgot/images/itsgot-product-label.txt) kodu kopyalayıp sekmeye yapıştırın
+10. Kaydet düğmesine tıklayın
+
+## Ürün Etiketini Görüntüleme
+
+[Kod parçacığımızı temanıza ekledikten](#adding-labels-liquid-snippet-theme) sonraki adım, onu etiketin görüntülenmesini istediğiniz
+konumda oluşturmaktır. Bu işlem Shopify yöneticisindeki tema özelleştirme sayfasından yapılabilir.
+
+1. Tema düzenleyicide temanızı açın
+1. Tema düzenleyicide *Ürünler* (*Products*) ve ardından *Varsayılan ürün* (*Default product*) (veya istediğiniz şablon hangisiyse onu) seçin
+1. Etiketi mevcut bir bölüme eklemek istiyorsanız o bölümün içindeki blok ekle düğmesine tıklayın ve *Özel Liquid* (*Custom liquid*)
+   veya mevcut değilse *HTML* seçeneğini belirleyin (*HTML* bloğunun Liquid desteklemesi gerektiğini unutmayın):
+
+1. Etiketi yeni bir bölüme eklemek istiyorsanız Bölüm ekle düğmesine tıklayın ve temanızın sunduğu seçeneğe göre *Özel Liquid* (*Custom liquid*) veya *HTML* öğesini seçin:
+
+1. Temanızda *Özel Liquid* veya *HTML* seçeneği yoksa kod parçacığını temanızda manuel olarak oluşturmanız gerekir.
+   Bu işlem [tema kod düzenleyicisi](https://shopify.dev/docs/themes/tools/code-editor) aracılığıyla yapılabilir.
+   Yardıma ihtiyacınız olursa lütfen [destek ile iletişime geçin](https://screenstaring.com/#contact).
+1. Az önce eklediğiniz *Özel Liquid* bloğuna veya bölümüne tıklayın
+1. *Özel Liquid* (veya benzeri) alanına aşağıdaki kodu yapıştırın:
+
+   `{% render "itsgot-product-label", product: product %}`
+
+1. Kaydet düğmesine tıklayın
+
+Artık mevcut ve gelecekteki etiketler ürün sayfasında otomatik olarak görünecektir.
+
+---
+
+## Etiket Genişliğini Ayarlama
+
+Source: https://help.screenstaring.com/tr/docs/itsgot/label-width/
+
+Bir etiketin genişliği şu şekillerde belirlenebilir:
+
+- Sabit bir piksel değeri
+- Üst HTML öğesinin boyutunun bir yüzdesi
+- Kullanıcının cihazına göre değişen (ör. tablet ve masaüstü için farklı)
+
+Sabit ve yüzdelik genişlikler, *Etiket görünüm ayarları* altındaki *Genel* bölümünde yer alan "Genişlik" alanı üzerinden ayarlanabilir.
+Genişlik alanı, genişlik değeri ve biriminden oluşur:
+
+Birim piksel (`px`) veya yüzde (`%`) olabilir.
+
+Varsayılan bir genişlik hesabınızın ayarlar sayfasından belirlenebilir.
+
+Her seçenek aşağıdaki sayfalarda açıklanmıştır:
+
+- [Sabit piksel değeri](fixed-pixel-value.md)
+- [Üst HTML öğesinin boyutunun yüzdesi](percentage-of-its-parent-html-elements-size.md)
+- [Kullanıcının cihazına göre değiştirme](vary-by-a-users-device.md)
+
+---
+
+## Sabit piksel değeri
+
+Source: https://help.screenstaring.com/tr/docs/itsgot/label-width/fixed-pixel-value
+
+Sabit bir genişlik, birim menüsünden `px` seçilerek piksel cinsinden ayarlanır. Örneğin, bir etiketi 400 piksel genişliğinde yapmak için:
+
+1. İstediğiniz ürünü bulun ve "Düzenle" düğmesine tıklayın
+1. *Etiket görünüm ayarları* bölümüne gidin
+1. "Genel" bölümünü seçin
+1. "Genişlik" alanına istediğiniz genişliği girin, ör. `400`
+1. Birim menüsünden `px` seçeneğini belirleyin:
+
+1. Güncelle düğmesine tıklayın
+
+Herhangi bir genişlik ayarlanmazsa etiket varsayılan değerinizi kullanır. Varsayılan bir değer de ayarlanmamışsa
+seçili etiket formatının varsayılan genişliği kullanılır. Bu değer dikey formatlar için 400 piksel, tablo formatları için 750 pikseldir.
+
+Sabit genişlik, maksimum genişlik olarak uygulanır. Etiket için ayrılan alan etiketin genişliğinden daha küçükse etiket
+bu alana sığacak şekilde küçültülür. Bir etiket hiçbir zaman yerleştirildiği alandan (ör. telefondaki dar bir sütundan) daha geniş olmaz.
+
+Dinamik, kapsayıcı tabanlı bir genişlik kullanmak için [yüzde değeri kullanın](percentage-of-its-parent-html-elements-size.md).
+
+---
+
+## Üst HTML öğesinin boyutunun yüzdesi
+
+Source: https://help.screenstaring.com/tr/docs/itsgot/label-width/percentage-of-its-parent-html-elements-size
+
+Yüzdelik genişlik, etiketi yerleştirildiği öğeye (ör. bir tema bloğuna veya ürün sayfasındaki bir sütuna) göre orantılı hale getirir.
+Bu öğenin boyutu değiştiğinde etiketin genişliği de değişir.
+
+Bir etiketi içinde bulunduğu öğe kadar geniş yapmak için:
+
+1. İstediğiniz ürünü bulun ve "Düzenle" düğmesine tıklayın
+1. *Etiket görünüm ayarları* bölümüne gidin
+1. "Genel" bölümünü seçin
+1. "Genişlik" alanına istediğiniz yüzde değerini girin. Çoğu durumda etiketin üst öğesinin tam genişliğini kaplaması için `100` girersiniz
+1. Birim menüsünden `%` seçeneğini belirleyin:
+
+1. Güncelle düğmesine tıklayın
+
+Yüzdelik genişliğe sahip bir etiket yine kendisine ayrılan alanla sınırlıdır. Örneğin, 300 piksel genişliğindeki bir sütunun içinde
+`100%` genişliğe sahip bir etiket de 300 piksel genişliğinde olacaktır.
+
+---
+
+## Kullanıcının cihazına göre değiştirme
+
+Source: https://help.screenstaring.com/tr/docs/itsgot/label-width/vary-by-a-users-device
+
+Ziyaretçinin kullandığı cihaza bağlı olarak farklı etiketler görüntülenebilir. Bu özellik, bir etiketin metni tablet veya telefonda
+okunamayacak kadar küçük kaldığında ya da cihazın ekranı etiketin tam genişliğini sığdıramadığında kullanışlıdır.
+
+Her etiketin bir *Hedef cihaz* ayarı vardır. Ayarlamak için:
+
+1. Ürünün sayfasından *Etiketler* sayfasına gidin
+1. Yeni bir etiket oluşturun veya mevcut bir etiketi düzenleyin
+1. "Görünüm" sekmesine gidin
+1. "Hedef cihaz" menüsünden bir cihaz seçin:
+
+   - **Desktop** - 992 piksel ve daha geniş ekranlarda görüntülenir
+   - **Tablet** - 577 ile 991 piksel arasındaki ekranlarda görüntülenir
+   - **Mobile** - 576 piksele kadar olan ekranlarda görüntülenir
+   - **Custom** - "Minimum ekran genişliği" ve "Maksimum ekran genişliği" alanlarıyla belirlenen aralıktaki ekranlarda görüntülenir
+   - **Tümü** (varsayılan) - boyutundan bağımsız olarak tüm ekranlarda görüntülenir
+
+1. Güncelle düğmesine tıklayın
+
+Her cihaz için farklı bir etiket görüntülemek (ör. masaüstü bilgisayarlar için bir etiket ve telefonlar için ayrı bir etiket) amacıyla her
+cihaz için bir etiket oluşturun ve her etiketin *Hedef cihaz* değerini ayarlayın. Yalnızca ziyaretçinin ekranına uygun etiketler görüntülenir; diğerleri atlanır.
+Bir etiketin hedef cihazı, ürünün *Etiketler* sayfasındaki "Hedef cihaz" sütununda listelenir.
+
+Tarayıcı penceresinin genişliği değil, cihazın ekran genişliği esas alınır. Bu sayede ziyaretçi tarayıcı penceresini yeniden boyutlandırsa bile
+belirli bir cihazda her zaman aynı etiketi görür.
+
+---
+
+## Etiket Tasarımını Değiştirme
+
+Source: https://help.screenstaring.com/tr/docs/itsgot/display-settings/
+
+Ayarlar 2 düzeyde uygulanır:
+
+1. Tüm yeni etiketlere uygulanan site varsayılanları
+2. Etikete özgü değerler
+
+Site varsayılanları hesabınızın ayarlar sayfasından yapılandırılabilir.
+
+Etikete özgü değerler ise bir etiket oluşturulurken veya düzenlenirken Etiket görünüm ayarları bölümünden belirlenebilir.
+Bu ayarlar şu bölümlere ayrılmıştır:
+
+1. **Genel** - Etiketteki her şeye uygulanan temel ayarlar. Genişlik, yazı tipi boyutu vb.
+2. **Besin değerleri paneli** - Doğrudan panele uygulanan ayarlar. Kenarlık boyutu, rengi, kalınlığı vb.
+3. **Özel CSS** - tüm yeni etiketlere dahil edilecek siteye özgü CSS kuralları
+
+İçindekiler ve uyarılar gibi metin alanlarının renkleri ve tasarımı doğrudan ilgili alanın içinden değiştirilebilir.
+
+Ayarlar besin değerleri panelindeki her satır için ayrı ayrı da yapılandırılabilir. Buna bir besin öğesinin girintisini değiştirme, metnini kalınlaştırma
+ve sitenizdeki diğer ürünlere veya sayfalara bağlantılar ekleme gibi özellikler dahildir. Bir satırın ayarını yapılandırmak için değer seçtikten veya
+girdikten sonra *Görünüm ayarları* bağlantısına tıklayın:
+
+---
+
+## Kenarlıklar, Renkler ve Girinti
+
+Source: https://help.screenstaring.com/tr/docs/itsgot/display-settings/borders-colors-and-indentation
+
+Bunlar için varsayılan değerleri hesabınızın ayarlar sayfasından belirleyebilirsiniz
+
+## Metin Rengini Ayarlama
+
+Etiketin ve metninin rengi *Etiket görünüm ayarları* bölümünden ayarlanabilir. Tek tek metin bloklarının ve besin öğelerinin renkleri de ayrı ayrı belirlenebilir.
+
+1. İstediğiniz ürünü bulun ve "Düzenle" düğmesine tıklayın
+1. *Etiket görünüm ayarları* bölümüne gidin
+1. "Genel" bölümünü seçin
+1. "Metin rengi" alanına istediğiniz rengin hex renk kodunu girin:
+
+1. Güncelle düğmesine tıklayın
+1. Bu işlem etiketteki tüm metinleri seçilen renge değiştirecektir
+
+### Metin Blokları
+
+1. Ürünün sayfasından istediğiniz metin bloğuna gidin
+1. Bloğun *Format* menüsünden "Text color" seçeneğini belirleyin
+1. Önceden tanımlanmış bir renk seçebilir veya palet simgesine tıklayarak özel bir renk belirleyebilirsiniz:
+
+1. Güncelle düğmesine tıklayın
+1. Renk yalnızca ilgili metin bloğuna uygulanacaktır. Etiketin varsayılan rengi etkilenmez:
+
+### Besin Öğeleri
+
+Bir besin öğesinin rengini değiştirmek için besin öğesinin *Görünüm ayarları* bağlantısını kullanın:
+
+1. *Görünüm Ayarları* açılır penceresinde *Stil* bölümünü bulun
+1. "Yazı tipi rengi" alanına istediğiniz rengin hex renk kodunu girin
+1. Ok düğmesine tıklayın
+1. Güncelle düğmesine tıklayın
+
+## Arka Plan Rengini Ayarlama
+
+Varsayılan olarak arka plan rengi, sitenizin arka planına uyum sağlaması için şeffaftır.
+Arka plan rengi *Etiket görünüm ayarları* bölümünden ayarlanabilir. Tek tek metin bloklarının ve besin öğelerinin arka plan renkleri de ayarlanabilir.
+
+1. İstediğiniz ürünü bulun ve "Düzenle" düğmesine tıklayın
+1. *Etiket görünüm ayarları* bölümüne gidin
+1. "Genel" bölümünü seçin
+1. "Arka plan rengi" alanına istediğiniz rengin hex renk kodunu girin
+   
+1. Güncelle düğmesine tıklayın
+1. Bu işlem etiketin tamamının arka planı için seçilen rengi kullanmasını sağlayacaktır
+
+---
+
+## Panel Başlığı
+
+Source: https://help.screenstaring.com/tr/docs/itsgot/display-settings/panel-heading
+
+Panel başlığı, etiketin en üstünde yer alan metindir; ör. "Besin değerleri" ("Nutrition Facts"), "Takviye Bilgileri" ("Supplement Facts"), "İlaç Bilgileri" ("Drug Facts") veya "Guaranteed Analysis".
+
+Varsayılan bir başlığı hesabınızın ayarlar sayfasından belirleyebilirsiniz
+
+Bir etiketin başlığı *Etiket görünüm ayarları* bölümünden ayarlanabilir:
+
+1. İstediğiniz ürünü bulun ve "Düzenle" düğmesine tıklayın
+1. *Etiket görünüm ayarları* bölümüne gidin
+1. "Besin değerleri paneli" bölümünü seçin
+1. "Başlık" alanına istediğiniz metni girin
+   
+1. Güncelle düğmesine tıklayın
+
+Etiketin formatına bağlı olarak başlık HTML ile biçimlendirilebilir (ör. ``, ``) veya farklı bir yazı tipi boyutu kullanılabilir.
+
+---
+
+## Besin Öğesi Sıralaması
+
+Source: https://help.screenstaring.com/tr/docs/itsgot/display-settings/nutrient-order
+
+Besin öğeleri, etiket formatının varsayılan sıralaması yerine istediğiniz herhangi bir sırayla listelenebilir:
+
+1. İstediğiniz ürünü bulun ve "Düzenle" düğmesine tıklayın
+1. Etiket düzenleyicide "Besin öğeleri" bölümüne gidin
+1. "Özel sıralama kullan" seçeneğini işaretleyin
+1. Bir satırı yukarı veya aşağı taşımak için üzerindeki tutamacı (⋮⋮) sürükleyin
+   
+1. Güncelle düğmesine tıklayın
+
+Bu sıralama yalnızca söz konusu etiket tarafından kullanılır; besin öğelerinin başka herhangi bir yerde görünme sırasını değiştirmez.
+
+Özel sıralama "Tablo" ("Tabular") etiket formatında kullanılamaz.
+
+---
+
+## Yazı Tipi
+
+Source: https://help.screenstaring.com/tr/docs/itsgot/display-settings/font
+
+Bir etiket, yerleştirildiği sayfanın yazı tipi yerine kendi yazı tipini kullanabilir:
+
+Bunlar için varsayılan değerleri hesabınızın ayarlar sayfasından belirleyebilirsiniz
+
+1. İstediğiniz ürünü bulun ve "Düzenle" düğmesine tıklayın
+1. *Etiket görünüm ayarları* bölümüne gidin
+1. "Genel" bölümünü seçin
+1. "Yazı tipi URL'si" alanına CSS yazı tipi tanımına yönlendiren bağlantıyı girin, ör. `https://fonts.googleapis.com/css2?family=Open+Sans`
+1. "Yazı tipi ailesi" alanına yazı tipinin aile adını girin, ör. `Open Sans`
+   
+1. Güncelle düğmesine tıklayın
+
+URL, doğrudan bir yazı tipi dosyası değil, `link` HTML etiketi aracılığıyla eklenecek bir CSS yazı tipi tanımı olmalıdır.
+
+---
+
+## Özel CSS
+
+Source: https://help.screenstaring.com/tr/docs/itsgot/display-settings/custom-css
+
+
+
+---
+
+## Besin Öğeleri, İçindekiler ve Diğer Metinler
+
+Source: https://help.screenstaring.com/tr/docs/itsgot/display-settings/nutrients-ingredients-and-other-text/
+
+Görünüm ayarları bir bütün olarak panelle sınırlı değildir. Besin öğeleri, içindekiler ve diğer metinlerin her biri ayrı ayrı yapılandırılabilir:
+
+- **Besin öğeleri** - paneldeki her satırda girinti, yazı tipi, renk ve diğer stil seçeneklerinin ayarlanabileceği bir *Görünüm ayarları* bağlantısı bulunur
+- **İçindekiler ve diğer metinler** - metin alanları, uyarılar ve metin blokları doğrudan ilgili alanın içinden kendi *Format* menüsü kullanılarak biçimlendirilir
+
+Aşağıdaki sayfalarda yer alan seçenekler bu alanlar için geçerlidir:
+
+- [Miktar Birimi ve Yüzde](quantity-unit-and-percentage.md)
+- [Folat, Folik Asit](folate-folic-acid.md)
+- [Amino Asitler](amino-acids.md)
+
+---
+
+## Miktar Birimi ve Yüzde
+
+Source: https://help.screenstaring.com/tr/docs/itsgot/display-settings/nutrients-ingredients-and-other-text/quantity-unit-and-percentage
+
+Varsayılan olarak bir besin öğesinin değeri boşluksuz gösterilir; ör. `5g` ve `10%`. Dilerseniz boşluk eklenebilir:
+
+Bunlar için varsayılan değerleri hesabınızın ayarlar sayfasından belirleyebilirsiniz
+
+1. İstediğiniz ürünü bulun ve "Düzenle" düğmesine tıklayın
+1. *Etiket görünüm ayarları* bölümüne gidin
+1. "Besin değerleri paneli" bölümünü seçin
+1. `5 g` şeklinde görüntülemek için "Miktar ile birim arasına boşluk ekle" seçeneğini işaretleyin
+1. `10 %` şeklinde görüntülemek için "Değer ile yüzde arasına boşluk ekle" seçeneğini işaretleyin
+   
+1. Güncelle düğmesine tıklayın
+
+Aynı bölümdeki "Günlük değer yüzdelerini gösterme" seçeneği ise yüzde sütununu etiketten tamamen kaldırır.
+
+---
+
+## Folat, Folik Asit
+
+Source: https://help.screenstaring.com/tr/docs/itsgot/display-settings/nutrients-ingredients-and-other-text/folate-folic-acid
+
+Her ikisi de mevcut olduğunda folik asit doğrudan folatın altında görüntülenir:
+
+Bu seçenek ABD "Besin Değerleri - Dikey" ("US Nutrition Facts – Vertical") ve "Takviye Bilgileri - Dikey" ("US Supplement Facts – Vertical") etiket formatları için kullanılabilir. Etikette hem folat hem de folik asit yer almadığı sürece herhangi bir etkisi yoktur.
+
+1. İstediğiniz ürünü bulun ve "Düzenle" düğmesine tıklayın
+1. *Etiket görünüm ayarları* bölümüne gidin
+1. "Besin değerleri paneli" bölümünü seçin
+1. "Folat ve folik asidi grupla" seçeneğini işaretleyin
+   
+1. Güncelle düğmesine tıklayın
+
+Bu düzenleme FDA'nın folat ve folik asit etiketleme kılavuzuna uygundur.
+
+---
+
+## Amino Asitler
+
+Source: https://help.screenstaring.com/tr/docs/itsgot/display-settings/nutrients-ingredients-and-other-text/amino-acids
+
+Amino asitler besin öğesi listesinden çıkarılarak panelin alt kısmında kendilerine ait ayrı bir bölüme taşınabilir:
+
+Bu seçenek yalnızca Takviye Bilgileri (Supplement Facts) etiket formatları için kullanılabilir. Hesabınızın ayarlar sayfasından varsayılan bir ayar belirleyebilirsiniz
+
+1. İstediğiniz ürünü bulun ve "Düzenle" düğmesine tıklayın
+1. *Etiket görünüm ayarları* bölümüne gidin
+1. "Besin değerleri paneli" bölümünü seçin
+1. "Amino asitler için ayrı bölüm oluştur" seçeneğini işaretleyin
+   
+1. Güncelle düğmesine tıklayın
+
+Bölüm "Amino Acids" ("Amino Asitler") başlığını taşır ve yalnızca üründe amino asitler bulunduğunda gösterilir.
+
+---
+
+## Etiket Besin Öğelerinden Web Sayfalarına Bağlantı Verme
+
+Source: https://help.screenstaring.com/tr/docs/itsgot/display-settings-links
+
+Aboneliğiniz Premium plan özelliklerini içeriyorsa bir etiketteki besin öğesini veya besin bileşenini istediğiniz bir web sayfasına yönlendiren bağlantıya dönüştürebilirsiniz.
+
+Bağlantı oluşturmak için:
+
+1. Mevcut bir ürün etiketini düzenleyin veya yeni bir etiket oluşturun
+2. Besin öğeleri veya Besin Bileşenleri bölümlerinde bir değer ekleyin ya da düzenleyin
+3. Değer girildikten sonra bir *Görünüm ayarları* bağlantısı göreceksiniz:
+
+4. *Görünüm Ayarları* iletişim kutusunu açmak için bağlantıya tıklayın. *Bağlantı* sekmesindeki *URL* alanına bağlantı vermek istediğiniz sayfayı girin.
+5. Varsayılan olarak bağlantı aynı sayfada açılır. *Yeni pencerede/sekmede aç* seçeneğini işaretleyerek yeni bir pencerede/sekmede açılmasını sağlayabilirsiniz.
+6. Kaydetmek için Kaydet veya Güncelle düğmesine tıklayın
+7. Artık etiket sitenizde görüntülendiğinde besin öğesinden veya besin bileşeninden belirtilen URL'ye yönlendiren bir bağlantı görünecektir:
+
+Bağlantının rengini değiştirmek için [Etiket Tasarımını Değiştirme](https://help.screenstaring.com/tr/docs/itsgot/display-settings) bölümüne bakın.
+
+---
+
+## Etiket Metnini Çevirme
+
+Source: https://help.screenstaring.com/tr/docs/itsgot/translations
+
+Etiket metni, bir çeviri oluşturularak değiştirilebilir.
+Çeviriler etiketteki tüm metinleri değiştirmek için kullanılabilir; yalnızca diller arasında çeviri yapmakla sınırlı değildir.
+
+*Çeviriler* özelliğini kullanmak için önce [etiketin dilini ayarlamanız](https://help.screenstaring.com/tr/docs/itsgot/multi-language#multi-language-label-locale) gerekir.
+Dil ayarlandıktan sonra, bu dil için kaynak metinle eşleşen ve onu kullanıcı tanımlı metinle değiştiren çeviriler oluşturulabilir.
+
+İçindekiler ve uyarılar gibi blok metinlerin çevirisi, etiketin düzenleme sayfasındaki *Çeviriler* bölümünden yapılabilir.
+Bkz. [İçindekiler ve Diğer Blok Metinleri Çevirme](https://help.screenstaring.com/tr/docs/itsgot/multi-language#multi-language-label-translations).
+
+---
+
+## Ürünleri Toplu Olarak İçe Aktarma
+
+Source: https://help.screenstaring.com/tr/docs/itsgot/importing-products
+
+Ürünlerinizi toplu olarak içe aktarmak için:
+
+1. [CSV şablonumuzu indirin](https://help.screenstaring.com/tr/itsgot/images/product-import-template.csv)
+2. Ürün ve besin değerleri verilerinizi ekleyin
+3. Ürün İçe Aktarma sayfasına gidin ve CSV dosyanızı yükleyin
+4. Örnek e-tablonun tüm olası besin öğelerini içermediğini unutmayın; bkz. [E-tabloya Besin Öğeleri Ekleme](#adding-nutrients-to-the-spreadsheet)
+
+CSV şablonu aşağıdaki sütunlar için değerler gerektirir:
+
+- **Label Format** (Etiket Formatı)
+  Şunlardan biri olmalıdır:
+
+  - `ca:legacy:nutrition_facts:vertical`
+  - `de:eu:nutrition_facts:vertical`
+  - `dk:eu:nutrition_facts:vertical`
+  - `se:eu:nutrition_facts:vertical`
+  - `uk:eu:nutrition_facts:vertical`
+  - `us:2016:nutrition_facts:tabular`
+  - `us:2016:nutrition_facts:vertical`
+  - `us:2016:nutrition_facts:emblems`
+  - `us:legacy:nutrition_facts:vertical`
+  - `us:legacy:supplement_facts:vertical_columns`
+  - `us:legacy:supplement_facts:vertical`
+  - `us:2016:supplement_facts:vertical_columns`
+  - `us:2016:supplement_facts:vertical`
+
+- **Bir ürün tanımlayıcı sütunu**
+  Şunlardan biri olmalıdır: Product ID/Variant ID (Ürün Kimliği/Varyasyon Kimliği) veya SKU. Bunlar, ürünü eşleşen bir Shopify ürünüyle ilişkilendirmek için kullanılır.
+
+## E-tabloya Besin Öğeleri Ekleme
+
+İstediğiniz besin öğesi içe aktarılabilir. Örneğin, 1000mg miktarında Omega 3 içe aktarmak için ilgili ürünün satırına *1000mg* değerine sahip bir *Omega 3* sütunu eklersiniz.
+Yüzde karşılama değeri belirtmek isterseniz *Omega 3 %* sütunu eklersiniz:
+
+## Birden Fazla Porsiyon İçeren Besin Değerleri Verileri
+
+Aynı ürüne ait besin değerleri veri gruplarını ayırmak için bir *Comments* sütunu kullanın.
+Örneğin, *Per serving* (Porsiyon başına) ve *Per 100g* (100 g başına) besin değerleri verileriniz varsa her veri grubunu *Comments* sütunlarını kullanarak ayırırsınız:
+
+---
+
+## Birden Fazla Dilde Etiket Oluşturma
+
+Source: https://help.screenstaring.com/tr/docs/itsgot/multi-language
+
+Ürünlerin birden fazla etiketi olabilir. Her etiketin, görüntülendiği dil de dahil olmak üzere kendi ayarları vardır. Bu ayar, etiketin dil/ülke birleşiminden oluşan *Dil* (locale) değeridir.
+Örneğin, bir etiketi İspanya İspanyolcası kullanarak görüntülemek için dil kodu `es-ES`, Meksika İspanyolcası için ise `es-MX` olur.
+Varsayılan olarak etiket, formatının dilini devralır. Örneğin bir ABD Takviye Bilgileri etiketi, Amerikan İngilizcesi için `en-US` dil koduna sahip olacaktır.
+
+## Etiketin Dilini Ayarlama
+
+Bir etiketi farklı bir dilde görüntülemenin ilk adımı dilini değiştirmektir.
+
+1. Uygulamadaki ürün sayfasından *Etiketler* seçeneğine tıklayın:
+
+2. Ardından istediğiniz etiket için *Düzenle* seçeneğine tıklayın:
+
+3. Etiketin sayfasında *Çeviriler* sekmesini seçin. Bu işlem *Dil* alanını görüntüleyecektir:
+
+4. İstediğiniz dili seçin. İstediğiniz dili listede görmüyorsanız [destek ile iletişime geçin](https://screenstaring.com/#contact), ekibimiz ekleyecektir.
+5. Kaydetmek için Güncelle düğmesine tıklayın
+
+Etiketiniz artık seçilen dilde görüntülenecektir.
+Etiketin tasarımı aynı kalır ancak yeni dil aşağıdaki değişikliklere neden olur:
+
+- Etiket üzerindeki doğrudan düzenlenemeyen metinler değişir, örneğin *Porsiyon başına* (*Per serving*)
+- Sistem tarafından tanımlanan besin öğeleri çevrilir
+- Kullanıcı tanımlı besin öğeleri, içindekiler vb. için çeviriler tanımlanmışsa bunlar da çevrilir. Bkz. [İçindekiler ve Diğer Blok Metinleri Çevirme](#multi-language-label-translations).
+
+Şimdi 2. bir etiket oluşturalım. Bu etiket farklı bir dil koduna sahip olacak ve başka bir dile çevrilecektir.
+
+## İçindekiler ve Diğer Blok Metinleri Çevirme
+
+1. Uygulamadaki ürün sayfasından *Etiketler* seçeneğine tıklayın:
+
+2. Etiketler sayfasından *Yeni etiket* düğmesine tıklayın:
+
+3. Varsayılan olarak yeni etiketin formatı mevcut etiketle aynı olacaktır. Dilerseniz değiştirebilirsiniz.
+4. *Çeviriler* sekmesini seçin ve *Dil* alanından istediğiniz değeri belirleyin:
+
+5. İçindekiler, uyarılar, dipnotlar ve daha fazlası için çeviriler ekleyebilirsiniz. Bu değerler,
+   etiket seçilen dilde görüntülenirken kullanılacaktır. Orijinal etiketteki metin etkilenmez.
+6. Kaydetmek için Güncelle düğmesine tıklayın
+
+Artık her biri kendi dil ayarına sahip 2 etiketiniz var:
+
+## Sitenizde Çevirileri Etkinleştirme
+
+[Shopify tema düzenleyiciyi](https://help.screenstaring.com/tr/docs/itsgot/adding-labels/shopify/theme-editor) kullanıyorsanız *Çeviriler* bölümünün altındaki *Etkinleştir* seçeneğini işaretleyerek çevirileri etkinleştirebilirsiniz:
+
+Shopify tema düzenleyiciyi kullanmıyorsanız yerleştirme kodunun `script` etiketine `data-localize="true"` özniteliğini ekleyebilirsiniz. Örneğin:
+
+```html
+<div data-itsgot-user="1234" data-itsgot-label="9999"></div>
+<script src="//itsgot.com/embed.js" data-localize="true" async></script>
+```
+
+Varsayılan olarak kullanıcı, sayfanın `html` etiketindeki `lang` özniteliğiyle eşleşen dili görür. Bu yöntem çoğu sitede çalışır.
+Farklı bir yöntem kullanmanız gerekiyorsa [destek ile iletişime geçin](https://screenstaring.com/#contact).
+
+---
+
+## Etiket Oluşturmak İçin Öğün Bileşenlerini Birleştirme
+
+Source: https://help.screenstaring.com/tr/docs/itsgot/combine-api
+
+Hazır yemek veya restoran siteniz varsa büyük olasılıkla öğün bileşenlerinizi bir kez girmek ve müşterinin seçimine göre bir etiket
+göstermek istersiniz. Örneğin, karbonhidratla birlikte bir protein sunuyorsanız bunların her birinin seçimine göre bir etiket oluşturmak
+istersiniz. Kullanıcı tavuk ve pilav seçerse etiket tavuk ve pilavın birleştirilmiş besin öğelerini içermelidir. Tavuk ve kumpir seçerse etiket
+tavuk ve kumpirin birleştirilmiş besin öğelerini içermelidir vb.
+
+Bu işlem aşağıdaki adımlarla gerçekleştirilebilir:
+
+1. [Bir Shopify ürünüyle ilişkilendirilmemiş etiketler oluşturun](#combine-api-create-component-label)
+2. [Ana Shopify ürünü için bir etiket oluşturun](#combine-api-create-product-label)
+3. [Sitenize Combine API kodunu ekleyin](#combine-api-add-code)
+
+## Bir Shopify Ürünüyle İlişkilendirilmemiş Etiketler Oluşturma
+
+Öğün bileşenlerini kullanabilmek için *Bir Shopify ürünüyle ilişkilendirilmemiş* seçeneği işaretlenmiş bir etiket oluşturmanız gerekir:
+
+*Ad* alanına öğün bileşeninin adını sitenizde göründüğü şekliyle *birebir aynı* olarak girin, örneğin *Tatlı Patates Kızartması (Büyük)*.
+Ardından beslenme bilgilerini girin ve etiketi kaydedin.
+
+## Ana Shopify Ürünü İçin Bir Etiket Oluşturma
+
+Ürün bir paket veya kapsayıcı ise, yani *10 günlük öğle yemeği planı* gibi kendi başına besin değerleri verisi içermeyen bir ürünse bu kısmı atlayabilirsiniz.
+Ürün bir yemek veya öğün bileşeniyse onun için de beslenme bilgilerini girmeniz gerekir.
+
+Bu senaryoda *Bir Shopify ürünüyle ilişkilendirilmemiş* seçeneğini işaretlememelisiniz. Bunun yerine ürün adının ilk birkaç karakterini yazın,
+listeden ürünü seçin, beslenme bilgilerini girin ve kaydedin.
+
+## Sitenize Combine API Kodunu Ekleme
+
+Beslenme bilgilerini uygulamaya girdikten sonra, müşterinin seçimine göre etiketi alıp eklemek için sitenize kod eklemeniz gerekir.
+Bu kod, seçilen varyasyonları almalı ve bunları It's Got Combine API'sine iletmelidir. Bu işlem iki adımdan oluşur:
+
+### 1. Combine API ve Kod Parçacığını Yükleyin
+
+Kod parçacığı ayarlar sayfasında (*Combine API kod parçacığı* bölümünde) bulunabilir. Bu kod parçacığı nereye yerleştirilirse etiket orada gösterilecektir. Sitenizin herhangi bir yerine eklenebilir. [Bu örneğe](https://help.screenstaring.com/tr/docs/itsgot/adding-labels/embed-code) göz atabilirsiniz.
+
+### 2. Seçilen Varyasyonları Alın ve Combine API'yi Çağırın
+
+Bu adım, seçilen varyasyonlara göre oluşturulan etiketi yukarıdaki 1. adımda eklenen kod parçacığına yükleyecektir.
+Seçilen varyasyonların nasıl alınacağı temanıza bağlıdır. Her temaya uyan tek bir çözüm yoktur.
+Yönlendirme için [destek ile iletişime geçebilirsiniz](https://screenstaring.com/#contact), ancak önce [aşağıdaki örneği](#combine-api-example) deneyin.
+
+Combine API aşağıdaki JavaScript çağrısının yapılmasını gerektirir:
+
+`ItsGot.combine(components, options)`
+
+| Bağımsız Değişken | Açıklama |
+| ----------------- | -------- |
+| `components` | Etiketi oluşturulacak öğün bileşenlerini içeren bir metin dizisi (array). Bu değerler o anda seçili olan varyasyonlardan gelecektir. |
+| `options`   | İsteğe bağlı. Aşağıdaki özellikleri içerebilen bir nesne: |
+|             | `format` - Oluşturulacak etiketin formatı. Varsayılan olarak `us:2016:nutrition_facts:emblems` değerini alır. Desteklenen diğer formatlar: `ca:legacy:nutrition_facts:vertical`, `de:eu:nutrition_facts:vertical`, `dk:eu:nutrition_facts:vertical`, `se:eu:nutrition_facts:vertical`, `uk:eu:nutrition_facts:vertical`, `us:2016:nutrition_facts:tabular`, `us:2016:nutrition_facts:vertical`, `us:legacy:nutrition_facts:vertical`, `us:legacy:supplement_facts:vertical_columns`, `us:legacy:supplement_facts:vertical`, `us:2016:supplement_facts:vertical_columns` ve `us:2016:supplement_facts:vertical` |
+|             | `only` - Görüntülenecek besin öğelerinden oluşan bir dizi. Belirtildiğinde yalnızca verilen besin öğelerinin besin değerleri gösterilir; ör. `sodium`, `calories`. Yalnızca `us:2016:nutrition_facts:emblems` formatı için geçerlidir. |
+
+### Combine API Örneği
+
+Bunu ürün açıklamasına veya etiketin görünmesini istediğiniz konumdaki uygun Liquid dosyasına ekleyin
+(hesabınıza ait kod parçacığının ayarlar sayfasında bulunduğunu unutmayın):
+
+```html
+<script async="async" src="//itsgot.com/embed.js"></script>
+<div data-itsgot-user="YOUR_ID" data-itsgot-combine></div>
+```
+
+Ardından şunu ürün (veya benzeri) Liquid şablonuna ekleyin:
+
+```html
+<script>
+  document.addEventListener('DOMContentLoaded', _ => {
+    // ====================
+    // UYARI: getSelectedVariants() bir örnektir ve tüm Shopify temalarında çalışmaz.
+    // Seçilen varyasyonların nasıl alınacağı temanıza bağlıdır. Her temaya uyan tek bir çözüm yoktur.
+    // ====================
+    function getSelectedVariants() {
+      return document.querySelectorAll('[class^=single-option-selector]');
+    }
+
+    function showLabel() {
+      const components = [];
+
+      getSelectedVariants().forEach(element => {
+        if(element.value) components.push(element.value);
+      });
+
+      ItsGot.combineLabels(components, {
+        format: 'us:2016:nutrition_facts:emblems',
+        only: ['calories', 'protein', 'total carbohydrate', 'total fat', 'dietary fiber', 'total sugars']
+      });
+    }
+
+    getSelectedVariants().forEach(element => element.addEventListener('change', showLabel));
+  });
+</script>
+```
+
+---
+
+## Gelişmiş SEO ve AIO İçin Yapılandırılmış Veri Kullanma
+
+Source: https://help.screenstaring.com/tr/docs/itsgot/structured-data
+
+Yapılandırılmış veri, arama motorlarının ve yapay zeka asistanlarının fiyatlar, stok durumu ve ürün özellikleri gibi temel ayrıntıları anında anlayabilmesi için mağazanızın sayfalarına arka plan ürün bilgileri sağlar.
+Bu sayede arama platformları sonuçlarında dikkat çekici Zengin Sonuçlar (Rich Snippets) gösterebilir ve yapay zeka yanıtlarında ürünlerinize doğru şekilde atıfta bulunarak arama görünürlüğünü ve tıklama oranlarını artırır.
+
+It's Got, besin değerleri verilerini ürününüzün yapılandırılmış verilerinin bir parçası olarak çıktı verebilir. Ürün değerlendirmeleri özelliğimizi kullanıyorsanız değerlendirme verileri de çıktıya dahil edilir.
+
+## Shopify
+
+Shopify kullanıcılarının temalarında *SEO için Yapılandırılmış Veri* uygulama yerleştirmesini etkinleştirmesi gerekir. Etkinleştirildiğinde uygulamanın ürün ve varyasyon yapılandırılmış verileri ürün sayfalarında otomatik olarak çıktı verilir.
+
+### Ürün Tanımlayıcıları
+
+Tanımlayıcılar, yapılandırılmış veri parçacıklarının birbirleriyle ilişkilendirilmesini sağlar.
+Shopify temanızda mevcut yapılandırılmış ürün verileri varsa uygulama tarafından çıktı verilen beslenme bilgileri ve/veya değerlendirme bilgileri bunlara otomatik olarak bağlanmalıdır.
+Otomatik olarak bağlanmıyorsa kullanılacak tanımlayıcıyı sizin belirlemeniz gerekir.
+
+Açıkça bir tanımlayıcı belirtmeniz gerekip gerekmediğini öğrenmek için Google'ın [Zengin Sonuçlar Testi](https://search.google.com/test/rich-results) aracını kullanabilirsiniz:
+
+1. [Zengin Sonuçlar Testi](https://search.google.com/test/rich-results) sayfasına gidin
+1. Bir ürün sayfasının URL'sini girin
+1. "URL'yi Test Et" düğmesine tıklayın
+
+Ürününüzün birden fazla kez listelendiğini görürseniz:
+
+[Uygulamada ürün tanımlayıcısını yapılandırmanız](#setting-a-default-product-identifier) gerekecektir.
+
+### Varsayılan Ürün Tanımlayıcısını Ayarlama
+
+Ürün tanımlayıcısı ayarlamak yalnızca [Shopify'ın varsayılan ürün/varyasyon tanımlayıcısını](#product-identifiers) kullanmıyorsanız gereklidir.
+
+Uygulamada bir ürün tanımlayıcısı ayarlamak için önce temanızın şu anda hangi tanımlayıcıyı kullandığını öğrenmeniz gerekir:
+
+1. [Google Zengin Sonuçlar Testi](https://search.google.com/test/rich-results) sayfasına gidin
+1. Bir ürün sayfasının URL'sini girin
+1. "URL'yi Test Et" düğmesine tıklayın
+1. Sonuçlar sayfasında ürünün adına tıklayın. Ürününüzün adını görmüyorsanız önce "Ürün snippet'leri" seçeneğine tıklamanız gerekebilir
+1. Ürün adının altında "id" girdisini bulun:
+
+1. Burada tanımlayıcınız `#product-ID` şeklindedir ve `ID` değeri Shopify ürün kimliğidir. Alan adı kısmını (`https://example.com`) yok sayabilirsiniz.
+1. Ayarlar sayfasının *Yapılandırılmış veri* bölümüne gidin
+1. *Ürün tanımlayıcısı* alanına şunu girin: `#product-{{product_id}}`
+1. Kaydet düğmesine tıklayın
+
+Artık uygulama tarafından oluşturulan yapılandırılmış veriler temanızın mevcut çıktısıyla eşleşecektir.
+
+Varyasyonlar için de bu adımları tekrarlayabilirsiniz (*Varyasyon tanımlayıcısı* alanında); ancak bu durumda Zengin Sonuçlar Testi'ndeki ilk "id" girdisini değil, "hasVariant" altındaki "id" girdisini kullanmanız gerekir:
+
+---
+
+## Değerlendirme İsteği E-postası Alan Adı Doğrulaması
+
+Source: https://help.screenstaring.com/tr/docs/itsgot/review-request-email
+
+Değerlendirme isteği e-postalarını kendi e-posta adresinizi ve alan adınızı kullanarak göndermek için önce alan adının size ait olduğunu doğrulamanız gerekir.
+Alan adınızı doğrulamak, alıcıların e-postanın doğrudan sizden gönderildiğini görmesini sağlar ve e-posta sağlayıcılarının iletilerinize güvenme olasılığını artırır.
+Bu da teslim edilebilirliği iyileştirerek iletilerinizin spam olarak işaretlenmek yerine gelen kutusuna ulaşma ihtimalini yükseltir.
+Aşağıdaki ekran görüntüleri doğrulanmış alan adına sahip olan ve olmayan e-postalar arasındaki farkı göstermektedir.
+
+**Doğrulanmış alan adı olmadan**
+
+*Gönderen* (*From*) adresinin uygulamanın adresini kullandığına ve sitenizin e-postasının *Yanıt e-postası* (*Reply-to*) olarak kullanıldığına dikkat edin.
+
+**Doğrulanmış alan adı ile**
+
+Doğrulanmış bir alan adı kullanmak, *Gönderen* (*From*) alanında kendi özel adresinizi kullanmanıza olanak tanır ve *Yanıt e-postası* adresine olan ihtiyacı ortadan kaldırır.
+
+E-posta alan adı doğrulaması, sitenizin yapılandırmasına gönderim altyapımıza yetki veren DNS kayıtları eklenerek yapılır.
+Alan adı doğrulandığında değerlendirme istekleri e-postası ayarları sayfasındaki *Gönderen e-postası* alanı etkinleştirilir.
+
+## Alan Adınızı Doğrulama
+
+1. Değerlendirme istekleri e-postası ayarları sayfasına gidin
+2. *Gönderen e-postası* alanının yanındaki Alan adını doğrula düğmesine tıklayın
+3. Gönderen alan adınızı girin (ör. `mail.example.com`) ve Alan adını doğrula düğmesine tıklayın.
+4. Bu işlem, alan adınızın DNS ayarlarına eklenmesi gereken birkaç DNS kaydı oluşturacaktır.
+   Kayıtlar, e-posta yapılandırma sayfasındaki Doğrulama bekleniyor / Alan adını doğrula düğmesine tıklanarak görüntülenebilir.
+5. Oluşturulan kayıtları sitenizin DNS yapılandırmasına ekleyin.
+   Ayrıntılı bilgi için [Sitenizin DNS Yapılandırmasına Kayıt Ekleme](#adding-dns-records) bölümüne bakın.
+6. Kayıtları ekledikten sonra doğrulama penceresindeki Kayıtlar eklendi düğmesine tıklayın
+7. DNS değişikliklerinin yayılmasını ve doğrulamanın tamamlanmasını bekleyin. Bu işlem 24 saate kadar sürebilir.
+   Doğrulandığında *Gönderen e-postası* alanı etkinleşecek ve özel bir gönderen adresi belirleyebileceksiniz.
+8. Doğrulama durumunu değerlendirme istekleri e-postası ayarları sayfasından takip edebilirsiniz
+
+## Sitenizin DNS Yapılandırmasına Kayıt Ekleme
+
+Alan adı kimlik doğrulaması, gönderim yaptığınız alan adının kontrolünün sizde olduğunu kanıtlayan birkaç DNS kaydına dayanır.
+Uygulamayı başka bir sekmede açık tutarken bu kayıtları DNS sağlayıcınızın kontrol paneline ekleyin — iki sekme arasında değerleri kopyalayıp yapıştıracaksınız.
+
+Her DNS sağlayıcısının arayüzü biraz farklı göründüğünden burada belirtilen alan adları gördüklerinizle birebir eşleşmeyebilir.
+Kuruluşunuzun DNS ayarlarını normalde siz yönetmiyorsanız ilgili kişiyi sürece dahil edin — BT ekibiniz veya barındırma sağlayıcınız bu kayıtları genellikle birkaç dakika içinde ekleyebilir.
+
+Kayıtları ekledikten sonra değişikliklerin geçerli olması için birkaç dakika bekleyin; uygulama kayıtların eklendiğini doğruladığında kurulum tamamlanacaktır.
+
+---
+
+## API Entegrasyonu
+
+Source: https://help.screenstaring.com/tr/docs/itsgot/api-integration
+
+**API entegrasyonu yalnızca Premium planı kapsamında kullanılabilir.**
+
+API isteklerinin kimliği API anahtarınız kullanılarak doğrulanır.
+Her istekte API anahtarınızı `X-API-Key` üstbilgisine (header) ekleyin.
+Anahtarınızı almak için destek ekibiyle iletişime geçin.
+
+## Temel URL
+
+Tüm API uç noktaları şu adrese görelidir: `https://itsgot.com`
+
+## Sayfalama (Pagination)
+
+Sayfalamayı destekleyen uç noktalarda sonraki ve önceki sayfa URL'leri HTTP `Link` üstbilgisinde bulunabilir.
+
+## Ürünleri Alma
+
+### GET /api/products
+
+**Sorgu Parametreleri:**
+
+- `sku` - Varyasyonun SKU'su (isteğe bağlı)
+- `barcode` - Varyasyonun barkodu (isteğe bağlı)
+- `external_product_id` - Shopify ürün kimliği (isteğe bağlı)
+- `external_variant_id` - Shopify varyasyon kimliği (isteğe bağlı)
+- `page` - Alınacak sayfa (isteğe bağlı)
+- `per_page` - Sayfa başına döndürülecek ürün sayısı; `10`, `25`, `50`, `100` değerlerinden biri olmalıdır (isteğe bağlı, varsayılan: 10)
+
+**curl ile örnek:**
+
+```bash
+curl -H 'X-API-Key: ***' 'https://itsgot.com/api/products?sku=JARFOOD'
+```
+
+**Yanıt (200 OK):**
+
+```json
+[
+  {
+    "id": 1,
+    "name": "Jar of Food",
+    "rating": 0.0,
+    "external_product_id": 123123123,
+    "variants": [
+      {
+        "name": "Spicy",
+        "size": null,
+        "servings_per_container": "1",
+        "serving_size": null,
+        "ingredients": null,
+        "barcode": "834325",
+        "external_variant_id": 789789789,
+        "warnings": null,
+        "instructions": null,
+        "claims": null,
+        "sku": "JARFOOD",
+        "origin_countries": null,
+        "allergens": null,
+        "created_at": "2026-07-30T13:32:38Z",
+        "updated_at": "2026-07-30T13:36:08Z",
+        "kosher": false,
+        "halal": false,
+        "glatt_kosher": true,
+        "organic": false,
+        "dairy": false,
+        "parve": true,
+        "vegan": true,
+        "vegetarian": true,
+        "gmos": null,
+        "gluten": null,
+        "wheat": null,
+        "preservatives": null,
+        "artificial_colors": null,
+        "artificial_flavors": null,
+        "casein": null,
+        "egg": null,
+        "soy": null,
+        "shellfish": null,
+        "tree_nuts": null,
+        "peanuts": null,
+        "fish": null,
+        "seeds": null,
+        "milk": null,
+        "nitrates": null,
+        "nitrites": null,
+        "sesame": null,
+        "coconut": null,
+        "rbst": null,
+        "rbgh": null,
+        "celery": null,
+        "translations": {},
+        "nutrition": [
+          {
+            "id": 1,
+            "calories": 28,
+            "calories_from_fat": null,
+            "calories_from_saturated_fat": null,
+            "comments": "Per 100g",
+            "number": 1,
+            "kilojoules": 114,
+            "created_at": "2026-08-04T18:48:07Z",
+            "updated_at": "2026-08-04T18:48:07Z",
+            "data": [
+              {
+                "id": 1,
+                "percent_allowance": null,
+                "comments": null,
+                "components": null,
+                "quantity": {
+                  "value": "1",
+                  "unit": "mg"
+                },
+                "type": "nutrient",
+                "source": {
+                  "id": 10,
+                  "name": "Iron",
+                  "translations": []
+                },
+                "created_at": "2026-08-04T18:48:07Z",
+                "updated_at": "2026-08-04T18:48:07Z"
+              },
+              {
+                "id": 2,
+                "percent_allowance": null,
+                "comments": null,
+                "components": null,
+                "quantity": {
+                  "value": "2",
+                  "unit": "g"
+                },
+                "type": "nutrient",
+                "source": {
+                  "id": 8,
+                  "name": "Protein",
+                  "translations": []
+                },
+                "created_at": "2026-08-04T18:48:07Z",
+                "updated_at": "2026-08-04T18:48:07Z"
+              }
+            ]
+          }
+        ],
+        "labels": [
+          {
+            "id": 10,
+            "format": "au_nutrition_facts_vertical",
+            "locale": "en-AU",
+            "target_device": null
+          }
+        ]
+      }
+    ]
+  }
+]
+```
+
+## Etiketi Belirtilen Bir Formatta Dışa Aktarma
+
+### GET /api/products/PRODUCT_ID/labels/LABEL_ID/export.FORMAT
+
+**Zorunlu parametreler:**
+
+- `PRODUCT_ID` - Dışa aktarmak istediğiniz etiketin ürün kimliği
+- `LABEL_ID` - Dışa aktarmak istediğiniz etiketin kimliği
+- `FORMAT` - Dışa aktarılacak format. `png`, `jpg`, `pdf` veya `html` değerlerinden biri olmalıdır
+
+**İsteğe bağlı sorgu parametreleri:**
+
+- `width` - Yalnızca görseller için. Etiketi belirtilen genişlikte dışa aktarır. Varsayılan olarak etiketin genişliğinin 2 katıdır.
+- `height` - Yalnızca görseller için. Etiketi belirtilen yükseklikte dışa aktarır. Varsayılan olarak en boy oranı korunur ve yükseklik belirtilen genişliğe göre hesaplanır.
+- `background_color` - Yalnızca görseller için. Etiket yeniden boyutlandırıldığında en boy oranını korumuyorsa kullanılacak arka plan rengi.
+
+**curl ile örnek:**
+
+```bash
+curl -H 'X-API-Key: ***' 'https://itsgot.com/api/products/123/labels/789/export.jpg' > product.jpg
+```
+
+---
+
+## Sıkça Sorulan Sorular
+
+Source: https://help.screenstaring.com/tr/docs/itsgot/faq
+
+Sorunuzu burada göremiyor musunuz? Lütfen bizimle iletişime geçin, size yardımcı olmaktan memnuniyet duyarız.
+
+## Etiketler Kendi Dilimde veya Ülkemin Formatında Mevcut Değil
+
+Lütfen [destek ekibimizle iletişime geçin](https://screenstaring.com/#contact); gerekli çevirileri ve/veya formatları ekleyebiliriz.
+
+## Etiket Kısmen Görünüyor veya Tamamen Yüklenmiyor
+
+Bu durum genellikle etiket bir sekme (tabs), akordeon veya benzeri bir bileşen içine eklendiğinde ortaya çıkar. Çoğu durumda bu sorunu
+ayarlar sayfasındaki *Ekleme gecikmesi* alanını ayarlayarak çözebilirsiniz.
+
+Uygun gecikme süresi siteye göre değişir ancak genellikle 3,5 saniye olarak ayarlamak sorunu çözecektir.
+
+---
+
+## Uygulamayı Kaldırma
+
+Source: https://help.screenstaring.com/tr/docs/itsgot/uninstalling
+
+Uygulamayı kaldırmadan önce mevcut ürün etiketlerinin kaldırılması gerekir.
+Buna şunlar dahildir:
+
+1. Ürün açıklamalarınıza otomatik olarak eklenen etiketler
+2. Yerleştirme kodu aracılığıyla manuel olarak eklenen etiketler
+
+## Ürün Açıklamalarınıza Otomatik Olarak Eklenen Etiketler
+
+Bu etiketler, tüm etiketleriniz silinerek kaldırılabilir. Bunu yapmak için:
+
+1. Etiketlerim sayfasını ziyaret edin
+2. Otomatik olarak eklenen her etiket için Sil düğmesine tıklayın:
+
+Yardıma ihtiyacınız olursa destek ekibimizle iletişime geçin.
+
+## Yerleştirme Kodu Aracılığıyla Manuel Olarak Eklenen Etiketler
+
+Sitenize manuel olarak eklediğiniz yerleştirme kodları otomatik olarak kaldırılmaz; bunları kendiniz kaldırmanız gerekir.
+Yardıma ihtiyacınız olursa destek ekibimizle iletişime geçin.
+
+---
+
+## Değişiklik Günlüğü
+
+Source: https://help.screenstaring.com/tr/docs/itsgot/changelog
+
+It's Got uygulamasındaki önemli değişikliklerin özeti.
+
+## 2026
+
+### 25 Ağustos
+
+- Belirli etiket formatlarına kullanıcı tanımlı özel metin blokları ekleme desteği
+- Etiket besin öğelerinin ve besin bileşenlerinin arka plan rengini değiştirme desteği
+- Zengin metin düzenleyicide hap şeklinde metin kutuları (pill) ekleme desteği
+- Zengin metin düzenleyicide görsel yükleme desteğinin ek etiket formatlarını kapsayacak şekilde genişletilmesi
+- Shopify tema düzenleyici uzantısına ürün etiketini açılır pencerede (popup) açma seçeneği eklenmesi
+
+### 12 Ağustos
+
+- Ürün ve besin değerleri verilerini almak için API uç noktaları eklenmesi
+- Etiketleri çeşitli formatlarda dışa aktarmak için API uç noktası eklenmesi
+- Kanada etiketlerine ürün adlarının dahil edilmesi desteği
+- ABD ve Avustralya etiketleri için "Porsiyon" ("Servings per") seçeneği desteği
+
+### 5 Ağustos
+
+- Besin öğesi görünüm ayarı seçeneklerinin ek etiket formatlarını kapsayacak şekilde genişletilmesi
+- Avustralya alerjenler, beyanlar ve uyarılar giriş alanları için zengin metin düzenleyici kullanılması
+- Zengin metin düzenleyicide bağlantı ekleme desteği
+- Zengin metin düzenleyicide özel karakterler ve yatay çizgiler ekleme desteği
+
+### 30 Temmuz
+
+- Seçili metni büyük harfe dönüştürmek için zengin metin düzenleyiciye büyük harf (Uppercase) menü öğesi eklenmesi
+- Ürün değerlendirmeleri toplama desteği
+- Kullanıcı tanımlı besin öğesi sıralamasının çoğu etiket formatını kapsayacak şekilde genişletilmesi
+
+### 16 Temmuz
+
+- Yüzde karşılama değerine ve diğer etiket öğelerine boşluk seçenekleri eklenmesi
+- İçindekiler ve beyanlar alanlarında metin etrafına kutu ekleme desteği
+
+### 17 Haziran
+
+- Yeni etiket varsayılanlarını mevcut etiketlere uygulama desteği
+- Genel panel yazı tipi boyutu ve renk varsayılanları desteği
+
+### 20 Mart
+
+- Zengin metin düzenleyicide görsel yükleme desteği
+
+### 25 Şubat
+
+- Tüm dipnot giriş alanlarının zengin metin düzenleyiciye dönüştürülmesi
+- Besin öğelerini ve besin bileşenlerini web sayfalarına bağlama desteği
+- Besin bileşenlerinin görünümünü değiştirme desteği
+- AB takviye bilgileri etiketlerinde kullanıcı tanımlı etiket başlıkları belirleme desteği
+- Besin değerleri panelinin yazı tipi boyutunu ayarlama desteği
+- Besin değerleri etiketlerine özel besin öğeleri ekleme desteği
+- %GD / Günlük Değer (%DV / Daily Value) başlıklarına yıldız işareti (*) ekleme desteği
+
+### 29 Ocak
+
+- Ek besin değerleri paneli stilleri desteği: kenarlık stilleri, kenarlık rengi ve dolgu (padding)
+- Çoğu etiket formatına zengin metin başlıkları ekleme desteği
+
+## 2025
+
+### 11 Aralık
+
+- ABD, takviye, Birleşik Krallık, Avustralya ve Kanada etiketleri için kullanıcı tanımlı dipnot desteği
+- Folat ve folik asidi gruplama desteği
+- Kullanıcı tanımlı besin öğelerini yönetmek için arayüz
+
+### 8 Ekim
+
+- Kullanıcı tanımlı besin bileşeni sıralaması desteği
+- Birleşik Krallık ve Avustralya etiketleri için kullanıcı tanımlı dipnot desteği
+- Ürün etiketi çevirilerini toplu olarak içe aktarma desteği
+
+### 30 Temmuz
+
+- Kullanıcı tanımlı besin öğesi sıralaması desteği
+- Shopify tema uzantısında kullanıcı tanımlı varyasyon seçici belirtme desteği
+
+### 22 Mayıs
+
+- Tema özelleştirme üzerinden etiketleri blok olarak eklemek için Shopify tema uzantısı
+- Ürün etiketlerini görsel olarak dışa aktarma desteği
+
+### 20 Nisan
+
+- Ürün etiketi genişliğini yüzde olarak ayarlama desteği
+- Birleşik Krallık ve Avustralya formatları için kullanıcı tanımlı besin öğeleri desteği
+- Pek çok dil ve etiket formatında etiket metnini çevirme desteği
+
+### 30 Ocak
+
+- Etiket üzerinde ürün adını görüntüleme desteği
+
+## 2024
+
+### 31 Aralık
+
+- Ürün etiketi stilleri için varsayılan değerler belirleme desteği
+- Etiket başlığını değiştirmek için zengin metin düzenleyici kullanılması
+- ABD etiketlerinde porsiyon bilgisinin isteğe bağlı hale getirilmesi
+
+...
+
+---
+
+# Product Expiration Dates
+
+## Product Expiration Dates Kullanım Kılavuzu
+
+Source: https://help.screenstaring.com/tr/docs/product-expiration-dates/
+
+[Product Expiration Dates uygulaması](https://apps.shopify.com/expiration-dates?utm_source=screenstaring-documention&utm_medium=web&utm_campaign=app-link), son tüketim/kullanma tarihlerini, parti numaralarını ve malzemeleri mal kabulden satışa kadar takip etmenizi sağlayan, bozulabilir ürünleriniz için tam kapsamlı bir envanter yönetim sistemidir.
+Son kullanma bilgileri tüketicilere çeşitli şekillerde sunulabilir. FEFO, FIFO ve özel envanter yönetim yöntemlerini destekler.
+
+- [Envanter Yönetim Yönteminizi Seçme](https://help.screenstaring.com/tr/docs/product-expiration-dates/selecting-inventory-management-method)
+- [Ürünlere Son Kullanma Verisi Ekleme](https://help.screenstaring.com/tr/docs/product-expiration-dates/adding-expiration-data)
+- [Son Kullanma Verilerini Toplu Olarak İçeri Aktarma](https://help.screenstaring.com/tr/docs/product-expiration-dates/batch-import)
+- [Tarih ve Saat Biçimini Değiştirme](https://help.screenstaring.com/tr/docs/product-expiration-dates/date-format)
+- [Son Kullanma Tarihi Yaklaşan Envanter Partilerini Otomatik Olarak Kaldırma](https://help.screenstaring.com/tr/docs/product-expiration-dates/removing-expiring-batches)
+- [E-posta Bildirimleri](https://help.screenstaring.com/tr/docs/product-expiration-dates/notifications)
+- [Sitenize Son Kullanma Verisi Ekleme](https://help.screenstaring.com/tr/docs/product-expiration-dates/shopify-pages)
+- [Son Kullanma Tarihi Yaklaşan Ürünleri İndirimli Satma](https://help.screenstaring.com/tr/docs/product-expiration-dates/discounts)
+- [Seçilen Ülkeye Göre Tarih Biçimini Değiştirme](https://help.screenstaring.com/tr/docs/product-expiration-dates/localizing-dates)
+- [Sipariş Envanter Partisi Konum Ataması](https://help.screenstaring.com/tr/docs/product-expiration-dates/order-batch-location-assignment)
+- [Envanter Aktarımları](https://help.screenstaring.com/tr/docs/product-expiration-dates/inventory-transfers)
+- [Envanter İletimi](https://help.screenstaring.com/tr/docs/product-expiration-dates/inventory-push)
+- [Bildirimler, Sipariş Yazdırma ve İrsaliyeler](https://help.screenstaring.com/tr/docs/product-expiration-dates/notifications-and-packing-slip)
+- [Shopify Satış Noktası (POS) Entegrasyonu](https://help.screenstaring.com/tr/docs/product-expiration-dates/pos-integration)
+- [Barkod Okuyucu ile Giriş](https://help.screenstaring.com/tr/docs/product-expiration-dates/barcode-scanner)
+- [Shopify'da Sipariş Son Kullanma Tarihlerini ve Parti Numaralarını Görüntüleme](https://help.screenstaring.com/tr/docs/product-expiration-dates/viewing-order-expiry-dates-and-batch-numbers)
+- [Birden Fazla Mağaza Arasında Envanter Paylaşma](https://help.screenstaring.com/tr/docs/product-expiration-dates/sharing-inventory)
+- [Devre Dışı Bırakılmış Ürünler](https://help.screenstaring.com/tr/docs/product-expiration-dates/disabled-products)
+- [Son Kullanma Verisi Meta Alanları](https://help.screenstaring.com/tr/docs/product-expiration-dates/expiration-data-metafields)
+- [Siparişe Atanan Son Kullanma Verileri](https://help.screenstaring.com/tr/docs/product-expiration-dates/expiration-data-orders)
+- [API Entegrasyonu](https://help.screenstaring.com/tr/docs/product-expiration-dates/api-integration)
+
+---
+
+## Envanter Yönetim Yönteminizi Seçme
+
+Source: https://help.screenstaring.com/tr/docs/product-expiration-dates/selecting-inventory-management-method
+
+Envanter yönetim yöntemi, envanter partilerinin siparişlere nasıl atanacağını belirler. Envanter yönetim yönteminizi
+ayarlar sayfasının *Envanter* sekmesindeki "Envanter yönetim yöntemi" alanından seçebilirsiniz.
+
+Uygulama varsayılan olarak İlk Süresi Dolan İlk Çıkar (FEFO) yöntemini kullanır ancak birden fazla yöntem desteklenmektedir.
+
+## İlk Süresi Dolan İlk Çıkar (FEFO)
+
+Ne zaman teslim alındığına bakılmaksızın en erken son kullanma veya son tüketim tarihine sahip ürünlere satış ya da kullanımda öncelik verilir.
+
+En uygun kullanım alanı: Bozulabilir ürünler, ilaçlar, gıda ürünleri ve raf ömrünün birincil risk olduğu katı son kullanma tarihi kısıtlamalarına sahip tüm envanterler.
+
+### Örnek
+
+- Parti A: Teslim Tarihi 2026-01-10, SKT 2026-12-15
+- Parti B: Teslim Tarihi 2026-02-05, SKT 2026-05-20
+- Parti C: Teslim Tarihi 2026-03-01, SKT 2027-07-10
+
+FEFO kapsamında en erken son kullanma tarihine sahip olduğu için önce Parti B (SKT 2026-05-20) seçilir.
+
+## İlk Giren İlk Çıkar (FIFO)
+
+En eski envanter (en erken teslim alınan) ilk olarak satılır veya kullanılır. Bu yöntem, daha erken teslim alınan ürünlerin yeni stoktan önce depodan çıkması gerektiği varsayımına dayanır.
+
+En uygun kullanım alanı: Bozulmayan ürünler, kademeli eskime riski taşıyan ürünler ve kronolojik akışı korumanın takibi kolaylaştırıp stok yaşlanması olasılığını azalttığı operasyonlar.
+
+### Örnek
+
+- Parti A: Teslim Tarihi 2026-01-10, SKT 2026-06-15
+- Parti B: Teslim Tarihi 2026-02-05, SKT 2028-05-20
+- Parti C: Teslim Tarihi 2026-03-01, SKT 2027-07-10
+
+FIFO kapsamında en erken teslim tarihine sahip olduğu için önce Parti A (Teslim Tarihi 2026-01-10) seçilir.
+
+## Özel
+
+Özel bir envanter yönetim yöntemi, envanter partilerinin siparişlere nasıl atanacağını belirlemek için kendi iş kurallarınızı kullanır.
+FIFO ile FEFO'nun bir karışımını veya tamamen farklı bir mantığı kullanabilir.
+
+Özel bir yöntem kullanmak için [destek ekibiyle iletişime geçin](https://screenstaring.com/#contact).
+
+---
+
+## Ürünlere Son Kullanma Verisi Ekleme
+
+Source: https://help.screenstaring.com/tr/docs/product-expiration-dates/adding-expiration-data/
+
+Ürünlerinize, ürünün envanter partileri sayfasından son kullanma verisi eklenebilir. Ayrıca [son kullanma verilerini toplu olarak içeri aktarabilir](https://help.screenstaring.com/tr/docs/product-expiration-dates/batch-import) veya [bir ürünün barkodunu tarayarak](https://help.screenstaring.com/tr/docs/product-expiration-dates/barcode-scanner) girebilirsiniz. Sağlanabilecek 3 veri kümesi vardır:
+
+-   Envanter Partileri
+-   Kullanım Süresi Değerleri
+-   Ürün İndirimleri
+
+Tanıtım videosunu [buradan](https://youtu.be/vjLB_v1OHpw) izleyebilirsiniz.
+
+## Envanter Partileri
+
+Envanter Partileri temel son kullanma veri kümesidir. Girilen değerler siparişlere atanır, son kullanma bildirimleri göndermek için kullanılır ve bir ürüne ne zaman indirim uygulanacağını belirler.
+Müşterilere ürünlerin tavsiye edilen tüketim tarihlerini ve/veya açıldıktan sonraki kullanım süresi önerisini göstermek için [sitenizde envanter partisi bilgilerini de görüntüleyebilirsiniz](https://help.screenstaring.com/tr/docs/product-expiration-dates/shopify-pages).
+
+Parti oluşturmadan önce [Envanter Yönetim Yönteminizi seçtiğinizden](https://help.screenstaring.com/tr/docs/product-expiration-dates/selecting-inventory-management-method) emin olun
+
+### Envanter Partilerinin Ne Zaman Atanacağı
+
+"Envanter partilerini şu durumda ata" alanı, bir envanter partisinin siparişe ne zaman atanacağını belirler: sipariş verildiğinde veya bir sipariş satır öğesi gönderildiğinde. Varsayılan olarak sipariş verildiğinde atanır. Örneğin, İlk Süresi Dolan İlk Çıkar (FEFO) envanter yönetim yöntemi kullanılıyorsa yeni siparişlere son kullanma tarihi en yakın olan parti atanır. Hangi konumun seçileceğini yapılandırmak için [Sipariş Envanter Partisi Konum Ataması](https://help.screenstaring.com/tr/docs/product-expiration-dates/order-batch-location-assignment) sayfasına bakın.
+
+### SKT, Parti No., Miktar ve Konum
+
+*SKT* (*Expires*), ilgili partinin son kullanma tarihidir. *Miktar* (*Quantity*), kullanılabilir adettir (ancak aşağıdaki *Kullanılabilir ve Eldeki Miktar* bölümüne bakın). *Konum* (*Location*), partinin bulunduğu Shopify konumudur. *Parti No.* (*Batch*) parti numarasıdır ve isteğe bağlıdır. İlgili ürün veya varyant için Shopify'daki kullanılabilir miktarı "Miktar" bağlantısına tıklayarak görüntüleyebilirsiniz:
+
+Örneğin, Ürün A'nın Shopify'daki Warehouse konumunda miktarı 10 olsun. Bu 10 adedin 6'sının son kullanma tarihi 2025'te, 4'ünün ise 2024'te doluyor. Bu durum uygulamaya aşağıdaki kayıtların girilmesiyle sonuçlanır:
+
+-   SKT: `2025-01-01`, Miktar: `6`, Konum: `Warehouse`
+-   SKT: `2024-11-21`, Miktar: `4`, Konum: `Warehouse`
+
+### Fatura No., Lot No., Teslim Tarihi, Üretim Tarihi, Açıklamalar vb...
+
+Her envanter partisiyle ek veriler ilişkilendirilebilir. *Partiler* sekmesindeki dişli çark simgesine tıklayıp bu alanların görüntülenmesini etkinleştirerek değer atayabilirsiniz:
+
+İstediğiniz alanları seçin ve Kaydet düğmesine tıklayın.
+
+### Kullanılabilir ve Eldeki Miktar
+
+Envanter İletimi kullanıyorsanız eldeki (on hand) veya kullanılabilir (available) miktarı ayarlayabilirsiniz. Daha fazla bilgi için [Envanter İletimi](https://help.screenstaring.com/tr/docs/product-expiration-dates/inventory-push) belgelerine bakın.
+
+### Gönderim Konumlarını Yapılandırma
+
+Bkz. [Sipariş Envanter Partisi Konum Ataması](https://help.screenstaring.com/tr/docs/product-expiration-dates/order-batch-location-assignment).
+
+### Sonrasında Ne Olur?
+
+İlk Süresi Dolan İlk Çıkar (FEFO) envanter yönetim yöntemini kullandığınızı, bir ürün için envanter partisi verilerini girdiğinizi ve "Envanter partilerini şu durumda ata" seçeneğinden "Sipariş verildiğinde" değerini seçtiğinizi varsayalım. Artık bu ürün için bir sipariş verildiğinde uygulama, siparişe atanan konumdaki (mağaza içi siparişler için) son kullanma tarihi en yakın envanter partisini ya da siparişe atanmış bir konum yoksa girilen değerler arasından son kullanma tarihi en yakın envanter partisini atar. Bir satır öğesi yeniden stoğa eklenirse/iade edilirse vb. son kullanma tarihi en yakın envanter partisi serbest bırakılır ve gelecekteki siparişlere atanmak üzere tekrar kullanılabilir hale gelir.
+
+Bir siparişe hangi envanter partisinin atandığını uygulamanın *Siparişler* sayfasında görebilirsiniz.
+
+Ayrıca [son kullanma ile ilgili bilgileri sitenizde görüntüleyebilir](https://help.screenstaring.com/tr/docs/product-expiration-dates/shopify-pages) veya [irsaliyenize ya da bildirimlerinize ekleyebilirsiniz](https://help.screenstaring.com/tr/docs/product-expiration-dates/notifications-and-packing-slip).
+
+## Kullanım Süresi Değerleri
+
+Bu, sitenizde görüntülenebilecek ek bir bilgidir. Üreticinin ürün açıldıktan sonra ürünü kullanmayı veya tüketmeyi önerdiği süreyi ifade eder. Örneğin, Envanter Partileri'nden `tavsiye edilen tüketim tarihi: 1 Temmuz 2025` ve buradan `30 gün içinde tüketin` bilgisini gösterebilirsiniz.
+
+## Ürün İndirimleri
+
+***Ürün indirimleri Premium Planı ve üzeri planlarda kullanılabilir***
+
+Ürün indirimleri oluşturmak için [Kural Kümeleri](https://help.screenstaring.com/tr/docs/product-expiration-dates/discounts#rulesets) kullanmanızı öneririz.
+Kural Kümeleri ile ayarlar veya *İndirimler* sekmesi üzerinden belirtilen "eski tip" indirimlerle yapılamayan çok aşamalı indirimler oluşturabilirsiniz.
+
+Ürüne özel indirimler *İndirimler* sekmesinden girilebilir. Bir envanter partisinin son kullanma tarihi yaklaştığında ürünün fiyatı belirtilen yüzde oranında düşürülür.
+
+Bu alanlar için varsayılan değerler, İndirim Ayarları sayfasındaki *Ürün Varsayılanları* bölümünden girilebilir. Uygulamaya yeni ürünler eklenirken buraya girilen değerler *İndirimler* sekmesindeki alanları doldurmak için kullanılır.
+
+Tüm ürünlerde geçerli genel indirimler yapılandırmak için [Son Kullanma Tarihi Yaklaşan Ürünleri İndirimli Satma](https://help.screenstaring.com/tr/docs/product-expiration-dates/discounts) sayfasına bakın.
+
+---
+
+## Bir Partinin Birim Maliyetini Takip Etme
+
+Source: https://help.screenstaring.com/tr/docs/product-expiration-dates/adding-expiration-data/batch-unit-cost
+
+Shopify'ın "Ürün başına maliyet" ("Cost per item") alanı varyant başına yalnızca tek bir maliyet saklar. Bu alanı güncellemek, farklı fiyatlardan satın alınan teslimatlar arasındaki ayrımı ortadan kaldırabilir.
+Product Expiration Dates uygulaması parti başına maliyet girilmesine olanak tanıyarak kullanıcıların teslimat maliyeti geçmişini doğru şekilde takip etmesini sağlar.
+
+"Birim Maliyet" alanı aracılığıyla her teslimata değer atayabilirsiniz:
+
+1. Envanter partileri sayfasına gidin
+1. *Partiler* sekmesinde dişli çark simgesine tıklayın:
+
+1. Bu işlem ek alanların bulunduğu bir menü açacaktır
+1. "Birim Maliyet (Parti)" seçeneğini işaretleyin
+1. Kaydet düğmesine tıklayın
+
+Artık her parti eklediğinizde "Birim Maliyet" alanı gösterilecektir.
+
+Aynı adımları izleyerek envanter partileri ana sayfasında da parti birim maliyetini görüntüleyebilirsiniz.
+
+---
+
+## Bir Partiye Belge Yükleme
+
+Source: https://help.screenstaring.com/tr/docs/product-expiration-dates/adding-expiration-data/uploading-documents-to-a-batch
+
+***Belge Yükleme desteği Basic Planı kapsamında kullanılamaz***
+
+Analiz Sertifikalarını (COA), organik sertifikalarını, raf ömrü verilerini, güvenlik/mevzuat bilgi formlarını ve daha fazlasını ürünlerinizin envanter partilerine bağlayın.
+Her partiye birden fazla belge eklenebilir. Parti için yüklenen belgeler siparişlerle otomatik olarak ilişkilendirilir ve uygulamadaki sipariş sayfasından görüntülenebilir.
+
+Belge yüklemek için:
+
+1. Uygulamada *Envanter Partileri* sayfasına gidin
+1. Partilerine belge yüklemek istediğiniz ürünü bulun
+1. *Partiler* sekmesinin altında hedef partiyi bulun
+1. "Görüntüle" > "Belgeler" seçeneğine tıklayın
+1. Dosya seçme alanından yüklemek istediğiniz belgeleri seçin
+
+Seçilen belgeler artık ilgili partiyle ilişkilendirilmiştir.
+
+## Ürün Sayfalarına Parti Belgeleri Ekleme
+
+Parti belgeleri, [Shopify tema düzenleyici](https://help.shopify.com/tr/manual/online-store/themes/customizing-themes/theme-editor/using-the-theme-editor#access-the-theme-editor) entegrasyonumuz aracılığıyla ürün sayfalarına eklenebilir ve kullanıcıların erişimine açılabilir. Bu sayede kullanıcılara ilgili ürünün mevcut parti belgelerini görüntüleme olanağı tanıyan [bir bölüm veya blok](https://help.shopify.com/tr/manual/online-store/themes/customizing-themes/theme-editor/using-the-theme-editor#sections-and-blocks) eklenebilir.
+
+Yalnızca herkese açık görünürlüğe sahip belgeler gösterilir. Herkese açık görünürlük, uygulamada bir partinin belgeleri görüntülenirken "Görünürlük" alanından "Herkese Açık" seçilerek ayarlanabilir.
+
+Artık satın alınabilir durumda olmayan partilerle ilişkili belgeler gösterilmez.
+
+Ürün sayfalarınıza parti belgeleri eklemek için:
+
+1.  Shopify tema düzenleyicide temanızı açın
+1.  Tema düzenleyicide ürün şablonunu seçin:
+
+1.  Ürün şablonu içinde istediğiniz görüntüleme konumunu seçin. Bunun için imlecinizi istediğiniz ekleme alanının üzerine getirebilirsiniz:
+
+1.  Blok ekle düğmesine tıklayın ve *Uygulamalar* (*Apps*) bölümünden *Inventory Batch Documents* seçeneğini belirleyin:
+
+1.  Bu işlem ürün şablonuna bir *Inventory Batch Documents* bloğu ekleyecektir:
+
+1.  Yapılandırma seçeneklerine erişmek için bloğa tıklayın. Uygulamada bir partinin belgeleri görüntülenirken "Açıklama" alanından belge açıklaması eklenebileceğini unutmayın.
+
+1.  Kaydet düğmesine tıklayın
+
+Kullanıcılar artık ürünün mevcut envanter partileriyle ilişkili belgeleri görüntüleyebilecektir.
+
+## Bir Sipariş Satır Öğesinin Parti Belgelerini Görüntüleme
+
+Bir sipariş satır öğesine atanan partilerle ilişkili belgeleri görüntülemek için:
+
+1. Uygulamada *Siparişler* sayfasına gidin
+1. Yüklenen belgelerini görüntülemek istediğiniz siparişi bulun
+1. Siparişe tıklayın ve istediğiniz sipariş satır öğesini bulun
+1. "Eylemler" > "Belgeleri görüntüle" seçeneğine tıklayın
+1. Görüntülemek istediğiniz belgenin adına tıklayın
+
+---
+
+## Son Kullanma Verilerini Toplu Olarak İçeri Aktarma
+
+Source: https://help.screenstaring.com/tr/docs/product-expiration-dates/batch-import
+
+Toplu içeri aktarma CSV dosyamızı kullanarak birden fazla son kullanma tarihini ve miktarı tek seferde içeri aktarabilirsiniz. Örnek bir dosyaya [buradan](https://help.screenstaring.com/tr/product-expiration-dates/images/product-expiration-dates-import-template.csv) ulaşabilirsiniz.
+
+"SKU", "Expiration Date", "Quantity" ve "Location Name" sütunları zorunludur. **Son kullanma tarihleri `YYYY-MM-DD` biçiminde sağlanmalıdır.** "SKU" yerine "Barcode" kullanmak için *Parti İçeri Aktarma* sayfasındaki "Satırları şuna göre tanımla" alanında "Barkod" seçeneğini belirleyin.
+
+"Allocate Quantities to Orders When" sütunu hakkında daha fazla bilgi için [Ürünlere Son Kullanma Verisi Ekleme](https://help.screenstaring.com/tr/docs/product-expiration-dates/adding-expiration-data) sayfasına bakın.
+
+CSV dosyası UTF-8 kodlamasını ve alan ayırıcı olarak virgül karakterini (",") kullanmalıdır.
+
+Dosyanız hazır olduğunda içeri aktarma sayfasından yükleyin.
+
+---
+
+## Tarih ve Saat Biçimini Değiştirme
+
+Source: https://help.screenstaring.com/tr/docs/product-expiration-dates/date-format
+
+Uygulamada görüntülenen tarih biçimi yerel ayarınıza göre belirlenir. Yerel ayarınız ayarlar sayfasının *Genel* sekmesinden ("Yerel ayar" alanı) değiştirilebilir. Varsayılan olarak Shopify tarafından sağlanan yerel ayarı kullanırız. Yerel ayarı değiştirmek envanter partilerinin son kullanma tarihlerini etkilemez; yalnızca bunları görüntülemek için kullanılan biçimi değiştirir.
+
+Sitenizde görüntülenen tarih biçimi ise [sitenize son kullanma verisi eklerken](https://help.screenstaring.com/tr/docs/product-expiration-dates/shopify-pages) yapılandırılabilir.
+
+---
+
+## Son Kullanma Tarihi Yaklaşan Envanter Partilerini Otomatik Olarak Kaldırma
+
+Source: https://help.screenstaring.com/tr/docs/product-expiration-dates/removing-expiring-batches
+
+Envanter partilerini son kullanma tarihlerine göre kaldırma işlemi, ayarlar sayfasındaki *Envanter* sekmesinden "Son kullanma tarihi yaklaşan envanteri Shopify'dan kaldır" seçeneği işaretlenerek veya "Envanter Partisini Kaldır" eylemine sahip bir [Kural Kümesi](https://help.screenstaring.com/tr/docs/product-expiration-dates/discounts#rulesets) aracılığıyla yapılabilir.
+
+---
+
+## E-posta Bildirimleri
+
+Source: https://help.screenstaring.com/tr/docs/product-expiration-dates/notifications
+
+Ürünlerin son kullanma tarihlerine ulaşılmadan önce gönderilecek şekilde e-posta bildirimleri yapılandırılabilir. Bildirimler uygulamaya girilen tüm son kullanma tarihlerine uygulanacak şekilde genel olarak, ürünün koleksiyonuna göre veya ürünün türüne göre ayarlanabilir.
+
+## Etkinleştirme
+
+1.  Uygulamanın ayarlarında *E-posta Bildirimleri* sekmesine gidin
+2.  "Bildirimlerin gönderileceği adres" alanına bildirimleri almak istediğiniz e-posta adresini girin. Birden fazla e-posta adresini virgülle ayırabilirsiniz.
+3.  "Bir ürünün son kullanma tarihi dolmadan kaç gün önce bildirim almak istersiniz?" alanına, ürünün son kullanma tarihi dolmadan kaç gün önce bildirim almak istediğinizi girin.
+ Örneğin, bir ürünün son kullanma tarihi 15 Ocak ise ve 10 girilirse bu ürün için 5 Ocak'tan itibaren bildirim alırsınız.
+4.  Kaydetmek için Güncelle düğmesine tıklayın
+
+Bildirimler günde bir kez gönderilir. Son kullanma aralığınız içinde hiçbir ürün yoksa bildirim gönderilmez.
+
+Bildirimleri ürünün koleksiyonuna veya ürün türüne göre almayı tercih ediyorsanız "Bir ürünün son kullanma tarihi dolmadan kaç gün önce bildirim almak istersiniz?" alanına değer girmeyi atlayabilir ve bunun yerine gün sayısını "Koleksiyona Göre" veya "Ürün Türüne Göre" bölümünden ilgili koleksiyona ya da ürün türüne ekleyebilirsiniz. Bu alanlar yalnızca uygulamaya girilmiş ürünlerin değerlerini gösterir.
+
+## Devre Dışı Bırakma
+
+1.  Uygulamanın ayarlarında *E-posta Bildirimleri* sekmesine gidin
+2.  "Bir ürünün son kullanma tarihi dolmadan kaç gün önce bildirim almak istersiniz?" alanındaki değeri silin
+3.  Koleksiyon veya ürün türü bildirimleriniz varsa bildirim ayarlarının yanındaki kırmızı X düğmesine basarak bunları silmeniz gerekir
+4.  Kaydetmek için Güncelle düğmesine tıklayın
+
+Artık bildirim gönderilmeyecektir.
+
+---
+
+## Sitenize Son Kullanma Verisi Ekleme
+
+Source: https://help.screenstaring.com/tr/docs/product-expiration-dates/shopify-pages
+
+Sitenizden son kullanma verilerine erişmek ve/veya bunları görüntülemek mümkündür. Buna son kullanma tarihleri, bu tarihlere ait miktarlar ve kullanım süresi verileri dahildir. Bu bilgileri görüntülemenin en kolay yolu, son kullanma verilerinin [bölüm veya blok olarak](https://help.shopify.com/tr/manual/online-store/themes/customizing-themes/theme-editor/using-the-theme-editor#sections-and-blocks) eklenmesine olanak tanıyan [Shopify tema düzenleyici](https://help.shopify.com/tr/manual/online-store/themes/customizing-themes/theme-editor/using-the-theme-editor#access-the-theme-editor) entegrasyonumuzu kullanmaktır.
+
+1.  Tema düzenleyicide temanızı açın
+1.  Tema düzenleyicide son kullanma verisi eklemek istediğiniz şablonu seçin:
+
+1.  Şablon içinde istediğiniz konumu seçin. Bunun için imlecinizi istediğiniz ekleme alanının üzerine getirebilirsiniz:
+
+1.  Blok ekle düğmesine tıklayın ve *Uygulamalar* (*Apps*) bölümünden *Expiration Data* seçeneğini belirleyin:
+
+1.  Bu işlem seçili şablona bir *Expiration Data* bloğu ekleyecektir:
+
+1.  Ek yapılandırma seçeneklerine erişmek için *Expiration Data* bloğuna tıklayın. Birden fazla varyanta sahip ürünlerde seçili varyantın son kullanma verileri gösterilir. Farklı kullanım senaryolarını karşılamak için birden fazla blok eklenebilir; örneğin son kullanma tarihlerini göstermek için 1 blok, kullanım süresi verilerini göstermek için ise başka bir blok ekleyebilirsiniz.
+1.  Kaydet düğmesine tıklayın
+
+## Kod Parçacığımızı Temanıza Ekleme
+
+**Son kullanma verisi ekleme işlemi [Shopify tema entegrasyonumuz](https://help.screenstaring.com/tr/docs/product-expiration-dates/shopify-pages) aracılığıyla yapılmalıdır. Kod parçacığını doğrudan eklemek yalnızca özel durumlar için gereklidir.**
+
+1.   shopify.toString()}>Shopify yöneticisine gidin
+2.  [Temanızın kod düzenleyicisini açın](https://shopify.dev/docs/storefronts/themes/tools/code-editor#accessing-the-code-editor)
+3.  [Yeni bir tema dosyası ekleyin](https://shopify.dev/docs/storefronts/themes/tools/code-editor#adding-theme-files)
+    -   "snippets" dizinine tıklayın
+    -   "Yeni snippet ekle" ("Add new snippet") düğmesine tıklayın
+    -   Dosya adı olarak `ss-product-expiration-dates` kullanın
+    -   "Bitti" ("Done") düğmesine tıklayın
+4.  Bu işlem düzenleyicide `snippets/ss-product-expiration-dates.liquid` adında yeni bir boş sekme açacaktır
+5.  [Liquid kod parçacığımızdaki](https://help.screenstaring.com/tr/product-expiration-dates/images/ss-product-expiration-dates.txt) kodu kopyalayıp sekmeye yapıştırın
+6.  Kaydet düğmesine tıklayın
+
+## Son Kullanma Verilerini Görüntüleme
+
+[Kod parçacığımızı temanıza ekledikten](https://help.screenstaring.com/tr/docs/product-expiration-dates/shopify-pages#adding-liquid-snippet) sonraki adım, onu son kullanma verilerinin görüntülenmesini istediğiniz konumda oluşturmaktır (render etmektir). Bu işlem Shopify yöneticisindeki tema özelleştirme sayfasından yapılabilir.
+
+1.  Tema düzenleyicide temanızı açın
+1.  Tema düzenleyicide "Ürünler" ("Products") ve ardından "Varsayılan ürün" ("Default product") (veya istediğiniz şablon hangisiyse onu) seçin
+1.  Şablon (Template) bölümünde "Blok ekle" ("Add block") seçeneğine tıklayın
+1.  "Özel Liquid" ("Custom liquid") veya mevcut değilse "HTML" seçeneğini belirleyin ("HTML" bloğunun Liquid desteklemesi gerektiğini unutmayın)
+
+-   Temanızda "Özel Liquid" veya "HTML" seçeneği yoksa kod parçacığını temanızda manuel olarak oluşturmanız gerekir
+-   Bu işlem [tema kod düzenleyicisi](https://shopify.dev/docs/themes/tools/code-editor) aracılığıyla yapılabilir
+-   Yardıma ihtiyacınız olursa lütfen [destek ekibiyle iletişime geçin](https://screenstaring.com/#contact)
+
+1.  Seçildikten sonra Özel Liquid bloğunu son kullanma verilerinin görüntülenmesini istediğiniz konuma taşıyabilirsiniz
+1.  Az önce eklediğiniz Özel Liquid bloğuna tıklayın
+1.  "Özel Liquid" (veya benzeri) alanına istediğiniz oluşturma kodunu yapıştırın (örnekler için aşağıdaki bölüme bakın)
+1.  Kaydet düğmesine tıklayın
+
+## Kullanıcının Diline/Bölgesine Göre Son Kullanma Tarihlerini Görüntüleme
+
+Sitenizi birden fazla dilde görüntülüyorsanız o anda seçili olan dile ve/veya bölgeye göre son kullanma tarihi biçimini ve metnini değiştirebilirsiniz. Son kullanma tarihini varsayılan kodla oluşturmak yerine:
+
+```liquid
+{% render "ss-product-expiration-dates", product: product, prefix: "Best by:", format: "%B %d, %Y" %}
+```
+
+Seçili dili ve/veya bölgeyi kontrol edip son kullanma tarihini ve metnini belirli bir biçimde göstermek için aşağıdaki kodu kullanabilirsiniz:
+
+```liquid
+{% assign locale = request.locale.iso_code %}
+{% assign lang = locale | split: "-" | first %}
+{% if lang == "es" %}
+  {% render "ss-product-expiration-dates", product: product, prefix: "Consúmase antes de:", format: "%d/%m/%Y" %}
+{% elsif lang == "de" %}
+  {% render "ss-product-expiration-dates", product: product, prefix: "Mindestens haltbar bis:", format: "%d.%m.%Y" %}
+{% else %}
+  {% render "ss-product-expiration-dates", product: product, prefix: "Best by:", format: "%B %d, %Y" %}
+{% endif %}
+```
+
+Burada dil İspanyolca (`"es"`) ise `"Consúmase antes de:"` metni gösterilir ve tarih `DD/MM/YYYY` biçiminde görüntülenir. Dil Almanca (`"de"`) ise metin ve tarih Almanca konuşan kullanıcılar için uygun biçimde gösterilir. Dil bu ikisinden biri değilse tarih İngilizce konuşan kullanıcılar için uygun biçimde gösterilir.
+
+Metni kullanıcının diline **ve** ülkesine göre görüntülemek isterseniz `locale` değişkenini kontrol eden bir koşul ekleyebilirsiniz. Aşağıdaki örnekte kullanıcı İspanya'daysa tarihi `YYYY/MM/DD` biçiminde, İspanyolca konuşulan başka bir ülkedeyse `DD/MM/YYYY` biçiminde gösteriyoruz:
+
+```liquid
+{% assign locale = request.locale.iso_code %}
+{% assign lang = locale | split: "-" | first %}
+{% if locale == "es-ES" %}
+ {% render "ss-product-expiration-dates", product: product, prefix: "Consúmase antes de:", format: "%Y/%m/%d" %}
+{% elsif lang == "es" %}
+  {% render "ss-product-expiration-dates", product: product, prefix: "Consúmase antes de:", format: "%d/%m/%Y" %}
+{% elsif lang == "de" %}
+  {% render "ss-product-expiration-dates", product: product, prefix: "Mindestens haltbar bis:", format: "%d.%m.%Y" %}
+{% else %}
+  {% render "ss-product-expiration-dates", product: product, prefix: "Best by:", format: "%B %d, %Y" %}
+{% endif %}
+```
+
+---
+
+## Son Kullanma Tarihi Yaklaşan Ürünleri İndirimli Satma
+
+Source: https://help.screenstaring.com/tr/docs/product-expiration-dates/discounts
+
+Ürünler, son kullanma aralığı içinde bir envanter partisi içerdiğinde indirimli olarak satılabilir. İndirimleri yapılandırmanın iki yolu vardır: 1) [eski yöntem](https://help.screenstaring.com/tr/docs/product-expiration-dates/discounts#legacy-discounts) 2) [kural kümeleri](https://help.screenstaring.com/tr/docs/product-expiration-dates/discounts#rulesets). Kural kümeleri önerilen yöntemdir ve çok aşamalı/kademeli indirimler yapılandırmanıza olanak tanır. Örneğin, bir ürüne son kullanma tarihinden 100 gün önce %10 indirim, ardından son kullanma tarihinden 5 gün önce %30 indirim uygulayabilirsiniz.
+
+Her yönteme ilişkin belgeleri aşağıda bulabilirsiniz.
+
+## Kural Kümeleri
+
+***Kural kümeleri yalnızca Platinum Planı kapsamında kullanılabilir***
+
+Kural kümeleri, bir ürüne uygulanacak bir dizi kriter tanımlamanıza ve kriterler eşleştiğinde eylemler çalıştırmanıza olanak tanır. Kural kümeleri yalnızca indirimler için değildir; etiket eklemek veya kaldırmak, bir ürünün başlığını değiştirmek ve daha fazlası için de kullanılabilir! Bir örneğe bakalım. Bir ürüne aşağıdaki koşullara göre indirim uygulamak istediğinizi varsayalım:
+
+-   Son kullanma tarihinden 100 gün önce: %10 indirim
+-   Son kullanma tarihinden 14 gün önce: %30 indirim
+-   Son kullanma gününde: %50 indirim
+-   Son kullanma tarihinden 5 gün sonra: süresi dolan partileri kaldır
+
+Bu işlem, 4 kural içeren tek bir kural kümesi oluşturularak gerçekleştirilebilir. Her kural istenen kriterleri (100 gün önce, 14 gün önce vb.) ve eylemleri (%10 indirim, %30 indirim vb.) içerir. Bir kuralın kriterleri eşleştiğinde ilişkili eylemleri çalıştırılır.
+
+**Not:** İndirim yüzdeleri, indirimin uygulandığı andaki ürün fiyatını temel alır. İndirimi orijinal (indirim öncesi) fiyat üzerinden hesaplamak istiyorsanız her aşamada "İndirim Ekle" eyleminin yanına bir "İndirimi Kaldır" eylemi eklemelisiniz.
+
+### Son kullanma tarihinden 100 gün önce: %10 indirim
+
+1.  Kural kümeleri sayfasına gidin
+2.  "Kural Kümesi Ekle" düğmesine tıklayın
+3.  *Yeni Kural Kümesi* sayfasında kural kümesine bir ad verebilirsiniz
+4.  Oluştur düğmesine tıklayın
+5.  Bu işlem sizi indirim kurallarının eklenebileceği yeni kural kümesinin sayfasına götürecektir
+6.  "Kural ekle" düğmesine tıklayın
+7.  *Kriterler* alanından "Bir Envanter Partisinin Son Kullanma Tarihi Dolmadan Önce" seçeneğini belirleyin
+8.  "Son kullanma tarihinden önceki gün sayısı" alanına `100` girin
+9.  Aşağıdaki *Eylemler* bölümünde "İndirim Ekle" seçeneğini belirleyin
+10.  "İndirim yüzdesi" alanına `10` girin. Shopify'daki karşılaştırma fiyatını indirim öncesi fiyat olarak ayarlamak için "Normal fiyatı karşılaştırma fiyatı olarak kullan" seçeneğini işaretleyin
+11.  Kaydet düğmesine tıklayın
+12.  Artık kural kümesinde tek bir kural var; 3 kural daha eklememiz gerekiyor
+
+### Son kullanma tarihinden 14 gün önce: %30 indirim
+
+1.  Kural kümesinin düzenleme sayfasında "Kural ekle" düğmesine tıklayın
+2.  *Kriterler* alanından "Bir Envanter Partisinin Son Kullanma Tarihi Dolmadan Önce" seçeneğini belirleyin
+3.  "Son kullanma tarihinden önceki gün sayısı" alanına `14` girin
+4.  *Eylemler* bölümünde "İndirim Ekle" seçeneğini belirleyin
+5.  "İndirim yüzdesi" alanına `30` girin
+6.  Kaydet düğmesine tıklayın
+7.  Artık kural kümesinde 2 kural var; 2 kural daha eklememiz gerekiyor
+
+### Son kullanma gününde: %50 indirim
+
+1.  Kural kümesinin düzenleme sayfasında "Kural ekle" düğmesine tıklayın
+2.  *Kriterler* alanından "Bir Envanter Partisinin Son Kullanma Tarihi Dolduktan Sonra" seçeneğini belirleyin
+3.  "Son kullanma tarihinden sonraki gün sayısı" alanına `0` girin. Bu değer kriteri ürünün son kullanma tarihinin dolduğu güne ayarlar
+4.  *Eylemler* bölümünde "İndirim Ekle" seçeneğini belirleyin
+5.  "İndirim yüzdesi" alanına `50` girin
+6.  Kaydet düğmesine tıklayın
+7.  Kural kümesinde 3 kural oldu, geriye 1 kural kaldı!
+
+### Son kullanma tarihinden 5 gün sonra: süresi dolan partileri kaldır
+
+1.  Kural kümesinin düzenleme sayfasında "Kural ekle" düğmesine tıklayın
+2.  *Kriterler* alanından "Bir Envanter Partisinin Son Kullanma Tarihi Dolduktan Sonra" seçeneğini belirleyin
+3.  "Son kullanma tarihinden sonraki gün sayısı" alanına `5` girin
+4.  *Eylemler* bölümünde "Envanter Partisini Kaldır" seçeneğini belirleyin
+5.  Kaydet düğmesine tıklayın
+
+Ortaya çıkan kural kümesi aşağıdaki gibi görünmelidir:
+
+Bu kural kümesi mağazanızdaki tüm ürünlere uygulanacaktır. Bir kural oluştururken "Eşleşen Ürüne Sahip" kriterini seçerek belirli ürünlerle veya varyantlarla sınırlandırabilirsiniz. Son kullanma tarihi yaklaşan partinin miktarları satılırsa kural kümesi geri alınır ve ürün/varyant Kural 1'in eşleştiği andaki fiyatına döndürülür.
+
+"Geriye dönük uygula" seçeneği işaretlenmediği sürece (aşağıya bakın), **bir kural kümesinin kuralları tanımlandıkları sırayla eşleşmelidir.** Örneğin, Kural 1 ve Kural 2 eşleşmeden Kural 3 eşleşmez.
+
+## Geriye Dönük Eşleştirme
+
+Normalde bir kural kümesi, bir envanter partisine yalnızca ilk kuralıyla eşleşerek uygulanmaya başlayabilir. Bir parti bu ilk kuralın zamanlamasını zaten geçmişse —örneğin kural kümesi parti eklendikten sonra oluşturulmuşsa— kural kümesi bu partiye hiçbir zaman uygulanmaz.
+
+"Geriye dönük uygula" seçeneğini işaretlemek, bir partinin mevcut tarihine hangi kural uyuyorsa kural kümesine o kuraldan dahil olmasını sağlar ve daha önceki her kuralın eylemlerini aynı anda uygular. Yukarıdaki örnekte yer alan kural kümesine göre, son kullanma tarihine 10 gün kalmış bir ürüne tek seferde Kural 1 ve Kural 2 ile bunların ilişkili eylemleri uygulanır. 2 gün önce süresi dolmuş bir partiye ise Kural 1 ve Kural 2 tek başlarına artık eşleşmese bile Kural 1, Kural 2 ve Kural 3 birlikte uygulanır.
+
+Bu ilk eşleşmelerden sonra kurallar normal şekilde, yani "Geriye dönük uygula" seçilmemiş gibi uygulanmaya devam eder.
+
+## Eski İndirim Yöntemi
+
+***Eski indirim yöntemi yalnızca Pro Planı (ve üzeri) kapsamında kullanılabilir***
+
+Eski tip indirimler ürünün koleksiyonuna, ürün türüne veya doğrudan ürünün kendisine göre yapılandırılabilir. Bir indirim etkin olduğunda son kullanma tarihi yaklaşan tüm miktarlar satılana ya da ilgili son kullanma tarihleri artık yapılandırılan indirim aralığında olmayacak şekilde değiştirilene kadar devam eder.
+
+**Varsayılan olarak indirim tüm kullanılabilir miktarlara uygulanır.** Örneğin, toplam 10 adet ürününüz varsa ve bunların yalnızca 3 tanesinin son kullanma tarihi yaklaşıyorsa indirim sunduğunuzda müşteri yine de **10** adedi indirimli fiyattan satın alabilir. Bu durum Shopify'ın ürün fiyatlandırma yapısından kaynaklanır. Yalnızca son kullanma tarihi yaklaşan miktar için indirim sunmak istiyorsanız çeşitli seçenekler mevcuttur; mağazanız için en uygun çözümü belirlemek üzere lütfen [destek ekibiyle iletişime geçin](https://screenstaring.com/#contact).
+
+İndirimin veya eski haline döndürülen fiyatın sitenizde görünmesi birkaç dakika sürebilir.
+
+## Ürün Bazında Etkinleştirme
+
+1.  İndirim uygulamak istediğiniz ürün için uygulamaya [son kullanma tarihlerini girin](https://help.screenstaring.com/tr/docs/product-expiration-dates/adding-expiration-data)
+2.  Uygulamadaki ürün sayfasında "İndirimler" sekmesine tıklayın
+3.  "İndirimler" sekmesinde "Bir envanter partisi son kullanma aralığına girdiğinde indirim uygula" seçeneğini işaretleyin
+4.  "İndirim yüzdesi" alanına ürünün normal fiyatından düşmek istediğiniz yüzde oranını girin.
+ Örneğin, ürünün fiyatı 50 ise ve 10 girilirse indirim etkin olduğunda ürün 45 fiyatından satılır.
+5.  "Son kullanma tarihinden önceki indirim günü sayısı" alanına, ürünün son kullanma tarihi dolmadan kaç gün önce indirimi etkinleştirmek istediğinizi girin.
+ Örneğin, bir ürünün son kullanma tarihi 15 Ocak ise ve 10 girilirse ürüne 5 Ocak'tan itibaren indirim uygulanır.
+6.  Kaydet düğmesine tıklayın
+
+## Koleksiyona Göre Etkinleştirme
+
+1.  İndirim uygulamak istediğiniz ürün için uygulamaya [son kullanma tarihlerini girin](https://help.screenstaring.com/tr/docs/product-expiration-dates/adding-expiration-data)
+2.  Uygulamadaki ürün sayfasında "İndirimler" sekmesine tıklayın
+3.  "İndirimler" sekmesinde "Bir envanter partisi son kullanma aralığına girdiğinde indirim uygula" seçeneğini işaretleyin
+4.  "İndirim yüzdesi" alanına ürünün normal fiyatından düşmek istediğiniz yüzde oranını girin.
+ Örneğin, ürünün fiyatı 50 ise ve 10 girilirse indirim etkin olduğunda ürün 45 fiyatından satılır.
+5.  "Son kullanma tarihinden önceki indirim günü sayısı" alanına bir değer girmeyin. Bu değer daha sonraki bir adımda koleksiyon yapılandırılırken girilecektir
+6.  Kaydet düğmesine tıklayın
+7.  Uygulamanın ayarlarında *İndirimler* sekmesine gidin
+8.  "Koleksiyona Göre" bölümüne gidin
+9.  "Başlık" alanında indirimi yapılandırmak istediğiniz koleksiyonu seçin
+10.  "Son kullanma tarihinden önceki gün sayısı" alanına koleksiyondaki ürünlerin son kullanma tarihi dolmadan kaç gün önce indirimin başlayacağını girin.
+ Örneğin, bir ürünün son kullanma tarihi 15 Ocak ise ve 10 girilirse ürüne 5 Ocak'tan itibaren indirim uygulanır.
+11.  Farklı bir koleksiyon eklemek için "Daha fazla ekle" bağlantısına tıklayın
+12.  Güncelle düğmesine tıklayın
+
+## Ürün Türüne Göre Etkinleştirme
+
+1.  İndirim uygulamak istediğiniz ürün için uygulamaya [son kullanma tarihlerini girin](https://help.screenstaring.com/tr/docs/product-expiration-dates/adding-expiration-data)
+2.  Uygulamadaki ürün sayfasında "İndirimler" sekmesine tıklayın
+3.  "İndirimler" sekmesinde "Bir envanter partisi son kullanma aralığına girdiğinde indirim uygula" seçeneğini işaretleyin
+4.  "İndirim yüzdesi" alanına ürünün normal fiyatından düşmek istediğiniz yüzde oranını girin.
+ Örneğin, ürünün fiyatı 50 ise ve 10 girilirse indirim etkin olduğunda ürün 45 fiyatından satılır.
+5.  "Son kullanma tarihinden önceki indirim günü sayısı" alanına bir değer girmeyin. Bu değer daha sonraki bir adımda ürün türü yapılandırılırken girilecektir
+6.  Kaydet düğmesine tıklayın
+7.  Uygulamanın ayarlarında *İndirimler* sekmesine gidin
+8.  "Ürün Türüne Göre" bölümüne gidin
+9.  "Ürün Türü" alanında indirimi yapılandırmak istediğiniz ürün türünü seçin. Yalnızca uygulamaya girilmiş ürünlerin ürün türleri gösterilir.
+10.  "Son kullanma tarihinden önceki gün sayısı" alanına bu ürün türüne sahip ürünlerin son kullanma tarihi dolmadan kaç gün önce indirimin başlayacağını girin.
+ Örneğin, bir ürünün son kullanma tarihi 15 Ocak ise ve 10 girilirse ürüne 5 Ocak'tan itibaren indirim uygulanır.
+11.  Farklı bir ürün türü eklemek için "Daha fazla ekle" bağlantısına tıklayın
+12.  Güncelle düğmesine tıklayın
+
+---
+
+## Seçilen Ülkeye Göre Tarih Biçimini Değiştirme
+
+Source: https://help.screenstaring.com/tr/docs/product-expiration-dates/localizing-dates
+
+Son kullanma tarihi biçimi, kullanıcının seçtiği ülkeye uyacak şekilde değiştirilebilir. Bu işlem Shopify yöneticisindeki [Tema İçeriği Düzenleyicisi](https://help.shopify.com/tr/manual/online-store/themes/customizing-themes/language/change-wording#overview-of-the-language-editor) üzerinden ayarlanan tarih biçimlerine dayanır.
+
+[Shopify tema entegrasyonumuzu](https://help.screenstaring.com/tr/docs/product-expiration-dates/shopify-pages) kullanıyorsanız "Date format" alanından "Custom" seçeneğini belirleyip yerel ayara duyarlı bir Shopify tarih biçimi adı girerek bunu yapabilirsiniz. Örneğin, kullanmak istediğiniz biçimin adı `abbreviated_date` ise şu şekilde yapılandırırsınız:
+
+Shopify, kullanılabilecek tarih biçimi adlarını aşağıdakilerle sınırlandırır:
+
+-   `abbreviated_date`
+-   `basic`
+-   `date`
+-   `date_at_time`
+-   `default`
+-   `on_date`
+-   `short`
+-   `long`
+
+Özel biçim adları kullanılabilir ancak bunlar Shopify tema entegrasyonuyla çalışmaz. Bu durumda [kod parçacığını temanıza manuel olarak eklemeniz](https://help.screenstaring.com/tr/docs/product-expiration-dates/shopify-pages#adding-liquid-snippet) ve biçimi `{{ allocation.time | date: format: "bicim_adiniz" }}` aracılığıyla açıkça belirtmeniz gerekir.
+
+---
+
+## Sipariş Envanter Partisi Konum Ataması
+
+Source: https://help.screenstaring.com/tr/docs/product-expiration-dates/order-batch-location-assignment
+
+Product Expiration Dates uygulaması, envanter partilerinin bir siparişe ne zaman atanacağını yapılandırmanıza olanak tanır: sipariş verildiğinde veya bir sipariş satırı gönderildiğinde. Bkz. [Ürünlere Son Kullanma Verisi Ekleme](https://help.screenstaring.com/tr/docs/product-expiration-dates/adding-expiration-data).
+
+Varsayılan olarak bir ürünün tüm konumlardaki son kullanma tarihi en yakın envanter partisi sipariş satırına atanır (FEFO: İlk Süresi Dolan İlk Çıkar yönetim stratejisi). Gelen siparişe atanmış bir konum varsa &mdash; tipik olarak [Shopify Satış Noktası (POS) siparişleri](https://help.screenstaring.com/tr/docs/product-expiration-dates/pos-integration) &mdash; o konum kullanılır.
+
+Envanter yönetim stratejinizi Ayarlar sayfasının *Envanter* sekmesinden İlk Giren İlk Çıkar (FIFO) olarak değiştirebilirsiniz.
+
+## Shopify Sipariş Yönlendirme Kuralları
+
+***Shopify Sipariş Yönlendirme Kuralları desteği yalnızca Pro Planı (ve üzeri) kapsamında kullanılabilir***
+
+Shopify Sipariş Yönlendirme kuralları tarafından belirlenen bir konumdan envanter partisi atamak için Ayarlar sayfasının *Envanter* sekmesinden "Envanter partilerini Shopify Sipariş Yönlendirme kurallarına göre ata" seçeneğini işaretleyin. Shopify Sipariş Yönlendirme kuralları  shopify.toString() + '/settings/shipping/order_routing'}>Shopify yöneticisinde yapılandırılabilir.
+
+## Belirli Bir Konumdan Envanter Partisi Atama
+
+**[Önceliklendirilmiş gönderim konumları](https://help.shopify.com/tr/manual/locations/setting-up-your-location-fulfillments#set-locations-for-order-fulfillment-priority) kullanıyorsanız bu ayarı belirlemeyin.**
+
+Bir ürünün ["Envanter partilerini şu durumda ata"](https://help.screenstaring.com/tr/docs/product-expiration-dates/adding-expiration-data) ayarı için "Sipariş verildiğinde" seçeneğini kullanıyorsanız ve Shopify'da birden fazla konumunuz olduğu halde **yalnızca tek bir konumdan gönderim yapıyorsanız**, "Envanter partilerini bu konumdan ata" alanını Shopify'daki varsayılan konumunuzla eşleşecek şekilde ayarlamanız gerekir. Bu ayar belirlendiğinde konumu olmayan bir sipariş verilirse Product Expiration Dates uygulaması yalnızca bu konumdaki son kullanma tarihi en yakın partiyi tahsis eder. Ayarlanmazsa uygulama tüm konumlar genelinde son kullanma tarihi en yakın partiyi tahsis eder.
+
+Shopify, mağazanın varsayılan konumunu üçüncü taraf uygulamalarla paylaşmadığından bu değerin açıkça ayarlanması gerektiğini unutmayın.
+
+---
+
+## Envanter Aktarımları
+
+Source: https://help.screenstaring.com/tr/docs/product-expiration-dates/inventory-transfers
+
+***Envanter aktarımı desteği yalnızca Premium ve Platinum planları kapsamında kullanılabilir***
+
+[Shopify envanter aktarımları](https://help.shopify.com/tr/manual/products/inventory/inventory-transfers) desteğini etkinleştirmek için:
+
+-   Ayarlar sayfasındaki *Envanter* sekmesine gidin
+-   "Shopify envanter aktarımları gerçekleştiğinde envanter partilerini taşı" seçeneğini işaretleyin
+-   Güncelle düğmesine tıklayın
+
+Artık Shopify'da bir envanter aktarımı gerçekleştiğinde aktarılan miktara ait envanter partileri aktarımın kaynak konumundan hedef konumuna taşınır. Miktarlar son kullanma tarihi en yakın envanter partisinden başlanarak taşınır. Farklı bir algoritmaya ihtiyacınız varsa destek ekibiyle iletişime geçin.
+
+---
+
+## Envanter İletimi (Eşitleme)
+
+Source: https://help.screenstaring.com/tr/docs/product-expiration-dates/inventory-push
+
+***Envanter iletimi yalnızca Pro Planı (ve üzeri) kapsamında kullanılabilir***
+
+Envanter iletimi, Product Expiration Dates uygulamasını mağazanızın envanteri için "tek doğruluk kaynağı" haline getirerek envanteri önce Shopify yöneticisine girip ardından uygulamada son kullanma tarihi/miktar kırılımıyla tekrar girme zorunluluğunu ortadan kaldırır.
+
+Envanter iletimi etkinleştirildiğinde [envanter miktarlarınızı](https://help.screenstaring.com/tr/docs/product-expiration-dates/adding-expiration-data) Product Expiration Dates uygulamasına bir kez girersiniz; uygulama da ürünlerin Shopify'daki stok sayılarını buna göre ayarlar. Uygulamadaki miktarlar eklendiğinde, güncellendiğinde veya silindiğinde uygulama Shopify'da ilgili düzeltmeleri otomatik olarak yapar.
+
+Yeni bir sipariş veya sipariş durumu değişikliği (iade edildi, yeniden stoğa eklendi vb.) yoluyla gerçekleşen ürün envanteri değişiklikleri Product Expiration Dates uygulamasının varsayılan davranışının bir parçasıdır. **Bunun çalışması için Pro plan aboneliği gerekmez.**
+
+Envanter iletimi etkin olduğunda **envanter yalnızca Product Expiration Dates uygulamasına girilmelidir. Envanteri Shopify yöneticisi üzerinden değiştirmeyin**. Son kullanma tarihleri ve/veya parti numaraları Shopify yöneticisine girilemediği için Shopify yöneticisine girilen değerler uygulama tarafından görülmez. Örneğin, Ürün A için Product Expiration Dates uygulamasına aşağıdaki verileri girdiyseniz:
+
+-   SKT: `2021-11-10`, Miktar: `7`
+-   SKT: `2022-01-01`, Miktar: `12`
+
+Bu değerler Shopify'a iletilir ve Shopify yöneticisinde toplam **kullanılabilir** (available) miktarı 19 olarak görürsünüz. Bunu Shopify yöneticisinde 30 olarak değiştirirseniz Product Expiration Dates uygulaması yeni eklenen 11 adedin hangi tarih(ler)le ilişkilendirilmesi gerektiğini bilemez: 10 Kasım mı, 1 Ocak mı yoksa başka bir tarih mi? Bu nedenle envanter iletimi, Shopify yöneticisine girilen miktarları eşitleyemez.
+
+## Etkinleştirme
+
+1.  Pro Planı veya daha üst bir plana abone olduğunuzdan emin olun
+1.  Ayarlar sayfasını ziyaret edin
+1.  "Envanter partisi miktarlarındaki düzenlemeleri Shopify'a ilet" seçeneğini işaretleyin
+1.  [Paketleri eşitlemek](#bundles) istemiyorsanız "Paket miktarını bileşenlerin kullanılabilirliğine göre ayarla" seçeneğinin işaretini kaldırın
+1.  Ayarlarınızı kaydetmek için Güncelle düğmesine tıklayın
+
+Envanterin Shopify'a iletilebilmesi için son kullanma tarihlerinin konumlarının ayarlanmış olması gerekir.
+
+## Kullanılabilir ve Eldeki Miktarlar
+
+Envanter İletimi varsayılan olarak Shopify'daki kullanılabilir (available) miktarı ayarlar. Premium Planı abonesiyseniz bunun yerine eldeki (on hand) miktarları ayarlayacak şekilde yapılandırabilirsiniz. Bu işlem ayarlar sayfasının *Envanter* sekmesinde "Kullanılabilir miktar yerine eldeki miktarı ayarla" seçeneği işaretlenerek yapılabilir.
+
+## Envanter Partisi Atama
+
+Envanter İletimi kullanılırken bir sipariş satırı gönderildiğinde [ürüne envanter partisi atayamazsınız](https://help.screenstaring.com/tr/docs/product-expiration-dates/adding-expiration-data); atama yalnızca sipariş verildiğinde yapılabilir. Bunun nedeni Shopify'ın envanter miktarlarını yönetme şeklidir: Shopify miktarları sipariş verildiğinde sipariş satırına tahsis eder. Aşağıdaki örneğe bakalım.
+
+Uygulamaya 10 miktar girdiğinizde Shopify'daki kullanılabilir miktara 10 atarız. 2 adetlik bir sipariş verildiğinde Shopify kullanılabilir miktarı 8'e düşürür; ancak gönderim gerçekleşene kadar atama ertelenseydi uygulamada bu miktar ürün gönderilene dek 10 olarak kalırdı. Gönderim gerçekleşmeden önce uygulamaya girip miktarı 12 olarak güncelleseydiniz Shopify'ın kullanılabilir miktarını 12 olarak güncellerdik ki bu hatalı olurdu.
+
+## Varyantlar
+
+Varyantlı bir ürün için envanter iletimi etkinleştirildiğinde, söz konusu ürünün Product Expiration Dates uygulamasına girilmemiş olan tüm varyantlarının envanteri Shopify'da 0 olarak ayarlanır.
+
+## Konumlar
+
+Bir ürünün belirli bir konumda envanter partisi yoksa o konumda stokta yok kabul edilir ve oradaki miktarı 0 olarak ayarlanır. Bunu önlemek için ayarlar sayfasının *Envanter* sekmesindeki "Yok sayılacak yapılandırılmamış konumlar" alanından ilgili konumu seçin. Bu seçenek yalnızca Envanter İletimi etkin olduğunda gösterilir.
+
+## Paketler
+
+Paketlerde Envanter İletimi, paketin miktarını bileşenlerinin miktarlarına göre ayarlar. Örneğin, aşağıdaki ürünler mevcut olsun:
+
+| Ürün | SKU | Kullanılabilir Envanter |
+| --- | --- | --- |
+| Ürün A | X123 | 5 |
+| Ürün B | Y456 | 10 |
+
+Bu ürünleri içeren aşağıdaki yapılandırmaya sahip bir paket oluşturursanız:
+
+| Ürün | SKU | Paketteki Miktar |
+| --- | --- | --- |
+| Ürün A | X123 | 1 |
+| Ürün B | Y456 | 3 |
+
+Sonuç aşağıdaki gibi olur:
+
+| Ürün | SKU | Kullanılabilir Envanter |
+| --- | --- | --- |
+| Paketim | B999 | 3 |
+| Ürün A | X123 | 5 |
+| Ürün B | Y456 | 10 |
+
+Paketin miktarı, içerdiği ürünlerin miktarlarına göre satın alınabilecek maksimum tam paket sayısına (minimum bileşen oranına) ayarlanır. Bir müşteri 6 adet Ürün B satın alırsa envanterler aşağıdaki şekilde eşitlenir:
+
+| Ürün | SKU | Kullanılabilir Envanter |
+| --- | --- | --- |
+| Paketim | B999 | 1 |
+| Ürün A | X123 | 5 |
+| Ürün B | Y456 | 4 |
+
+Paketim her paket için 3 adet Ürün B gerektirdiğinden ve Ürün B'den yalnızca 4 adet Kullanılabilir Envanter kaldığından Paketim'in Kullanılabilir Envanteri 1 olarak ayarlanır.
+
+---
+
+## Bildirimler, Sipariş Yazdırma ve İrsaliyeler
+
+Source: https://help.screenstaring.com/tr/docs/product-expiration-dates/notifications-and-packing-slip
+
+Bu özellik aşağıdaki şablonlara son kullanma tarihleri ve parti numaraları eklemenize olanak tanır:
+
+-   [Shopify Bildirimleri](https://www.shopify.com/admin/settings/notifications) (e-posta parti atanmadan önce gönderildiği için varsayılan olarak sipariş onayı e-postasında geçerli değildir)
+-   [Order Printer](https://apps.shopify.com/order-printer) ve [Shopify Order Printer](https://apps.shopify.com/shopify-order-printer)
+-   [Order Printer Pro](https://apps.shopify.com/order-printer-pro)
+-   [Multi-Label Barcodes Uygulaması](https://apps.shopify.com/multi-label-barcodes)
+-   Ve daha fazlası!
+
+Başlamak için ayarlar sayfasının *Siparişler* sekmesinden `Üçüncü taraf uygulama entegrasyonu için siparişte bir "ek ayrıntılar" kaydı oluştur` seçeneğini işaretleyerek sipariş özelliklerini etkinleştirmeniz gerekir. Etkinleştirdikten sonra aşağıdan entegrasyonunuz için bir kod parçacığı oluşturun.
+
+## Kod Parçacığı
+
+Oluşturulan kod parçacığı, entegrasyonunuza ait uygun Liquid şablonunda son kullanma verilerinin görüntülenmesini istediğiniz konuma eklenebilir. Bu kod parçacığı son kullanma verilerini görüntülemek için mevcut şablonla **birlikte** çalışır; şablonun yerini almak üzere tasarlanmamıştır.
+
+Entegrasyonunuzu listede görmüyorsanız ve yardıma ihtiyacınız varsa lütfen destek ekibiyle iletişime geçin.
+
+### Entegrasyonunuz Listede Yoksa
+
+```liquid
+{% comment %}
+  Code for the Product Expiration Dates app to display a product's expiration date and related
+  informtion in notifications, order printing, & packing slips.
+
+  If you want to hide the expiration date until it's close to a particular number of days
+  set the expires_window_days variable below to the number of desired days instead of blank.
+  For example:
+
+    {% assign expires_window_days = 30 %}
+
+  For assistance contact support at help@screenstaring.com
+{% endcomment %}
+
+{% assign expires_window_days = blank %}
+
+{% capture key %}Expiration Dates {{ line_item.sku }}{% endcapture %}
+{% if attributes[key] != blank %}
+    {% assign batches = attributes[key] | split: "|" %}
+    {% for batch in batches %}
+        {% assign batch_data = batch | split: "," %}
+        {% assign expires_date = batch_data[0] %}
+        {% assign expires_qty = batch_data[1] %}
+        {% assign expires_batch = batch_data[2] %}
+
+        {% assign now = "now" | date: "%s" %}
+        {% assign seconds_in_a_day = 86400 %}
+        {% assign expires_at = expires_date | date: "%s" | plus: seconds_in_day | minus: 1 %}
+        {% assign diff = expires_at | minus: now | divided_by: seconds_in_a_day %}
+        {% assign show_date = false %}
+
+        {% if expires_window_days == blank  %}
+          {% assign show_date = true %}
+        {% elsif diff >= 0 and diff < expires_window_days %}
+          {% assign show_date = true %}
+        {% endif %}
+
+        {% if show_date %}
+          {% comment %}
+            The date format can be adjust by changing the '%d/%m/%Y' portion below
+            to the desired date format codes. See: https://shopify.dev/api/liquid/filters#date
+            To use a tranlated date see: https://shopify.dev/docs/storefronts/themes/architecture/locales/storefront-locale-files
+          {% endcomment %}
+          Expires:
+          {{ expires_date | date: "%d/%m/%Y" }}
+
+          {% comment %}
+            Remove the following if you do not want the quantity and batch name displayed
+          {% endcomment %}
+          ({{ expires_qty }})
+          {% if expires_batch != blank %}
+              {{ expires_batch }}
+          {% endif %}
+        {% endif %}
+    {% endfor %}
+{% endif %}
+```
+
+Mevcut kodunuzda kullanılan değişkene uyması için `line_item` veya `line` değişkenini değiştirmeniz gerekebilir.
+
+Tarih biçimi [Liquid `date` filtresini](https://shopify.dev/api/liquid/filters#date) temel alır. İstediğiniz tarih biçimi kodlarını kullanmak için `"%d/%m/%Y"` kısmını değiştirerek biçimi ayarlayabilirsiniz; kullanılabilir kodların listesi için `date` filtresinin belgelerine bakın. Çevrilmiş bir tarih kullanmak için [temanızın yerel ayar dosyalarından](https://shopify.dev/docs/storefronts/themes/architecture/locales/storefront-locale-files) bir tarih biçimi belirtin. Örneğin, `month_day_year` biçimi mevcutsa yukarıdaki kod parçacığında yer alan:
+
+```liquid
+{{ expires_date | date: "%d/%m/%Y" }}
+```
+
+satırını şu şekilde değiştirebilirsiniz:
+
+```liquid
+{{ expires_date | date: format: "month_day_year" }}
+```
+
+## Teknik Ayrıntılar
+
+Her satır öğesi için siparişe bir özellik (attribute) eklenir. Bu özellik `"Expiration Dates [ID]"` olarak adlandırılır; burada `[ID]` satır öğesinin SKU'su, barkodu veya Shopify varyant kimliğidir. Hangisinin kullanılacağı mağazanızın kurulumuna bağlıdır: SKU kullanıyorsanız her zaman SKU, yalnızca barkod kullanıyorsanız barkod kullanılır vb.
+
+Özelliğin değeri; atanan son kullanma tarihini, miktarı ve parti numarasını içeren virgülle ayrılmış bir metindir:
+
+```
+2023-04-22,2,BATCH-NUMBER
+```
+
+Bir satır öğesi için birden fazla atama varsa her atama dikey çizgi karakteriyle (`|`) ayrılır:
+
+```
+2023-04-22,2,BATCH-NUMBER-1|2023-12-25,1,BATCH-NUMBER-2
+```
+
+---
+
+## Shopify Satış Noktası (POS) Entegrasyonu
+
+Source: https://help.screenstaring.com/tr/docs/product-expiration-dates/pos-integration
+
+***Shopify POS entegrasyonu yalnızca Platinum Planı kapsamında kullanılabilir***
+
+Shopify POS entegrasyonumuz, doğrudan Shopify POS içinden siparişlere envanter partileri atanmasına olanak tanır. Kurulum için Product Expiration Dates uygulamasını POS ana ekranına bir karo (tile) olarak ekleyin:
+
+1.  POS ana ekranında "Karo ekle" ("Add tile") seçeneğine dokunun ve "Uygulama" ("App") öğesini seçin:
+
+2.  Uygulama listesinden "SS: Product Expiration Dates" öğesini seçin:
+
+3.  "Assign expiration data to products" seçeneğinin yanındaki "Ekle" ("Add") düğmesine dokunun:
+
+4.  Bu işlem ana ekranda "SS: Product Expiration Dates" karosunu gösterecektir:
+
+5.  "Kaydet" ("Save") düğmesine dokunun
+
+Artık sepette ürünler olduğunda "SS: Product Expiration Dates" karosuna dokunarak envanter partileri atayabilirsiniz. Gösterilen partiler ilgili POS konumundaki partiler olacaktır.
+
+---
+
+## Barkod Okuyucu ile Giriş
+
+Source: https://help.screenstaring.com/tr/docs/product-expiration-dates/barcode-scanner
+
+Bir ürünü adını, SKU'sunu veya barkodunu yazarak aramak yerine ürünün barkodunu tarayarak mal kabulü ve envanter partisi atama verimliliğini artırın.
+Başlamak için [Barkod Okuyucu uygulamasını](https://apps.shopify.com/barcode-scanner-1?utm_source=screenstaring-documention&utm_medium=web&utm_campaign=app-link) yükleyin.
+Barkod Okuyucu uygulaması [Shopify Mobil uygulaması](https://www.shopify.com/mobile) içinden kullanılmalıdır.
+
+---
+
+## Shopify'da Sipariş Son Kullanma Tarihlerini ve Parti Numaralarını Görüntüleme
+
+Source: https://help.screenstaring.com/tr/docs/product-expiration-dates/viewing-order-expiry-dates-and-batch-numbers
+
+[Shopify yöneticisindeki sipariş sayfasından](https://help.shopify.com/tr/manual/orders/manage-orders#view-an-order) bir siparişe atanan parti numaralarını ve son kullanma tarihlerini görüntülemenin birkaç yolu vardır.
+
+## Yönetici Bloğu
+
+Siparişler sayfasına *Expiration Dates* bloğunu eklemek için:
+
+1.  Siparişinizi [Shopify yöneticisinde](https://help.shopify.com/tr/manual/orders/manage-orders#view-an-order) açın
+2.  Sipariş sayfasının en altına inin ve "Blok ekle" ("Add block") seçeneğine tıklayın:
+
+3.  Açılır menüden "Expiration Dates" öğesini seçin
+4.  Bu işlem, siparişin satır öğelerine atanmış son kullanma tarihleri varsa bunları gösterecektir. Yalnızca **11 Eylül 2026 tarihinden sonraki** siparişlerin tarihlerinin gösterileceğini unutmayın:
+
+5.  Bloğun sipariş sayfasında her zaman görünmesini sağlamak için sabitleme (iğne) simgesine tıklayın:
+
+## Ek Ayrıntılar Bölümü
+
+Parti numaraları, siparişler sayfasındaki *Ek ayrıntılar* (*Additional details*) bölümünün altına eklenebilir:
+
+1.  Uygulamanın ayarlarında *Siparişler* sekmesine gidin
+1.  `Siparişin envanter partilerini içeren bir "ek ayrıntılar" kaydı oluştur` seçeneğini işaretleyin
+1.  Kaydetmek için Güncelle düğmesine tıklayın
+
+Yeni siparişlere ait envanter partileri artık Shopify yöneticisindeki siparişin *Ek ayrıntılar* bölümüne eklenecektir:
+
+Şu bilgiler dahil edilir:
+
+- `PB123`: satır öğesinin SKU'su
+- `B9001`: satır öğesine atanan parti numarası
+- `(2)`: miktar
+
+## Siparişi Uygulamada Görüntüleme
+
+Bir siparişin uygulamadaki sayfasını açmak için:
+
+1.  Siparişinizi Shopify yöneticisinde açın
+2.  Sipariş sayfasında "Diğer işlemler" ("More actions") düğmesine tıklayın
+3.  "Expiration Dates" öğesini seçin
+
+---
+
+## Birden Fazla Mağaza Arasında Envanter Paylaşma
+
+Source: https://help.screenstaring.com/tr/docs/product-expiration-dates/sharing-inventory
+
+Envanteriniz birden fazla mağazayı besliyorsa bu mağazalar birbirine bağlanabilir. Mağazaları bağlamak, tek bir son kullanma veri kümesinin birden fazla mağaza arasında paylaşılmasını sağlar.
+
+Mağazaları bağlamak için şunları yapmalısınız:
+
+-   Uygulamayı her mağazaya yükleyin (deneme süresinden sonra tüm mağazaların etkin bir aboneliğe sahip olması gerekir)
+-   Her mağazada aynı ürün SKU'larını kullanın (tercih ederseniz bunun yerine barkod da kullanılabilir)
+-   Konumları kullanıyorsanız her mağazada aynı konum adlarını kullanın
+-   Bağlantıları oluşturmak için [destek ekibiyle iletişime geçin](https://screenstaring.com/#contact)
+
+---
+
+## Devre Dışı Bırakılmış Ürünler
+
+Source: https://help.screenstaring.com/tr/docs/product-expiration-dates/disabled-products
+
+Bir ürün Shopify'da silinirse ancak kendisine envanter partisi atanmış siparişleri varsa uygulamada devre dışı bırakılır. Bu durum, envanter partisi atama geçmişini korurken ürünün gelecekteki siparişler tarafından işlenmesini engeller. Shopify'da silinen bir ürüne atanmış hiçbir envanter partisi yoksa ürün uygulamadan silinir.
+
+## Birden Fazla Mağaza Arasında Envanter Paylaşma
+
+Mağazalar arasında envanter paylaşımı, envanter partisi ataması için benzersiz SKU'lara veya barkodlara dayanır. Uygulamada yinelenen ürünler varsa istenmeyen ürünün işlenmesini önlemek için o ürünü devre dışı bırakabilirsiniz. Bunun için uygulamadaki ürün sayfasında yer alan Devre Dışı Bırak düğmesine tıklamanız yeterlidir.
+
+---
+
+## Son Kullanma Verisi Meta Alanları
+
+Source: https://help.screenstaring.com/tr/docs/product-expiration-dates/expiration-data-metafields
+
+Ayrıca bkz.: ***[Bildirimler, Sipariş Yazdırma ve İrsaliyeler](https://help.screenstaring.com/tr/docs/product-expiration-dates/notifications-and-packing-slip)***
+
+Product Expiration Dates uygulaması, ürünün varyantlarına `expiration_dates` ad alanı (namespace) altında meta alanlar ekler. Ürünün varyantı yoksa varsayılan varyant kullanılır.
+
+**Shopify yöneticisinde `expiration_dates` ad alanını ve aşağıdaki anahtarlardan herhangi birini kullanarak meta alan tanımları eklemeyin.** Bu gerekli değildir ve uygulamanın düzgün çalışmasını engeller. Uygulama tarafından ayarlanan meta alanlar salt okunurdur ve Shopify yöneticisi üzerinden değiştirilemez.
+
+Son kullanma tarihlerini yalnızca meta alan entegrasyonunu destekleyen (ve JSON meta alanlarını desteklemeyen) harici uygulamalara aktarmanız gerekiyorsa `soonest_expiring` anahtarına bakın.
+
+Aşağıdaki meta alanlar kullanılabilir:
+
+| Anahtar | Açıklama |
+| --- | --- |
+| `allocations` | Varyanta atanan son kullanma tarihlerini ve miktarları içeren bir dizi (array). Dizi son kullanma tarihine göre en yakından en uzağa doğru sıralanır; dolayısıyla `allocations[0]` son kullanma tarihi en yakın olan veriyi döndürür. |
+| `allocations[N].time` | Son kullanma tarihi. Biçimi: `YYYY-MM-DDT00:00`. Örneğin: `2025-01-22T00:00`. Şu anda saat kısmı her zaman `00:00` değerindedir. Bu değer [Liquid `date` filtresi](https://shopify.dev/api/liquid/filters#date) kullanılarak biçimlendirilebilir. |
+| `allocations[N].quantity` | Kalan envanter miktarı |
+| `allocations[N].batch_number` | Atanan parti numarası |
+| `allocations[N].location_id` | Atanan konumun Shopify kimliği |
+| `use_within` | Kullanım süresi bilgilerini içeren bir nesne |
+| `use_within.use_within_value` | Kullanım süresi verisinin sayısal kısmı. Örneğin, `30 gün` atandıysa bu alan `30` değerini içerir. |
+| `use_within.use_within_unit` | Kullanım süresi verisinin zaman birimi kısmı. Örneğin, `30 gün` atandıysa bu alan `days` değerini içerir. |
+| `use_within.use_within_value_in_days` | Gün cinsinden kullanım süresi değeri. Örneğin, `6 ay` atandıysa bu alan `180` değerini içerir. Ay başına 30 gün esas alınır: 6 \* 30 = 180. |
+| `bundled_inventory` | Pakette yer alan ürünleri ve bunların son kullanma verilerini/parti numaralarını içeren bir dizi. Yalnızca ürün bir paket olduğunda ayarlanır. |
+| `bundled_inventory[N].title` | Paketteki ürünün başlığı |
+| `bundled_inventory[N].allocations` | Varyanta atanan son kullanma tarihlerini ve miktarları içeren bir dizi. `allocations[N]` açıklamasına bakın. |
+| `soonest_expiring` | Son kullanma tarihi en yakın envanter partisinin metin gösterimi. Son kullanma tarihlerini yalnızca meta alan entegrasyonunu destekleyen harici uygulamalara aktarmanız gerektiğinde kullanışlıdır. Tarih biçimi ayarlar sayfasından (*Entegrasyonlar* sekmesinden) ayarlanabilir.
+ ***Yalnızca Premium Planı (ve üzeri) kapsamında kullanılabilir*** |
+
+---
+
+## Siparişe Atanan Son Kullanma Verileri
+
+Source: https://help.screenstaring.com/tr/docs/product-expiration-dates/expiration-data-orders
+
+Siparişlere atanan son kullanma verileri bir sipariş özelliği (order attribute) olarak harici sistemlerin kullanımına sunulabilir. Shopify sipariş satır öğeleri için meta alanları desteklemediğinden sipariş özelliği kullanılır. Bu özelliği etkinleştirmek için ayarlar sayfasındaki *Siparişler* sekmesinden `Üçüncü taraf uygulama entegrasyonu için siparişte bir "ek ayrıntılar" kaydı oluştur` seçeneğini işaretleyin.
+
+Bu seçenek etkinleştirilmeden önce verilen siparişler söz konusu özelliği içermez.
+
+## Sipariş Özelliği Biçimi
+
+Etkinleştirildiğinde son kullanma verisi içeren siparişlere `Expiration Dates SKU` adında sipariş özellikleri eklenir. Burada `SKU` yerine ürünün SKU değeri yazılır. Özelliğin değeri şu biçimdedir: `PARTİ 1|PARTİ 2|PARTİ 3`.
+
+Örneğin, SKU'su `123` olan ve kendisine tek bir parti atanmış bir ürününüz varsa `2024-01-01,1,B123` değerine sahip `Expiration Dates 123` adında bir özelliğiniz olur. Burada `2024-01-01` atanan son kullanma tarihi, `1` atanan miktar ve `B123` ise parti numarasıdır.
+
+Sipariş satırına birden fazla parti atanmışsa tümü dahil edilir. Örneğin, `123` SKU'lu ürüne 2 parti atandıysa değer şu şekilde olur: `2024-01-01,1,B123|2024-11-21,2,X999`. Burada `2024-01-01` atanan 2 son kullanma tarihinden birincisidir; `1` atanan miktar ve `B123` bunun parti numarasıdır. `2024-11-21` ise atanan diğer son kullanma tarihidir; `2` atanan miktarı ve `X999` parti numarasıdır.
+
+Parti numarası (veya herhangi bir değer) mevcut değilse ilgili kısım boş bırakılır. Parti numarası olmayan çoklu parti örneği şöyledir: `2024-01-01,1,|2024-11-21,2,`
+
+## Özelliğin Değerini Ayrıştırma
+
+Siparişin özelliklerini [Shopify Admin API](https://shopify.dev/docs/api/admin-graphql/unstable/queries/order) üzerinden alarak bu değeri istediğiniz programlama dilinde ayrıştırabilirsiniz. Liquid kullanılarak hazırlanmış bir örnek aşağıda verilmiştir:
+
+```liquid
+{% assign batches = order.attributes["Expiration Dates 123"] | split: "|" %}
+{% for batch in batches %}
+    {% assign batch_data = batch | split: "," %}
+    {% assign expires_date = batch_data[0] %}
+    {% assign expires_qty = batch_data[1] %}
+    {% assign expires_batch = batch_data[2] %}
+
+    Expires: {{ expires_date | date: "%d/%m/%Y" }} ({{expires_quantity}})
+    Batch {{ expires_batch }}
+{% endfor %}
+```
+
+---
+
+## API Entegrasyonu
+
+Source: https://help.screenstaring.com/tr/docs/product-expiration-dates/api-integration/
+
+***API entegrasyonu yalnızca Platinum Planı kapsamında kullanılabilir***
+
+Product Expiration Dates uygulaması, envanter partilerini ve sipariş partisi atamalarını programlı olarak yönetmenize olanak tanıyan bir API sunar.
+
+API isteklerinin kimliği mağazanızın API anahtarı kullanılarak doğrulanır. API anahtarınızı ayarlar sayfasının *Genel* sekmesinde ("API anahtarı" alanında) bulabilirsiniz. Her istekte API anahtarınızı `X-API-Key` üstbilgisine (header) ekleyin.
+
+## Temel URL
+
+Tüm API uç noktaları şu adrese görelidir: `https://apps.screenstaring.com/ed`
+
+## Kaynaklar
+
+- [Envanter Partileri](https://help.screenstaring.com/tr/docs/product-expiration-dates/api-integration/inventory-batches) - Ürünler veya varyantlar için envanter partilerini alın, oluşturun, güncelleyin ve silin.
+- [Siparişler](https://help.screenstaring.com/tr/docs/product-expiration-dates/api-integration/orders) - Siparişleri alın ve sipariş satır öğeleri için envanter partileri atayın veya güncelleyin.
+
+## Hata Yanıtları
+
+API uygun HTTP durum kodlarını ve hata mesajlarını döndürür:
+
+| Durum Kodu | Açıklama | Örnek Yanıt |
+| --- | --- | --- |
+| `400` | Geçersiz İstek (Bad Request) - Eksik, geçersiz veya çakışan parametreler ya da bozuk JSON | `{"errors": ["only one of id, sku, or barcode may be given"]}` |
+| `401` | Yetkisiz (Unauthorized) - Geçersiz veya eksik API anahtarı | `{"errors": ["Missing credentials"]}` |
+| `403` | Yasak (Forbidden) - Hesap askıya alınmış, deneme süresi dolmuş veya plan API erişimine izin vermiyor | `{"errors": ["API access not available for your subscription"]}` |
+| `404` | Bulunamadı (Not Found) - Ürün, varyant, konum, sipariş, satır öğesi veya envanter partisi bulunamadı | `{"errors": ["Order not found"]}` |
+| `422` | İşlenemeyen Varlık (Unprocessable Entity) - Doğrulama hataları | `{"errors": ["Quantity must be greater than 0"]}` |
+
+---
+
+## Envanter Partileri
+
+Source: https://help.screenstaring.com/tr/docs/product-expiration-dates/api-integration/inventory-batches
+
+## Öznitelikler
+
+-   `id` - Envanter partisi için Product Expiration Dates uygulama kimliği (konumlar ve envanterler için de kullanılır)
+-   `expires` - `YYYY-MM-DD` biçiminde son kullanma tarihi
+-   `quantity` - Partideki kullanılabilir miktar
+-   `batch_number` - Parti numarası
+-   `location` - Partinin depolandığı konum. Product Expiration Dates uygulama kimliğini (`id`), Shopify konum kimliğini (`external_id`) ve konum adını (`name`) içerir
+-   `inventory` - Ürün/varyant envanter ayrıntıları. Product Expiration Dates uygulama kimliğini (`id`), SKU'yu (`sku`), barkodu (`barcode`), Shopify varyant kimliğini (`variant_id`) ve Shopify ürün kimliğini (`product_id`) içerir
+
+## API Uç Noktaları
+
+### GET `/api/inventories/expiration_dates`
+
+Bir ürün veya varyant için envanter partilerini alır. İstekler bir ürün veya varyant tanımlayıcısı gerektirir: `sku`, `barcode` ya da `variant_id`.
+
+**Sorgu Parametreleri:**
+
+-   `sku` - Varyantın SKU'su (isteğe bağlı)
+-   `barcode` - Varyantın barkodu (isteğe bağlı)
+-   `variant_id` - Shopify varyant kimliği; ürünün varyantı yoksa varsayılan varyantın kimliğini kullanın (isteğe bağlı)
+-   `external_location_id` - Sonuçları Shopify konum kimliğine göre filtrele (isteğe bağlı)
+
+**curl ile örnek:**
+
+```bash
+curl -H "X-API-Key: YOUR_API_KEY" https://apps.screenstaring.com/ed/api/inventories/expiration_dates?sku=PRODUCT-SKU
+```
+
+**Yanıt (200 OK):**
+
+```json
+[
+  {
+    "id": 1,
+    "expires": "2026-12-31",
+    "quantity": 10,
+    "batch_number": "BATCH-001",
+    "location": {
+      "id": 10,
+      "external_id": "123456",
+      "name": "Main Warehouse"
+    },
+    "inventory": {
+      "id": 789,
+      "sku": "PRODUCT-SKU",
+      "barcode": "0123456789012",
+      "variant_id": "456789",
+      "product_id": "123456"
+    }
+  },
+  {
+    "id": 2,
+    "expires": "2027-01-15",
+    "quantity": 20,
+    "batch_number": "BATCH-002",
+    "location": {
+      "id": 10,
+      "external_id": "123456",
+      "name": "Main Warehouse"
+    },
+    "inventory": {
+      "id": 789,
+      "sku": "PRODUCT-SKU",
+      "barcode": "0123456789012",
+      "variant_id": "456789",
+      "product_id": "123456"
+    }
+  }
+]
+```
+
+### POST `/api/inventories/expiration_dates`
+
+Bir envanter partisi oluşturur veya günceller. İstekler bir ürün veya varyant tanımlayıcısı (`sku`, `barcode` ya da `variant_id`) gerektirir. Güncellemeler SKU/barkod ile birlikte şu iki bilgiden birine göre yapılır: a) son kullanma tarihi ve konum veya b) parti numarası ve konum. Eşleşme yoksa yeni bir parti oluşturulur.
+
+**İstek Parametreleri:**
+
+-   `sku` - Varyantın SKU'su (isteğe bağlı)
+-   `barcode` - Varyantın barkodu (isteğe bağlı)
+-   `variant_id` - Shopify varyant kimliği; ürünün varyantı yoksa varsayılan varyantın kimliğini kullanın (isteğe bağlı)
+-   `expires` - Son kullanma tarihi, **YYYY-MM-DD biçiminde olmalıdır** (zorunlu)
+-   `quantity` - Kullanılabilir miktar (zorunlu)
+-   `batch_number` - Parti numarası (isteğe bağlı)
+-   `external_location_id` - Shopify konum kimliği (`location_id` belirtilmemişse zorunludur)
+-   `location_id` - Product Expiration Dates uygulama konum kimliği (`external_location_id` belirtilmemişse zorunludur)
+-   `inventory_batch_assignment_event` - Envanter partilerinin siparişlere ne zaman atanacağı. Yalnızca ürün oluşturulurken geçerlidir. `"order_placed"` veya `"order_item_fulfilled"` değerini alır. [Envanter İletimi](https://help.screenstaring.com/tr/docs/product-expiration-dates/inventory-push) kullanıyorsanız bu değer her zaman `"order_placed"` olur.
+-   `invoice_number` - Fatura numarası (isteğe bağlı)
+-   `lot_number` - Lot numarası (isteğe bağlı)
+-   `manufactured_at` - Üretim tarihi, **YYYY-MM-DD biçiminde olmalıdır** (isteğe bağlı)
+-   `received_at` - Teslim tarihi, **YYYY-MM-DD biçiminde olmalıdır** (isteğe bağlı)
+-   `comments` - Serbest metin notlar/açıklamalar (isteğe bağlı)
+-   `batch_unit_cost` - Partinin birim maliyeti (isteğe bağlı)
+
+**curl ile örnek:**
+
+```bash
+curl -X POST -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
+    "sku": "PRODUCT-SKU",
+    "barcode": "0123456789012",
+    "expires": "2026-12-31",
+    "quantity": 10,
+    "batch_number": "BATCH-001",
+    "id": "9876",
+    "external_location_id": "123456"
+  }' "https://apps.screenstaring.com/ed/api/inventories/expiration_dates"
+```
+
+**Yanıt (200 OK):**
+
+```json
+{
+  "id": 1,
+  "expires": "2026-12-31",
+  "quantity": 10,
+  "batch_number": "BATCH-001",
+  "location": {
+    "id": "9876",
+    "external_id": "123456",
+    "name": "Main Warehouse"
+  },
+  "inventory": {
+    "id": 789,
+    "sku": "PRODUCT-SKU",
+    "barcode": "0123456789012",
+    "variant_id": "456789",
+    "product_id": "123456"
+  }
+}
+```
+
+### PATCH `/api/inventories/expiration_dates/:id`
+
+Mevcut bir envanter partisini günceller.
+
+**URL Parametreleri:**
+
+-   `:id` - Envanter partisi için Product Expiration Dates uygulama kimliği (zorunlu)
+
+**İstek Parametreleri:**
+
+-   `expires` - Son kullanma tarihi, **YYYY-MM-DD biçiminde olmalıdır** (isteğe bağlı)
+-   `quantity` - Kullanılabilir miktar (isteğe bağlı)
+-   `external_location_id` - Shopify konum kimliği (isteğe bağlı)
+-   `location_id` - Product Expiration Dates uygulama konum kimliği (isteğe bağlı)
+-   `batch_number` - Parti numarası (isteğe bağlı)
+-   `invoice_number` - Fatura numarası (isteğe bağlı)
+-   `lot_number` - Lot numarası (isteğe bağlı)
+-   `manufactured_at` - Üretim tarihi, **YYYY-MM-DD biçiminde olmalıdır** (isteğe bağlı)
+-   `received_at` - Teslim tarihi, **YYYY-MM-DD biçiminde olmalıdır** (isteğe bağlı)
+-   `comments` - Serbest metin notlar/açıklamalar (isteğe bağlı)
+-   `batch_unit_cost` - Partinin birim maliyeti (isteğe bağlı)
+
+**curl ile örnek:**
+
+```bash
+curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
+  "expires": "2027-01-15",
+  "quantity": 20,
+  "batch_number": "BATCH-002"
+}' "https://apps.screenstaring.com/ed/api/inventories/expiration_dates/1"
+```
+
+**Yanıt (200 OK):**
+
+```json
+{
+  "id": 1,
+  "expires": "2027-01-15",
+  "quantity": 20,
+  "batch_number": "BATCH-002",
+  "location": {
+    "id": 10,
+    "external_id": "123456",
+    "name": "Main Warehouse"
+  },
+  "inventory": {
+    "id": 789,
+    "sku": "PRODUCT-SKU",
+    "barcode": "0123456789012",
+    "variant_id": "456789",
+    "product_id": "123456"
+  }
+}
+```
+
+### DELETE `/api/inventories/expiration_dates/:id`
+
+Bir envanter partisini kimliğine göre siler.
+
+**URL Parametreleri:**
+
+-   `:id` - Envanter partisi için Product Expiration Dates uygulama kimliği
+
+**curl ile örnek:**
+
+```bash
+curl -X DELETE -H "X-API-Key: YOUR_API_KEY" https://apps.screenstaring.com/ed/api/inventories/expiration_dates/1
+```
+
+**Yanıt (200 OK):**
+
+```json
+{
+  "id": 1,
+  "expires": "2026-12-31",
+  "quantity": 10,
+  "batch_number": "BATCH-001",
+  "location": {
+    "id": 10,
+    "external_id": "123456",
+    "name": "Main Warehouse"
+  },
+  "inventory": {
+    "id": 789,
+    "sku": "PRODUCT-SKU",
+    "barcode": "0123456789012",
+    "variant_id": "456789",
+    "product_id": "123456"
+  }
+}
+```
+
+---
+
+## Siparişler
+
+Source: https://help.screenstaring.com/tr/docs/product-expiration-dates/api-integration/orders
+
+## Öznitelikler
+
+-   `id` - Sipariş için Product Expiration Dates uygulama kimliği (satır öğeleri, parti tahsisleri ve konumlar için de kullanılır)
+-   `external_id` - Siparişler, satır öğeleri veya konumlar için Shopify kimliği
+-   `name` - Shopify sipariş adı (ör. `#1001`)
+-   `created_at` - Siparişin oluşturulduğu zaman damgası
+-   `updated_at` - Siparişin son güncellendiği zaman damgası
+-   `line_items` - Siparişin satır öğeleri. Her satır öğesi; Product Expiration Dates uygulama kimliğini (`id`), Shopify satır öğesi kimliğini (`external_id`), sipariş edilen miktarı (`quantity`), zaman damgalarını (`created_at`, `updated_at`), ürün/varyant envanter ayrıntılarını (`inventory`) ve atanan envanter partilerini (`inventory_batches`) içerir
+-   `inventory_batches` - Bir sipariş satır öğesine atanan envanter partileri. Her parti; tahsis kimliğini (`id`), parti numarasını (`batch_number`), atanan miktarı (`quantity`), son kullanma tarihini (`expires`), Shopify bileşen/varyant kimliğini (`variant_id`), zaman damgalarını (`created_at`, `updated_at`) ve konum ayrıntılarını (`location`) içerir
+
+## Envanter Partilerini Güncelleme
+
+### Parti Eşleştirme ve Doğrulama
+
+`inventory_batches` içindeki her parti; `location_id` değeri ile birlikte `batch_number`, `expires` veya her ikisi kullanılarak eşleştirilir:
+
+-   **Eksik parti**: Bir parti, ürünün envanterindeki mevcut bir partiyle veya satır öğesindeki mevcut bir tahsisle eşleşmezse istek `batch not found` hatasıyla başarısız olur.
+-   **Birden fazla eşleşen parti**: Belirtilen kriterlerle birden fazla parti eşleşirse (örneğin yalnızca `expires` belirtilmişse ve o konumda aynı son kullanma tarihini paylaşan birden fazla parti varsa) istek `more than one batch matches` hatasıyla başarısız olur.
+-   **Yinelenen partiler**: Aynı satır öğesi için (veya bir paket satır öğesindeki aynı bileşen için) bir parti birden fazla kez listelenemez.
+-   **Tarih biçimi**: Belirtildiğinde `expires` değeri `YYYY-MM-DD` biçiminde bir metin olmalıdır.
+-   **Atomik doğrulama**: Birden fazla satır öğesi veya parti gönderildiğinde, herhangi bir değişiklik kaydedilmeden önce tüm girdiler doğrulanır. Herhangi bir parti doğrulamadan geçemezse (örneğin bulunamazsa, birden fazla partiyle eşleşirse veya kullanılabilir envanteri aşarsa) siparişte ya da satır öğelerinin hiçbirinde **hiçbir değişiklik yapılmaz** ve API hataya neden olan girdi ile parti dizinini belirten `422 Unprocessable Entity` yanıtını döndürür.
+
+### Miktar Kontrolleri
+
+API çeşitli dahili miktar doğrulamaları gerçekleştirir:
+
+-   **Negatif olmayan tam sayılar**: Her partinin `quantity` değeri negatif olmayan bir tam sayı (`>= 0`) olmalıdır. Ondalıklı sayılar, mantıksal değerler (boolean) ve negatif sayılar reddedilir. Bir partinin `quantity` değerini `0` olarak ayarlamak (veya daha önce atanmış bir partiyi listeden çıkarmak) o partiyi serbest bırakır.
+-   **Satır öğesi toplam miktarı**: Standart ürünlerde bir satır öğesine atanan tüm partilerdeki miktarların toplamı, satır öğesinin sipariş edilen miktarını aşamaz.
+-   **Parti kullanılabilir envanteri**: Her parti için atanan miktar, partinin o konumdaki kullanılabilir envanterini (artı o partiden bu satır öğesine halihazırda tahsis edilmiş miktarı) aşamaz.
+-   **Satır öğeleri genelinde birikimli tüketim**: Bir istekteki birden fazla satır öğesi aynı envanter partisinden tahsis yaptığında API, gönderilen tüm girdiler genelinde birikimli tüketimi takip eder. Girdiler genelinde talep edilen toplam miktar partinin kullanılabilir stoğunu aşamaz. İşlem sırası garanti edilmediğinden istek içindeki parti serbest bırakmalarının aynı istekteki yeni tahsislere kredi olarak eklenmediğini unutmayın.
+
+### Paket Ürünler
+
+Bazı paket uygulamaları sipariş satır öğelerini paketteki alt ürünleri kullanarak oluştururken bazıları doğrudan paket ürününün kendisini kullanarak oluşturur. Uygulamanız satır öğelerini paket ürününün kendisini kullanarak oluşturuyorsa parti atarken uygun paket bileşeni ürününü hedeflemeniz gerekir. Aşağıdaki *Bileşen hedefleme* maddesine bakın.
+
+-   **Bileşen hedefleme**: Bir paket satır öğesi için `inventory_batches` içindeki her parti nesnesi, bileşen varyantını tanımlayan `variant_id` değerini içermelidir.
+-   **Miktar sınırları**: Bileşen miktarları `line_item.quantity * component_ratio` değerine göre doğrulanır (burada `component_ratio`, pakette ilgili bileşen için yapılandırılan miktardır).
+-   **Bileşen partilerini serbest bırakma**: Daha önce atanmış olup istekte yer almayan bileşen partileri serbest bırakılır. Boş bir dizi (`"inventory_batches": []`) sağlamak, o paket satır öğesinin tüm bileşenlerindeki tüm parti tahsislerini serbest bırakır.
+-   **Standart ürünler**: Standart (paket olmayan) satır öğelerinde parti nesnesi içindeki `variant_id` isteğe bağlıdır; belirtilirse satır öğesinin varyant kimliğiyle eşleşmelidir.
+-   **Desteklenmeyen ürünler**: Malzeme tabanlı ürünler ve iç içe paketler parti ataması için desteklenmez.
+
+## API Uç Noktaları
+
+### GET `/api/orders`
+
+Son siparişleri ve bunlara atanan envanter partilerini alır veya siparişleri sipariş kimliğine/adına, varyant SKU'suna ya da barkoduna göre filtreler. SKU veya barkoda göre filtreleme yapmadan son siparişler alındığında, en yeniden eskiye sıralanmış olarak son 60 gün içinden sayfa başına en fazla 10 sipariş döndürülür. `sku` veya `barcode` ile filtreleme yapıldığında tüm zamanlara ait siparişler döndürülür (son 60 günle sınırlı değildir). Eşleşen her siparişe ait tüm satır öğeleri yanıta dahil edilir.
+
+**Sorgu Parametreleri:**
+
+-   `id` - Shopify sipariş kimliği veya sipariş adı (ör. `#1001` veya `1001`) (isteğe bağlı)
+-   `sku` - Siparişleri filtrelemek için varyant SKU'su (isteğe bağlı)
+-   `barcode` - Siparişleri filtrelemek için varyant barkodu (isteğe bağlı)
+-   `cursor` - Önceki bir yanıtta yer alan `next_cursor` değerinden alınan sayfalama imleci (isteğe bağlı). Opak bir imleç dizgesidir; geçersiz bir imleç sağlanırsa `400 Bad Request` döndürülür.
+
+Bir istekte `id`, `sku` veya `barcode` parametrelerinden yalnızca biri sağlanabilir. Birden fazla filtre parametresi belirtilirse `400 Bad Request` döndürülür.
+
+Belirtilen filtre kriterleriyle (`id`, `sku` veya `barcode`) eşleşen sipariş yoksa ya da filtre kriteri olmadan son siparişler listelenirken son 60 gün içinde sipariş bulunmuyorsa boş bir listeyle (`"orders": []`) `200 OK` döndürülür.
+
+**curl ile örnekler:**
+
+Son siparişleri alma:
+
+```bash
+curl -H "X-API-Key: YOUR_API_KEY" https://apps.screenstaring.com/ed/api/orders
+```
+
+Bir SKU ile eşleşen siparişleri sorgulama:
+
+```bash
+curl -H "X-API-Key: YOUR_API_KEY" "https://apps.screenstaring.com/ed/api/orders?sku=PRODUCT-SKU"
+```
+
+Bir barkod ile eşleşen siparişleri sorgulama:
+
+```bash
+curl -H "X-API-Key: YOUR_API_KEY" "https://apps.screenstaring.com/ed/api/orders?barcode=0123456789012"
+```
+
+**Yanıt (200 OK):**
+
+```json
+{
+  "orders": [
+    {
+      "id": 123456789,
+      "external_id": 123456789,
+      "name": "#1001",
+      "created_at": "2026-11-20T14:30:00Z",
+      "updated_at": "2026-11-20T14:30:00Z",
+      "line_items": [
+        {
+          "id": 101,
+          "external_id": 987654321,
+          "quantity": 2,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "inventory": {
+            "id": 789,
+            "sku": "PRODUCT-SKU",
+            "barcode": "0123456789012",
+            "variant_id": 456789
+          },
+          "inventory_batches": [
+            {
+              "id": 1,
+              "batch_number": "BATCH-001",
+              "quantity": 2,
+              "variant_id": 456789,
+              "created_at": "2026-11-20T14:30:00Z",
+              "updated_at": "2026-11-20T14:30:00Z",
+              "location": {
+                "id": 10,
+                "external_id": "123456",
+                "name": "Main Warehouse"
+              },
+              "expires": "2027-01-01"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "next_cursor": "MTAy"
+}
+```
+
+### PATCH `/api/orders/:id`
+
+Bir siparişteki bir veya daha fazla satır öğesi için envanter partileri atar ya da günceller. İsteğe dahil edilmeyen satır öğeleri olduğu gibi bırakılır. İsteğe dahil edilen satır öğeleri için `inventory_batches` atanan partilerin tam kümesini temsil eder; daha önce atanmış olup istekte yer almayan partiler serbest bırakılır.
+
+Malzeme tabanlı ürünlerin ve iç içe paketlerin parti ataması için desteklenmediğini unutmayın.
+
+**URL Parametreleri:**
+
+-   `:id` - Sipariş kimliği (zorunlu). Sipariş adlarının (ör. `#1001`) desteklenmediğini unutmayın.
+
+**İstek Parametreleri:**
+
+İstek gövdesi aşağıdakileri içeren bir JSON nesnesidir:
+
+-   `line_items` - Güncellenecek satır öğesi nesnelerinden oluşan boş olmayan bir dizi (zorunlu; en fazla 500 öğe). Her nesne şunları kabul eder:
+    -   `id` - Sipariş satır öğesi için Product Expiration Dates uygulama kimliği (`external_id` belirtilmemişse zorunludur)
+    -   `external_id` - Shopify satır öğesi kimliği (`id` belirtilmemişse zorunludur)
+    -   `inventory_batches` - Satır öğesine atanan partilerin tam kümesini temsil eden parti nesneleri dizisi. Satır öğesindeki tüm partileri serbest bırakmak için boş bir dizi `[]` gönderin (zorunlu). Her parti nesnesi şunları kabul eder:
+        -   `location_id` - Product Expiration Dates uygulama konum kimliği (zorunlu)
+        -   `batch_number` - Parti numarası (`expires` belirtilmemişse zorunludur)
+        -   `expires` - Son kullanma tarihi, **YYYY-MM-DD biçiminde bir metin olmalıdır** (`batch_number` belirtilmemişse zorunludur)
+        -   `quantity` - Bu partiden satır öğesine atanan miktar; negatif olmayan bir tam sayı olmalıdır (zorunlu)
+        -   `variant_id` - Paket bileşeninin Shopify varyant kimliği (paket satır öğeleri için zorunludur; standart satır öğeleri için isteğe bağlıdır ancak belirtilirse satır öğesinin varyant kimliğiyle eşleşmelidir)
+
+Birden fazla satır öğesi tanımlayıcısı (`id`, `external_id`) sağlanırsa sağlanan tüm tanımlayıcılar ilgili satır öğesiyle eşleşmelidir.
+
+**curl ile örnek:**
+
+```bash
+curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
+  "line_items": [
+    {
+      "external_id": 987654321,
+      "inventory_batches": [
+        {
+          "location_id": 10,
+          "batch_number": "BATCH-001",
+          "quantity": 2
+        }
+      ]
+    }
+  ]
+}' "https://apps.screenstaring.com/ed/api/orders/123456789"
+```
+
+**Yanıt (200 OK):**
+
+```json
+{
+  "id": 123456789,
+  "external_id": 123456789,
+  "name": "#1001",
+  "created_at": "2026-11-20T14:30:00Z",
+  "updated_at": "2026-11-20T14:30:00Z",
+  "line_items": [
+    {
+      "id": 101,
+      "external_id": 987654321,
+      "quantity": 2,
+      "created_at": "2026-11-20T14:30:00Z",
+      "updated_at": "2026-11-20T14:30:00Z",
+      "inventory": {
+        "id": 789,
+        "sku": "PRODUCT-SKU",
+        "barcode": "0123456789012",
+        "variant_id": 456789
+      },
+      "inventory_batches": [
+        {
+          "id": 1,
+          "batch_number": "BATCH-001",
+          "quantity": 2,
+          "variant_id": 456789,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}
+```
+
+#### Bir Paket İçin Parti Ayarlama:
+
+Örneğin, aşağıdaki bileşenlerle yapılandırılmış **My Bundle** (`variant_id: 200`) paketini ele alalım:
+
+| Bileşen | Varyant Kimliği | Paketteki Miktar |
+| --- | --- | --- |
+| Product A | `201` | 2 |
+| Product B | `202` | 1 |
+| Product C | `203` | 1 |
+
+`#1001` numaralı siparişte (`id: 1234`), 1x **My Bundle** içeren bir satır öğesinin (`external_id: 500`) Main Warehouse konumunda (`location_id: 10`) şu anda aşağıdaki bileşen partisi atamalarına sahip olduğunu varsayalım. Paket 2 adet **Product A** içermesine rağmen yalnızca 1 adedinin atanmış olduğuna (1 parti atamasının eksik olduğuna) dikkat edin:
+
+| Bileşen | Varyant Kimliği | Atanan Parti | Son Kullanma Tarihi | Atanan Miktar |
+| --- | --- | --- | --- | --- |
+| Product A | `201` | `BATCH-001` | `2027-01-01` | 1 *(1 atanmamış)* |
+| Product B | `202` | `BATCH-005` | `2027-03-15` | 1 |
+| Product C | `203` | `BATCH-009` | `2027-02-01` | 1 |
+
+Aşağıdaki istek, her bileşeni `variant_id` değeriyle hedefleyerek paket satır öğesinin parti atamalarını günceller:
+
+-   Eksik birimi karşılamak için **Product A** (`variant_id: 201`) öğesini `BATCH-001` partisinden (`batch_number` ile eşleştirilir) `2` miktar atayacak şekilde günceller.
+-   **Product B** (`variant_id: 202`) öğesini `BATCH-005` partisinden son kullanma tarihi `2027-06-30` olan partiye (`BATCH-002`, `expires` ile eşleştirilir) `1` miktar ile yeniden atar.
+-   **Product C** (`variant_id: 203`) öğesini `1` miktar ile `BATCH-009` partisine atanmış halde tutar (serbest bırakılmaması için isteğe dahil edilmiştir).
+
+```bash
+curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
+  "line_items": [
+    {
+      "external_id": 500,
+      "inventory_batches": [
+        {
+          "variant_id": 201,
+          "location_id": 10,
+          "batch_number": "BATCH-001",
+          "quantity": 2
+        },
+        {
+          "variant_id": 202,
+          "location_id": 10,
+          "expires": "2027-06-30",
+          "quantity": 1
+        },
+        {
+          "variant_id": 203,
+          "location_id": 10,
+          "batch_number": "BATCH-009",
+          "quantity": 1
+        }
+      ]
+    }
+  ]
+}' "https://apps.screenstaring.com/ed/api/orders/1234"
+```
+
+İstekten sonra tüm paket bileşenleri tam parti atamalarına sahip olur:
+
+| Bileşen | Varyant Kimliği | Atanan Parti | Son Kullanma Tarihi | Atanan Miktar |
+| --- | --- | --- | --- | --- |
+| Product A | `201` | `BATCH-001` | `2027-01-01` | 2 |
+| Product B | `202` | `BATCH-002` | `2027-06-30` | 1 |
+| Product C | `203` | `BATCH-009` | `2027-02-01` | 1 |
+
+**Yanıt (200 OK):**
+
+```json
+{
+  "id": 1234,
+  "external_id": 1234,
+  "name": "#1001",
+  "created_at": "2026-11-20T14:30:00Z",
+  "updated_at": "2026-11-20T14:30:00Z",
+  "line_items": [
+    {
+      "id": 101,
+      "external_id": 500,
+      "quantity": 1,
+      "created_at": "2026-11-20T14:30:00Z",
+      "updated_at": "2026-11-20T14:30:00Z",
+      "inventory": {
+        "id": 788,
+        "sku": "BUNDLE-SKU",
+        "barcode": "0123456789000",
+        "variant_id": 200
+      },
+      "inventory_batches": [
+        {
+          "id": 1,
+          "batch_number": "BATCH-001",
+          "quantity": 2,
+          "variant_id": 201,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-01-01"
+        },
+        {
+          "id": 2,
+          "batch_number": "BATCH-002",
+          "quantity": 1,
+          "variant_id": 202,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-06-30"
+        },
+        {
+          "id": 3,
+          "batch_number": "BATCH-009",
+          "quantity": 1,
+          "variant_id": 203,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-02-01"
+        }
+      ]
+    }
+  ]
+}
+```
+
+### PATCH `/api/orders/:id/line_items/:line_item_id`
+
+Bir siparişteki belirli bir satır öğesine atanan tüm envanter partilerini günceller. Şu anda satır öğesine atanmış olup istekte yer almayan partiler serbest bırakılır. Bir partinin `quantity` değerini `0` olarak ayarlamak da o partiyi serbest bırakır. Satır öğesindeki tüm partileri serbest bırakmak için `inventory_batches` alanına boş bir dizi `[]` gönderin.
+
+[Envanter Partilerini Güncelleme](#updating-inventory-batches) bölümünde açıklanan parti eşleştirme kuralları, atomik doğrulama ve dahili miktar kontrolleri burada da geçerlidir.
+
+Malzeme tabanlı ürünlerin ve iç içe paketlerin parti ataması için desteklenmediğini unutmayın.
+
+**URL Parametreleri:**
+
+-   `:id` - Sipariş kimliği (zorunlu). Sipariş adlarının (ör. `#1001`) desteklenmediğini unutmayın.
+-   `:line_item_id` - Sipariş satır öğesi için Product Expiration Dates uygulama kimliği (zorunlu)
+
+**İstek Parametreleri:**
+
+İstek gövdesi aşağıdakileri içeren bir JSON nesnesidir:
+
+-   `inventory_batches` - Satır öğesine atanan partilerin tam kümesini temsil eden parti nesneleri dizisi. Satır öğesindeki tüm partileri serbest bırakmak için boş bir dizi `[]` gönderin (zorunlu). Her parti nesnesi şunları kabul eder:
+    -   `location_id` - Product Expiration Dates uygulama konum kimliği (zorunlu)
+    -   `batch_number` - Parti numarası (`expires` belirtilmemişse zorunludur)
+    -   `expires` - Son kullanma tarihi, **YYYY-MM-DD biçiminde bir metin olmalıdır** (`batch_number` belirtilmemişse zorunludur)
+    -   `quantity` - Bu partiden satır öğesine atanan miktar; negatif olmayan bir tam sayı olmalıdır (zorunlu)
+    -   `variant_id` - Paket bileşeninin Shopify varyant kimliği (paket satır öğeleri için zorunludur; standart satır öğeleri için isteğe bağlıdır ancak belirtilirse satır öğesinin varyant kimliğiyle eşleşmelidir)
+
+**curl ile örnek:**
+
+```bash
+curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
+  "inventory_batches": [
+    {
+      "location_id": 10,
+      "batch_number": "BATCH-001",
+      "quantity": 2
+    }
+  ]
+}' "https://apps.screenstaring.com/ed/api/orders/123456789/line_items/101"
+```
+
+**Yanıt (200 OK):**
+
+```json
+{
+  "id": 123456789,
+  "external_id": 123456789,
+  "name": "#1001",
+  "created_at": "2026-11-20T14:30:00Z",
+  "updated_at": "2026-11-20T14:30:00Z",
+  "line_items": [
+    {
+      "id": 101,
+      "external_id": 987654321,
+      "quantity": 2,
+      "created_at": "2026-11-20T14:30:00Z",
+      "updated_at": "2026-11-20T14:30:00Z",
+      "inventory": {
+        "id": 789,
+        "sku": "PRODUCT-SKU",
+        "barcode": "0123456789012",
+        "variant_id": 456789
+      },
+      "inventory_batches": [
+        {
+          "id": 1,
+          "batch_number": "BATCH-001",
+          "quantity": 2,
+          "variant_id": 456789,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}
+```
+
+#### Bir Paket İçin Parti Ayarlama:
+
+Bir paket satır öğesinin bileşenlerine parti atamak için `inventory_batches` girdilerine her bileşenin `variant_id` değerini ekleyin. `PATCH /api/orders/:id` altındaki [Bir Paket İçin Parti Ayarlama](#setting-batches-for-a-bundle) örneğine bakın.
+
+## Örnek Hata Yanıtları
+
+Siparişler ve satır öğeleri güncellenirken hiçbir şey kaydedilmeden önce tüm değişiklikler doğrulanır. Herhangi bir doğrulama başarısız olursa hiçbir değişiklik yapılmaz ve API soruna hangi satır öğesi girdisinin ve partinin neden olduğunu açıklayan hata ayrıntılarıyla birlikte `422 Unprocessable Entity` döndürür.
+
+Aşağıda yaygın hatalara ilişkin bazı örnekler gösterilmiştir.
+
+### Partide Yeterli Miktar Yok
+
+Talep edilen miktar partinin kullanılabilir envanterini aştığında:
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): batch 0: quantity 5 is more than the batch's available quantity 2"
+  ]
+}
+```
+
+İstekteki birden fazla satır öğesi girdisi aynı partiden tahsis yaptığında ve talep edilen birikimli miktar partinin kullanılabilir envanterini aştığında:
+
+```json
+{
+  "errors": [
+    "Entry 1 (external_id 987654322): batch 0: quantity 8 is more than the batch's available quantity 2"
+  ]
+}
+```
+
+Kaydetme sırasında kullanılabilir miktar başka bir eşzamanlı istek tarafından alındıysa:
+
+```json
+{
+  "errors": [
+    "batch no longer has enough available quantity"
+  ]
+}
+```
+
+### Birden Fazla Parti Eşleşiyor
+
+Belirtilen kriterlerle birden fazla parti eşleştiğinde (örneğin yalnızca `expires` belirtilmişse ve o konumda aynı son kullanma tarihini paylaşan birden fazla parti varsa):
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): batch 0: more than one batch matches"
+  ]
+}
+```
+
+### Satır Öğesinde Yinelenen Parti
+
+Bir satır öğesi için aynı parti birden fazla kez listelendiğinde:
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): batch 1: duplicate of batch 0: the batch is given more than once"
+  ]
+}
+```
+
+### Toplam Miktar Satır Öğesi Miktarını Aşıyor
+
+Tüm partiler genelinde atanan toplam miktar satır öğesinin sipariş edilen miktarını aştığında:
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): total assigned quantity 5 is more than the line item quantity 2"
+  ]
+}
+```
+
+Paket satır öğelerinde bir bileşen için atanan toplam miktar `line_item.quantity * component_ratio` değerini aştığında:
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): total assigned quantity 3 for variant_id 456789 is more than the allowed quantity 2"
+  ]
+}
+```
+
+### Paket Bileşeni Hataları
+
+Bir paket satır öğesine ait partide `variant_id` eksik olduğunda:
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): batch 0: variant_id is required for bundle components"
+  ]
+}
+```
+
+Bir parti pakete ait olmayan bir `variant_id` sağladığında:
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): batch 0: variant_id 999999 is not a component of this bundle"
+  ]
+}
+```
+
+### Siparişte Çok Fazla Satır Öğesi
+
+Gönderilen satır öğesi girdilerinin sayısı siparişte bulunan toplam satır öğesi sayısını aştığında (`422 Unprocessable Entity`):
+
+```json
+{
+  "errors": [
+    "too many line items: order has 1"
+  ]
+}
+```
+
+İstek izin verilen maksimum 500 satır öğesi sınırını aştığında (`400 Bad Request`):
+
+```json
+{
+  "errors": [
+    "line_items cannot have more than 500 items"
+  ]
+}
+```
+
+### Yinelenen Satır Öğesi Girdisi
+
+Aynı istekte bir satır öğesi birden fazla kez gönderildiğinde (`422 Unprocessable Entity`):
+
+```json
+{
+  "errors": [
+    "Entry 1 (id 101): duplicate of entry 0: the line item is given more than once"
+  ]
+}
+```
+
+---

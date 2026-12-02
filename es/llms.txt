@@ -73,6 +73,7 @@
 - [日本語](https://help.screenstaring.com/ja/llms.txt)
 - [Português (Brasil)](https://help.screenstaring.com/pt-BR/llms.txt)
 - [Português (Portugal)](https://help.screenstaring.com/pt-PT/llms.txt)
+- [Türkçe](https://help.screenstaring.com/tr/llms.txt)
 - [简体中文](https://help.screenstaring.com/zh/llms.txt)
 
 ## Soporte
