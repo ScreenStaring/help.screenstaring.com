@@ -17,6 +17,9 @@ sidebar_position: 2
 
 ## Mise à jour des lots d'inventaire
 
+Les lots d'inventaire peuvent être attribués à une commande quel que soit son état actuel ou le statut de traitement d'une ligne de commande.
+Toute opération post-attribution configurée dans l'application, par exemple l'ajout des données d'expiration au champ de note d'une commande, sera (ré)appliquée lorsque les lots sont modifiés via l'API.
+
 ### Correspondance et validation des lots
 
 Chaque lot dans `inventory_batches` fait l'objet d'une recherche à l'aide de son `location_id` combiné avec `batch_number`, `expires` ou les deux :

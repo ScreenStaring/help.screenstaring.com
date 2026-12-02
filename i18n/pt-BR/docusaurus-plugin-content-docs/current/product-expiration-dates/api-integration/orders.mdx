@@ -17,6 +17,9 @@ sidebar_position: 2
 
 ## Atualização de Lotes de Estoque
 
+Os lotes de estoque podem ser atribuídos a um pedido independentemente do seu estado atual ou do status de atendimento de um item de pedido.
+Quaisquer operações pós-atribuição configuradas no aplicativo, como adicionar dados de validade ao campo de observação de um pedido, serão (re)aplicadas quando os lotes forem alterados pela API.
+
 ### Correspondência e Validação de Lotes
 
 Cada lote em `inventory_batches` é correspondido usando seu `location_id` combinado com `batch_number`, `expires` ou ambos:

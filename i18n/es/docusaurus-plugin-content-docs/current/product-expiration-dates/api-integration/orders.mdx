@@ -17,6 +17,9 @@ sidebar_position: 2
 
 ## Actualización de lotes de inventario
 
+Los lotes de inventario se pueden asignar a un pedido independientemente de su estado actual o del estado de preparación de una línea de pedido.
+Cualquier operación posterior a la asignación configurada en la aplicación —por ejemplo, agregar datos de vencimiento al campo de nota de un pedido— se (re)aplicará cuando los lotes se modifiquen a través de la API.
+
 ### Coincidencia y validación de lotes
 
 Cada lote en `inventory_batches` se busca utilizando su `location_id` combinado con `batch_number`, `expires` o ambos:

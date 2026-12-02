@@ -17,6 +17,9 @@ sidebar_position: 2
 
 ## Envanter Partilerini Güncelleme {/* #updating-inventory-batches */}
 
+Envanter partileri, siparişin mevcut durumuna veya bir satır öğesinin gönderim durumuna bakılmaksızın siparişe atanabilir.
+Uygulamada yapılandırılmış tüm atama sonrası işlemler (örneğin, siparişin not alanına son kullanma verisi ekleme), partiler API aracılığıyla değiştirildiğinde (yeniden) uygulanır.
+
 ### Parti Eşleştirme ve Doğrulama
 
 `inventory_batches` içindeki her parti; `location_id` değeri ile birlikte `batch_number`, `expires` veya her ikisi kullanılarak eşleştirilir:

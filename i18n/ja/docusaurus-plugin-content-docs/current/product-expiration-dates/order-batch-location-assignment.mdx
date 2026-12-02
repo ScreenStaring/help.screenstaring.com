@@ -24,6 +24,6 @@ Shopifyの注文ルーティングルールによって決定されたロケー�
 
 **[優先フルフィルメントロケーション](https://help.shopify.com/ja/manual/locations/setting-up-your-location-fulfillments#set-locations-for-order-fulfillment-priority)を使用している場合は、この設定を行わないでください。**
 
-商品の[「在庫バッチを割り当てるタイミング」](/docs/product-expiration-dates/adding-expiration-data)設定で「注文が行われたとき」を使用しており、Shopifyに複数のロケーションがあるものの**フルフィルメントは1か所からしか行わない**場合は、<Link path="/settings#inventory">「このロケーションから在庫バッチを割り当てる」項目</Link>をShopifyのデフォルトロケーションに合わせて設定する必要があります。これを設定すると、ロケーションが指定されていない注文が入った場合、Product Expiration Datesアプリはこのロケーションからのみ最も期限の近い有効期限を割り当てます。設定されていない場合、アプリは全ロケーションから最も期限の近い有効期限を割り当てます。
+商品の[「在庫バッチを割り当てるタイミング」](/docs/product-expiration-dates/adding-expiration-data)設定で「注文が行われたとき」を使用しており、Shopifyに複数のロケーションがあるものの**フルフィルメントは1か所からしか行わない**場合は、<Link path="/settings#inventory">「このロケーションから在庫バッチを割り当てる」項目</Link>をShopifyのデフォルトロケーションに合わせて設定する必要があります。これを設定すると、ロケーションが指定されていない注文が入った場合、Product Expiration Datesアプリは[選択した在庫管理方法](/docs/product-expiration-dates/selecting-inventory-management-method/)に従って、このロケーションからのみ在庫バッチを割り当てます。設定されていない場合、アプリは全ロケーションを対象に割り当てを行います。
 
 なお、Shopifyはストアのデフォルトロケーションをサードパーティアプリと共有しないため、明示的に設定する必要があります。

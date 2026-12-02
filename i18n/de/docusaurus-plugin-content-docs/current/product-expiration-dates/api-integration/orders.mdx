@@ -17,6 +17,9 @@ sidebar_position: 2
 
 ## Bestandschargen aktualisieren
 
+Bestandschargen können einer Bestellung unabhängig von ihrem aktuellen Status oder dem Ausführungsstatus einer Bestellposition zugewiesen werden.
+Alle in der App konfigurierten Vorgänge nach der Zuweisung – wie beispielsweise das Hinzufügen von Ablaufdaten zum Notizfeld einer Bestellung – werden (erneut) ausgeführt, wenn Chargen über die API geändert werden.
+
 ### Chargenabgleich und Validierung
 
 Jede Charge in `inventory_batches` wird anhand ihrer `location_id` in Kombination mit `batch_number`, `expires` oder beidem abgeglichen:
