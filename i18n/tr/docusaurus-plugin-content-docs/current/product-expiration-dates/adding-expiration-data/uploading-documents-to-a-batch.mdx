@@ -1,0 +1,67 @@
+---
+description: "Envanter Partisine Belge Yükleme: PDF, görsel ve diğer dosyaları yükleyerek analiz sertifikalarını (COA), organik sertifikalarını ve mevzuat belgelerini partilere bağlayın."
+sidebar_position: 2
+---
+
+import Link from '@site/src/components/ProductExpirationDates/Link';
+import ShopifyCurrentTheme from '@site/src/components/ShopifyCurrentTheme';
+
+# Bir Partiye Belge Yükleme
+
+***Belge Yükleme desteği <Link path="/charges/recurring/new">Basic Planı</Link> kapsamında kullanılamaz***
+
+Analiz Sertifikalarını (COA), organik sertifikalarını, raf ömrü verilerini, güvenlik/mevzuat bilgi formlarını ve daha fazlasını ürünlerinizin envanter partilerine bağlayın.
+Her partiye birden fazla belge eklenebilir. Parti için yüklenen belgeler siparişlerle otomatik olarak ilişkilendirilir ve uygulamadaki sipariş sayfasından görüntülenebilir.
+
+Belge yüklemek için:
+
+1. Uygulamada <Link path="/inventory_expiration_date_allocations">*Envanter Partileri* sayfasına</Link> gidin
+1. Partilerine belge yüklemek istediğiniz ürünü bulun
+1. *Partiler* sekmesinin altında hedef partiyi bulun
+1. "Görüntüle" > "Belgeler" seçeneğine tıklayın
+1. Dosya seçme alanından yüklemek istediğiniz belgeleri seçin
+
+Seçilen belgeler artık ilgili partiyle ilişkilendirilmiştir.
+
+## Ürün Sayfalarına Parti Belgeleri Ekleme
+
+Parti belgeleri, [Shopify tema düzenleyici](https://help.shopify.com/tr/manual/online-store/themes/customizing-themes/theme-editor/using-the-theme-editor#access-the-theme-editor) entegrasyonumuz aracılığıyla ürün sayfalarına eklenebilir ve kullanıcıların erişimine açılabilir. Bu sayede kullanıcılara ilgili ürünün mevcut parti belgelerini görüntüleme olanağı tanıyan [bir bölüm veya blok](https://help.shopify.com/tr/manual/online-store/themes/customizing-themes/theme-editor/using-the-theme-editor#sections-and-blocks) eklenebilir.
+
+Yalnızca herkese açık görünürlüğe sahip belgeler gösterilir. Herkese açık görünürlük, uygulamada bir partinin belgeleri görüntülenirken "Görünürlük" alanından "Herkese Açık" seçilerek ayarlanabilir.
+
+Artık satın alınabilir durumda olmayan partilerle ilişkili belgeler gösterilmez.
+
+Ürün sayfalarınıza parti belgeleri eklemek için:
+
+1.  Shopify tema düzenleyicide <ShopifyCurrentTheme>temanızı açın</ShopifyCurrentTheme>
+1.  Tema düzenleyicide ürün şablonunu seçin:
+
+    <img src="/product-expiration-dates/shopify/images/theme-editor-select-template.jpg" height="500" alt="Tema şablonunu seçin" />
+
+1.  Ürün şablonu içinde istediğiniz görüntüleme konumunu seçin. Bunun için imlecinizi istediğiniz ekleme alanının üzerine getirebilirsiniz:
+
+    <img src="/product-expiration-dates/shopify/images/theme-editor-add-block-button.jpg" height="500" alt="Blok ekle düğmesi" />
+
+1.  Blok ekle düğmesine tıklayın ve *Uygulamalar* (*Apps*) bölümünden *Inventory Batch Documents* seçeneğini belirleyin:
+
+    <img src="/product-expiration-dates/shopify/images/theme-editor-add-documents-block.jpg" height="500" alt="Expiration Dates uygulama bloğu ekleme düğmesi" />
+
+1.  Bu işlem ürün şablonuna bir *Inventory Batch Documents* bloğu ekleyecektir:
+
+    <img src="/product-expiration-dates/shopify/images/theme-editor-documents-block-added.jpg" height="500" alt="Expiration Dates uygulama bloğu eklendi" />
+
+1.  Yapılandırma seçeneklerine erişmek için bloğa tıklayın. Uygulamada bir partinin belgeleri görüntülenirken "Açıklama" alanından belge açıklaması eklenebileceğini unutmayın.
+
+1.  <kbd>Kaydet</kbd> düğmesine tıklayın
+
+Kullanıcılar artık ürünün mevcut envanter partileriyle ilişkili belgeleri görüntüleyebilecektir.
+
+## Bir Sipariş Satır Öğesinin Parti Belgelerini Görüntüleme
+
+Bir sipariş satır öğesine atanan partilerle ilişkili belgeleri görüntülemek için:
+
+1. Uygulamada <Link path="/order_line_items">*Siparişler* sayfasına</Link> gidin
+1. Yüklenen belgelerini görüntülemek istediğiniz siparişi bulun
+1. Siparişe tıklayın ve istediğiniz sipariş satır öğesini bulun
+1. "Eylemler" > "Belgeleri görüntüle" seçeneğine tıklayın
+1. Görüntülemek istediğiniz belgenin adına tıklayın

@@ -1,0 +1,34 @@
+{
+  "version.label": {
+    "message": "Güncel",
+    "description": "The label for version current"
+  },
+  "sidebar.itsgotSidebar.category.Adding Nutrition Labels to Your Site": {
+    "message": "Sitenize Besin Değerleri Etiketleri Ekleme",
+    "description": "The label for category 'Adding Nutrition Labels to Your Site' in sidebar 'itsgotSidebar'"
+  },
+  "sidebar.itsgotSidebar.category.Shopify": {
+    "message": "Shopify",
+    "description": "The label for category 'Shopify' in sidebar 'itsgotSidebar'"
+  },
+  "sidebar.itsgotSidebar.category.Setting a Label's Width": {
+    "message": "Etiket Genişliğini Ayarlama",
+    "description": "The label for category 'Setting a Label's Width' in sidebar 'itsgotSidebar'"
+  },
+  "sidebar.itsgotSidebar.category.Modifying a Label's Design": {
+    "message": "Etiket Tasarımını Değiştirme",
+    "description": "The label for category 'Modifying a Label's Design' in sidebar 'itsgotSidebar'"
+  },
+  "sidebar.itsgotSidebar.category.Nutrients, Ingredients, and Other Text": {
+    "message": "Besin Öğeleri, İçindekiler ve Diğer Metinler",
+    "description": "The label for category 'Nutrients, Ingredients, and Other Text' in sidebar 'itsgotSidebar'"
+  },
+  "sidebar.productExpirationDatesSidebar.category.Adding Expiration Data to Products": {
+    "message": "Ürünlere Son Kullanma Verisi Ekleme",
+    "description": "The label for category 'Adding Expiration Data to Products' in sidebar 'productExpirationDatesSidebar'"
+  },
+  "sidebar.productExpirationDatesSidebar.category.API Integration": {
+    "message": "API Entegrasyonu",
+    "description": "The label for category 'API Integration' in sidebar 'productExpirationDatesSidebar'"
+  }
+}

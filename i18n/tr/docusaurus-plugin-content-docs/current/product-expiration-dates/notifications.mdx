@@ -1,0 +1,31 @@
+---
+description: "Ürünlerin son kullanma tarihi dolmadan önce e-posta bildirimleri kurun. Genel bir gün sayısı belirleyin veya koleksiyona ya da ürün türüne göre uyarılar yapılandırın."
+sidebar_position: 5
+---
+
+import Link from '@site/src/components/ProductExpirationDates/Link';
+
+# E-posta Bildirimleri
+
+Ürünlerin son kullanma tarihlerine ulaşılmadan önce gönderilecek şekilde e-posta bildirimleri yapılandırılabilir. Bildirimler uygulamaya girilen tüm son kullanma tarihlerine uygulanacak şekilde genel olarak, ürünün koleksiyonuna göre veya ürünün türüne göre ayarlanabilir.
+
+## Etkinleştirme
+
+1.  Uygulamanın ayarlarında <Link path="/settings#email_notifications">*E-posta Bildirimleri*</Link> sekmesine gidin
+2.  "Bildirimlerin gönderileceği adres" alanına bildirimleri almak istediğiniz e-posta adresini girin. Birden fazla e-posta adresini virgülle ayırabilirsiniz.
+3.  "Bir ürünün son kullanma tarihi dolmadan kaç gün önce bildirim almak istersiniz?" alanına, ürünün son kullanma tarihi dolmadan kaç gün önce bildirim almak istediğinizi girin.  
+ Örneğin, bir ürünün son kullanma tarihi 15 Ocak ise ve 10 girilirse bu ürün için 5 Ocak'tan itibaren bildirim alırsınız.
+4.  Kaydetmek için <kbd>Güncelle</kbd> düğmesine tıklayın
+
+Bildirimler günde bir kez gönderilir. Son kullanma aralığınız içinde hiçbir ürün yoksa bildirim gönderilmez.
+
+Bildirimleri ürünün koleksiyonuna veya ürün türüne göre almayı tercih ediyorsanız "Bir ürünün son kullanma tarihi dolmadan kaç gün önce bildirim almak istersiniz?" alanına değer girmeyi atlayabilir ve bunun yerine gün sayısını "Koleksiyona Göre" veya "Ürün Türüne Göre" bölümünden ilgili koleksiyona ya da ürün türüne ekleyebilirsiniz. Bu alanlar yalnızca uygulamaya girilmiş ürünlerin değerlerini gösterir.
+
+## Devre Dışı Bırakma
+
+1.  Uygulamanın ayarlarında <Link path="/settings#email_notifications">*E-posta Bildirimleri*</Link> sekmesine gidin
+2.  "Bir ürünün son kullanma tarihi dolmadan kaç gün önce bildirim almak istersiniz?" alanındaki değeri silin
+3.  Koleksiyon veya ürün türü bildirimleriniz varsa bildirim ayarlarının yanındaki kırmızı <kbd>X</kbd> düğmesine basarak bunları silmeniz gerekir
+4.  Kaydetmek için <kbd>Güncelle</kbd> düğmesine tıklayın
+
+Artık bildirim gönderilmeyecektir.

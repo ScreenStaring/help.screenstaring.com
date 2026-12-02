@@ -1,0 +1,65 @@
+---
+description: "Schema.org beslenme bilgilerini Shopify varyasyon meta alanları olarak ekleyin ve SEO'yu iyileştirmek için ürün sayfalarında JSON-LD yapılandırılmış verileri çıktı olarak verin."
+sidebar_position: 8
+---
+
+import Link from '@site/src/components/ItsGot/Link';
+import StructuredDataAppEmbedLink from '@site/src/components/ItsGot/StructuredDataAppEmbedLink';
+
+# Gelişmiş SEO ve AIO İçin Yapılandırılmış Veri Kullanma
+
+Yapılandırılmış veri, arama motorlarının ve yapay zeka asistanlarının fiyatlar, stok durumu ve ürün özellikleri gibi temel ayrıntıları anında anlayabilmesi için mağazanızın sayfalarına arka plan ürün bilgileri sağlar.
+Bu sayede arama platformları sonuçlarında dikkat çekici Zengin Sonuçlar (Rich Snippets) gösterebilir ve yapay zeka yanıtlarında ürünlerinize doğru şekilde atıfta bulunarak arama görünürlüğünü ve tıklama oranlarını artırır.
+
+It's Got, besin değerleri verilerini ürününüzün yapılandırılmış verilerinin bir parçası olarak çıktı verebilir. Ürün değerlendirmeleri özelliğimizi kullanıyorsanız değerlendirme verileri de çıktıya dahil edilir.
+
+## Shopify
+
+Shopify kullanıcılarının temalarında <StructuredDataAppEmbedLink>*SEO için Yapılandırılmış Veri* uygulama yerleştirmesini etkinleştirmesi</StructuredDataAppEmbedLink> gerekir. Etkinleştirildiğinde uygulamanın ürün ve varyasyon yapılandırılmış verileri ürün sayfalarında otomatik olarak çıktı verilir.
+
+### Ürün Tanımlayıcıları {/* #product-identifiers */}
+
+Tanımlayıcılar, yapılandırılmış veri parçacıklarının birbirleriyle ilişkilendirilmesini sağlar.
+Shopify temanızda mevcut yapılandırılmış ürün verileri varsa uygulama tarafından çıktı verilen beslenme bilgileri ve/veya değerlendirme bilgileri bunlara otomatik olarak bağlanmalıdır.
+Otomatik olarak bağlanmıyorsa kullanılacak tanımlayıcıyı sizin belirlemeniz gerekir.
+
+Açıkça bir tanımlayıcı belirtmeniz gerekip gerekmediğini öğrenmek için Google'ın [Zengin Sonuçlar Testi](https://search.google.com/test/rich-results) aracını kullanabilirsiniz:
+
+1. [Zengin Sonuçlar Testi](https://search.google.com/test/rich-results) sayfasına gidin
+1. Bir ürün sayfasının URL'sini girin
+1. "URL'yi Test Et" düğmesine tıklayın
+
+Ürününüzün birden fazla kez listelendiğini görürseniz:
+
+<div>
+  <img src="/itsgot/images/rich-text-results-different-id.jpg" width="700" alt="Farklı JSON-LD tanımlayıcılarına sahip Google Zengin Sonuçlar Testi"/>
+</div>
+
+[Uygulamada ürün tanımlayıcısını yapılandırmanız](#setting-a-default-product-identifier) gerekecektir.
+
+### Varsayılan Ürün Tanımlayıcısını Ayarlama {/* #setting-a-default-product-identifier */}
+
+Ürün tanımlayıcısı ayarlamak yalnızca [Shopify'ın varsayılan ürün/varyasyon tanımlayıcısını](#product-identifiers) kullanmıyorsanız gereklidir.
+
+Uygulamada bir ürün tanımlayıcısı ayarlamak için önce temanızın şu anda hangi tanımlayıcıyı kullandığını öğrenmeniz gerekir:
+
+1. [Google Zengin Sonuçlar Testi](https://search.google.com/test/rich-results) sayfasına gidin
+1. Bir ürün sayfasının URL'sini girin
+1. "URL'yi Test Et" düğmesine tıklayın
+1. Sonuçlar sayfasında ürünün adına tıklayın. Ürününüzün adını görmüyorsanız önce "Ürün snippet'leri" seçeneğine tıklamanız gerekebilir
+1. Ürün adının altında "id" girdisini bulun:
+   <div>
+     <img src="/itsgot/images/rich-text-results-id.jpg" width="700" alt="Google Zengin Sonuçlar Testi JSON-LD tanımlayıcısı"/>
+   </div>
+1. Burada tanımlayıcınız `#product-ID` şeklindedir ve `ID` değeri Shopify ürün kimliğidir. Alan adı kısmını (`https://example.com`) yok sayabilirsiniz.
+1. <Link path="/settings/edit#structured_data">Ayarlar sayfasının *Yapılandırılmış veri* bölümüne</Link> gidin
+1. *Ürün tanımlayıcısı* alanına şunu girin: `#product-{{product_id}}`
+1. <kbd>Kaydet</kbd> düğmesine tıklayın
+
+Artık uygulama tarafından oluşturulan yapılandırılmış veriler temanızın mevcut çıktısıyla eşleşecektir.
+
+Varyasyonlar için de bu adımları tekrarlayabilirsiniz (*Varyasyon tanımlayıcısı* alanında); ancak bu durumda Zengin Sonuçlar Testi'ndeki ilk "id" girdisini değil, "hasVariant" altındaki "id" girdisini kullanmanız gerekir:
+
+<div>
+  <img src="/itsgot/images/rich-text-results-variant-id.jpg" width="700" alt="Google Zengin Sonuçlar Testi JSON-LD varyasyon tanımlayıcısı"/>
+</div>

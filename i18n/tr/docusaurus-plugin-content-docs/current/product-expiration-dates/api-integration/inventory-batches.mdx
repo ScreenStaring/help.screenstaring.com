@@ -1,0 +1,228 @@
+---
+description: "Product Expiration Dates API ile envanter partilerini programlı olarak yönetin: SKU, barkod veya varyant kimliğine göre son kullanma tarihlerini ve miktarları sorgulayın ya da ayarlayın."
+sidebar_position: 1
+---
+
+# Envanter Partileri
+
+## Öznitelikler
+
+-   `id` - Envanter partisi için Product Expiration Dates uygulama kimliği (konumlar ve envanterler için de kullanılır)
+-   `expires` - `YYYY-MM-DD` biçiminde son kullanma tarihi
+-   `quantity` - Partideki kullanılabilir miktar
+-   `batch_number` - Parti numarası
+-   `location` - Partinin depolandığı konum. Product Expiration Dates uygulama kimliğini (`id`), Shopify konum kimliğini (`external_id`) ve konum adını (`name`) içerir
+-   `inventory` - Ürün/varyant envanter ayrıntıları. Product Expiration Dates uygulama kimliğini (`id`), SKU'yu (`sku`), barkodu (`barcode`), Shopify varyant kimliğini (`variant_id`) ve Shopify ürün kimliğini (`product_id`) içerir
+
+## API Uç Noktaları
+
+### GET `/api/inventories/expiration_dates`
+
+Bir ürün veya varyant için envanter partilerini alır. İstekler bir ürün veya varyant tanımlayıcısı gerektirir: `sku`, `barcode` ya da `variant_id`.
+
+**Sorgu Parametreleri:**
+
+-   `sku` - Varyantın SKU'su (isteğe bağlı)
+-   `barcode` - Varyantın barkodu (isteğe bağlı)
+-   `variant_id` - Shopify varyant kimliği; ürünün varyantı yoksa varsayılan varyantın kimliğini kullanın (isteğe bağlı)
+-   `external_location_id` - Sonuçları Shopify konum kimliğine göre filtrele (isteğe bağlı)
+
+**curl ile örnek:**
+
+```bash
+curl -H "X-API-Key: YOUR_API_KEY" https://apps.screenstaring.com/ed/api/inventories/expiration_dates?sku=PRODUCT-SKU
+```
+
+**Yanıt (200 OK):**
+
+```json
+[
+  {
+    "id": 1,
+    "expires": "2026-12-31",
+    "quantity": 10,
+    "batch_number": "BATCH-001",
+    "location": {
+      "id": 10,
+      "external_id": "123456",
+      "name": "Main Warehouse"
+    },
+    "inventory": {
+      "id": 789,
+      "sku": "PRODUCT-SKU",
+      "barcode": "0123456789012",
+      "variant_id": "456789",
+      "product_id": "123456"
+    }
+  },
+  {
+    "id": 2,
+    "expires": "2027-01-15",
+    "quantity": 20,
+    "batch_number": "BATCH-002",
+    "location": {
+      "id": 10,
+      "external_id": "123456",
+      "name": "Main Warehouse"
+    },
+    "inventory": {
+      "id": 789,
+      "sku": "PRODUCT-SKU",
+      "barcode": "0123456789012",
+      "variant_id": "456789",
+      "product_id": "123456"
+    }
+  }
+]
+```
+
+### POST `/api/inventories/expiration_dates`
+
+Bir envanter partisi oluşturur veya günceller. İstekler bir ürün veya varyant tanımlayıcısı (`sku`, `barcode` ya da `variant_id`) gerektirir. Güncellemeler SKU/barkod ile birlikte şu iki bilgiden birine göre yapılır: a) son kullanma tarihi ve konum veya b) parti numarası ve konum. Eşleşme yoksa yeni bir parti oluşturulur.
+
+**İstek Parametreleri:**
+
+-   `sku` - Varyantın SKU'su (isteğe bağlı)
+-   `barcode` - Varyantın barkodu (isteğe bağlı)
+-   `variant_id` - Shopify varyant kimliği; ürünün varyantı yoksa varsayılan varyantın kimliğini kullanın (isteğe bağlı)
+-   `expires` - Son kullanma tarihi, **YYYY-MM-DD biçiminde olmalıdır** (zorunlu)
+-   `quantity` - Kullanılabilir miktar (zorunlu)
+-   `batch_number` - Parti numarası (isteğe bağlı)
+-   `external_location_id` - Shopify konum kimliği (`location_id` belirtilmemişse zorunludur)
+-   `location_id` - Product Expiration Dates uygulama konum kimliği (`external_location_id` belirtilmemişse zorunludur)
+-   `inventory_batch_assignment_event` - Envanter partilerinin siparişlere ne zaman atanacağı. Yalnızca ürün oluşturulurken geçerlidir. `"order_placed"` veya `"order_item_fulfilled"` değerini alır. [Envanter İletimi](/docs/product-expiration-dates/inventory-push) kullanıyorsanız bu değer her zaman `"order_placed"` olur.
+-   `invoice_number` - Fatura numarası (isteğe bağlı)
+-   `lot_number` - Lot numarası (isteğe bağlı)
+-   `manufactured_at` - Üretim tarihi, **YYYY-MM-DD biçiminde olmalıdır** (isteğe bağlı)
+-   `received_at` - Teslim tarihi, **YYYY-MM-DD biçiminde olmalıdır** (isteğe bağlı)
+-   `comments` - Serbest metin notlar/açıklamalar (isteğe bağlı)
+-   `batch_unit_cost` - Partinin birim maliyeti (isteğe bağlı)
+
+**curl ile örnek:**
+
+```bash
+curl -X POST -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
+    "sku": "PRODUCT-SKU",
+    "barcode": "0123456789012",
+    "expires": "2026-12-31",
+    "quantity": 10,
+    "batch_number": "BATCH-001",
+    "id": "9876",
+    "external_location_id": "123456"
+  }' "https://apps.screenstaring.com/ed/api/inventories/expiration_dates"
+```
+
+**Yanıt (200 OK):**
+
+```json
+{
+  "id": 1,
+  "expires": "2026-12-31",
+  "quantity": 10,
+  "batch_number": "BATCH-001",
+  "location": {
+    "id": "9876",
+    "external_id": "123456",
+    "name": "Main Warehouse"
+  },
+  "inventory": {
+    "id": 789,
+    "sku": "PRODUCT-SKU",
+    "barcode": "0123456789012",
+    "variant_id": "456789",
+    "product_id": "123456"
+  }
+}
+```
+
+### PATCH `/api/inventories/expiration_dates/:id`
+
+Mevcut bir envanter partisini günceller.
+
+**URL Parametreleri:**
+
+-   `:id` - Envanter partisi için Product Expiration Dates uygulama kimliği (zorunlu)
+
+**İstek Parametreleri:**
+
+-   `expires` - Son kullanma tarihi, **YYYY-MM-DD biçiminde olmalıdır** (isteğe bağlı)
+-   `quantity` - Kullanılabilir miktar (isteğe bağlı)
+-   `external_location_id` - Shopify konum kimliği (isteğe bağlı)
+-   `location_id` - Product Expiration Dates uygulama konum kimliği (isteğe bağlı)
+-   `batch_number` - Parti numarası (isteğe bağlı)
+-   `invoice_number` - Fatura numarası (isteğe bağlı)
+-   `lot_number` - Lot numarası (isteğe bağlı)
+-   `manufactured_at` - Üretim tarihi, **YYYY-MM-DD biçiminde olmalıdır** (isteğe bağlı)
+-   `received_at` - Teslim tarihi, **YYYY-MM-DD biçiminde olmalıdır** (isteğe bağlı)
+-   `comments` - Serbest metin notlar/açıklamalar (isteğe bağlı)
+-   `batch_unit_cost` - Partinin birim maliyeti (isteğe bağlı)
+
+**curl ile örnek:**
+
+```bash
+curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
+  "expires": "2027-01-15",
+  "quantity": 20,
+  "batch_number": "BATCH-002"
+}' "https://apps.screenstaring.com/ed/api/inventories/expiration_dates/1"
+```
+
+**Yanıt (200 OK):**
+
+```json
+{
+  "id": 1,
+  "expires": "2027-01-15",
+  "quantity": 20,
+  "batch_number": "BATCH-002",
+  "location": {
+    "id": 10,
+    "external_id": "123456",
+    "name": "Main Warehouse"
+  },
+  "inventory": {
+    "id": 789,
+    "sku": "PRODUCT-SKU",
+    "barcode": "0123456789012",
+    "variant_id": "456789",
+    "product_id": "123456"
+  }
+}
+```
+
+### DELETE `/api/inventories/expiration_dates/:id`
+
+Bir envanter partisini kimliğine göre siler.
+
+**URL Parametreleri:**
+
+-   `:id` - Envanter partisi için Product Expiration Dates uygulama kimliği
+
+**curl ile örnek:**
+
+```bash
+curl -X DELETE -H "X-API-Key: YOUR_API_KEY" https://apps.screenstaring.com/ed/api/inventories/expiration_dates/1
+```
+
+**Yanıt (200 OK):**
+
+```json
+{
+  "id": 1,
+  "expires": "2026-12-31",
+  "quantity": 10,
+  "batch_number": "BATCH-001",
+  "location": {
+    "id": 10,
+    "external_id": "123456",
+    "name": "Main Warehouse"
+  },
+  "inventory": {
+    "id": 789,
+    "sku": "PRODUCT-SKU",
+    "barcode": "0123456789012",
+    "variant_id": "456789",
+    "product_id": "123456"
+  }
+}
+```

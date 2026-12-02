@@ -54,6 +54,12 @@ const LOCALES = {
     description:
       "ScreenStaringのShopifyアプリ「It's Got」（栄養成分表示・サプリメントラベル）および「Product Expiration Dates」（賞味・消費期限、バッチ番号、生鮮在庫管理）のドキュメントとサポート。",
   },
+  tr: {
+    prefix: '/tr',
+    htmlLang: 'tr',
+    description:
+      "ScreenStaring'in Shopify uygulamaları için belgeler ve destek: It's Got (besin değerleri ve takviye etiketleri) ve Product Expiration Dates (son kullanma tarihleri, parti numaraları ve bozulabilir ürün envanteri).",
+  },
   zh: {
     prefix: '/zh',
     htmlLang: 'zh-CN',

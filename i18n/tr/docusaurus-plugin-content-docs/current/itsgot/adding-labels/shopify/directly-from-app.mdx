@@ -1,0 +1,37 @@
+---
+description: "Bir Shopify ürün açıklamasının üstüne, altına veya özel bir CSS ya da XPath konumuna besin değerleri veya takviye bilgileri etiketini otomatik olarak ekleyin."
+sidebar_position: 2
+---
+
+import Link from '@site/src/components/ItsGot/Link';
+
+# Ürün Açıklamasına Ekle Düğmesi
+
+Bir besin değerleri etiketi ürün açıklamanızın üstüne, altına veya özel bir konumuna eklenebilir.
+Bunlardan birini <Link path="/settings/edit">hesabınızın ayarlar sayfasından</Link> varsayılan olarak belirleyebilirsiniz.
+
+Özel konum genellikle açıklama sekmeler (tabs) veya akordeon içerdiğinde ve etiketin belirli bir panele
+eklenmesini istediğinizde kullanılır (daha fazla bilgi için aşağıdaki talimatlara bakın).
+
+Ürün açıklamasına etiket eklemek için:
+
+1. <Link path="/nutrition_facts/new">Bir ürün etiketi oluşturun</Link>. Ürün zaten mevcutsa <Link path="/nutrition_facts">Etiketlerim</Link> sayfasından ürünü bulun ve adına tıklayın.
+
+2. Ürünün sayfasında *Ürün açıklamasına ekle* bölümünü bulun
+3. Etiketi nereye eklemek istediğinizi seçin: *Üst*, *Alt* veya *Özel konum*:
+
+   <img src="/itsgot/shopify/images/nf-edit-add-to-product.jpg" alt="Ürün açıklamasına ekle" />
+
+   *Özel konum* için girilen değer [bir CSS veya XPath seçicisi](https://www.awesome-testing.com/2017/05/how-to-find-test-cssselector-using.html) olmalıdır.
+
+4. <kbd>Ekle</kbd> düğmesine tıklayın
+
+Etiket ürün açıklamanıza eklenecektir. Etiketin ürün sayfasında görünmesi 1 dakikaya kadar sürebilir.
+
+:::warning
+
+Shopify yöneticisinde ürün açıklamasını düzenlerken etiketin yerleştirme kodunu silmemeye dikkat edin
+
+:::
+
+[Ürünleri toplu olarak içe aktarırken](/docs/itsgot/importing-products) de etiketleri ürün açıklamalarınıza ekleyebilirsiniz.

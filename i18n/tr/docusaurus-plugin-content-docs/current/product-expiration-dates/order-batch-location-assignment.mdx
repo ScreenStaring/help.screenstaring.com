@@ -1,0 +1,29 @@
+---
+description: "Envanter partilerinin siparişlere nasıl atanacağını seçin: konumlar genelinde FEFO veya FIFO, Shopify Sipariş Yönlendirme kuralları ya da belirli bir gönderim konumu."
+sidebar_position: 9
+---
+
+import Link from '@site/src/components/ProductExpirationDates/Link';
+import ShopifyLink from '@theme/ShopifyAdminLink';
+
+# Sipariş Envanter Partisi Konum Ataması
+
+Product Expiration Dates uygulaması, envanter partilerinin bir siparişe ne zaman atanacağını yapılandırmanıza olanak tanır: sipariş verildiğinde veya bir sipariş satırı gönderildiğinde. Bkz. [Ürünlere Son Kullanma Verisi Ekleme](/docs/product-expiration-dates/adding-expiration-data).
+
+Varsayılan olarak bir ürünün tüm konumlardaki son kullanma tarihi en yakın envanter partisi sipariş satırına atanır (FEFO: İlk Süresi Dolan İlk Çıkar yönetim stratejisi). Gelen siparişe atanmış bir konum varsa &mdash; tipik olarak [Shopify Satış Noktası (POS) siparişleri](/docs/product-expiration-dates/pos-integration) &mdash; o konum kullanılır.
+
+Envanter yönetim stratejinizi <Link path="/settings#inventory">Ayarlar sayfasının *Envanter* sekmesinden</Link> İlk Giren İlk Çıkar (FIFO) olarak değiştirebilirsiniz.
+
+## Shopify Sipariş Yönlendirme Kuralları
+
+***Shopify Sipariş Yönlendirme Kuralları desteği yalnızca <Link path="/charges/recurring/new">Pro Planı</Link> (ve üzeri) kapsamında kullanılabilir***
+
+Shopify Sipariş Yönlendirme kuralları tarafından belirlenen bir konumdan envanter partisi atamak için <Link path="/settings#inventory">Ayarlar sayfasının *Envanter* sekmesinden</Link> "Envanter partilerini Shopify Sipariş Yönlendirme kurallarına göre ata" seçeneğini işaretleyin. Shopify Sipariş Yönlendirme kuralları <ShopifyLink href={(shopify) => shopify.toString() + '/settings/shipping/order_routing'}>Shopify yöneticisinde</ShopifyLink> yapılandırılabilir.
+
+## Belirli Bir Konumdan Envanter Partisi Atama {/* #order-placed-allocation-location */}
+
+**[Önceliklendirilmiş gönderim konumları](https://help.shopify.com/tr/manual/locations/setting-up-your-location-fulfillments#set-locations-for-order-fulfillment-priority) kullanıyorsanız bu ayarı belirlemeyin.**
+
+Bir ürünün ["Envanter partilerini şu durumda ata"](/docs/product-expiration-dates/adding-expiration-data) ayarı için "Sipariş verildiğinde" seçeneğini kullanıyorsanız ve Shopify'da birden fazla konumunuz olduğu halde **yalnızca tek bir konumdan gönderim yapıyorsanız**, <Link path="/settings#inventory">"Envanter partilerini bu konumdan ata" alanını</Link> Shopify'daki varsayılan konumunuzla eşleşecek şekilde ayarlamanız gerekir. Bu ayar belirlendiğinde konumu olmayan bir sipariş verilirse Product Expiration Dates uygulaması yalnızca bu konumdaki son kullanma tarihi en yakın partiyi tahsis eder. Ayarlanmazsa uygulama tüm konumlar genelinde son kullanma tarihi en yakın partiyi tahsis eder.
+
+Shopify, mağazanın varsayılan konumunu üçüncü taraf uygulamalarla paylaşmadığından bu değerin açıkça ayarlanması gerektiğini unutmayın.

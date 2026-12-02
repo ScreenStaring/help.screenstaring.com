@@ -1,0 +1,186 @@
+---
+description: "SKU, barkod veya Shopify kimliğine göre ürünleri ve besin değerleri verilerini almak ve etiketleri PNG, JPG, PDF veya HTML olarak dışa aktarmak için It's Got API'sini kullanın."
+sidebar_position: 10
+---
+
+import Link from '@site/src/components/ItsGot/Link';
+
+# API Entegrasyonu
+
+
+**API entegrasyonu yalnızca <Link path="/app/plans">Premium planı</Link> kapsamında kullanılabilir.**
+
+API isteklerinin kimliği API anahtarınız kullanılarak doğrulanır.
+Her istekte API anahtarınızı `X-API-Key` üstbilgisine (header) ekleyin.
+Anahtarınızı almak için destek ekibiyle iletişime geçin.
+
+## Temel URL
+
+Tüm API uç noktaları şu adrese görelidir: `https://itsgot.com`
+
+## Sayfalama (Pagination)
+
+Sayfalamayı destekleyen uç noktalarda sonraki ve önceki sayfa URL'leri HTTP `Link` üstbilgisinde bulunabilir.
+
+## Ürünleri Alma
+
+### GET /api/products
+
+**Sorgu Parametreleri:**
+
+- `sku` - Varyasyonun SKU'su (isteğe bağlı)
+- `barcode` - Varyasyonun barkodu (isteğe bağlı)
+- `external_product_id` - Shopify ürün kimliği (isteğe bağlı)
+- `external_variant_id` - Shopify varyasyon kimliği (isteğe bağlı)
+- `page` - Alınacak sayfa (isteğe bağlı)
+- `per_page` - Sayfa başına döndürülecek ürün sayısı; `10`, `25`, `50`, `100` değerlerinden biri olmalıdır (isteğe bağlı, varsayılan: 10)
+
+**curl ile örnek:**
+
+```bash
+curl -H 'X-API-Key: ***' 'https://itsgot.com/api/products?sku=JARFOOD'
+```
+
+**Yanıt (200 OK):**
+
+```json
+[
+  {
+    "id": 1,
+    "name": "Jar of Food",
+    "rating": 0.0,
+    "external_product_id": 123123123,
+    "variants": [
+      {
+        "name": "Spicy",
+        "size": null,
+        "servings_per_container": "1",
+        "serving_size": null,
+        "ingredients": null,
+        "barcode": "834325",
+        "external_variant_id": 789789789,
+        "warnings": null,
+        "instructions": null,
+        "claims": null,
+        "sku": "JARFOOD",
+        "origin_countries": null,
+        "allergens": null,
+        "created_at": "2026-07-30T13:32:38Z",
+        "updated_at": "2026-07-30T13:36:08Z",
+        "kosher": false,
+        "halal": false,
+        "glatt_kosher": true,
+        "organic": false,
+        "dairy": false,
+        "parve": true,
+        "vegan": true,
+        "vegetarian": true,
+        "gmos": null,
+        "gluten": null,
+        "wheat": null,
+        "preservatives": null,
+        "artificial_colors": null,
+        "artificial_flavors": null,
+        "casein": null,
+        "egg": null,
+        "soy": null,
+        "shellfish": null,
+        "tree_nuts": null,
+        "peanuts": null,
+        "fish": null,
+        "seeds": null,
+        "milk": null,
+        "nitrates": null,
+        "nitrites": null,
+        "sesame": null,
+        "coconut": null,
+        "rbst": null,
+        "rbgh": null,
+        "celery": null,
+        "translations": {},
+        "nutrition": [
+          {
+            "id": 1,
+            "calories": 28,
+            "calories_from_fat": null,
+            "calories_from_saturated_fat": null,
+            "comments": "Per 100g",
+            "number": 1,
+            "kilojoules": 114,
+            "created_at": "2026-08-04T18:48:07Z",
+            "updated_at": "2026-08-04T18:48:07Z",
+            "data": [
+              {
+                "id": 1,
+                "percent_allowance": null,
+                "comments": null,
+                "components": null,
+                "quantity": {
+                  "value": "1",
+                  "unit": "mg"
+                },
+                "type": "nutrient",
+                "source": {
+                  "id": 10,
+                  "name": "Iron",
+                  "translations": []
+                },
+                "created_at": "2026-08-04T18:48:07Z",
+                "updated_at": "2026-08-04T18:48:07Z"
+              },
+              {
+                "id": 2,
+                "percent_allowance": null,
+                "comments": null,
+                "components": null,
+                "quantity": {
+                  "value": "2",
+                  "unit": "g"
+                },
+                "type": "nutrient",
+                "source": {
+                  "id": 8,
+                  "name": "Protein",
+                  "translations": []
+                },
+                "created_at": "2026-08-04T18:48:07Z",
+                "updated_at": "2026-08-04T18:48:07Z"
+              }
+            ]
+          }
+        ],
+        "labels": [
+          {
+            "id": 10,
+            "format": "au_nutrition_facts_vertical",
+            "locale": "en-AU",
+            "target_device": null
+          }
+        ]
+      }
+    ]
+  }
+]
+```
+
+## Etiketi Belirtilen Bir Formatta Dışa Aktarma
+
+### GET /api/products/PRODUCT_ID/labels/LABEL_ID/export.FORMAT
+
+**Zorunlu parametreler:**
+
+- `PRODUCT_ID` - Dışa aktarmak istediğiniz etiketin ürün kimliği
+- `LABEL_ID` - Dışa aktarmak istediğiniz etiketin kimliği
+- `FORMAT` - Dışa aktarılacak format. `png`, `jpg`, `pdf` veya `html` değerlerinden biri olmalıdır
+
+**İsteğe bağlı sorgu parametreleri:**
+
+- `width` - Yalnızca görseller için. Etiketi belirtilen genişlikte dışa aktarır. Varsayılan olarak etiketin genişliğinin 2 katıdır.
+- `height` - Yalnızca görseller için. Etiketi belirtilen yükseklikte dışa aktarır. Varsayılan olarak en boy oranı korunur ve yükseklik belirtilen genişliğe göre hesaplanır.
+- `background_color` - Yalnızca görseller için. Etiket yeniden boyutlandırıldığında en boy oranını korumuyorsa kullanılacak arka plan rengi.
+
+**curl ile örnek:**
+
+```bash
+curl -H 'X-API-Key: ***' 'https://itsgot.com/api/products/123/labels/789/export.jpg' > product.jpg
+```

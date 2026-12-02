@@ -1,0 +1,39 @@
+---
+description: "Sipariş satır öğelerine atanan son kullanma tarihlerini ve parti numaralarını özellik biçimi ve Liquid ayrıştırma örneğiyle birlikte Shopify sipariş özelliği olarak sunun."
+sidebar_position: 19
+---
+
+import Link from '@site/src/components/ProductExpirationDates/Link';
+
+# Siparişe Atanan Son Kullanma Verileri
+
+Siparişlere atanan son kullanma verileri bir sipariş özelliği (order attribute) olarak harici sistemlerin kullanımına sunulabilir. Shopify sipariş satır öğeleri için meta alanları desteklemediğinden sipariş özelliği kullanılır. Bu özelliği etkinleştirmek için <Link path="/settings#orders~product_defaults">ayarlar sayfasındaki</Link> *Siparişler* sekmesinden `Üçüncü taraf uygulama entegrasyonu için siparişte bir "ek ayrıntılar" kaydı oluştur` seçeneğini işaretleyin.
+
+Bu seçenek etkinleştirilmeden önce verilen siparişler söz konusu özelliği içermez.
+
+## Sipariş Özelliği Biçimi
+
+Etkinleştirildiğinde son kullanma verisi içeren siparişlere `Expiration Dates SKU` adında sipariş özellikleri eklenir. Burada `SKU` yerine ürünün SKU değeri yazılır. Özelliğin değeri şu biçimdedir: `PARTİ 1|PARTİ 2|PARTİ 3`.
+
+Örneğin, SKU'su `123` olan ve kendisine tek bir parti atanmış bir ürününüz varsa `2024-01-01,1,B123` değerine sahip `Expiration Dates 123` adında bir özelliğiniz olur. Burada `2024-01-01` atanan son kullanma tarihi, `1` atanan miktar ve `B123` ise parti numarasıdır.
+
+Sipariş satırına birden fazla parti atanmışsa tümü dahil edilir. Örneğin, `123` SKU'lu ürüne 2 parti atandıysa değer şu şekilde olur: `2024-01-01,1,B123|2024-11-21,2,X999`. Burada `2024-01-01` atanan 2 son kullanma tarihinden birincisidir; `1` atanan miktar ve `B123` bunun parti numarasıdır. `2024-11-21` ise atanan diğer son kullanma tarihidir; `2` atanan miktarı ve `X999` parti numarasıdır.
+
+Parti numarası (veya herhangi bir değer) mevcut değilse ilgili kısım boş bırakılır. Parti numarası olmayan çoklu parti örneği şöyledir: `2024-01-01,1,|2024-11-21,2,`
+
+## Özelliğin Değerini Ayrıştırma
+
+Siparişin özelliklerini [Shopify Admin API](https://shopify.dev/docs/api/admin-graphql/unstable/queries/order) üzerinden alarak bu değeri istediğiniz programlama dilinde ayrıştırabilirsiniz. Liquid kullanılarak hazırlanmış bir örnek aşağıda verilmiştir:
+
+```liquid
+{% assign batches = order.attributes["Expiration Dates 123"] | split: "|" %}
+{% for batch in batches %}
+    {% assign batch_data = batch | split: "," %}
+    {% assign expires_date = batch_data[0] %}
+    {% assign expires_qty = batch_data[1] %}
+    {% assign expires_batch = batch_data[2] %}
+
+    Expires: {{ expires_date | date: "%d/%m/%Y" }} ({{expires_quantity}})
+    Batch {{ expires_batch }}
+{% endfor %}
+```

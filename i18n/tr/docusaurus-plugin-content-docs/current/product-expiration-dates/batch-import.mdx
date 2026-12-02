@@ -1,0 +1,18 @@
+---
+description: "CSV dosyasıyla son kullanma tarihlerini ve miktarları toplu olarak içeri aktarın. Zorunlu sütunlar SKU, son kullanma tarihi, miktar ve konumdur; tarih biçimi YYYY-MM-DD'dir."
+sidebar_position: 2
+---
+
+import Link from '@site/src/components/ProductExpirationDates/Link';
+
+# Son Kullanma Verilerini Toplu Olarak İçeri Aktarma
+
+Toplu içeri aktarma CSV dosyamızı kullanarak birden fazla son kullanma tarihini ve miktarı tek seferde içeri aktarabilirsiniz. Örnek bir dosyaya [buradan](/product-expiration-dates/images/product-expiration-dates-import-template.csv) ulaşabilirsiniz.
+
+"SKU", "Expiration Date", "Quantity" ve "Location Name" sütunları zorunludur. **Son kullanma tarihleri `YYYY-MM-DD` biçiminde sağlanmalıdır.** "SKU" yerine "Barcode" kullanmak için *Parti İçeri Aktarma* sayfasındaki "Satırları şuna göre tanımla" alanında "Barkod" seçeneğini belirleyin.
+
+"Allocate Quantities to Orders When" sütunu hakkında daha fazla bilgi için [Ürünlere Son Kullanma Verisi Ekleme](/docs/product-expiration-dates/adding-expiration-data) sayfasına bakın.
+
+CSV dosyası UTF-8 kodlamasını ve alan ayırıcı olarak virgül karakterini (",") kullanmalıdır.
+
+Dosyanız hazır olduğunda <Link path="/import">içeri aktarma sayfasından</Link> yükleyin.

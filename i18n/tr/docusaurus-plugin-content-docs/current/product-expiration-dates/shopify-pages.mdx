@@ -1,0 +1,104 @@
+---
+description: "Tema düzenleyici uygulama bloğunu veya özel temalar için Liquid kod parçacığını kullanarak mağaza vitrininizde son kullanma tarihlerini, miktarları ve kullanım süresini gösterin."
+sidebar_position: 6
+---
+
+import ShopifyLink from '@theme/ShopifyAdminLink';
+import ShopifyCurrentTheme from '@site/src/components/ShopifyCurrentTheme';
+
+# Sitenize Son Kullanma Verisi Ekleme
+
+Sitenizden son kullanma verilerine erişmek ve/veya bunları görüntülemek mümkündür. Buna son kullanma tarihleri, bu tarihlere ait miktarlar ve kullanım süresi verileri dahildir. Bu bilgileri görüntülemenin en kolay yolu, son kullanma verilerinin [bölüm veya blok olarak](https://help.shopify.com/tr/manual/online-store/themes/customizing-themes/theme-editor/using-the-theme-editor#sections-and-blocks) eklenmesine olanak tanıyan [Shopify tema düzenleyici](https://help.shopify.com/tr/manual/online-store/themes/customizing-themes/theme-editor/using-the-theme-editor#access-the-theme-editor) entegrasyonumuzu kullanmaktır.
+
+1.  Tema düzenleyicide <ShopifyCurrentTheme>temanızı açın</ShopifyCurrentTheme>
+1.  Tema düzenleyicide son kullanma verisi eklemek istediğiniz şablonu seçin:
+
+    <img src="/product-expiration-dates/shopify/images/theme-editor-select-template.jpg" height="500" alt="Tema şablonunu seçin" />
+
+1.  Şablon içinde istediğiniz konumu seçin. Bunun için imlecinizi istediğiniz ekleme alanının üzerine getirebilirsiniz:
+
+    <img src="/product-expiration-dates/shopify/images/theme-editor-add-block-button.jpg" height="500" alt="Blok ekle düğmesi" />
+
+1.  Blok ekle düğmesine tıklayın ve *Uygulamalar* (*Apps*) bölümünden *Expiration Data* seçeneğini belirleyin:
+
+    <img src="/product-expiration-dates/shopify/images/theme-editor-add-app-block.jpg" height="500" alt="Expiration Dates uygulama bloğu ekleme düğmesi" />
+
+1.  Bu işlem seçili şablona bir *Expiration Data* bloğu ekleyecektir:
+
+    <img src="/product-expiration-dates/shopify/images/theme-editor-block-added.jpg" height="500" alt="Expiration Dates uygulama bloğu eklendi" />
+
+1.  Ek yapılandırma seçeneklerine erişmek için *Expiration Data* bloğuna tıklayın. Birden fazla varyanta sahip ürünlerde seçili varyantın son kullanma verileri gösterilir. Farklı kullanım senaryolarını karşılamak için birden fazla blok eklenebilir; örneğin son kullanma tarihlerini göstermek için 1 blok, kullanım süresi verilerini göstermek için ise başka bir blok ekleyebilirsiniz.
+1.  <kbd>Kaydet</kbd> düğmesine tıklayın
+
+## Kod Parçacığımızı Temanıza Ekleme {/* #adding-liquid-snippet */}
+
+**Son kullanma verisi ekleme işlemi [Shopify tema entegrasyonumuz](/docs/product-expiration-dates/shopify-pages) aracılığıyla yapılmalıdır. Kod parçacığını doğrudan eklemek yalnızca özel durumlar için gereklidir.**
+
+1.  <ShopifyLink href={(shopify) => shopify.toString()}>Shopify yöneticisine gidin</ShopifyLink>
+2.  [Temanızın kod düzenleyicisini açın](https://shopify.dev/docs/storefronts/themes/tools/code-editor#accessing-the-code-editor)
+3.  [Yeni bir tema dosyası ekleyin](https://shopify.dev/docs/storefronts/themes/tools/code-editor#adding-theme-files)
+    -   "snippets" dizinine tıklayın
+    -   "Yeni snippet ekle" ("Add new snippet") düğmesine tıklayın
+    -   Dosya adı olarak `ss-product-expiration-dates` kullanın
+    -   "Bitti" ("Done") düğmesine tıklayın
+4.  Bu işlem düzenleyicide `snippets/ss-product-expiration-dates.liquid` adında yeni bir boş sekme açacaktır
+5.  [Liquid kod parçacığımızdaki](/product-expiration-dates/images/ss-product-expiration-dates.txt) kodu kopyalayıp sekmeye yapıştırın
+6.  <kbd>Kaydet</kbd> düğmesine tıklayın
+
+## Son Kullanma Verilerini Görüntüleme
+
+[Kod parçacığımızı temanıza ekledikten](/docs/product-expiration-dates/shopify-pages#adding-liquid-snippet) sonraki adım, onu son kullanma verilerinin görüntülenmesini istediğiniz konumda oluşturmaktır (render etmektir). Bu işlem Shopify yöneticisindeki tema özelleştirme sayfasından yapılabilir.
+
+1.  Tema düzenleyicide <ShopifyCurrentTheme>temanızı açın</ShopifyCurrentTheme>
+1.  Tema düzenleyicide "Ürünler" ("Products") ve ardından "Varsayılan ürün" ("Default product") (veya istediğiniz şablon hangisiyse onu) seçin
+1.  Şablon (Template) bölümünde "Blok ekle" ("Add block") seçeneğine tıklayın
+1.  "Özel Liquid" ("Custom liquid") veya mevcut değilse "HTML" seçeneğini belirleyin ("HTML" bloğunun Liquid desteklemesi gerektiğini unutmayın)
+
+-   Temanızda "Özel Liquid" veya "HTML" seçeneği yoksa kod parçacığını temanızda manuel olarak oluşturmanız gerekir
+-   Bu işlem [tema kod düzenleyicisi](https://shopify.dev/docs/themes/tools/code-editor) aracılığıyla yapılabilir
+-   Yardıma ihtiyacınız olursa lütfen [destek ekibiyle iletişime geçin](https://screenstaring.com/#contact)
+
+1.  Seçildikten sonra Özel Liquid bloğunu son kullanma verilerinin görüntülenmesini istediğiniz konuma taşıyabilirsiniz
+1.  Az önce eklediğiniz Özel Liquid bloğuna tıklayın
+1.  "Özel Liquid" (veya benzeri) alanına istediğiniz oluşturma kodunu yapıştırın (örnekler için aşağıdaki bölüme bakın)
+1.  <kbd>Kaydet</kbd> düğmesine tıklayın
+
+## Kullanıcının Diline/Bölgesine Göre Son Kullanma Tarihlerini Görüntüleme {/* #display-language-region */}
+
+Sitenizi birden fazla dilde görüntülüyorsanız o anda seçili olan dile ve/veya bölgeye göre son kullanma tarihi biçimini ve metnini değiştirebilirsiniz. Son kullanma tarihini varsayılan kodla oluşturmak yerine:
+
+```liquid
+{% render "ss-product-expiration-dates", product: product, prefix: "Best by:", format: "%B %d, %Y" %}
+```
+
+Seçili dili ve/veya bölgeyi kontrol edip son kullanma tarihini ve metnini belirli bir biçimde göstermek için aşağıdaki kodu kullanabilirsiniz:
+
+```liquid
+{% assign locale = request.locale.iso_code %}
+{% assign lang = locale | split: "-" | first %}
+{% if lang == "es" %}
+  {% render "ss-product-expiration-dates", product: product, prefix: "Consúmase antes de:", format: "%d/%m/%Y" %}
+{% elsif lang == "de" %}
+  {% render "ss-product-expiration-dates", product: product, prefix: "Mindestens haltbar bis:", format: "%d.%m.%Y" %}
+{% else %}
+  {% render "ss-product-expiration-dates", product: product, prefix: "Best by:", format: "%B %d, %Y" %}
+{% endif %}
+```
+
+Burada dil İspanyolca (`"es"`) ise `"Consúmase antes de:"` metni gösterilir ve tarih `DD/MM/YYYY` biçiminde görüntülenir. Dil Almanca (`"de"`) ise metin ve tarih Almanca konuşan kullanıcılar için uygun biçimde gösterilir. Dil bu ikisinden biri değilse tarih İngilizce konuşan kullanıcılar için uygun biçimde gösterilir.
+
+Metni kullanıcının diline **ve** ülkesine göre görüntülemek isterseniz `locale` değişkenini kontrol eden bir koşul ekleyebilirsiniz. Aşağıdaki örnekte kullanıcı İspanya'daysa tarihi `YYYY/MM/DD` biçiminde, İspanyolca konuşulan başka bir ülkedeyse `DD/MM/YYYY` biçiminde gösteriyoruz:
+
+```liquid
+{% assign locale = request.locale.iso_code %}
+{% assign lang = locale | split: "-" | first %}
+{% if locale == "es-ES" %}
+ {% render "ss-product-expiration-dates", product: product, prefix: "Consúmase antes de:", format: "%Y/%m/%d" %}
+{% elsif lang == "es" %}
+  {% render "ss-product-expiration-dates", product: product, prefix: "Consúmase antes de:", format: "%d/%m/%Y" %}
+{% elsif lang == "de" %}
+  {% render "ss-product-expiration-dates", product: product, prefix: "Mindestens haltbar bis:", format: "%d.%m.%Y" %}
+{% else %}
+  {% render "ss-product-expiration-dates", product: product, prefix: "Best by:", format: "%B %d, %Y" %}
+{% endif %}
+```

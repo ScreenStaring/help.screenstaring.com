@@ -1,0 +1,52 @@
+---
+description: "Özel besin öğeleri, yüzde karşılama değerleri ve ürün başına birden fazla porsiyon dahil olmak üzere ürünleri ve besin değerleri verilerini CSV dosyasından toplu olarak içe aktarın."
+sidebar_position: 5
+---
+
+import Link from '@site/src/components/ItsGot/Link';
+
+# Ürünleri Toplu Olarak İçe Aktarma
+
+
+Ürünlerinizi toplu olarak içe aktarmak için:
+
+1. [CSV şablonumuzu indirin](/itsgot/images/product-import-template.csv)
+2. Ürün ve besin değerleri verilerinizi ekleyin
+3. <Link path="/products/import/new">Ürün İçe Aktarma</Link> sayfasına gidin ve CSV dosyanızı yükleyin
+4. Örnek e-tablonun tüm olası besin öğelerini içermediğini unutmayın; bkz. [E-tabloya Besin Öğeleri Ekleme](#adding-nutrients-to-the-spreadsheet)
+
+CSV şablonu aşağıdaki sütunlar için değerler gerektirir:
+
+- **Label Format** (Etiket Formatı)
+  Şunlardan biri olmalıdır:
+
+  - `ca:legacy:nutrition_facts:vertical`
+  - `de:eu:nutrition_facts:vertical`
+  - `dk:eu:nutrition_facts:vertical`
+  - `se:eu:nutrition_facts:vertical`
+  - `uk:eu:nutrition_facts:vertical`
+  - `us:2016:nutrition_facts:tabular`
+  - `us:2016:nutrition_facts:vertical`
+  - `us:2016:nutrition_facts:emblems`
+  - `us:legacy:nutrition_facts:vertical`
+  - `us:legacy:supplement_facts:vertical_columns`
+  - `us:legacy:supplement_facts:vertical`
+  - `us:2016:supplement_facts:vertical_columns`
+  - `us:2016:supplement_facts:vertical`
+
+- **Bir ürün tanımlayıcı sütunu**
+  Şunlardan biri olmalıdır: Product ID/Variant ID (Ürün Kimliği/Varyasyon Kimliği) veya SKU. Bunlar, ürünü eşleşen bir Shopify ürünüyle ilişkilendirmek için kullanılır.
+
+## E-tabloya Besin Öğeleri Ekleme {/* #adding-nutrients-to-the-spreadsheet */}
+
+İstediğiniz besin öğesi içe aktarılabilir. Örneğin, 1000mg miktarında Omega 3 içe aktarmak için ilgili ürünün satırına *1000mg* değerine sahip bir *Omega 3* sütunu eklersiniz.
+Yüzde karşılama değeri belirtmek isterseniz *Omega 3 %* sütunu eklersiniz:
+
+<img src="/itsgot/images/extra-nutrient-column-product-import-template.jpg" height="150" alt="İçe aktarma şablonunda ek besin öğesi sütunu" />
+
+## Birden Fazla Porsiyon İçeren Besin Değerleri Verileri
+
+Aynı ürüne ait besin değerleri veri gruplarını ayırmak için bir *Comments* sütunu kullanın.
+Örneğin, *Per serving* (Porsiyon başına) ve *Per 100g* (100 g başına) besin değerleri verileriniz varsa her veri grubunu *Comments* sütunlarını kullanarak ayırırsınız:
+
+<img src="/itsgot/images/per-serving-product-import-template.jpg" height="150" alt="İçe aktarma şablonunda birden fazla porsiyon" />

@@ -1,0 +1,85 @@
+---
+description: "Product Expiration Dates uygulamasını tek doğruluk kaynağınız yapın: paketler dahil parti miktarlarını uygulamadan Shopify'a kullanılabilir veya eldeki stok olarak iletin."
+sidebar_position: 11
+---
+
+import Link from '@site/src/components/ProductExpirationDates/Link';
+
+# Envanter İletimi (Eşitleme)
+
+***Envanter iletimi yalnızca <Link path="/charges/recurring/new">Pro Planı</Link> (ve üzeri) kapsamında kullanılabilir***
+
+Envanter iletimi, Product Expiration Dates uygulamasını mağazanızın envanteri için "tek doğruluk kaynağı" haline getirerek envanteri önce Shopify yöneticisine girip ardından uygulamada son kullanma tarihi/miktar kırılımıyla tekrar girme zorunluluğunu ortadan kaldırır.
+
+Envanter iletimi etkinleştirildiğinde [envanter miktarlarınızı](/docs/product-expiration-dates/adding-expiration-data) Product Expiration Dates uygulamasına bir kez girersiniz; uygulama da ürünlerin Shopify'daki stok sayılarını buna göre ayarlar. Uygulamadaki miktarlar eklendiğinde, güncellendiğinde veya silindiğinde uygulama Shopify'da ilgili düzeltmeleri otomatik olarak yapar.
+
+Yeni bir sipariş veya sipariş durumu değişikliği (iade edildi, yeniden stoğa eklendi vb.) yoluyla gerçekleşen ürün envanteri değişiklikleri Product Expiration Dates uygulamasının varsayılan davranışının bir parçasıdır. **Bunun çalışması için Pro plan aboneliği gerekmez.**
+
+Envanter iletimi etkin olduğunda **envanter yalnızca Product Expiration Dates uygulamasına girilmelidir. Envanteri Shopify yöneticisi üzerinden değiştirmeyin**. Son kullanma tarihleri ve/veya parti numaraları Shopify yöneticisine girilemediği için Shopify yöneticisine girilen değerler uygulama tarafından görülmez. Örneğin, Ürün A için Product Expiration Dates uygulamasına aşağıdaki verileri girdiyseniz:
+
+-   SKT: `2021-11-10`, Miktar: `7`
+-   SKT: `2022-01-01`, Miktar: `12`
+
+Bu değerler Shopify'a iletilir ve Shopify yöneticisinde toplam **kullanılabilir** (available) miktarı 19 olarak görürsünüz. Bunu Shopify yöneticisinde 30 olarak değiştirirseniz Product Expiration Dates uygulaması yeni eklenen 11 adedin hangi tarih(ler)le ilişkilendirilmesi gerektiğini bilemez: 10 Kasım mı, 1 Ocak mı yoksa başka bir tarih mi? Bu nedenle envanter iletimi, Shopify yöneticisine girilen miktarları eşitleyemez.
+
+## Etkinleştirme
+
+1.  <Link path="/charges/recurring/new">Pro Planı</Link> veya daha üst bir plana abone olduğunuzdan emin olun
+1.  <Link path="/settings#inventory">Ayarlar sayfasını</Link> ziyaret edin
+1.  "Envanter partisi miktarlarındaki düzenlemeleri Shopify'a ilet" seçeneğini işaretleyin
+1.  [Paketleri eşitlemek](#bundles) istemiyorsanız "Paket miktarını bileşenlerin kullanılabilirliğine göre ayarla" seçeneğinin işaretini kaldırın
+1.  Ayarlarınızı kaydetmek için <kbd>Güncelle</kbd> düğmesine tıklayın
+
+Envanterin Shopify'a iletilebilmesi için son kullanma tarihlerinin konumlarının ayarlanmış olması gerekir.
+
+## Kullanılabilir ve Eldeki Miktarlar
+
+Envanter İletimi varsayılan olarak Shopify'daki kullanılabilir (available) miktarı ayarlar. <Link path="/charges/recurring/new">Premium Planı</Link> abonesiyseniz bunun yerine eldeki (on hand) miktarları ayarlayacak şekilde yapılandırabilirsiniz. Bu işlem <Link path="/settings#inventory">ayarlar sayfasının</Link> *Envanter* sekmesinde "Kullanılabilir miktar yerine eldeki miktarı ayarla" seçeneği işaretlenerek yapılabilir.
+
+## Envanter Partisi Atama {/* #inventory-syncing-inventory-batch-assignment */}
+
+Envanter İletimi kullanılırken bir sipariş satırı gönderildiğinde [ürüne envanter partisi atayamazsınız](/docs/product-expiration-dates/adding-expiration-data); atama yalnızca sipariş verildiğinde yapılabilir. Bunun nedeni Shopify'ın envanter miktarlarını yönetme şeklidir: Shopify miktarları sipariş verildiğinde sipariş satırına tahsis eder. Aşağıdaki örneğe bakalım.
+
+Uygulamaya 10 miktar girdiğinizde Shopify'daki kullanılabilir miktara 10 atarız. 2 adetlik bir sipariş verildiğinde Shopify kullanılabilir miktarı 8'e düşürür; ancak gönderim gerçekleşene kadar atama ertelenseydi uygulamada bu miktar ürün gönderilene dek 10 olarak kalırdı. Gönderim gerçekleşmeden önce uygulamaya girip miktarı 12 olarak güncelleseydiniz Shopify'ın kullanılabilir miktarını 12 olarak güncellerdik ki bu hatalı olurdu.
+
+## Varyantlar
+
+Varyantlı bir ürün için envanter iletimi etkinleştirildiğinde, söz konusu ürünün Product Expiration Dates uygulamasına girilmemiş olan tüm varyantlarının envanteri Shopify'da 0 olarak ayarlanır.
+
+## Konumlar
+
+Bir ürünün belirli bir konumda envanter partisi yoksa o konumda stokta yok kabul edilir ve oradaki miktarı 0 olarak ayarlanır. Bunu önlemek için <Link path="/settings#inventory">ayarlar sayfasının</Link> *Envanter* sekmesindeki "Yok sayılacak yapılandırılmamış konumlar" alanından ilgili konumu seçin. Bu seçenek yalnızca Envanter İletimi etkin olduğunda gösterilir.
+
+## Paketler {/* #bundles */}
+
+Paketlerde Envanter İletimi, paketin miktarını bileşenlerinin miktarlarına göre ayarlar. Örneğin, aşağıdaki ürünler mevcut olsun:
+
+| Ürün | SKU | Kullanılabilir Envanter |
+| --- | --- | --- |
+| Ürün A | X123 | 5 |
+| Ürün B | Y456 | 10 |
+
+Bu ürünleri içeren aşağıdaki yapılandırmaya sahip bir paket oluşturursanız:
+
+| Ürün | SKU | Paketteki Miktar |
+| --- | --- | --- |
+| Ürün A | X123 | 1 |
+| Ürün B | Y456 | 3 |
+
+Sonuç aşağıdaki gibi olur:
+
+| Ürün | SKU | Kullanılabilir Envanter |
+| --- | --- | --- |
+| Paketim | B999 | 3 |
+| Ürün A | X123 | 5 |
+| Ürün B | Y456 | 10 |
+
+Paketin miktarı, içerdiği ürünlerin miktarlarına göre satın alınabilecek maksimum tam paket sayısına (minimum bileşen oranına) ayarlanır. Bir müşteri 6 adet Ürün B satın alırsa envanterler aşağıdaki şekilde eşitlenir:
+
+| Ürün | SKU | Kullanılabilir Envanter |
+| --- | --- | --- |
+| Paketim | B999 | 1 |
+| Ürün A | X123 | 5 |
+| Ürün B | Y456 | 4 |
+
+Paketim her paket için 3 adet Ürün B gerektirdiğinden ve Ürün B'den yalnızca 4 adet Kullanılabilir Envanter kaldığından Paketim'in Kullanılabilir Envanteri 1 olarak ayarlanır.

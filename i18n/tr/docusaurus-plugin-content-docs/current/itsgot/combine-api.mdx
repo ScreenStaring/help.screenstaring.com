@@ -1,0 +1,104 @@
+---
+description: "Öğün bileşenlerinden besin değerleri etiketi oluşturun: her bileşenin besin değerlerini bir kez girin ve seçilen varyasyonları Combine API ile tek etikette birleştirin."
+sidebar_position: 7
+---
+
+import Link from '@site/src/components/ItsGot/Link';
+
+# Etiket Oluşturmak İçin Öğün Bileşenlerini Birleştirme
+
+
+Hazır yemek veya restoran siteniz varsa büyük olasılıkla öğün bileşenlerinizi bir kez girmek ve müşterinin seçimine göre bir etiket
+göstermek istersiniz. Örneğin, karbonhidratla birlikte bir protein sunuyorsanız bunların her birinin seçimine göre bir etiket oluşturmak
+istersiniz. Kullanıcı tavuk ve pilav seçerse etiket tavuk ve pilavın birleştirilmiş besin öğelerini içermelidir. Tavuk ve kumpir seçerse etiket
+tavuk ve kumpirin birleştirilmiş besin öğelerini içermelidir vb.
+
+Bu işlem aşağıdaki adımlarla gerçekleştirilebilir:
+
+1. [Bir Shopify ürünüyle ilişkilendirilmemiş etiketler oluşturun](#combine-api-create-component-label)
+2. [Ana Shopify ürünü için bir etiket oluşturun](#combine-api-create-product-label)
+3. [Sitenize Combine API kodunu ekleyin](#combine-api-add-code)
+
+## Bir Shopify Ürünüyle İlişkilendirilmemiş Etiketler Oluşturma {/* #combine-api-create-component-label */}
+
+Öğün bileşenlerini kullanabilmek için *Bir Shopify ürünüyle ilişkilendirilmemiş* seçeneği işaretlenmiş bir etiket oluşturmanız gerekir:
+
+<img src="/itsgot/shopify/images/combine-api-not-associated-with-product.jpg" alt="Bir Shopify ürünüyle ilişkilendirilmemiş" />
+
+*Ad* alanına öğün bileşeninin adını sitenizde göründüğü şekliyle *birebir aynı* olarak girin, örneğin *Tatlı Patates Kızartması (Büyük)*.
+Ardından beslenme bilgilerini girin ve etiketi kaydedin.
+
+## Ana Shopify Ürünü İçin Bir Etiket Oluşturma {/* #combine-api-create-product-label */}
+
+Ürün bir paket veya kapsayıcı ise, yani *10 günlük öğle yemeği planı* gibi kendi başına besin değerleri verisi içermeyen bir ürünse bu kısmı atlayabilirsiniz.
+Ürün bir yemek veya öğün bileşeniyse onun için de beslenme bilgilerini girmeniz gerekir.
+
+Bu senaryoda *Bir Shopify ürünüyle ilişkilendirilmemiş* seçeneğini işaretlememelisiniz. Bunun yerine ürün adının ilk birkaç karakterini yazın,
+listeden ürünü seçin, beslenme bilgilerini girin ve kaydedin.
+
+## Sitenize Combine API Kodunu Ekleme {/* #combine-api-add-code */}
+
+Beslenme bilgilerini uygulamaya girdikten sonra, müşterinin seçimine göre etiketi alıp eklemek için sitenize kod eklemeniz gerekir.
+Bu kod, seçilen varyasyonları almalı ve bunları It's Got Combine API'sine iletmelidir. Bu işlem iki adımdan oluşur:
+
+### 1. Combine API ve Kod Parçacığını Yükleyin
+
+Kod parçacığı <Link path="/settings/edit#combine-api-snippet">ayarlar sayfasında</Link> (*Combine API kod parçacığı* bölümünde) bulunabilir. Bu kod parçacığı nereye yerleştirilirse etiket orada gösterilecektir. Sitenizin herhangi bir yerine eklenebilir. [Bu örneğe](/docs/itsgot/adding-labels/embed-code) göz atabilirsiniz.
+
+### 2. Seçilen Varyasyonları Alın ve Combine API'yi Çağırın
+
+Bu adım, seçilen varyasyonlara göre oluşturulan etiketi yukarıdaki 1. adımda eklenen kod parçacığına yükleyecektir.
+Seçilen varyasyonların nasıl alınacağı temanıza bağlıdır. Her temaya uyan tek bir çözüm yoktur.
+Yönlendirme için [destek ile iletişime geçebilirsiniz](https://screenstaring.com/#contact), ancak önce [aşağıdaki örneği](#combine-api-example) deneyin.
+
+Combine API aşağıdaki JavaScript çağrısının yapılmasını gerektirir:
+
+`ItsGot.combine(components, options)`
+
+| Bağımsız Değişken | Açıklama |
+| ----------------- | -------- |
+| `components` | Etiketi oluşturulacak öğün bileşenlerini içeren bir metin dizisi (array). Bu değerler o anda seçili olan varyasyonlardan gelecektir. |
+| `options`   | İsteğe bağlı. Aşağıdaki özellikleri içerebilen bir nesne: |
+|             | `format` - Oluşturulacak etiketin formatı. Varsayılan olarak `us:2016:nutrition_facts:emblems` değerini alır. Desteklenen diğer formatlar: `ca:legacy:nutrition_facts:vertical`, `de:eu:nutrition_facts:vertical`, `dk:eu:nutrition_facts:vertical`, `se:eu:nutrition_facts:vertical`, `uk:eu:nutrition_facts:vertical`, `us:2016:nutrition_facts:tabular`, `us:2016:nutrition_facts:vertical`, `us:legacy:nutrition_facts:vertical`, `us:legacy:supplement_facts:vertical_columns`, `us:legacy:supplement_facts:vertical`, `us:2016:supplement_facts:vertical_columns` ve `us:2016:supplement_facts:vertical` |
+|             | `only` - Görüntülenecek besin öğelerinden oluşan bir dizi. Belirtildiğinde yalnızca verilen besin öğelerinin besin değerleri gösterilir; ör. `sodium`, `calories`. Yalnızca `us:2016:nutrition_facts:emblems` formatı için geçerlidir. |
+
+### Combine API Örneği {/* #combine-api-example */}
+
+Bunu ürün açıklamasına veya etiketin görünmesini istediğiniz konumdaki uygun Liquid dosyasına ekleyin
+(hesabınıza ait kod parçacığının <Link path="/settings/edit#combine-api-snippet">ayarlar sayfasında</Link> bulunduğunu unutmayın):
+
+```html
+<script async="async" src="//itsgot.com/embed.js"></script>
+<div data-itsgot-user="YOUR_ID" data-itsgot-combine></div>
+```
+
+Ardından şunu ürün (veya benzeri) Liquid şablonuna ekleyin:
+
+```html
+<script>
+  document.addEventListener('DOMContentLoaded', _ => {
+    // ====================
+    // UYARI: getSelectedVariants() bir örnektir ve tüm Shopify temalarında çalışmaz.
+    // Seçilen varyasyonların nasıl alınacağı temanıza bağlıdır. Her temaya uyan tek bir çözüm yoktur.
+    // ====================
+    function getSelectedVariants() {
+      return document.querySelectorAll('[class^=single-option-selector]');
+    }
+
+    function showLabel() {
+      const components = [];
+
+      getSelectedVariants().forEach(element => {
+        if(element.value) components.push(element.value);
+      });
+
+      ItsGot.combineLabels(components, {
+        format: 'us:2016:nutrition_facts:emblems',
+        only: ['calories', 'protein', 'total carbohydrate', 'total fat', 'dietary fiber', 'total sugars']
+      });
+    }
+
+    getSelectedVariants().forEach(element => element.addEventListener('change', showLabel));
+  });
+</script>
+```

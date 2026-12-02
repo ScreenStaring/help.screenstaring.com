@@ -1,0 +1,67 @@
+---
+description: "Ürün etiketlerinin ürün sayfalarında otomatik olarak görünmesi için It's Got Liquid kod parçacığını bir Shopify temasına ekleyin ve Özel Liquid bloğuyla oluşturun."
+sidebar_position: 3
+---
+
+import ShopifyLink from '@theme/ShopifyAdminLink';
+import ShopifyCurrentTheme from '@site/src/components/ShopifyCurrentTheme';
+
+# Liquid Kod Parçacığımızı Temanıza Ekleyerek Otomatik Gösterim
+
+:::info
+Shopify sitenize ürün etiketleri eklemenin en iyi yolu [Shopify tema düzenleyiciyi kullanmaktır](./theme-editor.mdx).
+Buradaki talimatlar yalnızca tema düzenleyici ile çözülemeyen durumlar içindir.
+:::
+
+Bu işlem iki adımdan oluşur: 1) Liquid kod parçacığımızı temanıza eklemek ve 2) kod parçacığını etiketin görüntülenmesini istediğiniz konumda oluşturmak (render etmek).
+
+## Kod Parçacığımızı Temanıza Ekleme {/* #adding-labels-liquid-snippet-theme */}
+
+1. <ShopifyLink href={(shopify) => shopify.toString()}>Shopify yöneticisine gidin</ShopifyLink>
+2. [Temanızın kod düzenleyicisini açın](https://shopify.dev/docs/storefronts/themes/tools/code-editor#accessing-the-code-editor)
+3. [Yeni bir tema dosyası ekleyin](https://shopify.dev/docs/storefronts/themes/tools/code-editor#adding-theme-files)
+   - *snippets* dizinine tıklayın
+   - <kbd>Yeni snippet ekle</kbd> (*Add new snippet*) düğmesine tıklayın
+   - Dosya adı olarak `itsgot-product-label-embed-code.liquid` kullanın
+   - <kbd>Bitti</kbd> (*Done*) düğmesine tıklayın
+4. Bu işlem düzenleyicide `snippets/itsgot-product-label-embed-code.liquid` adında yeni bir boş sekme açacaktır
+5. [Liquid kod parçacığımızdaki](/itsgot/images/itsgot-product-label-embed-code.txt) kodu kopyalayıp sekmeye yapıştırın
+6. <kbd>Kaydet</kbd> düğmesine tıklayın
+7. Tekrar [Yeni bir tema dosyası ekleyin](https://shopify.dev/docs/storefronts/themes/tools/code-editor#adding-theme-files)
+   - *snippets* dizinine tıklayın
+   - <kbd>Yeni snippet ekle</kbd> (*Add new snippet*) düğmesine tıklayın
+   - Dosya adı olarak `itsgot-product-label.liquid` kullanın
+   - <kbd>Bitti</kbd> (*Done*) düğmesine tıklayın
+8. Bu işlem düzenleyicide `snippets/itsgot-product-label.liquid` adında yeni bir boş sekme açacaktır
+9. [Liquid kod parçacığımızdaki](/itsgot/images/itsgot-product-label.txt) kodu kopyalayıp sekmeye yapıştırın
+10. <kbd>Kaydet</kbd> düğmesine tıklayın
+
+## Ürün Etiketini Görüntüleme
+
+[Kod parçacığımızı temanıza ekledikten](#adding-labels-liquid-snippet-theme) sonraki adım, onu etiketin görüntülenmesini istediğiniz
+konumda oluşturmaktır. Bu işlem Shopify yöneticisindeki tema özelleştirme sayfasından yapılabilir.
+
+1. Tema düzenleyicide <ShopifyCurrentTheme>temanızı açın</ShopifyCurrentTheme>
+1. Tema düzenleyicide *Ürünler* (*Products*) ve ardından *Varsayılan ürün* (*Default product*) (veya istediğiniz şablon hangisiyse onu) seçin
+1. Etiketi mevcut bir bölüme eklemek istiyorsanız o bölümün içindeki blok ekle düğmesine tıklayın ve *Özel Liquid* (*Custom liquid*)
+   veya mevcut değilse *HTML* seçeneğini belirleyin (*HTML* bloğunun Liquid desteklemesi gerektiğini unutmayın):
+
+   <img src="/itsgot/shopify/images/add-liquid-block.png" width="500" alt="Özel Liquid bloğu ekle" />
+
+1. Etiketi yeni bir bölüme eklemek istiyorsanız <kbd>Bölüm ekle</kbd> düğmesine tıklayın ve temanızın sunduğu seçeneğe göre *Özel Liquid* (*Custom liquid*) veya *HTML* öğesini seçin:
+
+   <img src="/itsgot/shopify/images/add-liquid-section.png" width="500" alt="Özel Liquid bölümü ekle" />
+
+1. Temanızda *Özel Liquid* veya *HTML* seçeneği yoksa kod parçacığını temanızda manuel olarak oluşturmanız gerekir.
+   Bu işlem [tema kod düzenleyicisi](https://shopify.dev/docs/themes/tools/code-editor) aracılığıyla yapılabilir.
+   Yardıma ihtiyacınız olursa lütfen [destek ile iletişime geçin](https://screenstaring.com/#contact).
+1. Az önce eklediğiniz *Özel Liquid* bloğuna veya bölümüne tıklayın
+1. *Özel Liquid* (veya benzeri) alanına aşağıdaki kodu yapıştırın:
+
+   `{% render "itsgot-product-label", product: product %}`
+
+   <img src="/itsgot/shopify/images/custom-liquid-block-contents.png" width="500" alt="Özel Liquid bloğu içeriği" />
+
+1. <kbd>Kaydet</kbd> düğmesine tıklayın
+
+Artık mevcut ve gelecekteki etiketler ürün sayfasında otomatik olarak görünecektir.

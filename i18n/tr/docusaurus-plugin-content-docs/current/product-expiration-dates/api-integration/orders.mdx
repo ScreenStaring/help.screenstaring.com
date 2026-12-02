@@ -1,0 +1,578 @@
+---
+description: "Product Expiration Dates API ile sipariş partisi atamalarını programlı olarak yönetin: siparişleri sorgulayın ve sipariş satır öğelerine parti atayın veya güncelleyin."
+sidebar_position: 2
+---
+
+# Siparişler
+
+## Öznitelikler
+
+-   `id` - Sipariş için Product Expiration Dates uygulama kimliği (satır öğeleri, parti tahsisleri ve konumlar için de kullanılır)
+-   `external_id` - Siparişler, satır öğeleri veya konumlar için Shopify kimliği
+-   `name` - Shopify sipariş adı (ör. `#1001`)
+-   `created_at` - Siparişin oluşturulduğu zaman damgası
+-   `updated_at` - Siparişin son güncellendiği zaman damgası
+-   `line_items` - Siparişin satır öğeleri. Her satır öğesi; Product Expiration Dates uygulama kimliğini (`id`), Shopify satır öğesi kimliğini (`external_id`), sipariş edilen miktarı (`quantity`), zaman damgalarını (`created_at`, `updated_at`), ürün/varyant envanter ayrıntılarını (`inventory`) ve atanan envanter partilerini (`inventory_batches`) içerir
+-   `inventory_batches` - Bir sipariş satır öğesine atanan envanter partileri. Her parti; tahsis kimliğini (`id`), parti numarasını (`batch_number`), atanan miktarı (`quantity`), son kullanma tarihini (`expires`), Shopify bileşen/varyant kimliğini (`variant_id`), zaman damgalarını (`created_at`, `updated_at`) ve konum ayrıntılarını (`location`) içerir
+
+## Envanter Partilerini Güncelleme {/* #updating-inventory-batches */}
+
+### Parti Eşleştirme ve Doğrulama
+
+`inventory_batches` içindeki her parti; `location_id` değeri ile birlikte `batch_number`, `expires` veya her ikisi kullanılarak eşleştirilir:
+
+-   **Eksik parti**: Bir parti, ürünün envanterindeki mevcut bir partiyle veya satır öğesindeki mevcut bir tahsisle eşleşmezse istek `batch not found` hatasıyla başarısız olur.
+-   **Birden fazla eşleşen parti**: Belirtilen kriterlerle birden fazla parti eşleşirse (örneğin yalnızca `expires` belirtilmişse ve o konumda aynı son kullanma tarihini paylaşan birden fazla parti varsa) istek `more than one batch matches` hatasıyla başarısız olur.
+-   **Yinelenen partiler**: Aynı satır öğesi için (veya bir paket satır öğesindeki aynı bileşen için) bir parti birden fazla kez listelenemez.
+-   **Tarih biçimi**: Belirtildiğinde `expires` değeri `YYYY-MM-DD` biçiminde bir metin olmalıdır.
+-   **Atomik doğrulama**: Birden fazla satır öğesi veya parti gönderildiğinde, herhangi bir değişiklik kaydedilmeden önce tüm girdiler doğrulanır. Herhangi bir parti doğrulamadan geçemezse (örneğin bulunamazsa, birden fazla partiyle eşleşirse veya kullanılabilir envanteri aşarsa) siparişte ya da satır öğelerinin hiçbirinde **hiçbir değişiklik yapılmaz** ve API hataya neden olan girdi ile parti dizinini belirten `422 Unprocessable Entity` yanıtını döndürür.
+
+### Miktar Kontrolleri
+
+API çeşitli dahili miktar doğrulamaları gerçekleştirir:
+
+-   **Negatif olmayan tam sayılar**: Her partinin `quantity` değeri negatif olmayan bir tam sayı (`>= 0`) olmalıdır. Ondalıklı sayılar, mantıksal değerler (boolean) ve negatif sayılar reddedilir. Bir partinin `quantity` değerini `0` olarak ayarlamak (veya daha önce atanmış bir partiyi listeden çıkarmak) o partiyi serbest bırakır.
+-   **Satır öğesi toplam miktarı**: Standart ürünlerde bir satır öğesine atanan tüm partilerdeki miktarların toplamı, satır öğesinin sipariş edilen miktarını aşamaz.
+-   **Parti kullanılabilir envanteri**: Her parti için atanan miktar, partinin o konumdaki kullanılabilir envanterini (artı o partiden bu satır öğesine halihazırda tahsis edilmiş miktarı) aşamaz.
+-   **Satır öğeleri genelinde birikimli tüketim**: Bir istekteki birden fazla satır öğesi aynı envanter partisinden tahsis yaptığında API, gönderilen tüm girdiler genelinde birikimli tüketimi takip eder. Girdiler genelinde talep edilen toplam miktar partinin kullanılabilir stoğunu aşamaz. İşlem sırası garanti edilmediğinden istek içindeki parti serbest bırakmalarının aynı istekteki yeni tahsislere kredi olarak eklenmediğini unutmayın.
+
+### Paket Ürünler
+
+Bazı paket uygulamaları sipariş satır öğelerini paketteki alt ürünleri kullanarak oluştururken bazıları doğrudan paket ürününün kendisini kullanarak oluşturur. Uygulamanız satır öğelerini paket ürününün kendisini kullanarak oluşturuyorsa parti atarken uygun paket bileşeni ürününü hedeflemeniz gerekir. Aşağıdaki *Bileşen hedefleme* maddesine bakın.
+
+-   **Bileşen hedefleme**: Bir paket satır öğesi için `inventory_batches` içindeki her parti nesnesi, bileşen varyantını tanımlayan `variant_id` değerini içermelidir.
+-   **Miktar sınırları**: Bileşen miktarları `line_item.quantity * component_ratio` değerine göre doğrulanır (burada `component_ratio`, pakette ilgili bileşen için yapılandırılan miktardır).
+-   **Bileşen partilerini serbest bırakma**: Daha önce atanmış olup istekte yer almayan bileşen partileri serbest bırakılır. Boş bir dizi (`"inventory_batches": []`) sağlamak, o paket satır öğesinin tüm bileşenlerindeki tüm parti tahsislerini serbest bırakır.
+-   **Standart ürünler**: Standart (paket olmayan) satır öğelerinde parti nesnesi içindeki `variant_id` isteğe bağlıdır; belirtilirse satır öğesinin varyant kimliğiyle eşleşmelidir.
+-   **Desteklenmeyen ürünler**: Malzeme tabanlı ürünler ve iç içe paketler parti ataması için desteklenmez.
+
+## API Uç Noktaları
+
+### GET `/api/orders`
+
+Son siparişleri ve bunlara atanan envanter partilerini alır veya siparişleri sipariş kimliğine/adına, varyant SKU'suna ya da barkoduna göre filtreler. SKU veya barkoda göre filtreleme yapmadan son siparişler alındığında, en yeniden eskiye sıralanmış olarak son 60 gün içinden sayfa başına en fazla 10 sipariş döndürülür. `sku` veya `barcode` ile filtreleme yapıldığında tüm zamanlara ait siparişler döndürülür (son 60 günle sınırlı değildir). Eşleşen her siparişe ait tüm satır öğeleri yanıta dahil edilir.
+
+**Sorgu Parametreleri:**
+
+-   `id` - Shopify sipariş kimliği veya sipariş adı (ör. `#1001` veya `1001`) (isteğe bağlı)
+-   `sku` - Siparişleri filtrelemek için varyant SKU'su (isteğe bağlı)
+-   `barcode` - Siparişleri filtrelemek için varyant barkodu (isteğe bağlı)
+-   `cursor` - Önceki bir yanıtta yer alan `next_cursor` değerinden alınan sayfalama imleci (isteğe bağlı). Opak bir imleç dizgesidir; geçersiz bir imleç sağlanırsa `400 Bad Request` döndürülür.
+
+Bir istekte `id`, `sku` veya `barcode` parametrelerinden yalnızca biri sağlanabilir. Birden fazla filtre parametresi belirtilirse `400 Bad Request` döndürülür.
+
+Belirtilen filtre kriterleriyle (`id`, `sku` veya `barcode`) eşleşen sipariş yoksa ya da filtre kriteri olmadan son siparişler listelenirken son 60 gün içinde sipariş bulunmuyorsa boş bir listeyle (`"orders": []`) `200 OK` döndürülür.
+
+**curl ile örnekler:**
+
+Son siparişleri alma:
+
+```bash
+curl -H "X-API-Key: YOUR_API_KEY" https://apps.screenstaring.com/ed/api/orders
+```
+
+Bir SKU ile eşleşen siparişleri sorgulama:
+
+```bash
+curl -H "X-API-Key: YOUR_API_KEY" "https://apps.screenstaring.com/ed/api/orders?sku=PRODUCT-SKU"
+```
+
+Bir barkod ile eşleşen siparişleri sorgulama:
+
+```bash
+curl -H "X-API-Key: YOUR_API_KEY" "https://apps.screenstaring.com/ed/api/orders?barcode=0123456789012"
+```
+
+**Yanıt (200 OK):**
+
+```json
+{
+  "orders": [
+    {
+      "id": 123456789,
+      "external_id": 123456789,
+      "name": "#1001",
+      "created_at": "2026-11-20T14:30:00Z",
+      "updated_at": "2026-11-20T14:30:00Z",
+      "line_items": [
+        {
+          "id": 101,
+          "external_id": 987654321,
+          "quantity": 2,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "inventory": {
+            "id": 789,
+            "sku": "PRODUCT-SKU",
+            "barcode": "0123456789012",
+            "variant_id": 456789
+          },
+          "inventory_batches": [
+            {
+              "id": 1,
+              "batch_number": "BATCH-001",
+              "quantity": 2,
+              "variant_id": 456789,
+              "created_at": "2026-11-20T14:30:00Z",
+              "updated_at": "2026-11-20T14:30:00Z",
+              "location": {
+                "id": 10,
+                "external_id": "123456",
+                "name": "Main Warehouse"
+              },
+              "expires": "2027-01-01"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "next_cursor": "MTAy"
+}
+```
+
+### PATCH `/api/orders/:id`
+
+Bir siparişteki bir veya daha fazla satır öğesi için envanter partileri atar ya da günceller. İsteğe dahil edilmeyen satır öğeleri olduğu gibi bırakılır. İsteğe dahil edilen satır öğeleri için `inventory_batches` atanan partilerin tam kümesini temsil eder; daha önce atanmış olup istekte yer almayan partiler serbest bırakılır.
+
+Malzeme tabanlı ürünlerin ve iç içe paketlerin parti ataması için desteklenmediğini unutmayın.
+
+**URL Parametreleri:**
+
+-   `:id` - Sipariş kimliği (zorunlu). Sipariş adlarının (ör. `#1001`) desteklenmediğini unutmayın.
+
+**İstek Parametreleri:**
+
+İstek gövdesi aşağıdakileri içeren bir JSON nesnesidir:
+
+-   `line_items` - Güncellenecek satır öğesi nesnelerinden oluşan boş olmayan bir dizi (zorunlu; en fazla 500 öğe). Her nesne şunları kabul eder:
+    -   `id` - Sipariş satır öğesi için Product Expiration Dates uygulama kimliği (`external_id` belirtilmemişse zorunludur)
+    -   `external_id` - Shopify satır öğesi kimliği (`id` belirtilmemişse zorunludur)
+    -   `inventory_batches` - Satır öğesine atanan partilerin tam kümesini temsil eden parti nesneleri dizisi. Satır öğesindeki tüm partileri serbest bırakmak için boş bir dizi `[]` gönderin (zorunlu). Her parti nesnesi şunları kabul eder:
+        -   `location_id` - Product Expiration Dates uygulama konum kimliği (zorunlu)
+        -   `batch_number` - Parti numarası (`expires` belirtilmemişse zorunludur)
+        -   `expires` - Son kullanma tarihi, **YYYY-MM-DD biçiminde bir metin olmalıdır** (`batch_number` belirtilmemişse zorunludur)
+        -   `quantity` - Bu partiden satır öğesine atanan miktar; negatif olmayan bir tam sayı olmalıdır (zorunlu)
+        -   `variant_id` - Paket bileşeninin Shopify varyant kimliği (paket satır öğeleri için zorunludur; standart satır öğeleri için isteğe bağlıdır ancak belirtilirse satır öğesinin varyant kimliğiyle eşleşmelidir)
+
+Birden fazla satır öğesi tanımlayıcısı (`id`, `external_id`) sağlanırsa sağlanan tüm tanımlayıcılar ilgili satır öğesiyle eşleşmelidir.
+
+**curl ile örnek:**
+
+```bash
+curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
+  "line_items": [
+    {
+      "external_id": 987654321,
+      "inventory_batches": [
+        {
+          "location_id": 10,
+          "batch_number": "BATCH-001",
+          "quantity": 2
+        }
+      ]
+    }
+  ]
+}' "https://apps.screenstaring.com/ed/api/orders/123456789"
+```
+
+**Yanıt (200 OK):**
+
+```json
+{
+  "id": 123456789,
+  "external_id": 123456789,
+  "name": "#1001",
+  "created_at": "2026-11-20T14:30:00Z",
+  "updated_at": "2026-11-20T14:30:00Z",
+  "line_items": [
+    {
+      "id": 101,
+      "external_id": 987654321,
+      "quantity": 2,
+      "created_at": "2026-11-20T14:30:00Z",
+      "updated_at": "2026-11-20T14:30:00Z",
+      "inventory": {
+        "id": 789,
+        "sku": "PRODUCT-SKU",
+        "barcode": "0123456789012",
+        "variant_id": 456789
+      },
+      "inventory_batches": [
+        {
+          "id": 1,
+          "batch_number": "BATCH-001",
+          "quantity": 2,
+          "variant_id": 456789,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}
+```
+
+#### Bir Paket İçin Parti Ayarlama: {/* #setting-batches-for-a-bundle */}
+
+Örneğin, aşağıdaki bileşenlerle yapılandırılmış **My Bundle** (`variant_id: 200`) paketini ele alalım:
+
+| Bileşen | Varyant Kimliği | Paketteki Miktar |
+| --- | --- | --- |
+| Product A | `201` | 2 |
+| Product B | `202` | 1 |
+| Product C | `203` | 1 |
+
+`#1001` numaralı siparişte (`id: 1234`), 1x **My Bundle** içeren bir satır öğesinin (`external_id: 500`) Main Warehouse konumunda (`location_id: 10`) şu anda aşağıdaki bileşen partisi atamalarına sahip olduğunu varsayalım. Paket 2 adet **Product A** içermesine rağmen yalnızca 1 adedinin atanmış olduğuna (1 parti atamasının eksik olduğuna) dikkat edin:
+
+| Bileşen | Varyant Kimliği | Atanan Parti | Son Kullanma Tarihi | Atanan Miktar |
+| --- | --- | --- | --- | --- |
+| Product A | `201` | `BATCH-001` | `2027-01-01` | 1 *(1 atanmamış)* |
+| Product B | `202` | `BATCH-005` | `2027-03-15` | 1 |
+| Product C | `203` | `BATCH-009` | `2027-02-01` | 1 |
+
+Aşağıdaki istek, her bileşeni `variant_id` değeriyle hedefleyerek paket satır öğesinin parti atamalarını günceller:
+
+-   Eksik birimi karşılamak için **Product A** (`variant_id: 201`) öğesini `BATCH-001` partisinden (`batch_number` ile eşleştirilir) `2` miktar atayacak şekilde günceller.
+-   **Product B** (`variant_id: 202`) öğesini `BATCH-005` partisinden son kullanma tarihi `2027-06-30` olan partiye (`BATCH-002`, `expires` ile eşleştirilir) `1` miktar ile yeniden atar.
+-   **Product C** (`variant_id: 203`) öğesini `1` miktar ile `BATCH-009` partisine atanmış halde tutar (serbest bırakılmaması için isteğe dahil edilmiştir).
+
+```bash
+curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
+  "line_items": [
+    {
+      "external_id": 500,
+      "inventory_batches": [
+        {
+          "variant_id": 201,
+          "location_id": 10,
+          "batch_number": "BATCH-001",
+          "quantity": 2
+        },
+        {
+          "variant_id": 202,
+          "location_id": 10,
+          "expires": "2027-06-30",
+          "quantity": 1
+        },
+        {
+          "variant_id": 203,
+          "location_id": 10,
+          "batch_number": "BATCH-009",
+          "quantity": 1
+        }
+      ]
+    }
+  ]
+}' "https://apps.screenstaring.com/ed/api/orders/1234"
+```
+
+İstekten sonra tüm paket bileşenleri tam parti atamalarına sahip olur:
+
+| Bileşen | Varyant Kimliği | Atanan Parti | Son Kullanma Tarihi | Atanan Miktar |
+| --- | --- | --- | --- | --- |
+| Product A | `201` | `BATCH-001` | `2027-01-01` | 2 |
+| Product B | `202` | `BATCH-002` | `2027-06-30` | 1 |
+| Product C | `203` | `BATCH-009` | `2027-02-01` | 1 |
+
+**Yanıt (200 OK):**
+
+```json
+{
+  "id": 1234,
+  "external_id": 1234,
+  "name": "#1001",
+  "created_at": "2026-11-20T14:30:00Z",
+  "updated_at": "2026-11-20T14:30:00Z",
+  "line_items": [
+    {
+      "id": 101,
+      "external_id": 500,
+      "quantity": 1,
+      "created_at": "2026-11-20T14:30:00Z",
+      "updated_at": "2026-11-20T14:30:00Z",
+      "inventory": {
+        "id": 788,
+        "sku": "BUNDLE-SKU",
+        "barcode": "0123456789000",
+        "variant_id": 200
+      },
+      "inventory_batches": [
+        {
+          "id": 1,
+          "batch_number": "BATCH-001",
+          "quantity": 2,
+          "variant_id": 201,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-01-01"
+        },
+        {
+          "id": 2,
+          "batch_number": "BATCH-002",
+          "quantity": 1,
+          "variant_id": 202,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-06-30"
+        },
+        {
+          "id": 3,
+          "batch_number": "BATCH-009",
+          "quantity": 1,
+          "variant_id": 203,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-02-01"
+        }
+      ]
+    }
+  ]
+}
+```
+
+### PATCH `/api/orders/:id/line_items/:line_item_id`
+
+Bir siparişteki belirli bir satır öğesine atanan tüm envanter partilerini günceller. Şu anda satır öğesine atanmış olup istekte yer almayan partiler serbest bırakılır. Bir partinin `quantity` değerini `0` olarak ayarlamak da o partiyi serbest bırakır. Satır öğesindeki tüm partileri serbest bırakmak için `inventory_batches` alanına boş bir dizi `[]` gönderin.
+
+[Envanter Partilerini Güncelleme](#updating-inventory-batches) bölümünde açıklanan parti eşleştirme kuralları, atomik doğrulama ve dahili miktar kontrolleri burada da geçerlidir.
+
+Malzeme tabanlı ürünlerin ve iç içe paketlerin parti ataması için desteklenmediğini unutmayın.
+
+**URL Parametreleri:**
+
+-   `:id` - Sipariş kimliği (zorunlu). Sipariş adlarının (ör. `#1001`) desteklenmediğini unutmayın.
+-   `:line_item_id` - Sipariş satır öğesi için Product Expiration Dates uygulama kimliği (zorunlu)
+
+**İstek Parametreleri:**
+
+İstek gövdesi aşağıdakileri içeren bir JSON nesnesidir:
+
+-   `inventory_batches` - Satır öğesine atanan partilerin tam kümesini temsil eden parti nesneleri dizisi. Satır öğesindeki tüm partileri serbest bırakmak için boş bir dizi `[]` gönderin (zorunlu). Her parti nesnesi şunları kabul eder:
+    -   `location_id` - Product Expiration Dates uygulama konum kimliği (zorunlu)
+    -   `batch_number` - Parti numarası (`expires` belirtilmemişse zorunludur)
+    -   `expires` - Son kullanma tarihi, **YYYY-MM-DD biçiminde bir metin olmalıdır** (`batch_number` belirtilmemişse zorunludur)
+    -   `quantity` - Bu partiden satır öğesine atanan miktar; negatif olmayan bir tam sayı olmalıdır (zorunlu)
+    -   `variant_id` - Paket bileşeninin Shopify varyant kimliği (paket satır öğeleri için zorunludur; standart satır öğeleri için isteğe bağlıdır ancak belirtilirse satır öğesinin varyant kimliğiyle eşleşmelidir)
+
+**curl ile örnek:**
+
+```bash
+curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
+  "inventory_batches": [
+    {
+      "location_id": 10,
+      "batch_number": "BATCH-001",
+      "quantity": 2
+    }
+  ]
+}' "https://apps.screenstaring.com/ed/api/orders/123456789/line_items/101"
+```
+
+**Yanıt (200 OK):**
+
+```json
+{
+  "id": 123456789,
+  "external_id": 123456789,
+  "name": "#1001",
+  "created_at": "2026-11-20T14:30:00Z",
+  "updated_at": "2026-11-20T14:30:00Z",
+  "line_items": [
+    {
+      "id": 101,
+      "external_id": 987654321,
+      "quantity": 2,
+      "created_at": "2026-11-20T14:30:00Z",
+      "updated_at": "2026-11-20T14:30:00Z",
+      "inventory": {
+        "id": 789,
+        "sku": "PRODUCT-SKU",
+        "barcode": "0123456789012",
+        "variant_id": 456789
+      },
+      "inventory_batches": [
+        {
+          "id": 1,
+          "batch_number": "BATCH-001",
+          "quantity": 2,
+          "variant_id": 456789,
+          "created_at": "2026-11-20T14:30:00Z",
+          "updated_at": "2026-11-20T14:30:00Z",
+          "location": {
+            "id": 10,
+            "external_id": "123456",
+            "name": "Main Warehouse"
+          },
+          "expires": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}
+```
+
+#### Bir Paket İçin Parti Ayarlama: {/* #line-item-setting-batches-for-a-bundle */}
+
+Bir paket satır öğesinin bileşenlerine parti atamak için `inventory_batches` girdilerine her bileşenin `variant_id` değerini ekleyin. `PATCH /api/orders/:id` altındaki [Bir Paket İçin Parti Ayarlama](#setting-batches-for-a-bundle) örneğine bakın.
+
+## Örnek Hata Yanıtları
+
+Siparişler ve satır öğeleri güncellenirken hiçbir şey kaydedilmeden önce tüm değişiklikler doğrulanır. Herhangi bir doğrulama başarısız olursa hiçbir değişiklik yapılmaz ve API soruna hangi satır öğesi girdisinin ve partinin neden olduğunu açıklayan hata ayrıntılarıyla birlikte `422 Unprocessable Entity` döndürür.
+
+Aşağıda yaygın hatalara ilişkin bazı örnekler gösterilmiştir.
+
+### Partide Yeterli Miktar Yok
+
+Talep edilen miktar partinin kullanılabilir envanterini aştığında:
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): batch 0: quantity 5 is more than the batch's available quantity 2"
+  ]
+}
+```
+
+İstekteki birden fazla satır öğesi girdisi aynı partiden tahsis yaptığında ve talep edilen birikimli miktar partinin kullanılabilir envanterini aştığında:
+
+```json
+{
+  "errors": [
+    "Entry 1 (external_id 987654322): batch 0: quantity 8 is more than the batch's available quantity 2"
+  ]
+}
+```
+
+Kaydetme sırasında kullanılabilir miktar başka bir eşzamanlı istek tarafından alındıysa:
+
+```json
+{
+  "errors": [
+    "batch no longer has enough available quantity"
+  ]
+}
+```
+
+### Birden Fazla Parti Eşleşiyor
+
+Belirtilen kriterlerle birden fazla parti eşleştiğinde (örneğin yalnızca `expires` belirtilmişse ve o konumda aynı son kullanma tarihini paylaşan birden fazla parti varsa):
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): batch 0: more than one batch matches"
+  ]
+}
+```
+
+### Satır Öğesinde Yinelenen Parti
+
+Bir satır öğesi için aynı parti birden fazla kez listelendiğinde:
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): batch 1: duplicate of batch 0: the batch is given more than once"
+  ]
+}
+```
+
+### Toplam Miktar Satır Öğesi Miktarını Aşıyor
+
+Tüm partiler genelinde atanan toplam miktar satır öğesinin sipariş edilen miktarını aştığında:
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): total assigned quantity 5 is more than the line item quantity 2"
+  ]
+}
+```
+
+Paket satır öğelerinde bir bileşen için atanan toplam miktar `line_item.quantity * component_ratio` değerini aştığında:
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): total assigned quantity 3 for variant_id 456789 is more than the allowed quantity 2"
+  ]
+}
+```
+
+### Paket Bileşeni Hataları
+
+Bir paket satır öğesine ait partide `variant_id` eksik olduğunda:
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): batch 0: variant_id is required for bundle components"
+  ]
+}
+```
+
+Bir parti pakete ait olmayan bir `variant_id` sağladığında:
+
+```json
+{
+  "errors": [
+    "Entry 0 (external_id 987654321): batch 0: variant_id 999999 is not a component of this bundle"
+  ]
+}
+```
+
+### Siparişte Çok Fazla Satır Öğesi
+
+Gönderilen satır öğesi girdilerinin sayısı siparişte bulunan toplam satır öğesi sayısını aştığında (`422 Unprocessable Entity`):
+
+```json
+{
+  "errors": [
+    "too many line items: order has 1"
+  ]
+}
+```
+
+İstek izin verilen maksimum 500 satır öğesi sınırını aştığında (`400 Bad Request`):
+
+```json
+{
+  "errors": [
+    "line_items cannot have more than 500 items"
+  ]
+}
+```
+
+### Yinelenen Satır Öğesi Girdisi
+
+Aynı istekte bir satır öğesi birden fazla kez gönderildiğinde (`422 Unprocessable Entity`):
+
+```json
+{
+  "errors": [
+    "Entry 1 (id 101): duplicate of entry 0: the line item is given more than once"
+  ]
+}
+```

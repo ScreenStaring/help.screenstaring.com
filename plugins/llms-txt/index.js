@@ -106,6 +106,17 @@ const LOCALES = {
     fullTextSummary:
       'AIアシスタントおよびオフライン閲覧向けに、すべてのドキュメントページを1つのファイルにまとめたものです。',
   },
+  tr: {
+    prefix: '/tr',
+    docsDir: 'i18n/tr/docusaurus-plugin-content-docs/current',
+    description:
+      "ScreenStaring'in Shopify uygulamaları için belgeler ve destek: It's Got (besin değerleri ve takviye etiketleri) ve Product Expiration Dates (son kullanma tarihleri, parti numaraları ve bozulabilir ürün envanteri).",
+    otherLanguagesTitle: 'Diğer Diller',
+    supportTitle: 'Destek',
+    fullTextLink: 'Tam belge metni',
+    fullTextSummary:
+      'Yapay zeka asistanları ve çevrimdışı okuma için tüm belge sayfaları tek bir dosyada.',
+  },
   zh: {
     prefix: '/zh',
     docsDir: 'i18n/zh/docusaurus-plugin-content-docs/current',
@@ -127,6 +138,7 @@ const LOCALE_NAMES = {
   ja: '日本語',
   'pt-BR': 'Português (Brasil)',
   'pt-PT': 'Português (Portugal)',
+  tr: 'Türkçe',
   zh: '简体中文',
 };
 
@@ -393,17 +405,24 @@ function flattenDocs(nodes) {
 function loadDocs(siteDir, locale) {
   const config = LOCALES[locale];
 
-  return APPS.map((app) => {
+  return APPS.flatMap((app) => {
     const appDir = path.join(siteDir, config.docsDir, app.dir);
+
+    if (!fs.existsSync(appDir)) {
+      return [];
+    }
+
     const indexFile = docFileIn(appDir);
     const index = indexFile
       ? [readDoc(indexFile, config.prefix, [app.dir])]
       : [];
 
-    return {
-      ...app,
-      docs: [...index, ...flattenDocs(walkDocs(appDir, config.prefix, [app.dir]))],
-    };
+    return [
+      {
+        ...app,
+        docs: [...index, ...flattenDocs(walkDocs(appDir, config.prefix, [app.dir]))],
+      },
+    ];
   });
 }
 

@@ -1,0 +1,48 @@
+---
+description: "Product Expiration Dates uygulamasının envanter partilerini siparişlere nasıl atayacağını seçin — FEFO, FIFO veya özel bir envanter yönetim yöntemi."
+sidebar_position: 0.5
+---
+
+import Link from '@site/src/components/ProductExpirationDates/Link';
+
+# Envanter Yönetim Yönteminizi Seçme
+
+Envanter yönetim yöntemi, envanter partilerinin siparişlere nasıl atanacağını belirler. Envanter yönetim yönteminizi
+<Link path="/settings/edit#inventory">ayarlar sayfasının *Envanter* sekmesindeki</Link> "Envanter yönetim yöntemi" alanından seçebilirsiniz.
+
+Uygulama varsayılan olarak İlk Süresi Dolan İlk Çıkar (FEFO) yöntemini kullanır ancak birden fazla yöntem desteklenmektedir.
+
+## İlk Süresi Dolan İlk Çıkar (FEFO)
+
+Ne zaman teslim alındığına bakılmaksızın en erken son kullanma veya son tüketim tarihine sahip ürünlere satış ya da kullanımda öncelik verilir.
+
+En uygun kullanım alanı: Bozulabilir ürünler, ilaçlar, gıda ürünleri ve raf ömrünün birincil risk olduğu katı son kullanma tarihi kısıtlamalarına sahip tüm envanterler.
+
+### Örnek
+
+- Parti A: Teslim Tarihi 2026-01-10, SKT 2026-12-15
+- Parti B: Teslim Tarihi 2026-02-05, SKT 2026-05-20
+- Parti C: Teslim Tarihi 2026-03-01, SKT 2027-07-10
+
+FEFO kapsamında en erken son kullanma tarihine sahip olduğu için önce Parti B (SKT 2026-05-20) seçilir.
+
+## İlk Giren İlk Çıkar (FIFO)
+
+En eski envanter (en erken teslim alınan) ilk olarak satılır veya kullanılır. Bu yöntem, daha erken teslim alınan ürünlerin yeni stoktan önce depodan çıkması gerektiği varsayımına dayanır.
+
+En uygun kullanım alanı: Bozulmayan ürünler, kademeli eskime riski taşıyan ürünler ve kronolojik akışı korumanın takibi kolaylaştırıp stok yaşlanması olasılığını azalttığı operasyonlar.
+
+### Örnek
+
+- Parti A: Teslim Tarihi 2026-01-10, SKT 2026-06-15
+- Parti B: Teslim Tarihi 2026-02-05, SKT 2028-05-20
+- Parti C: Teslim Tarihi 2026-03-01, SKT 2027-07-10
+
+FIFO kapsamında en erken teslim tarihine sahip olduğu için önce Parti A (Teslim Tarihi 2026-01-10) seçilir.
+
+## Özel
+
+Özel bir envanter yönetim yöntemi, envanter partilerinin siparişlere nasıl atanacağını belirlemek için kendi iş kurallarınızı kullanır.
+FIFO ile FEFO'nun bir karışımını veya tamamen farklı bir mantığı kullanabilir.
+
+Özel bir yöntem kullanmak için [destek ekibiyle iletişime geçin](https://screenstaring.com/#contact).

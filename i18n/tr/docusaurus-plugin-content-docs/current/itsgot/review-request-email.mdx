@@ -1,0 +1,53 @@
+---
+description: "Değerlendirme isteği e-postalarının kendi adresinizden gönderilmesi, teslim edilebilirliğin artması ve spam klasörüne düşmemesi için alan adınızı DNS kayıtlarıyla doğrulayın."
+sidebar_position: 9
+---
+
+import Link from '@site/src/components/ItsGot/Link';
+
+# Değerlendirme İsteği E-postası Alan Adı Doğrulaması
+
+
+Değerlendirme isteği e-postalarını kendi e-posta adresinizi ve alan adınızı kullanarak göndermek için önce alan adının size ait olduğunu doğrulamanız gerekir.
+Alan adınızı doğrulamak, alıcıların e-postanın doğrudan sizden gönderildiğini görmesini sağlar ve e-posta sağlayıcılarının iletilerinize güvenme olasılığını artırır.
+Bu da teslim edilebilirliği iyileştirerek iletilerinizin spam olarak işaretlenmek yerine gelen kutusuna ulaşma ihtimalini yükseltir.
+Aşağıdaki ekran görüntüleri doğrulanmış alan adına sahip olan ve olmayan e-postalar arasındaki farkı göstermektedir.
+
+**Doğrulanmış alan adı olmadan**
+
+<img src="/itsgot/images/review-request-reply-to.png" width="500" alt="Doğrulanmış alan adı olmayan e-posta" />
+
+*Gönderen* (*From*) adresinin uygulamanın adresini kullandığına ve sitenizin e-postasının *Yanıt e-postası* (*Reply-to*) olarak kullanıldığına dikkat edin.
+
+**Doğrulanmış alan adı ile**
+
+<img src="/itsgot/images/review-request-custom-domain.png" width="500" alt="Doğrulanmış alan adına sahip e-posta" />
+
+Doğrulanmış bir alan adı kullanmak, *Gönderen* (*From*) alanında kendi özel adresinizi kullanmanıza olanak tanır ve *Yanıt e-postası* adresine olan ihtiyacı ortadan kaldırır.
+
+E-posta alan adı doğrulaması, sitenizin yapılandırmasına gönderim altyapımıza yetki veren DNS kayıtları eklenerek yapılır.
+Alan adı doğrulandığında <Link path="/app/reviews/email/edit">değerlendirme istekleri e-postası ayarları sayfasındaki</Link> *Gönderen e-postası* alanı etkinleştirilir.
+
+## Alan Adınızı Doğrulama
+
+1. <Link path="/app/reviews/email/edit">Değerlendirme istekleri e-postası ayarları sayfasına</Link> gidin
+2. *Gönderen e-postası* alanının yanındaki <kbd>Alan adını doğrula</kbd> düğmesine tıklayın
+3. Gönderen alan adınızı girin (ör. `mail.example.com`) ve <kbd>Alan adını doğrula</kbd> düğmesine tıklayın.
+4. Bu işlem, alan adınızın DNS ayarlarına eklenmesi gereken birkaç DNS kaydı oluşturacaktır.
+   Kayıtlar, <Link path="/app/reviews/email/edit">e-posta yapılandırma sayfasındaki</Link> <kbd>Doğrulama bekleniyor</kbd> / <kbd>Alan adını doğrula</kbd> düğmesine tıklanarak görüntülenebilir.
+5. Oluşturulan kayıtları sitenizin DNS yapılandırmasına ekleyin.
+   Ayrıntılı bilgi için [Sitenizin DNS Yapılandırmasına Kayıt Ekleme](#adding-dns-records) bölümüne bakın.
+6. Kayıtları ekledikten sonra <Link path="/app/reviews/email/edit#verification">doğrulama penceresindeki</Link> <kbd>Kayıtlar eklendi</kbd> düğmesine tıklayın
+7. DNS değişikliklerinin yayılmasını ve doğrulamanın tamamlanmasını bekleyin. Bu işlem 24 saate kadar sürebilir.
+   Doğrulandığında *Gönderen e-postası* alanı etkinleşecek ve özel bir gönderen adresi belirleyebileceksiniz.
+8. Doğrulama durumunu <Link path="/app/reviews/email/edit">değerlendirme istekleri e-postası ayarları sayfasından</Link> takip edebilirsiniz
+
+## Sitenizin DNS Yapılandırmasına Kayıt Ekleme {/* #adding-dns-records */}
+
+Alan adı kimlik doğrulaması, gönderim yaptığınız alan adının kontrolünün sizde olduğunu kanıtlayan birkaç DNS kaydına dayanır.
+Uygulamayı başka bir sekmede açık tutarken bu kayıtları DNS sağlayıcınızın kontrol paneline ekleyin — iki sekme arasında değerleri kopyalayıp yapıştıracaksınız.
+
+Her DNS sağlayıcısının arayüzü biraz farklı göründüğünden burada belirtilen alan adları gördüklerinizle birebir eşleşmeyebilir.
+Kuruluşunuzun DNS ayarlarını normalde siz yönetmiyorsanız ilgili kişiyi sürece dahil edin — BT ekibiniz veya barındırma sağlayıcınız bu kayıtları genellikle birkaç dakika içinde ekleyebilir.
+
+Kayıtları ekledikten sonra değişikliklerin geçerli olması için birkaç dakika bekleyin; uygulama kayıtların eklendiğini doğruladığında kurulum tamamlanacaktır.

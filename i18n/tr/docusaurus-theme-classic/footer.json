@@ -1,0 +1,38 @@
+{
+  "link.title.Docs": {
+    "message": "Belgeler",
+    "description": "The title of the footer links column with title=Docs in the footer"
+  },
+  "link.title.Support": {
+    "message": "Destek",
+    "description": "The title of the footer links column with title=Support in the footer"
+  },
+  "link.title.Apps": {
+    "message": "Uygulamalar",
+    "description": "The title of the footer links column with title=Apps in the footer"
+  },
+  "link.item.label.It's Got: The Food Database": {
+    "message": "It's Got: The Food Database",
+    "description": "The label of footer link with label=It's Got: The Food Database linking to /docs/itsgot"
+  },
+  "link.item.label.Product Expiration Dates": {
+    "message": "Product Expiration Dates",
+    "description": "The label of footer link with label=Product Expiration Dates linking to https://apps.shopify.com/expiration-dates?utm_source=screenstaring-documention&utm_medium=web&utm_campaign=app-link"
+  },
+  "link.item.label.Contact": {
+    "message": "İletişim",
+    "description": "The label of footer link with label=Contact linking to https://screenstaring.com/#contact"
+  },
+  "link.item.label.Nutrition Facts": {
+    "message": "Nutrition Facts",
+    "description": "The label of footer link with label=Nutrition Facts linking to https://apps.shopify.com/nutrition-facts?utm_source=screenstaring-documention&utm_medium=web&utm_campaign=app-link"
+  },
+  "link.item.label.Customer Gender": {
+    "message": "Customer Gender",
+    "description": "The label of footer link with label=Customer Gender linking to https://apps.shopify.com/customer-gender?utm_source=screenstaring-documention&utm_medium=web&utm_campaign=app-link"
+  },
+  "link.item.label.Toggle Description": {
+    "message": "Toggle Description",
+    "description": "The label of footer link with label=Toggle Description linking to http://apps.shopify.com/product-description-show-more-show-less?utm_source=screenstaring-documention&utm_medium=web&utm_campaign=app-link"
+  }
+}

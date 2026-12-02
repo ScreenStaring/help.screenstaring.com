@@ -1,0 +1,79 @@
+---
+description: "Kod gerekmeden, tema düzenleyicide bir Shopify ürün şablonuna uygulama bloğu olarak veya meta alan dinamik kaynağı üzerinden besin değerleri etiketleri ekleyin."
+sidebar_position: 1
+---
+
+import ShopifyCurrentTheme from '@site/src/components/ShopifyCurrentTheme';
+
+# Shopify Tema Düzenleyici
+
+[Shopify tema düzenleyiciyi](https://help.shopify.com/tr/manual/online-store/themes/customizing-themes/theme-editor/using-the-theme-editor#access-the-theme-editor)
+(tema özelleştirme) kullanarak bir ürün şablonuna etiketleri
+[bölüm veya blok olarak](https://help.shopify.com/tr/manual/online-store/themes/customizing-themes/theme-editor/using-the-theme-editor#sections-and-blocks)
+ekleyebilir ya da mevcut bir bölüme veya bloğa
+[bir meta alan aracılığıyla](https://help.shopify.com/tr/manual/custom-data/metafields/displaying-metafields-on-your-online-store#theme-editor-metafields)
+(dinamik kaynak) bağlayabilirsiniz.
+
+## Etiketi Blok Olarak Ekleme
+
+1. Tema düzenleyicide <ShopifyCurrentTheme>temanızı açın</ShopifyCurrentTheme>
+1. Tema düzenleyicide etiket eklemek istediğiniz ürün şablonunu seçin:
+
+   <img src="/itsgot/shopify/images/nf-theme-editor-select-template.jpg" width="500" alt="Ürün şablonunu seçin" />
+
+1. Ürün şablonu içinde istediğiniz konumu seçin. Bunun için imlecinizi istediğiniz ekleme alanının üzerine getirebilirsiniz:
+
+   <img src="/itsgot/shopify/images/nf-theme-editor-add-block-button.jpg" height="500" alt="Blok ekle düğmesi" />
+
+1. Blok ekle düğmesine tıklayın ve *Uygulamalar* (*Apps*) bölümünden *Besin Değerleri* (*Nutrition Facts*) seçeneğini belirleyin:
+
+   <img src="/itsgot/shopify/images/nf-theme-editor-add-block-app.jpg" height="500" alt="Besin Değerleri uygulama bloğu ekleme düğmesi" />
+
+1. Bu işlem seçili şablona bir *Besin Değerleri* bloğu ekleyecektir:
+
+   <img src="/itsgot/shopify/images/nf-theme-editor-block-added.jpg" height="500" alt="Besin Değerleri uygulama bloğunu yapılandırın" />
+
+1. Ek yapılandırma seçeneklerine erişmek için *Besin Değerleri* bloğuna tıklayın
+1. <kbd>Kaydet</kbd> düğmesine tıklayın
+
+Ürün etiketleri artık sitenizde gösterilecektir.
+
+## Meta Alan Aracılığıyla Etiket Ekleme
+
+Bu yöntem yalnızca hedef bölüm veya blok dinamik kaynakları destekliyorsa çalışır.
+
+1. Tema düzenleyicide <ShopifyCurrentTheme>temanızı açın</ShopifyCurrentTheme>
+1. Tema düzenleyicide etiket eklemek istediğiniz bölümü veya bloğu bulun ve üzerine tıklayın. Bu örnekte etiketleri bir *Metin* (*Text*) bloğuna ekliyoruz:
+
+   <img src="/itsgot/shopify/images/nf-theme-editor-dynamic-source-select-block.jpg" width="500" alt="Bölüm veya blok seçimi" />
+
+1. *Metin* bloğunun yapılandırma panelinden <kbd>Dinamik kaynak bağla</kbd> düğmesine tıklayın:
+
+   <img src="/itsgot/shopify/images/nf-theme-editor-dynamic-source-button.jpg" width="500" alt="Dinamik kaynak düğmesi" />
+
+1. Ürün şablonunun kaynaklarının seçili olduğundan emin olun:
+
+   <img src="/itsgot/shopify/images/nf-theme-editor-dynamic-source-heading.jpg" width="500" alt="Dinamik kaynak bölümü" />
+
+   Seçili değilse mevcut başlığa tıklayın ve kaynağı ürün şablonu olarak değiştirin:
+
+   <img src="/itsgot/shopify/images/nf-theme-editor-dynamic-source-categories.jpg" width="500" alt="Dinamik kaynak kategorileri" />
+
+1. Dinamik kaynaklar listesinde *Nutrition Facts app label embed code* öğesini arayın ve seçin:
+
+   <img src="/itsgot/shopify/images/nf-theme-editor-dynamic-source-label-embed-code.jpg" width="500" alt="Besin değerleri etiketi dinamik kaynağı" />
+
+1. Seçildikten sonra ilgili alanda kaynak olarak göründüğünü göreceksiniz:
+
+   <img src="/itsgot/shopify/images/nf-theme-editor-dynamic-source-label-embed-code-selected.jpg" width="500" alt="Besin değerleri etiketi seçildi" />
+
+1. <kbd>Kaydet</kbd> düğmesine tıklayın
+
+Ürün etiketleri artık sitenizde gösterilecektir.
+
+## Diğer Konumlar
+
+Etiketleri ürün şablonunun dışındaki bir konuma veya sitenizin başka herhangi bir yerine eklemek isterseniz aşağıdakilerden birini deneyin:
+
+- [Liquid kod parçacığı](/docs/itsgot/adding-labels/shopify/liquid-snippet)
+- [Etiket yerleştirme kodu](/docs/itsgot/adding-labels/embed-code)

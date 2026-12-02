@@ -1,0 +1,35 @@
+---
+description: "Tahsisleri, kullanım süresi değerlerini, paketleri ve en yakın SKT'yi kapsayan expiration_dates ad alanı altındaki son kullanma tarihi meta alanları başvurusu."
+sidebar_position: 18
+---
+
+import Link from '@site/src/components/ProductExpirationDates/Link';
+
+# Son Kullanma Verisi Meta Alanları
+
+Ayrıca bkz.: ***[Bildirimler, Sipariş Yazdırma ve İrsaliyeler](/docs/product-expiration-dates/notifications-and-packing-slip)***
+
+Product Expiration Dates uygulaması, ürünün varyantlarına `expiration_dates` ad alanı (namespace) altında meta alanlar ekler. Ürünün varyantı yoksa varsayılan varyant kullanılır.
+
+**Shopify yöneticisinde `expiration_dates` ad alanını ve aşağıdaki anahtarlardan herhangi birini kullanarak meta alan tanımları eklemeyin.** Bu gerekli değildir ve uygulamanın düzgün çalışmasını engeller. Uygulama tarafından ayarlanan meta alanlar salt okunurdur ve Shopify yöneticisi üzerinden değiştirilemez.
+
+Son kullanma tarihlerini yalnızca meta alan entegrasyonunu destekleyen (ve JSON meta alanlarını desteklemeyen) harici uygulamalara aktarmanız gerekiyorsa `soonest_expiring` anahtarına bakın.
+
+Aşağıdaki meta alanlar kullanılabilir:
+
+| Anahtar | Açıklama |
+| --- | --- |
+| `allocations` | Varyanta atanan son kullanma tarihlerini ve miktarları içeren bir dizi (array). Dizi son kullanma tarihine göre en yakından en uzağa doğru sıralanır; dolayısıyla `allocations[0]` son kullanma tarihi en yakın olan veriyi döndürür. |
+| `allocations[N].time` | Son kullanma tarihi. Biçimi: `YYYY-MM-DDT00:00`. Örneğin: `2025-01-22T00:00`. Şu anda saat kısmı her zaman `00:00` değerindedir. Bu değer [Liquid `date` filtresi](https://shopify.dev/api/liquid/filters#date) kullanılarak biçimlendirilebilir. |
+| `allocations[N].quantity` | Kalan envanter miktarı |
+| `allocations[N].batch_number` | Atanan parti numarası |
+| `allocations[N].location_id` | Atanan konumun Shopify kimliği |
+| `use_within` | Kullanım süresi bilgilerini içeren bir nesne |
+| `use_within.use_within_value` | Kullanım süresi verisinin sayısal kısmı. Örneğin, `30 gün` atandıysa bu alan `30` değerini içerir. |
+| `use_within.use_within_unit` | Kullanım süresi verisinin zaman birimi kısmı. Örneğin, `30 gün` atandıysa bu alan `days` değerini içerir. |
+| `use_within.use_within_value_in_days` | Gün cinsinden kullanım süresi değeri. Örneğin, `6 ay` atandıysa bu alan `180` değerini içerir. Ay başına 30 gün esas alınır: 6 \* 30 = 180. |
+| `bundled_inventory` | Pakette yer alan ürünleri ve bunların son kullanma verilerini/parti numaralarını içeren bir dizi. Yalnızca ürün bir paket olduğunda ayarlanır. |
+| `bundled_inventory[N].title` | Paketteki ürünün başlığı |
+| `bundled_inventory[N].allocations` | Varyanta atanan son kullanma tarihlerini ve miktarları içeren bir dizi. `allocations[N]` açıklamasına bakın. |
+| `soonest_expiring` | Son kullanma tarihi en yakın envanter partisinin metin gösterimi. Son kullanma tarihlerini yalnızca meta alan entegrasyonunu destekleyen harici uygulamalara aktarmanız gerektiğinde kullanışlıdır. Tarih biçimi <Link path="/settings#inventory">ayarlar sayfasından</Link> (*Entegrasyonlar* sekmesinden) ayarlanabilir.   
+ ***Yalnızca <Link path="/charges/recurring/new">Premium Planı</Link> (ve üzeri) kapsamında kullanılabilir*** |

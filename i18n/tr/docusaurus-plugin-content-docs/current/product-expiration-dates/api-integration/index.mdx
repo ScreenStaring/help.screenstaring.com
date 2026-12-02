@@ -1,0 +1,35 @@
+---
+description: "Product Expiration Dates API ile envanter partilerini ve sipariş partisi atamalarını programlı olarak yönetin."
+sidebar_position: 20
+---
+
+import Link from '@site/src/components/ProductExpirationDates/Link';
+
+# API Entegrasyonu
+
+***API entegrasyonu yalnızca <Link path="/charges/recurring/new">Platinum Planı</Link> kapsamında kullanılabilir***
+
+Product Expiration Dates uygulaması, envanter partilerini ve sipariş partisi atamalarını programlı olarak yönetmenize olanak tanıyan bir API sunar.
+
+API isteklerinin kimliği mağazanızın API anahtarı kullanılarak doğrulanır. API anahtarınızı <Link path="/settings">ayarlar sayfasının *Genel* sekmesinde</Link> ("API anahtarı" alanında) bulabilirsiniz. Her istekte API anahtarınızı `X-API-Key` üstbilgisine (header) ekleyin.
+
+## Temel URL
+
+Tüm API uç noktaları şu adrese görelidir: `https://apps.screenstaring.com/ed`
+
+## Kaynaklar
+
+- [Envanter Partileri](/docs/product-expiration-dates/api-integration/inventory-batches) - Ürünler veya varyantlar için envanter partilerini alın, oluşturun, güncelleyin ve silin.
+- [Siparişler](/docs/product-expiration-dates/api-integration/orders) - Siparişleri alın ve sipariş satır öğeleri için envanter partileri atayın veya güncelleyin.
+
+## Hata Yanıtları
+
+API uygun HTTP durum kodlarını ve hata mesajlarını döndürür:
+
+| Durum Kodu | Açıklama | Örnek Yanıt |
+| --- | --- | --- |
+| `400` | Geçersiz İstek (Bad Request) - Eksik, geçersiz veya çakışan parametreler ya da bozuk JSON | `{"errors": ["only one of id, sku, or barcode may be given"]}` |
+| `401` | Yetkisiz (Unauthorized) - Geçersiz veya eksik API anahtarı | `{"errors": ["Missing credentials"]}` |
+| `403` | Yasak (Forbidden) - Hesap askıya alınmış, deneme süresi dolmuş veya plan API erişimine izin vermiyor | `{"errors": ["API access not available for your subscription"]}` |
+| `404` | Bulunamadı (Not Found) - Ürün, varyant, konum, sipariş, satır öğesi veya envanter partisi bulunamadı | `{"errors": ["Order not found"]}` |
+| `422` | İşlenemeyen Varlık (Unprocessable Entity) - Doğrulama hataları | `{"errors": ["Quantity must be greater than 0"]}` |

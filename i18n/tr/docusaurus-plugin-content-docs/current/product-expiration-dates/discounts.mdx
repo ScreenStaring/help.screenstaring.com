@@ -1,0 +1,141 @@
+---
+description: "Ürün, koleksiyon veya ürün türüne göre yapılandırılan çok aşamalı kural kümeleri ya da eski yöntemle son kullanma tarihi yaklaşan ürünlere indirim uygulayın."
+sidebar_position: 7
+---
+
+import Link from '@site/src/components/ProductExpirationDates/Link';
+
+# Son Kullanma Tarihi Yaklaşan Ürünleri İndirimli Satma
+
+Ürünler, son kullanma aralığı içinde bir envanter partisi içerdiğinde indirimli olarak satılabilir. İndirimleri yapılandırmanın iki yolu vardır: 1) [eski yöntem](/docs/product-expiration-dates/discounts#legacy-discounts) 2) [kural kümeleri](/docs/product-expiration-dates/discounts#rulesets). Kural kümeleri önerilen yöntemdir ve çok aşamalı/kademeli indirimler yapılandırmanıza olanak tanır. Örneğin, bir ürüne son kullanma tarihinden 100 gün önce %10 indirim, ardından son kullanma tarihinden 5 gün önce %30 indirim uygulayabilirsiniz.
+
+Her yönteme ilişkin belgeleri aşağıda bulabilirsiniz.
+
+## Kural Kümeleri {/* #rulesets */}
+
+***Kural kümeleri yalnızca <Link path="/charges/recurring/new">Platinum Planı</Link> kapsamında kullanılabilir***
+
+Kural kümeleri, bir ürüne uygulanacak bir dizi kriter tanımlamanıza ve kriterler eşleştiğinde eylemler çalıştırmanıza olanak tanır. Kural kümeleri yalnızca indirimler için değildir; etiket eklemek veya kaldırmak, bir ürünün başlığını değiştirmek ve daha fazlası için de kullanılabilir! Bir örneğe bakalım. Bir ürüne aşağıdaki koşullara göre indirim uygulamak istediğinizi varsayalım:
+
+-   Son kullanma tarihinden 100 gün önce: %10 indirim
+-   Son kullanma tarihinden 14 gün önce: %30 indirim
+-   Son kullanma gününde: %50 indirim
+-   Son kullanma tarihinden 5 gün sonra: süresi dolan partileri kaldır
+
+Bu işlem, 4 kural içeren tek bir kural kümesi oluşturularak gerçekleştirilebilir. Her kural istenen kriterleri (100 gün önce, 14 gün önce vb.) ve eylemleri (%10 indirim, %30 indirim vb.) içerir. Bir kuralın kriterleri eşleştiğinde ilişkili eylemleri çalıştırılır.
+
+**Not:** İndirim yüzdeleri, indirimin uygulandığı andaki ürün fiyatını temel alır. İndirimi orijinal (indirim öncesi) fiyat üzerinden hesaplamak istiyorsanız her aşamada "İndirim Ekle" eyleminin yanına bir "İndirimi Kaldır" eylemi eklemelisiniz.
+
+### Son kullanma tarihinden 100 gün önce: %10 indirim
+
+1.  <Link path="/inventory_rules/rule_sets">Kural kümeleri sayfasına</Link> gidin
+2.  "Kural Kümesi Ekle" düğmesine tıklayın
+3.  *Yeni Kural Kümesi* sayfasında kural kümesine bir ad verebilirsiniz
+4.  <kbd>Oluştur</kbd> düğmesine tıklayın
+5.  Bu işlem sizi indirim kurallarının eklenebileceği yeni kural kümesinin sayfasına götürecektir
+6.  "Kural ekle" düğmesine tıklayın
+7.  *Kriterler* alanından "Bir Envanter Partisinin Son Kullanma Tarihi Dolmadan Önce" seçeneğini belirleyin
+8.  "Son kullanma tarihinden önceki gün sayısı" alanına `100` girin
+9.  Aşağıdaki *Eylemler* bölümünde "İndirim Ekle" seçeneğini belirleyin
+10.  "İndirim yüzdesi" alanına `10` girin. Shopify'daki karşılaştırma fiyatını indirim öncesi fiyat olarak ayarlamak için "Normal fiyatı karşılaştırma fiyatı olarak kullan" seçeneğini işaretleyin
+11.  <kbd>Kaydet</kbd> düğmesine tıklayın
+12.  Artık kural kümesinde tek bir kural var; 3 kural daha eklememiz gerekiyor
+
+### Son kullanma tarihinden 14 gün önce: %30 indirim
+
+1.  Kural kümesinin düzenleme sayfasında "Kural ekle" düğmesine tıklayın
+2.  *Kriterler* alanından "Bir Envanter Partisinin Son Kullanma Tarihi Dolmadan Önce" seçeneğini belirleyin
+3.  "Son kullanma tarihinden önceki gün sayısı" alanına `14` girin
+4.  *Eylemler* bölümünde "İndirim Ekle" seçeneğini belirleyin
+5.  "İndirim yüzdesi" alanına `30` girin
+6.  <kbd>Kaydet</kbd> düğmesine tıklayın
+7.  Artık kural kümesinde 2 kural var; 2 kural daha eklememiz gerekiyor
+
+### Son kullanma gününde: %50 indirim
+
+1.  Kural kümesinin düzenleme sayfasında "Kural ekle" düğmesine tıklayın
+2.  *Kriterler* alanından "Bir Envanter Partisinin Son Kullanma Tarihi Dolduktan Sonra" seçeneğini belirleyin
+3.  "Son kullanma tarihinden sonraki gün sayısı" alanına `0` girin. Bu değer kriteri ürünün son kullanma tarihinin dolduğu güne ayarlar
+4.  *Eylemler* bölümünde "İndirim Ekle" seçeneğini belirleyin
+5.  "İndirim yüzdesi" alanına `50` girin
+6.  <kbd>Kaydet</kbd> düğmesine tıklayın
+7.  Kural kümesinde 3 kural oldu, geriye 1 kural kaldı!
+
+### Son kullanma tarihinden 5 gün sonra: süresi dolan partileri kaldır
+
+1.  Kural kümesinin düzenleme sayfasında "Kural ekle" düğmesine tıklayın
+2.  *Kriterler* alanından "Bir Envanter Partisinin Son Kullanma Tarihi Dolduktan Sonra" seçeneğini belirleyin
+3.  "Son kullanma tarihinden sonraki gün sayısı" alanına `5` girin
+4.  *Eylemler* bölümünde "Envanter Partisini Kaldır" seçeneğini belirleyin
+5.  <kbd>Kaydet</kbd> düğmesine tıklayın
+
+Ortaya çıkan kural kümesi aşağıdaki gibi görünmelidir:
+
+<img src="/product-expiration-dates/images/multi-phased-discount-ruleset.jpg" width="1000" alt="Çok aşamalı indirim kural kümesi" />
+
+Bu kural kümesi mağazanızdaki tüm ürünlere uygulanacaktır. Bir kural oluştururken "Eşleşen Ürüne Sahip" kriterini seçerek belirli ürünlerle veya varyantlarla sınırlandırabilirsiniz. Son kullanma tarihi yaklaşan partinin miktarları satılırsa kural kümesi geri alınır ve ürün/varyant Kural 1'in eşleştiği andaki fiyatına döndürülür.
+
+"Geriye dönük uygula" seçeneği işaretlenmediği sürece (aşağıya bakın), **bir kural kümesinin kuralları tanımlandıkları sırayla eşleşmelidir.** Örneğin, Kural 1 ve Kural 2 eşleşmeden Kural 3 eşleşmez.
+
+## Geriye Dönük Eşleştirme {/* #ruleset-retroactive-matching */}
+
+Normalde bir kural kümesi, bir envanter partisine yalnızca ilk kuralıyla eşleşerek uygulanmaya başlayabilir. Bir parti bu ilk kuralın zamanlamasını zaten geçmişse —örneğin kural kümesi parti eklendikten sonra oluşturulmuşsa— kural kümesi bu partiye hiçbir zaman uygulanmaz.
+
+"Geriye dönük uygula" seçeneğini işaretlemek, bir partinin mevcut tarihine hangi kural uyuyorsa kural kümesine o kuraldan dahil olmasını sağlar ve daha önceki her kuralın eylemlerini aynı anda uygular. Yukarıdaki örnekte yer alan kural kümesine göre, son kullanma tarihine 10 gün kalmış bir ürüne tek seferde Kural 1 ve Kural 2 ile bunların ilişkili eylemleri uygulanır. 2 gün önce süresi dolmuş bir partiye ise Kural 1 ve Kural 2 tek başlarına artık eşleşmese bile Kural 1, Kural 2 ve Kural 3 birlikte uygulanır.
+
+Bu ilk eşleşmelerden sonra kurallar normal şekilde, yani "Geriye dönük uygula" seçilmemiş gibi uygulanmaya devam eder.
+
+## Eski İndirim Yöntemi {/* #legacy-discounts */}
+
+***Eski indirim yöntemi yalnızca <Link path="/charges/recurring/new">Pro Planı</Link> (ve üzeri) kapsamında kullanılabilir***
+
+Eski tip indirimler ürünün koleksiyonuna, ürün türüne veya doğrudan ürünün kendisine göre yapılandırılabilir. Bir indirim etkin olduğunda son kullanma tarihi yaklaşan tüm miktarlar satılana ya da ilgili son kullanma tarihleri artık yapılandırılan indirim aralığında olmayacak şekilde değiştirilene kadar devam eder.
+
+**Varsayılan olarak indirim tüm kullanılabilir miktarlara uygulanır.** Örneğin, toplam 10 adet ürününüz varsa ve bunların yalnızca 3 tanesinin son kullanma tarihi yaklaşıyorsa indirim sunduğunuzda müşteri yine de **10** adedi indirimli fiyattan satın alabilir. Bu durum Shopify'ın ürün fiyatlandırma yapısından kaynaklanır. Yalnızca son kullanma tarihi yaklaşan miktar için indirim sunmak istiyorsanız çeşitli seçenekler mevcuttur; mağazanız için en uygun çözümü belirlemek üzere lütfen [destek ekibiyle iletişime geçin](https://screenstaring.com/#contact).
+
+İndirimin veya eski haline döndürülen fiyatın sitenizde görünmesi birkaç dakika sürebilir.
+
+## Ürün Bazında Etkinleştirme
+
+1.  İndirim uygulamak istediğiniz ürün için uygulamaya [son kullanma tarihlerini girin](/docs/product-expiration-dates/adding-expiration-data)
+2.  Uygulamadaki ürün sayfasında "İndirimler" sekmesine tıklayın
+3.  "İndirimler" sekmesinde "Bir envanter partisi son kullanma aralığına girdiğinde indirim uygula" seçeneğini işaretleyin
+4.  "İndirim yüzdesi" alanına ürünün normal fiyatından düşmek istediğiniz yüzde oranını girin.  
+ Örneğin, ürünün fiyatı 50 ise ve 10 girilirse indirim etkin olduğunda ürün 45 fiyatından satılır.
+5.  "Son kullanma tarihinden önceki indirim günü sayısı" alanına, ürünün son kullanma tarihi dolmadan kaç gün önce indirimi etkinleştirmek istediğinizi girin.  
+ Örneğin, bir ürünün son kullanma tarihi 15 Ocak ise ve 10 girilirse ürüne 5 Ocak'tan itibaren indirim uygulanır.
+6.  <kbd>Kaydet</kbd> düğmesine tıklayın
+
+## Koleksiyona Göre Etkinleştirme
+
+1.  İndirim uygulamak istediğiniz ürün için uygulamaya [son kullanma tarihlerini girin](/docs/product-expiration-dates/adding-expiration-data)
+2.  Uygulamadaki ürün sayfasında "İndirimler" sekmesine tıklayın
+3.  "İndirimler" sekmesinde "Bir envanter partisi son kullanma aralığına girdiğinde indirim uygula" seçeneğini işaretleyin
+4.  "İndirim yüzdesi" alanına ürünün normal fiyatından düşmek istediğiniz yüzde oranını girin.  
+ Örneğin, ürünün fiyatı 50 ise ve 10 girilirse indirim etkin olduğunda ürün 45 fiyatından satılır.
+5.  "Son kullanma tarihinden önceki indirim günü sayısı" alanına bir değer girmeyin. Bu değer daha sonraki bir adımda koleksiyon yapılandırılırken girilecektir
+6.  <kbd>Kaydet</kbd> düğmesine tıklayın
+7.  Uygulamanın ayarlarında <Link path="/settings#discounts">*İndirimler*</Link> sekmesine gidin
+8.  "Koleksiyona Göre" bölümüne gidin
+9.  "Başlık" alanında indirimi yapılandırmak istediğiniz koleksiyonu seçin
+10.  "Son kullanma tarihinden önceki gün sayısı" alanına koleksiyondaki ürünlerin son kullanma tarihi dolmadan kaç gün önce indirimin başlayacağını girin.  
+ Örneğin, bir ürünün son kullanma tarihi 15 Ocak ise ve 10 girilirse ürüne 5 Ocak'tan itibaren indirim uygulanır.
+11.  Farklı bir koleksiyon eklemek için "Daha fazla ekle" bağlantısına tıklayın
+12.  <kbd>Güncelle</kbd> düğmesine tıklayın
+
+## Ürün Türüne Göre Etkinleştirme
+
+1.  İndirim uygulamak istediğiniz ürün için uygulamaya [son kullanma tarihlerini girin](/docs/product-expiration-dates/adding-expiration-data)
+2.  Uygulamadaki ürün sayfasında "İndirimler" sekmesine tıklayın
+3.  "İndirimler" sekmesinde "Bir envanter partisi son kullanma aralığına girdiğinde indirim uygula" seçeneğini işaretleyin
+4.  "İndirim yüzdesi" alanına ürünün normal fiyatından düşmek istediğiniz yüzde oranını girin.  
+ Örneğin, ürünün fiyatı 50 ise ve 10 girilirse indirim etkin olduğunda ürün 45 fiyatından satılır.
+5.  "Son kullanma tarihinden önceki indirim günü sayısı" alanına bir değer girmeyin. Bu değer daha sonraki bir adımda ürün türü yapılandırılırken girilecektir
+6.  <kbd>Kaydet</kbd> düğmesine tıklayın
+7.  Uygulamanın ayarlarında <Link path="/settings#discounts">*İndirimler*</Link> sekmesine gidin
+8.  "Ürün Türüne Göre" bölümüne gidin
+9.  "Ürün Türü" alanında indirimi yapılandırmak istediğiniz ürün türünü seçin. Yalnızca uygulamaya girilmiş ürünlerin ürün türleri gösterilir.
+10.  "Son kullanma tarihinden önceki gün sayısı" alanına bu ürün türüne sahip ürünlerin son kullanma tarihi dolmadan kaç gün önce indirimin başlayacağını girin.  
+ Örneğin, bir ürünün son kullanma tarihi 15 Ocak ise ve 10 girilirse ürüne 5 Ocak'tan itibaren indirim uygulanır.
+11.  Farklı bir ürün türü eklemek için "Daha fazla ekle" bağlantısına tıklayın
+12.  <kbd>Güncelle</kbd> düğmesine tıklayın
