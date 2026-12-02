@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap>
+    <loc>https://help.screenstaring.com/sitemap.xml</loc>
+  </sitemap>
+  <sitemap>
+    <loc>https://help.screenstaring.com/de/sitemap.xml</loc>
+  </sitemap>
+  <sitemap>
+    <loc>https://help.screenstaring.com/es/sitemap.xml</loc>
+  </sitemap>
+  <sitemap>
+    <loc>https://help.screenstaring.com/fr/sitemap.xml</loc>
+  </sitemap>
+  <sitemap>
+    <loc>https://help.screenstaring.com/ja/sitemap.xml</loc>
+  </sitemap>
+  <sitemap>
+    <loc>https://help.screenstaring.com/pt-BR/sitemap.xml</loc>
+  </sitemap>
+  <sitemap>
+    <loc>https://help.screenstaring.com/pt-PT/sitemap.xml</loc>
+  </sitemap>
+  <sitemap>
+    <loc>https://help.screenstaring.com/zh/sitemap.xml</loc>
+  </sitemap>
+</sitemapindex>
