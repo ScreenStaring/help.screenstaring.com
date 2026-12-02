@@ -76,11 +76,13 @@ const config = {
   // Site-wide JSON-LD (Organization, WebSite) per locale, see plugins/json-ld.
   // Per-page schemas come from src/components/DocJsonLd via the swizzled
   // DocItem/Layout. Generates llms.txt and llms-full.txt for each locale,
-  // see plugins/llms-txt.
+  // see plugins/llms-txt, and a root sitemap_index.xml across all locales,
+  // see plugins/sitemap-index.
   plugins: [
     'docusaurus-plugin-shopify-admin-link',
     './plugins/json-ld',
     './plugins/llms-txt',
+    './plugins/sitemap-index',
   ],
 
   presets: [
