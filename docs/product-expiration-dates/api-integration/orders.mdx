@@ -17,6 +17,9 @@ sidebar_position: 2
 
 ## Updating Inventory Batches
 
+Inventory batches can be assigned to an order regardless of its current state or a line item's fulfillment status.
+Any post assignment operations configured in the app, for example, adding expiration data to an order's note field, will be (re)applied when batches are changed via the API.
+
 ### Batch Matching & Validation
 
 Each batch in `inventory_batches` is matched using its `location_id` combined with `batch_number`, `expires`, or both:
@@ -576,4 +579,3 @@ When a line item is submitted more than once in the same request (`422 Unprocess
   ]
 }
 ```
-
