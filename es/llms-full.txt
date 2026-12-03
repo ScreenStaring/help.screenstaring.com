@@ -1821,7 +1821,7 @@ Para asignar un lote de inventario desde una ubicación determinada por las regl
 
 Si seleccionas «pedido realizado» en la configuración [«Asignar lotes de inventario cuando»](https://help.screenstaring.com/es/docs/product-expiration-dates/adding-expiration-data) de un producto y tienes varias ubicaciones en Shopify, pero preparas los pedidos desde una sola, debes establecer el campo «Asignar lotes de inventario desde esta ubicación» para que coincida con tu ubicación predeterminada en Shopify.
 
-Una vez configurada esta opción, cuando se realice un pedido sin una ubicación asignada, la aplicación Product Expiration Dates solo asignará el lote con la fecha de vencimiento más próxima de esa ubicación. Si no configuras esta opción, la aplicación asignará el lote con la fecha de vencimiento más próxima entre todas las ubicaciones.
+Una vez configurada esta opción, cuando se realice un pedido sin una ubicación asignada, la aplicación Product Expiration Dates solo asignará lotes de inventario de esa ubicación, de acuerdo con [el método de gestión de inventario que hayas seleccionado](https://help.screenstaring.com/es/docs/product-expiration-dates/selecting-inventory-management-method/). Si no configuras esta opción, la aplicación asignará lotes entre todas las ubicaciones.
 
 Ten en cuenta que Shopify no comparte la ubicación predeterminada de una tienda con las aplicaciones de terceros, por lo que debe configurarse explícitamente.
 
@@ -2491,6 +2491,9 @@ Source: https://help.screenstaring.com/es/docs/product-expiration-dates/api-inte
 -   `inventory_batches`: los lotes de inventario asignados a una línea de pedido. Cada lote incluye el ID de asignación (`id`), el número de lote (`batch_number`), la cantidad asignada (`quantity`), la fecha de vencimiento (`expires`), el ID de componente/variante de Shopify (`variant_id`), las marcas de tiempo (`created_at`, `updated_at`) y los detalles de ubicación (`location`)
 
 ## Actualización de lotes de inventario
+
+Los lotes de inventario se pueden asignar a un pedido independientemente de su estado actual o del estado de preparación de una línea de pedido.
+Cualquier operación posterior a la asignación configurada en la aplicación —por ejemplo, agregar datos de vencimiento al campo de nota de un pedido— se (re)aplicará cuando los lotes se modifiquen a través de la API.
 
 ### Coincidencia y validación de lotes
 

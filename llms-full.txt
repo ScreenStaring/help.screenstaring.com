@@ -1805,7 +1805,7 @@ To assign an inventory batch from a location determined by Shopify Order Routing
 
 **Do not set this if you use [prioritized fulfillment locations](https://help.shopify.com/en/manual/locations/setting-up-your-location-fulfillments#set-locations-for-order-fulfillment-priority).**
 
-If you're using "order placed" for a Product's ["Assign inventory batches when"](https://help.screenstaring.com/docs/product-expiration-dates/adding-expiration-data) setting and have multiple locations in Shopify **but only fulfill from one**, you must set the "Assign inventory batches from this location" field to match your default location in Shopify. When this is set and an order is placed without a location the Product Expiration Dates app will only allocate the soonest expiring expiration date from this location. If this is not set the app will allocate the soonest expiring expiration date across all locations.
+If you're using "order placed" for a Product's ["Assign inventory batches when"](https://help.screenstaring.com/docs/product-expiration-dates/adding-expiration-data) setting and have multiple locations in Shopify **but only fulfill from one**, you must set the "Assign inventory batches from this location" field to match your default location in Shopify. When this is set and an order is placed without a location the Product Expiration Dates app will only allocate inventory batches from this location, in accordance with [your selected inventory management method](https://help.screenstaring.com/docs/product-expiration-dates/selecting-inventory-management-method/) . If this is not set the app will allocate from across all locations.
 
 Note that Shopify does not share a store's default location with 3rd-party apps so it must be explicitly set.
 
@@ -2471,6 +2471,9 @@ Source: https://help.screenstaring.com/docs/product-expiration-dates/api-integra
 -   `inventory_batches` - The inventory batches assigned to an order line item. Each batch includes the allocation ID (`id`), batch number (`batch_number`), assigned quantity (`quantity`), expiration date (`expires`), Shopify component/variant ID (`variant_id`), timestamps (`created_at`, `updated_at`), and location details (`location`)
 
 ## Updating Inventory Batches
+
+Inventory batches can be assigned to an order regardless of its current state or a line item's fulfillment status.
+Any post assignment operations configured in the app, for example, adding expiration data to an order's note field, will be (re)applied when batches are changed via the API.
 
 ### Batch Matching & Validation
 

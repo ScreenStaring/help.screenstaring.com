@@ -1779,7 +1779,7 @@ Um eine Bestandscharge von einem Standort zuzuweisen, der durch Shopify-Auftrags
 
 **Aktivieren Sie dies nicht, wenn Sie [priorisierte Ausführungsstandorte](https://help.shopify.com/de/manual/locations/setting-up-your-location-fulfillments#set-locations-for-order-fulfillment-priority) verwenden.**
 
-Wenn Sie für die Einstellung [„Lagerstapel zuweisen, wenn“](https://help.screenstaring.com/de/docs/product-expiration-dates/adding-expiration-data) eines Produkts die Option „Die Bestellung wurde aufgegeben“ verwenden und mehrere Standorte in Shopify haben, **die Ausführung jedoch nur von einem einzigen Standort aus abwickeln**, müssen Sie das Feld „Lagerchargen von diesem Standort zuweisen“ so einstellen, dass es Ihrem Standardstandort in Shopify entspricht. Wenn diese Option festgelegt ist und eine Bestellung ohne Standort eingeht, weist die Product Expiration Dates App nur das am frühesten ablaufende Datum dieses Standorts zu. Ist die Option nicht festgelegt, weist die App das früheste Ablaufdatum über alle Standorte hinweg zu.
+Wenn Sie für die Einstellung [„Lagerstapel zuweisen, wenn“](https://help.screenstaring.com/de/docs/product-expiration-dates/adding-expiration-data) eines Produkts die Option „Die Bestellung wurde aufgegeben“ verwenden und mehrere Standorte in Shopify haben, **die Ausführung jedoch nur von einem einzigen Standort aus abwickeln**, müssen Sie das Feld „Lagerchargen von diesem Standort zuweisen“ so einstellen, dass es Ihrem Standardstandort in Shopify entspricht. Wenn diese Option festgelegt ist und eine Bestellung ohne Standort eingeht, weist die Product Expiration Dates App gemäß [Ihrem ausgewählten Verfahren zur Bestandsverwaltung](https://help.screenstaring.com/de/docs/product-expiration-dates/selecting-inventory-management-method/) nur Bestandschargen von diesem Standort zu. Ist die Option nicht festgelegt, weist die App Chargen über alle Standorte hinweg zu.
 
 Beachten Sie, dass Shopify den Standardstandort eines Shops nicht für Drittanbieter-Apps freigibt, sodass er explizit angegeben werden muss.
 
@@ -2444,6 +2444,9 @@ Source: https://help.screenstaring.com/de/docs/product-expiration-dates/api-inte
 -   `inventory_batches` - Die einer Bestellposition zugewiesenen Bestandschargen. Jede Charge enthält die Zuweisungs-ID (`id`), die Chargennummer (`batch_number`), die zugewiesene Menge (`quantity`), das Ablaufdatum (`expires`), die Shopify-Komponenten-/Varianten-ID (`variant_id`), Zeitstempel (`created_at`, `updated_at`) und Standortdetails (`location`)
 
 ## Bestandschargen aktualisieren
+
+Bestandschargen können einer Bestellung unabhängig von ihrem aktuellen Status oder dem Ausführungsstatus einer Bestellposition zugewiesen werden.
+Alle in der App konfigurierten Vorgänge nach der Zuweisung – wie beispielsweise das Hinzufügen von Ablaufdaten zum Notizfeld einer Bestellung – werden (erneut) ausgeführt, wenn Chargen über die API geändert werden.
 
 ### Chargenabgleich und Validierung
 

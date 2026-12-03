@@ -1776,7 +1776,7 @@ Shopifyの注文ルーティングルールによって決定されたロケー�
 
 **[優先フルフィルメントロケーション](https://help.shopify.com/ja/manual/locations/setting-up-your-location-fulfillments#set-locations-for-order-fulfillment-priority)を使用している場合は、この設定を行わないでください。**
 
-商品の[「在庫バッチを割り当てるタイミング」](https://help.screenstaring.com/ja/docs/product-expiration-dates/adding-expiration-data)設定で「注文が行われたとき」を使用しており、Shopifyに複数のロケーションがあるものの**フルフィルメントは1か所からしか行わない**場合は、「このロケーションから在庫バッチを割り当てる」項目をShopifyのデフォルトロケーションに合わせて設定する必要があります。これを設定すると、ロケーションが指定されていない注文が入った場合、Product Expiration Datesアプリはこのロケーションからのみ最も期限の近い有効期限を割り当てます。設定されていない場合、アプリは全ロケーションから最も期限の近い有効期限を割り当てます。
+商品の[「在庫バッチを割り当てるタイミング」](https://help.screenstaring.com/ja/docs/product-expiration-dates/adding-expiration-data)設定で「注文が行われたとき」を使用しており、Shopifyに複数のロケーションがあるものの**フルフィルメントは1か所からしか行わない**場合は、「このロケーションから在庫バッチを割り当てる」項目をShopifyのデフォルトロケーションに合わせて設定する必要があります。これを設定すると、ロケーションが指定されていない注文が入った場合、Product Expiration Datesアプリは[選択した在庫管理方法](https://help.screenstaring.com/ja/docs/product-expiration-dates/selecting-inventory-management-method/)に従って、このロケーションからのみ在庫バッチを割り当てます。設定されていない場合、アプリは全ロケーションを対象に割り当てを行います。
 
 なお、Shopifyはストアのデフォルトロケーションをサードパーティアプリと共有しないため、明示的に設定する必要があります。
 
@@ -2442,6 +2442,9 @@ Source: https://help.screenstaring.com/ja/docs/product-expiration-dates/api-inte
 -   `inventory_batches` - 注文明細品目に割り当てられた在庫バッチ。各バッチには、割り当てID（`id`）、バッチ番号（`batch_number`）、割り当て数量（`quantity`）、有効期限（`expires`）、Shopifyコンポーネント/バリエーションID（`variant_id`）、タイムスタンプ（`created_at`、`updated_at`）、およびロケーション詳細（`location`）が含まれます
 
 ## 在庫バッチの更新
+
+在庫バッチは、注文の現在の状態や明細品目のフルフィルメント状況に関係なく、注文に割り当てることができます。
+API経由でバッチが変更された場合、注文の備考欄への有効期限データの追加など、アプリ内で設定されている割り当て後の処理もすべて適用（または再適用）されます。
 
 ### バッチの一致とバリデーション
 

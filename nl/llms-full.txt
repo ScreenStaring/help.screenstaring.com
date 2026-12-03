@@ -1,0 +1,1446 @@
+# ScreenStaring Documentation
+
+> Documentatie en ondersteuning voor de Shopify-apps van ScreenStaring: It's Got (voedingswaarde- en supplementlabels) en Product Expiration Dates (vervaldatums, batchnummers en voorraadbeheer voor bederfelijke producten).
+
+Documentation language: Nederlands. Source: https://help.screenstaring.com/nl/docs/
+
+---
+
+# It's Got: The Food Database
+
+## It's Got-gebruikershandleiding
+
+Source: https://help.screenstaring.com/nl/docs/itsgot/
+
+[It's Got](https://apps.shopify.com/nutrition-facts?utm_source=screenstaring-documention&utm_medium=web&utm_campaign=app-link) beheert de voedingswaardegegevens van producten en maakt het mogelijk om tabellen met informatie over supplementen, geneesmiddelen, diervoeding en voedingswaarden aan je site toe te voegen.
+Labels kunnen worden gegenereerd in bekende indelingen voor meerdere landen en talen.
+
+- [Voedingswaardelabels toevoegen aan je site](https://help.screenstaring.com/nl/docs/itsgot/adding-labels)
+- [De breedte van een label instellen](https://help.screenstaring.com/nl/docs/itsgot/label-width)
+- [Het ontwerp van een label aanpassen](https://help.screenstaring.com/nl/docs/itsgot/display-settings)
+- [Linken naar webpagina's vanuit voedingsstoffen op een label](https://help.screenstaring.com/nl/docs/itsgot/display-settings-links)
+- [Labeltekst vertalen](https://help.screenstaring.com/nl/docs/itsgot/translations)
+- [Producten bulksgewijs importeren](https://help.screenstaring.com/nl/docs/itsgot/importing-products)
+- [Labels maken in meerdere talen](https://help.screenstaring.com/nl/docs/itsgot/multi-language)
+- [Maaltijdcomponenten combineren om een label te genereren](https://help.screenstaring.com/nl/docs/itsgot/combine-api)
+- [Gestructureerde gegevens gebruiken voor betere SEO](https://help.screenstaring.com/nl/docs/itsgot/structured-data)
+- [Domeinverificatie voor e-mails met beoordelingsverzoeken](https://help.screenstaring.com/nl/docs/itsgot/review-request-email)
+- [API-integratie](https://help.screenstaring.com/nl/docs/itsgot/api-integration)
+- [De app verwijderen](https://help.screenstaring.com/nl/docs/itsgot/uninstalling)
+- [Veelgestelde vragen](https://help.screenstaring.com/nl/docs/itsgot/faq)
+- [Wijzigingsoverzicht](https://help.screenstaring.com/nl/docs/itsgot/changelog)
+
+---
+
+## Voedingswaardelabels toevoegen aan je site
+
+Source: https://help.screenstaring.com/nl/docs/itsgot/adding-labels/
+
+Er zijn verschillende manieren om voedingswaardelabels aan je site toe te voegen.
+
+## Shopify
+
+Als je Shopify gebruikt, installeer dan onze [Nutrition Facts Shopify-app](https://apps.shopify.com/nutrition-facts?utm_source=screenstaring-documention&utm_medium=web&utm_campaign=app-link).
+
+De meeste Shopify-gebruikers kunnen het beste de Shopify-thema-editor gebruiken om voedingswaardelabels toe te voegen.
+
+- [Shopify-thema-editor](https://help.screenstaring.com/nl/docs/itsgot/adding-labels/shopify/theme-editor)
+- [Knop Toevoegen aan productbeschrijving](https://help.screenstaring.com/nl/docs/itsgot/adding-labels/shopify/directly-from-app)
+
+## Label-insluitcode
+
+De insluitcode kan worden gebruikt om het label van een product overal te laten verschijnen.
+
+- [Label-insluitcode](https://help.screenstaring.com/nl/docs/itsgot/adding-labels/embed-code)
+Je kunt ook gebruikmaken van de [Combine-API](https://help.screenstaring.com/nl/docs/itsgot/combine-api).
+
+---
+
+## Label-insluitcode
+
+Source: https://help.screenstaring.com/nl/docs/itsgot/adding-labels/embed-code/
+
+De label-insluitcode is een HTML-codefragment waarmee je een label aan elke gewenste pagina op je site kunt toevoegen.
+
+Een label toevoegen met behulp van de insluitcode:
+
+1. Maak een productlabel aan.
+   Als het product al bestaat, zoek je het op via de pagina Mijn labels en klik je op de naam van het product.
+
+2. Klik op de knop Code kopiëren om de insluitcode naar het klembord te kopiëren. Hiermee
+   kun je de code in een latere stap op je site plakken:
+
+3. Selecteer waar je het codefragment wilt toevoegen. In de onderstaande schermafbeelding worden blogberichten en pagina's gebruikt,
+   maar deze instructies gelden ook voor collecties en producten:
+
+4. Selecteer een bestaand blogbericht (of een pagina, collectie of product) waaraan je het label wilt toevoegen.
+   Als het blogbericht nog niet bestaat, voeg je een nieuw bericht toe:
+
+5. Zoek in het inhoudsveld de plek waar je wilt dat het productlabel wordt weergegeven. Omdat je zometeen overschakelt
+   naar de HTML-modus om de insluitcode in te voegen, is het handig om een herkenbare plaatsaanduiding in te typen die je daarna vervangt.
+   In dit voorbeeld hebben we de tekst *REPLACE ME* toegevoegd:
+
+6. Klik op de knop om in de HTML-modus te bewerken:
+
+7. Het inhoudsveld toont nu de HTML-code:
+
+8. Verwijder de tekst *REPLACE ME* en plak de insluitcode die je in stap 2 hebt gekopieerd:
+
+9. Klik tot slot op de knop Opslaan:
+
+Het productlabel maakt nu deel uit van het blogbericht.
+
+---
+
+## Shopify-thema-editor
+
+Source: https://help.screenstaring.com/nl/docs/itsgot/adding-labels/shopify/theme-editor
+
+Met de [Shopify-thema-editor](https://help.shopify.com/nl/manual/online-store/themes/customizing-themes/theme-editor/using-the-theme-editor#access-the-theme-editor)
+(thema aanpassen) kun je labels
+[als sectie of blok](https://help.shopify.com/nl/manual/online-store/themes/customizing-themes/theme-editor/using-the-theme-editor#sections-and-blocks)
+toevoegen aan een productsjabloon of ze koppelen aan een bestaande sectie of bestaand blok
+[via een metaveld](https://help.shopify.com/nl/manual/custom-data/metafields/displaying-metafields-on-your-online-store#theme-editor-metafields)
+(dynamische bron).
+
+## Label toevoegen als blok
+
+1. Open je thema in de thema-editor
+1. Selecteer in de thema-editor het productsjabloon waaraan je labels wilt toevoegen:
+
+1. Selecteer de gewenste locatie binnen het productsjabloon. Je doet dit door de muisaanwijzer boven het gewenste invoeggebied te houden:
+
+1. Klik op de knop om een blok toe te voegen en selecteer *Voedingswaarden* (*Nutrition Facts*) in de sectie *Apps*:
+
+1. Hiermee wordt een blok *Voedingswaarden* toegevoegd aan het geselecteerde sjabloon:
+
+1. Klik op het blok *Voedingswaarden* om extra configuratieopties te openen
+1. Klik op Opslaan
+
+Productlabels worden nu op je site weergegeven.
+
+## Label toevoegen via een metaveld
+
+Dit werkt alleen als de doelsectie of het doelblok dynamische bronnen ondersteunt.
+
+1. Open je thema in de thema-editor
+1. Zoek in de thema-editor de sectie of het blok waaraan je labels wilt toevoegen en klik erop. In dit voorbeeld voegen we ze toe aan een blok *Tekst* (*Text*):
+
+1. Klik binnen de configuratie van het blok *Tekst* op de knop Dynamische bron koppelen:
+
+1. Zorg ervoor dat de bronnen van het productsjabloon zijn geselecteerd:
+
+   Als dit niet is geselecteerd, klik je op de momenteel geselecteerde kop en wijzig je de bron naar het productsjabloon
+
+1. Zoek in de lijst met dynamische bronnen naar *Nutrition Facts app label embed code* en selecteer deze:
+
+1. Zodra deze is geselecteerd, zie je deze als bron in het bijbehorende veld:
+
+1. Klik op Opslaan
+
+Productlabels worden nu op je site weergegeven.
+
+## Elders op je site
+
+Als je labels wilt toevoegen op een locatie buiten het productsjabloon, of ergens anders op je site, probeer dan een van de volgende opties:
+
+- [Liquid-codefragment](https://help.screenstaring.com/nl/docs/itsgot/adding-labels/shopify/liquid-snippet)
+- [Label-insluitcode](https://help.screenstaring.com/nl/docs/itsgot/adding-labels/embed-code)
+
+---
+
+## Knop Toevoegen aan productbeschrijving
+
+Source: https://help.screenstaring.com/nl/docs/itsgot/adding-labels/shopify/directly-from-app
+
+Een voedingswaardelabel kan worden toegevoegd aan de bovenkant, onderkant of op een aangepaste locatie in de productbeschrijving.
+Je kunt een van deze opties als standaard instellen via de instellingenpagina van je account.
+
+Een aangepaste locatie wordt meestal gebruikt wanneer de beschrijving tabbladen of een accordeon bevat en je wilt
+dat het label aan een specifiek paneel wordt toegevoegd (zie de onderstaande instructies voor meer informatie).
+
+Een label toevoegen aan de productbeschrijving:
+
+1. Maak een productlabel aan. Als het product al bestaat, zoek je het op via de pagina Mijn labels en klik je op de naam van het product.
+
+2. Zoek op de pagina van het product de sectie *Toevoegen aan productbeschrijving*
+3. Selecteer waar je het label wilt toevoegen: *Bovenkant*, *Onderkant* of *Aangepaste locatie*:
+
+   De waarde voor een aangepaste locatie moet [een CSS- of XPath-selector](https://www.awesome-testing.com/2017/05/how-to-find-test-cssselector-using.html) zijn.
+
+4. Klik op de knop Toevoegen
+
+Het label wordt ingevoegd in de productbeschrijving. Het kan tot 1 minuut duren voordat het label op de productpagina verschijnt.
+
+Let op dat je de insluitcode van het label niet verwijdert wanneer je de productbeschrijving bewerkt in het Shopify-beheercentrum
+
+Je kunt labels ook aan je productbeschrijvingen toevoegen wanneer je [producten bulksgewijs importeert](https://help.screenstaring.com/nl/docs/itsgot/importing-products).
+
+---
+
+## Automatisch door ons Liquid-codefragment aan je thema toe te voegen
+
+Source: https://help.screenstaring.com/nl/docs/itsgot/adding-labels/shopify/liquid-snippet
+
+De beste manier om productlabels toe te voegen aan je Shopify-site is [via de Shopify-thema-editor](./theme-editor.mdx).
+De instructies hier zijn alleen bedoeld voor situaties die niet met de thema-editor kunnen worden opgelost.
+
+Dit proces bestaat uit twee stappen: 1) voeg ons Liquid-codefragment toe aan je thema en 2) geef het fragment weer op de locatie waar je het label wilt tonen.
+
+## Ons codefragment toevoegen aan je thema
+
+1.  shopify.toString()}>Ga naar het Shopify-beheercentrum
+2. [Open de code-editor van je thema](https://shopify.dev/docs/storefronts/themes/tools/code-editor#accessing-the-code-editor)
+3. [Voeg een nieuw themabestand toe](https://shopify.dev/docs/storefronts/themes/tools/code-editor#adding-theme-files)
+   - Klik op de map *snippets*
+   - Klik op Nieuw fragment toevoegen (*Add new snippet*)
+   - Gebruik als bestandsnaam `itsgot-product-label-embed-code.liquid`
+   - Klik op Gereed (*Done*)
+4. Hiermee wordt een nieuw leeg tabblad in de editor geopend met de naam `snippets/itsgot-product-label-embed-code.liquid`
+5. Kopieer de code uit [ons Liquid-codefragment](https://help.screenstaring.com/nl/itsgot/images/itsgot-product-label-embed-code.txt) en plak deze in het tabblad
+6. Klik op Opslaan
+7. Klik opnieuw op [Een nieuw themabestand toevoegen](https://shopify.dev/docs/storefronts/themes/tools/code-editor#adding-theme-files)
+   - Klik op de map *snippets*
+   - Klik op Nieuw fragment toevoegen (*Add new snippet*)
+   - Gebruik als bestandsnaam `itsgot-product-label.liquid`
+   - Klik op Gereed (*Done*)
+8. Hiermee wordt een nieuw leeg tabblad in de editor geopend met de naam `snippets/itsgot-product-label.liquid`
+9. Kopieer de code uit [ons Liquid-codefragment](https://help.screenstaring.com/nl/itsgot/images/itsgot-product-label.txt) en plak deze in het tabblad
+10. Klik op Opslaan
+
+## Het productlabel weergeven
+
+Zodra je [ons codefragment aan je thema hebt toegevoegd](#adding-labels-liquid-snippet-theme), is de volgende stap om het weer te geven
+op de locatie waar je het label wilt tonen. Dit kan vanuit het Shopify-beheercentrum via de pagina om je thema aan te passen.
+
+1. Open je thema in de thema-editor
+1. Selecteer in de thema-editor *Producten* (*Products*) en vervolgens *Standaardproduct* (*Default product*, of een ander gewenst sjabloon)
+1. Als je het label aan een bestaande sectie wilt toevoegen, klik je in die sectie op de knop om een blok toe te voegen en selecteer je *Aangepaste Liquid* (*Custom liquid*)
+   of, indien niet beschikbaar, *HTML* (let op dat het *HTML*-blok wel Liquid moet ondersteunen):
+
+1. Als je het label aan een nieuwe sectie wilt toevoegen, klik je op de knop Sectie toevoegen (*Add section*) en selecteer je *Aangepaste Liquid* (*Custom liquid*) of *HTML*, afhankelijk van wat je thema aanbiedt:
+
+1. Als je thema geen optie voor *Aangepaste Liquid* of *HTML* heeft, moet je het codefragment handmatig in je thema aanroepen.
+   Dit kan via [de code-editor van het thema](https://shopify.dev/docs/themes/tools/code-editor).
+   Heb je hulp nodig, [neem dan contact op met ondersteuning](https://screenstaring.com/#contact).
+1. Klik op het blok of de sectie *Aangepaste Liquid* die je zojuist hebt toegevoegd
+1. Plak in het veld *Aangepaste Liquid* (of vergelijkbaar) de volgende code:
+
+   `{% render "itsgot-product-label", product: product %}`
+
+1. Klik op Opslaan
+
+Huidige en toekomstige labels verschijnen nu automatisch op de productpagina.
+
+---
+
+## De breedte van een label instellen
+
+Source: https://help.screenstaring.com/nl/docs/itsgot/label-width/
+
+De breedte van een label kan zijn:
+
+- Een vaste pixelwaarde
+- Een percentage van de grootte van het bovenliggende HTML-element
+- Afhankelijk van het apparaat van de gebruiker, bijv. tablet versus desktop
+
+Vaste en procentuele breedtes kunnen worden ingesteld via het veld "Breedte" van een label, in de sectie *Algemeen* van *Labelweergave-instellingen*.
+Het breedteveld bestaat uit de waarde van de breedte en de bijbehorende eenheid:
+
+De eenheid kan pixels (`px`) of een percentage (`%`) zijn.
+
+Een standaardbreedte kan worden ingesteld op de instellingenpagina van je account.
+
+Elke optie wordt op de volgende pagina's beschreven:
+
+- [Vaste pixelwaarde](fixed-pixel-value.md)
+- [Percentage van de grootte van het bovenliggende HTML-element](percentage-of-its-parent-html-elements-size.md)
+- [Variëren per apparaat van de gebruiker](vary-by-a-users-device.md)
+
+---
+
+## Vaste pixelwaarde
+
+Source: https://help.screenstaring.com/nl/docs/itsgot/label-width/fixed-pixel-value
+
+Een vaste breedte wordt in pixels ingesteld door `px` te selecteren in het eenhedenmenu. Zo maak je een label bijvoorbeeld 400 pixels breed:
+
+1. Zoek het gewenste product en klik op de knop "Bewerken"
+1. Ga naar de sectie *Labelweergave-instellingen*
+1. Selecteer "Algemeen"
+1. Vul in het veld "Breedte" de gewenste breedte in, bijv. `400`
+1. Selecteer `px` in het eenhedenmenu:
+
+1. Klik op Bijwerken
+
+Als er geen breedte is ingesteld, gebruikt het label je standaardwaarde. Als er geen standaardwaarde is ingesteld, wordt de standaardbreedte
+voor de geselecteerde labelindeling gebruikt. Dit is 400 pixels voor verticale indelingen en 750 pixels voor tabellarische indelingen.
+
+Een vaste breedte wordt toegepast als maximale breedte. Als de beschikbare ruimte voor het label kleiner is dan de breedte van het label, wordt het label
+verkleind zodat het past. Een label wordt nooit breder dan de ruimte waarin het is ingesloten, zoals een smalle kolom op een telefoon.
+
+Om een dynamische, op het containerelement gebaseerde breedte te gebruiken, [gebruik je een percentage](percentage-of-its-parent-html-elements-size.md)
+
+---
+
+## Percentage van de grootte van het bovenliggende HTML-element
+
+Source: https://help.screenstaring.com/nl/docs/itsgot/label-width/percentage-of-its-parent-html-elements-size
+
+Met een procentuele breedte wordt het label geschaald ten opzichte van het element waarin het is ingesloten, zoals een themablok of een kolom op een productpagina.
+De breedte verandert mee zodra de grootte van dat element verandert.
+
+Zo maak je een label even breed als het element waarin het staat:
+
+1. Zoek het gewenste product en klik op de knop "Bewerken"
+1. Ga naar de sectie *Labelweergave-instellingen*
+1. Selecteer "Algemeen"
+1. Vul in het veld "Breedte" het gewenste percentage in. In de meeste gevallen voer je `100` in zodat het label de volledige breedte van het bovenliggende element inneemt
+1. Selecteer `%` in het eenhedenmenu:
+
+1. Klik op Bijwerken
+
+Een label met een procentuele breedte blijft begrensd door de beschikbare ruimte. Een label met een breedte van `100%` in een
+kolom van 300 pixels breed zal bijvoorbeeld ook 300 pixels breed zijn.
+
+---
+
+## Variëren per apparaat van de gebruiker
+
+Source: https://help.screenstaring.com/nl/docs/itsgot/label-width/vary-by-a-users-device
+
+Afhankelijk van het apparaat dat een bezoeker gebruikt, kunnen er verschillende labels worden weergegeven. Dit is handig wanneer de tekst van een label te
+klein zou zijn om op een tablet of telefoon te lezen, of wanneer de volledige breedte van een label niet op het scherm van zo'n apparaat past.
+
+Elk label heeft een instelling *Doelapparaat*. Zo stel je deze in:
+
+1. Ga vanaf de pagina van het product naar de pagina *Labels*
+1. Maak een nieuw label aan of bewerk een bestaand label
+1. Ga naar het tabblad "Weergave"
+1. Selecteer een apparaat in het menu "Doelapparaat":
+
+   - **Desktop** - weergegeven op schermen van 992 pixels en breder
+   - **Tablet** - weergegeven op schermen tussen 577 en 991 pixels
+   - **Mobile** - weergegeven op schermen tot 576 pixels
+   - **Custom** - weergegeven op schermen binnen het bereik dat is ingesteld met de velden "Minimale schermbreedte" en "Maximale schermbreedte"
+   - **Alles** (de standaardwaarde) - weergegeven op alle schermen, ongeacht de grootte
+
+1. Klik op Bijwerken
+
+Om voor elk apparaat een ander label weer te geven, bijvoorbeeld één label voor desktopcomputers en één voor telefoons, maak je voor elk
+apparaat een label aan en stel je bij elk label het *Doelapparaat* in. Alleen de labels die geschikt zijn voor het scherm van de bezoeker worden weergegeven; de rest wordt overgeslagen.
+Het doelapparaat van een label staat vermeld in de kolom "Doelapparaat" op de pagina *Labels* van een product.
+
+Er wordt gekeken naar de schermbreedte van het apparaat, niet naar de breedte van het browservenster. Dit betekent dat een bezoeker op een
+bepaald apparaat altijd hetzelfde label te zien krijgt, zelfs als het browservenster groter of kleiner wordt gemaakt.
+
+---
+
+## Het ontwerp van een label aanpassen
+
+Source: https://help.screenstaring.com/nl/docs/itsgot/display-settings/
+
+Instellingen worden op 2 niveaus toegepast:
+
+1. Standaardwaarden voor de site die gelden voor alle nieuwe labels
+2. Labelspecifieke waarden
+
+Standaardwaarden voor de site kun je configureren op de instellingenpagina van je account.
+
+Labelspecifieke waarden kun je instellen tijdens het aanmaken of bewerken van een label in de sectie Labelweergave-instellingen.
+Deze instellingen zijn onderverdeeld in:
+
+1. **Algemeen** - Basisinstellingen die gelden voor alles op het label. Breedte, lettergrootte, enz.
+2. **Voedingswaardetabel** - Instellingen die specifiek op de tabel van toepassing zijn. Randdikte, kleur, lijnstijl, enz.
+3. **Aangepaste CSS** - sitespecifieke CSS die op alle nieuwe labels wordt toegepast
+
+Kleuren en opmaak van tekstvelden zoals ingrediënten en waarschuwingen kun je rechtstreeks in het veld zelf aanpassen.
+
+Instellingen kunnen ook per rij in de voedingswaardetabel worden geconfigureerd. Denk hierbij aan het aanpassen van de inspringing van een voedingsstof, het vetgedrukt maken van de tekst
+en het toevoegen van links naar andere producten of pagina's op je site. Om een instelling voor een rij te configureren, klik je op de link *Weergave-instellingen* nadat
+je een waarde hebt geselecteerd of ingevoerd:
+
+---
+
+## Randen, kleuren en inspringen
+
+Source: https://help.screenstaring.com/nl/docs/itsgot/display-settings/borders-colors-and-indentation
+
+Je kunt hiervoor standaardwaarden instellen op de instellingenpagina van je account
+
+## De tekstkleur instellen
+
+De kleur van het label en de bijbehorende tekst kan worden ingesteld via de sectie *Labelweergave-instellingen*. Ook voor afzonderlijke tekstblokken en voedingsstoffen kan een kleur worden ingesteld.
+
+1. Zoek het gewenste product en klik op de knop "Bewerken"
+1. Ga naar de sectie *Labelweergave-instellingen*
+1. Selecteer "Algemeen"
+1. Vul in het veld "Tekstkleur" de hex-kleurcode van de gewenste kleur in:
+
+1. Klik op Bijwerken
+1. Hiermee krijgt alle tekst op het label de geselecteerde kleur
+
+### Tekstblokken
+
+1. Ga op de pagina van het product naar het gewenste tekstblok
+1. Selecteer "Text color" in het menu *Format* van het blok
+1. Je kunt een vooraf gedefinieerde kleur kiezen of een specifieke kleur instellen door het paletpictogram te selecteren:
+
+1. Klik op Bijwerken
+1. De kleur wordt alleen op het tekstblok toegepast. De standaardkleur van het label verandert niet:
+
+### Voedingsstoffen
+
+Gebruik de link *Weergave-instellingen* van een voedingsstof om de kleur ervan te wijzigen:
+
+1. Zoek in het dialoogvenster *Weergave-instellingen* de sectie *Stijl*
+1. Vul in het veld "Tekstkleur" de hex-kleurcode van de gewenste kleur in
+1. Klik op Ok
+1. Klik op Bijwerken
+
+## De achtergrondkleur instellen
+
+Standaard is de achtergrondkleur transparant zodat deze aansluit bij de achtergrond van je site.
+Een achtergrondkleur kan worden ingesteld via de sectie *Labelweergave-instellingen*. Ook voor afzonderlijke tekstblokken en voedingsstoffen kan een achtergrondkleur worden ingesteld.
+
+1. Zoek het gewenste product en klik op de knop "Bewerken"
+1. Ga naar de sectie *Labelweergave-instellingen*
+1. Selecteer "Algemeen"
+1. Vul in het veld "Achtergrondkleur" de hex-kleurcode van de gewenste kleur in
+   
+1. Klik op Bijwerken
+1. Hiermee krijgt het volledige label de geselecteerde achtergrondkleur
+
+---
+
+## Koptekst van de tabel
+
+Source: https://help.screenstaring.com/nl/docs/itsgot/display-settings/panel-heading
+
+De koptekst van de tabel is de tekst helemaal bovenaan het label, bijv. "Nutrition Facts", "Supplement Facts", "Drug Facts" of "Guaranteed Analysis".
+
+Je kunt een standaardkoptekst instellen op de instellingenpagina van je account
+
+De koptekst van een label kan worden ingesteld via de sectie *Labelweergave-instellingen*:
+
+1. Zoek het gewenste product en klik op de knop "Bewerken"
+1. Ga naar de sectie *Labelweergave-instellingen*
+1. Selecteer "Voedingswaardetabel"
+1. Vul de gewenste tekst in bij het veld "Koptekst"
+   
+1. Klik op Bijwerken
+
+Afhankelijk van de indeling van het label kan de koptekst worden opgemaakt met HTML, zoals ``, ``, of een afwijkende lettergrootte.
+
+---
+
+## Volgorde van voedingsstoffen
+
+Source: https://help.screenstaring.com/nl/docs/itsgot/display-settings/nutrient-order
+
+Voedingsstoffen kunnen in elke gewenste volgorde worden weergegeven in plaats van de standaardvolgorde voor de indeling van het label:
+
+1. Zoek het gewenste product en klik op de knop "Bewerken"
+1. Ga in de labeleditor naar de sectie "Voedingsstoffen"
+1. Vink "Aangepaste volgorde gebruiken" aan
+1. Versleep de greep (⋮⋮) op een rij om deze omhoog of omlaag te verplaatsen
+   
+1. Klik op Bijwerken
+
+De volgorde wordt alleen voor het label gebruikt. De volgorde waarin de voedingsstoffen elders verschijnen verandert niet.
+
+Een aangepaste volgorde is niet beschikbaar voor de labelindeling "Voedingswaarden - Tabellarisch" ("Tabular").
+
+---
+
+## Lettertype
+
+Source: https://help.screenstaring.com/nl/docs/itsgot/display-settings/font
+
+Een label kan zijn eigen lettertype gebruiken in plaats van het lettertype van de pagina waarin het is ingesloten:
+
+Je kunt hiervoor standaardwaarden instellen op de instellingenpagina van je account
+
+1. Zoek het gewenste product en klik op de knop "Bewerken"
+1. Ga naar de sectie *Labelweergave-instellingen*
+1. Selecteer "Algemeen"
+1. Vul in het veld "Lettertype-URL" een link in naar de CSS-lettertypedefinitie, bijv. `https://fonts.googleapis.com/css2?family=Open+Sans`
+1. Vul in het veld "Lettertypefamilie" de familienaam van het lettertype in, bijv. `Open Sans`
+   
+1. Klik op Bijwerken
+
+De URL moet een CSS-lettertypedefinitie zijn die wordt ingesloten via een `link`-HTML-tag, geen lettertypebestand.
+
+---
+
+## Aangepaste CSS
+
+Source: https://help.screenstaring.com/nl/docs/itsgot/display-settings/custom-css
+
+
+
+---
+
+## Voedingsstoffen, ingrediënten en overige tekst
+
+Source: https://help.screenstaring.com/nl/docs/itsgot/display-settings/nutrients-ingredients-and-other-text/
+
+Weergave-instellingen zijn niet beperkt tot de tabel als geheel. Voedingsstoffen, ingrediënten en overige tekst kunnen elk afzonderlijk worden geconfigureerd:
+
+- **Voedingsstoffen** - elke rij in de tabel heeft een link *Weergave-instellingen* waarmee de inspringing, het lettertype, de kleur en andere stijlopties kunnen worden ingesteld
+- **Ingrediënten en overige tekst** - tekstvelden, waarschuwingen en tekstblokken worden vanuit het veld zelf opgemaakt met het menu *Format*
+
+De opties op de volgende pagina's zijn op deze onderdelen van toepassing:
+
+- [Hoeveelheid, eenheid en percentage](quantity-unit-and-percentage.md)
+- [Folaat, foliumzuur](folate-folic-acid.md)
+- [Aminozuren](amino-acids.md)
+
+---
+
+## Hoeveelheid, eenheid en percentage
+
+Source: https://help.screenstaring.com/nl/docs/itsgot/display-settings/nutrients-ingredients-and-other-text/quantity-unit-and-percentage
+
+Standaard wordt de waarde van een voedingsstof zonder spaties getoond, bijv. `5g` en `10%`. Er kunnen spaties worden toegevoegd:
+
+Je kunt hiervoor standaardwaarden instellen op de instellingenpagina van je account
+
+1. Zoek het gewenste product en klik op de knop "Bewerken"
+1. Ga naar de sectie *Labelweergave-instellingen*
+1. Selecteer "Voedingswaardetabel"
+1. Vink "Voeg een spatie toe tussen hoeveelheid en eenheid" aan om `5 g` weer te geven
+1. Vink "Voeg een spatie toe tussen waarde en percentage" aan om `10 %` weer te geven
+   
+1. Klik op Bijwerken
+
+Met de optie "Dagelijkse waarde percentages niet tonen" in dezelfde sectie verwijder je de kolom met percentages volledig van het label.
+
+---
+
+## Folaat, foliumzuur
+
+Source: https://help.screenstaring.com/nl/docs/itsgot/display-settings/nutrients-ingredients-and-other-text/folate-folic-acid
+
+Foliumzuur wordt direct onder folaat weergegeven wanneer beide aanwezig zijn:
+
+Deze optie is beschikbaar voor de Amerikaanse labelindelingen "Voedingswaarden - Verticaal" ("US Nutrition Facts – Vertical") en "Supplementfeiten - Verticaal" ("US Supplement Facts – Vertical"). De optie heeft alleen effect als zowel folaat als foliumzuur op het label vermeld staan.
+
+1. Zoek het gewenste product en klik op de knop "Bewerken"
+1. Ga naar de sectie *Labelweergave-instellingen*
+1. Selecteer "Voedingswaardetabel"
+1. Vink "Folaat en foliumzuur groeperen" aan
+   
+1. Klik op Bijwerken
+
+Dit volgt de etiketteringsrichtlijnen van de FDA voor folaat en foliumzuur.
+
+---
+
+## Aminozuren
+
+Source: https://help.screenstaring.com/nl/docs/itsgot/display-settings/nutrients-ingredients-and-other-text/amino-acids
+
+Aminozuren kunnen uit de lijst met voedingsstoffen worden gehaald en onderaan de tabel in een eigen sectie worden geplaatst:
+
+Deze optie is alleen beschikbaar voor labelindelingen van het type *Supplementfeiten* (*Supplement Facts*). Je kunt hiervoor een standaardwaarde instellen op de instellingenpagina van je account
+
+1. Zoek het gewenste product en klik op de knop "Bewerken"
+1. Ga naar de sectie *Labelweergave-instellingen*
+1. Selecteer "Voedingswaardetabel"
+1. Vink "Maak een aparte sectie voor aminozuren" aan
+   
+1. Klik op Bijwerken
+
+De sectie krijgt de kop "Amino Acids" en wordt alleen weergegeven als het product aminozuren bevat.
+
+---
+
+## Linken naar webpagina's vanuit voedingsstoffen op een label
+
+Source: https://help.screenstaring.com/nl/docs/itsgot/display-settings-links
+
+Als je abonnement functies van het Premium-abonnement bevat, kun je van een voedingsstof of voedingsingrediënt op een label een link maken naar een webpagina naar keuze.
+
+Zo maak je een link aan:
+
+1. Maak een nieuw productlabel aan of bewerk een bestaand productlabel
+2. Voeg in de sectie Voedingsstoffen of Voedingsingrediënten een waarde toe of bewerk deze
+3. Zodra er een waarde is ingevoerd, verschijnt de link *Weergave-instellingen*:
+
+4. Klik op de link om het dialoogvenster *Weergave-instellingen* te openen. Voer in de sectie *Link* bij het veld *URL* de pagina in waarnaar je wilt linken.
+5. Standaard opent de link in hetzelfde venster. Je kunt deze in een nieuw venster of tabblad laten openen door *Openen in nieuw venster/tabblad* te selecteren.
+6. Klik op Opslaan of Bijwerken om op te slaan
+7. Wanneer het label nu op je site wordt weergegeven, verschijnt er vanaf de voedingsstof of het voedingsingrediënt een link naar de opgegeven URL
+
+Zie voor het wijzigen van de linkkleur het gedeelte [Het ontwerp van een label aanpassen](https://help.screenstaring.com/nl/docs/itsgot/display-settings).
+
+---
+
+## Labeltekst vertalen
+
+Source: https://help.screenstaring.com/nl/docs/itsgot/translations
+
+De tekst op een label kan worden gewijzigd door een vertaling aan te maken.
+Vertalingen kunnen worden gebruikt om alle tekst op het label aan te passen; het is dus niet uitsluitend bedoeld om tussen verschillende talen te vertalen.
+
+Voor het gebruik van *Vertalingen* moet eerst [de taalcode van het label worden ingesteld](https://help.screenstaring.com/nl/docs/itsgot/multi-language#multi-language-label-locale).
+Zodra deze is ingesteld, kun je voor die taalcode vertalingen aanmaken die overeenkomen met de brontekst en deze vervangen door je eigen tekst.
+
+Het vertalen van blokteksten zoals ingrediënten en waarschuwingen doe je op de bewerkingspagina van het label onder het tabblad *Vertalingen*.
+Zie [Ingrediënten en overige bloktekst vertalen](https://help.screenstaring.com/nl/docs/itsgot/multi-language#multi-language-label-translations).
+
+---
+
+## Producten bulksgewijs importeren
+
+Source: https://help.screenstaring.com/nl/docs/itsgot/importing-products
+
+Zo importeer je je producten bulksgewijs:
+
+1. [Download onze CSV-sjabloon](https://help.screenstaring.com/nl/itsgot/images/product-import-template.csv)
+2. Voeg je product- en voedingswaardegegevens toe
+3. Ga naar de pagina Producten importeren en upload je CSV-bestand
+4. Let op dat het voorbeeldspreadsheet niet alle mogelijke voedingsstoffen bevat; zie [Voedingsstoffen toevoegen aan het spreadsheet](#adding-nutrients-to-the-spreadsheet)
+
+De CSV-sjabloon vereist waarden voor de volgende kolommen:
+
+- **Label Format**
+  Moet een van de volgende zijn:
+
+  - `ca:legacy:nutrition_facts:vertical`
+  - `de:eu:nutrition_facts:vertical`
+  - `dk:eu:nutrition_facts:vertical`
+  - `se:eu:nutrition_facts:vertical`
+  - `uk:eu:nutrition_facts:vertical`
+  - `us:2016:nutrition_facts:tabular`
+  - `us:2016:nutrition_facts:vertical`
+  - `us:2016:nutrition_facts:emblems`
+  - `us:legacy:nutrition_facts:vertical`
+  - `us:legacy:supplement_facts:vertical_columns`
+  - `us:legacy:supplement_facts:vertical`
+  - `us:2016:supplement_facts:vertical_columns`
+  - `us:2016:supplement_facts:vertical`
+
+- **Een product-ID-kolom**
+  Moet een van de volgende zijn: *Product ID*/*Variant ID* of *SKU*. Deze worden gebruikt om het product te koppelen aan een overeenkomend Shopify-product.
+
+## Voedingsstoffen toevoegen aan het spreadsheet
+
+Elke voedingsstof kan worden geïmporteerd. Om bijvoorbeeld Omega 3 te importeren met een hoeveelheid van 1000mg, voeg je een kolom *Omega 3* toe met de waarde *1000mg* op de rij van het betreffende product.
+Als je een percentage van de dagelijkse referentie-inname wilt opgeven, voeg je een kolom *Omega 3 %* toe:
+
+## Voedingswaardegegevens met meerdere porties
+
+Gebruik een kolom *Comments* om verschillende reeksen voedingswaardegegevens voor hetzelfde product van elkaar te scheiden.
+Als je bijvoorbeeld voedingswaarden *Per serving* en *Per 100g* hebt, scheid je elke gegevensreeks met een kolom *Comments*:
+
+---
+
+## Labels maken in meerdere talen
+
+Source: https://help.screenstaring.com/nl/docs/itsgot/multi-language
+
+Producten kunnen meerdere labels hebben. Elk label heeft zijn eigen instellingen, waaronder de taal waarin het wordt weergegeven. Deze instelling is de taalcode (*locale*) van het label: een combinatie van taal en land.
+Om bijvoorbeeld een label weer te geven in het Spaans voor Spanje is de taalcode `es-ES`. Voor Spaans voor Mexico is dat `es-MX`.
+Standaard neemt het label de taalcode van de gekozen indeling over. Een Amerikaans Supplement Facts-label krijgt bijvoorbeeld de taalcode `en-US` voor Amerikaans-Engels.
+
+## De taalcode van een label instellen
+
+De eerste stap om een label in een andere taal weer te geven, is het wijzigen van de taalcode.
+
+1. Selecteer op de pagina van het product in de app *Labels*:
+
+2. Selecteer vervolgens *Bewerken* bij het gewenste label:
+
+3. Selecteer op de labelpagina *Vertalingen*. Hiermee verschijnt het veld *Taalcode*:
+
+4. Kies de gewenste taalcode. Staat de gewenste taalcode er niet tussen, [neem dan contact op met ondersteuning](https://screenstaring.com/#contact) zodat we deze kunnen toevoegen.
+5. Klik op Bijwerken om op te slaan
+
+Je label wordt nu weergegeven in de taal van de gekozen taalcode.
+Het ontwerp van het label blijft hetzelfde, maar de nieuwe taalcode zorgt voor de volgende wijzigingen:
+
+- Niet-bewerkbare tekst op het label wordt aangepast, bijvoorbeeld *Per serving*
+- Door het systeem gedefinieerde voedingsstoffen worden vertaald
+- Door jou aangemaakte voedingsstoffen, ingrediënten, enz. worden vertaald als daar vertalingen voor zijn ingesteld. Zie [Ingrediënten en overige bloktekst vertalen](#multi-language-label-translations).
+
+Laten we nu een tweede label aanmaken. Dit krijgt een andere taalcode en wordt vertaald naar een andere taal.
+
+## Ingrediënten en overige bloktekst vertalen
+
+1. Selecteer op de pagina van het product in de app *Labels*:
+
+2. Selecteer op de pagina met labels *Nieuw label*:
+
+3. Standaard heeft het nieuwe label dezelfde indeling als het bestaande label. Je kunt dit desgewenst wijzigen.
+4. Selecteer *Vertalingen* en kies de gewenste waarde in het veld *Taalcode*:
+
+5. Je kunt nu vertalingen toevoegen voor ingrediënten, waarschuwingen, voetnoten en meer. Deze waarden worden gebruikt wanneer
+   het label in de gekozen taalcode wordt weergegeven. De tekst op het oorspronkelijke label verandert niet.
+6. Klik op Bijwerken om op te slaan
+
+Je hebt nu 2 labels, elk met een eigen taalcode:
+
+## Vertalingen inschakelen op je site
+
+Als je de [Shopify-thema-editor](https://help.screenstaring.com/nl/docs/itsgot/adding-labels/shopify/theme-editor) gebruikt, kun je vertalingen inschakelen door onder de sectie *Vertalingen* (*Translations*) de optie *Inschakelen* (*Enable*) aan te vinken:
+
+Als je de Shopify-thema-editor niet gebruikt, kun je het attribuut `data-localize="true"` toevoegen aan de `script`-tag van de insluitcode. Bijvoorbeeld:
+
+```html
+<div data-itsgot-user="1234" data-itsgot-label="9999"></div>
+<script src="//itsgot.com/embed.js" data-localize="true" async></script>
+```
+
+Standaard ziet de bezoeker de taal die overeenkomt met het `lang`-attribuut op de `html`-tag van de pagina. Dit werkt bij de meeste sites.
+[Neem contact op met ondersteuning](https://screenstaring.com/#contact) als je een andere methode wilt gebruiken.
+
+---
+
+## Maaltijdcomponenten combineren om een label te genereren
+
+Source: https://help.screenstaring.com/nl/docs/itsgot/combine-api
+
+Als je een website voor kant-en-klaarmaaltijden of een restaurant hebt, wil je de afzonderlijke maaltijdcomponenten waarschijnlijk één keer invoeren en vervolgens een label weergeven
+op basis van de keuze van de klant. Als je bijvoorbeeld een eiwitbron met een koolhydraatbron aanbiedt, wil je
+een label genereren op basis van de selectie van elk onderdeel. Kiest de klant kip en rijst, dan moet het label de
+gecombineerde voedingswaarden van kip en rijst bevatten. Kiest de klant kip en gepofte aardappel, dan moet het label de gecombineerde
+voedingswaarden van kip en gepofte aardappel bevatten, enzovoort.
+
+Dit bereik je met de volgende stappen:
+
+1. [Labels aanmaken die niet gekoppeld zijn aan een Shopify-product](#combine-api-create-component-label)
+2. [Een label aanmaken voor het bovenliggende Shopify-product](#combine-api-create-product-label)
+3. [Combine-API-code toevoegen aan je site](#combine-api-add-code)
+
+## Labels aanmaken die niet gekoppeld zijn aan een Shopify-product
+
+Om maaltijdcomponenten te kunnen gebruiken, moet je een label aanmaken waarbij *Niet gekoppeld aan een Shopify-product* is aangevinkt:
+
+Voer bij *Naam* de naam van het maaltijdcomponent in, *precies* zoals deze op je site wordt weergegeven, bijvoorbeeld *Sweet Potato Fries (Large)*.
+Vul daarna de voedingswaarde-informatie in en sla het label op.
+
+## Een label aanmaken voor het bovenliggende Shopify-product
+
+Als het product een bundel of verzamelproduct is zonder eigen voedingswaardegegevens, bijvoorbeeld een *10-daags lunchpakket*, kun je dit onderdeel overslaan.
+Is het product zelf een gerecht of maaltijdcomponent, dan moet je hier ook de voedingswaarde-informatie voor invoeren.
+
+In dat geval vink je *Niet gekoppeld aan een Shopify-product* **niet** aan. Typ in plaats daarvan de eerste tekens van de productnaam,
+selecteer het product in de lijst, voer de voedingswaarde-informatie in en sla het label op.
+
+## Combine-API-code toevoegen aan je site
+
+Zodra je de voedingswaarde-informatie in de app hebt ingevoerd, moet je code aan je site toevoegen om het label op basis van de selectie van de klant op te halen en weer te geven.
+Deze code haalt de geselecteerde varianten op en geeft deze door aan de Combine-API van It's Got. Dit bestaat uit twee stappen:
+
+### 1. De Combine-API en het codefragment laden
+
+Het codefragment (*Combine-API-codefragment*) vind je op de instellingenpagina. Waar je dit codefragment plaatst, zal het label verschijnen. Het kan overal op je site worden ingevoegd. Bekijk ook [dit voorbeeld](https://help.screenstaring.com/nl/docs/itsgot/adding-labels/embed-code).
+
+### 2. De geselecteerde varianten ophalen en de Combine-API aanroepen
+
+Hiermee wordt het label op basis van de geselecteerde varianten ingeladen in het codefragment dat je hierboven in stap 1 hebt toegevoegd.
+Hoe je de geselecteerde varianten ophaalt, hangt af van je thema; er bestaat geen standaardoplossing die voor elk thema werkt.
+Je kunt [contact opnemen met ondersteuning](https://screenstaring.com/#contact) voor advies, maar probeer eerst het [onderstaande voorbeeld](#combine-api-example).
+
+De Combine-API vereist de volgende JavaScript-aanroep:
+
+`ItsGot.combine(components, options)`
+
+| Argument | Beschrijving |
+| ----------- | ----------- |
+| `components` | Een array van strings met de maaltijdcomponenten waarvoor het label moet worden opgebouwd. Deze waarden zijn afkomstig van de op dat moment geselecteerde varianten. |
+| `options`   | Optioneel. Een object dat de volgende eigenschappen kan bevatten: |
+|             | `format` - De indeling waarin het label wordt weergegeven. Standaard `us:2016:nutrition_facts:emblems`. Andere ondersteunde indelingen zijn: `ca:legacy:nutrition_facts:vertical`, `de:eu:nutrition_facts:vertical`, `dk:eu:nutrition_facts:vertical`, `se:eu:nutrition_facts:vertical`, `uk:eu:nutrition_facts:vertical`, `us:2016:nutrition_facts:tabular`, `us:2016:nutrition_facts:vertical`, `us:legacy:nutrition_facts:vertical`, `us:legacy:supplement_facts:vertical_columns`, `us:legacy:supplement_facts:vertical`, `us:2016:supplement_facts:vertical_columns` en `us:2016:supplement_facts:vertical` |
+|             | `only` - Een array van weer te geven voedingsstoffen. Wanneer opgegeven, worden alleen de voedingswaarden voor de opgegeven voedingsstoffen getoond, bijv. `sodium`, `calories`. Alleen geldig voor de indeling `us:2016:nutrition_facts:emblems`. |
+
+### Voorbeeld van de Combine-API
+
+Voeg het onderstaande toe aan de productbeschrijving of aan het juiste Liquid-bestand op de plek waar je het label wilt laten verschijnen
+(let op: het codefragment voor jouw account vind je op de instellingenpagina):
+
+```html
+<script async="async" src="//itsgot.com/embed.js"></script>
+<div data-itsgot-user="YOUR_ID" data-itsgot-combine></div>
+```
+
+Voeg vervolgens het volgende toe aan het Liquid-productsjabloon (of een vergelijkbaar sjabloon):
+
+```html
+<script>
+  document.addEventListener('DOMContentLoaded', _ => {
+    // ====================
+    // NOTICE: getSelectedVariants() is an example and will not work with all Shopify themes.
+    // How to get the selected variants is dependent on your theme. There is no one-size-fits-all solution.
+    // ====================
+    function getSelectedVariants() {
+      return document.querySelectorAll('[class^=single-option-selector]');
+    }
+
+    function showLabel() {
+      const components = [];
+
+      getSelectedVariants().forEach(element => {
+        if(element.value) components.push(element.value);
+      });
+
+      ItsGot.combineLabels(components, {
+        format: 'us:2016:nutrition_facts:emblems',
+        only: ['calories', 'protein', 'total carbohydrate', 'total fat', 'dietary fiber', 'total sugars']
+      });
+    }
+
+    getSelectedVariants().forEach(element => element.addEventListener('change', showLabel));
+  });
+</script>
+```
+
+---
+
+## Gestructureerde gegevens gebruiken voor betere SEO en AIO
+
+Source: https://help.screenstaring.com/nl/docs/itsgot/structured-data
+
+Gestructureerde gegevens voegen op de achtergrond productinformatie toe aan de pagina's van je winkel, zodat zoekmachines en AI-assistenten belangrijke gegevens zoals prijzen, voorraad en producteigenschappen direct kunnen begrijpen.
+Zo kunnen zoekplatformen opvallende uitgebreide resultaten (*Rich Snippets*) tonen en AI-systemen je producten nauwkeurig aanhalen in antwoorden, wat zorgt voor een betere zichtbaarheid en hogere doorklikratio's.
+
+It's Got kan voedingswaardegegevens uitvoeren als onderdeel van de gestructureerde gegevens van je product. Als je onze functie voor productrecensies gebruikt, worden de recensiegegevens eveneens meegenomen.
+
+## Shopify
+
+Shopify-gebruikers moeten in hun thema de app-insluiting *Gestructureerde gegevens voor SEO* inschakelen. Zodra deze is ingeschakeld, worden de gestructureerde product- en variantgegevens van de app automatisch op productpagina's geplaatst.
+
+### Product-ID's
+
+Met ID's (*identifiers*) worden verschillende fragmenten met gestructureerde gegevens aan elkaar gekoppeld.
+Als je Shopify-thema al gestructureerde productgegevens bevat, wordt de voedingswaarde- en/of recensie-informatie uit de app daar normaal gesproken automatisch aan gekoppeld.
+Gebeurt dat niet automatisch, dan moet je zelf opgeven welke ID moet worden gebruikt.
+
+Met de [Test voor uitgebreide resultaten](https://search.google.com/test/rich-results) van Google kun je controleren of je handmatig een ID moet instellen:
+
+1. Ga naar de [Test voor uitgebreide resultaten](https://search.google.com/test/rich-results)
+1. Voer de URL van een productpagina in
+1. Klik op "URL testen"
+
+Als je ziet dat je product meer dan één keer wordt vermeld:
+
+Dan moet je [de product-ID in de app configureren](#setting-a-default-product-identifier).
+
+### Een standaard product-ID instellen
+
+Het instellen van een product-ID is alleen nodig als je niet de [standaard product-/variant-ID van Shopify](#product-identifiers) gebruikt.
+
+Om een product-ID in de app in te stellen, moet je eerst achterhalen welke ID je thema op dit moment gebruikt:
+
+1. Ga naar de [Test voor uitgebreide resultaten van Google](https://search.google.com/test/rich-results)
+1. Voer de URL van een productpagina in
+1. Klik op "URL testen"
+1. Klik op de resultatenpagina op de naam van het product. Zie je de naam van je product niet direct, klik dan eerst op "Productfragmenten"
+1. Zoek onder de naam van het product de vermelding "id":
+
+1. Hier is je ID `#product-ID`, waarbij `ID` het productnummer in Shopify is. Het domeingedeelte (`https://example.com`) kun je negeren.
+1. Ga naar het tabblad *Gestructureerde gegevens* op de instellingenpagina
+1. Voer in het veld *Product-ID* het volgende in: `#product-{{product_id}}`
+1. Klik op Opslaan
+
+Nu sluiten de door de app gegenereerde gestructureerde gegevens aan op de bestaande uitvoer van je thema.
+
+Voor varianten kun je dezelfde stappen herhalen (bij het veld *Variant-ID*), maar gebruik in dat geval niet de eerste vermelding van "id" in de Test voor uitgebreide resultaten, maar de vermelding onder "hasVariant":
+
+---
+
+## Domeinverificatie voor e-mails met beoordelingsverzoeken
+
+Source: https://help.screenstaring.com/nl/docs/itsgot/review-request-email
+
+Om e-mails voor beoordelingsverzoeken te verzenden met je eigen e-mailadres en domein, moet je eerst verifiëren dat je eigenaar bent van het domein.
+Door je domein te verifiëren zien ontvangers dat de e-mail rechtstreeks van jou afkomstig is, en zullen e-mailproviders het bericht eerder vertrouwen.
+Dit verbetert de afleverbaarheid en vergroot de kans dat je berichten in de inbox terechtkomen in plaats van als spam te worden gemarkeerd.
+De onderstaande schermafbeeldingen laten het verschil zien tussen e-mails met en zonder een geverifieerd domein.
+
+**Zonder geverifieerd domein**
+
+Let op dat het afzenderadres (*From*) het adres van de app gebruikt en dat het e-mailadres van je site als antwoordadres (*Reply-to*) is ingesteld.
+
+**Met geverifieerd domein**
+
+Met een geverifieerd domein kun je je eigen adres gebruiken in het veld *Afzender e-mailadres* (*From*), waardoor een apart *Antwoord e-mailadres* (*Reply-to*) niet meer nodig is.
+
+Domeinverificatie voor e-mail vindt plaats door DNS-records toe te voegen aan de configuratie van je domein waarmee onze verzendinfrastructuur wordt geautoriseerd.
+Zodra het domein is geverifieerd, wordt het veld *Afzender e-mailadres* op de instellingenpagina voor e-mails voor beoordelingsverzoeken ingeschakeld.
+
+## Je domein verifiëren
+
+1. Ga naar de instellingenpagina voor e-mails voor beoordelingsverzoeken
+2. Klik op de knop Domein verifiëren naast het veld *Afzender e-mailadres*
+3. Voer je verzendende domein in (bijv. `mail.example.com`) en klik op Domein verifiëren.
+4. Hiermee worden verschillende DNS-records gegenereerd die je aan de DNS-instellingen van je domein moet toevoegen.
+   Je kunt de records bekijken door op de knop Verificatie in behandeling / Domein verifiëren te klikken op de pagina voor e-mailconfiguratie.
+5. Voeg de gegenereerde records toe aan de DNS-configuratie van je site.
+   Zie [Records toevoegen aan de DNS-configuratie van je site](#adding-dns-records) voor meer informatie.
+6. Klik nadat de records zijn toegevoegd op de knop Records toegevoegd in het verificatievenster
+7. Wacht tot de DNS-wijzigingen zijn doorgevoerd en de verificatie is voltooid. Dit kan tot 24 uur duren.
+   Zodra het domein is geverifieerd, wordt het veld *Afzender e-mailadres* ingeschakeld en kun je een eigen afzenderadres instellen.
+8. Je kunt de verificatiestatus volgen op de instellingenpagina voor e-mails voor beoordelingsverzoeken
+
+## Records toevoegen aan de DNS-configuratie van je site
+
+Domeinauthenticatie werkt met een aantal DNS-vermeldingen waarmee je aantoont dat jij het domein beheert waarvan je verzendt.
+Voeg deze toe in het beheerpaneel van je DNS-provider terwijl je deze app in een ander tabblad geopend houdt — je kopieert de waarden namelijk heen en weer tussen beide schermen.
+
+De omgeving ziet er bij elke DNS-provider net iets anders uit, waardoor de veldnamen die hier worden genoemd mogelijk niet exact overeenkomen met wat je ziet.
+Beheer je de DNS voor je organisatie normaal gesproken niet zelf, schakel dan degene in die dat wel doet — je IT-afdeling of hostingprovider kan deze records meestal binnen enkele minuten toevoegen.
+
+Geef de wijzigingen na het toevoegen een paar minuten de tijd om actief te worden en controleer de status op de instellingenpagina voor e-mails voor beoordelingsverzoeken. Zodra de app heeft bevestigd dat de records aanwezig zijn, is de configuratie voltooid.
+
+---
+
+## API-integratie
+
+Source: https://help.screenstaring.com/nl/docs/itsgot/api-integration
+
+**API-integratie is alleen beschikbaar binnen het Premium-abonnement.**
+
+API-verzoeken worden geauthenticeerd met je API-sleutel.
+Stuur je API-sleutel bij elk verzoek mee in de header `X-API-Key`.
+Neem contact op met ondersteuning om je API-sleutel aan te vragen.
+
+## Basis-URL
+
+Alle API-eindpunten zijn relatief ten opzichte van: `https://itsgot.com`
+
+## Paginering
+
+Voor eindpunten die paginering ondersteunen zijn de URL's naar de volgende en vorige pagina te vinden in de HTTP-header `Link`.
+
+## Producten ophalen
+
+### GET /api/products
+
+**Queryparameters:**
+
+- `sku` - De SKU van de variant (optioneel)
+- `barcode` - De barcode van de variant (optioneel)
+- `external_product_id` - Shopify-product-ID (optioneel)
+- `external_variant_id` - Shopify-variant-ID (optioneel)
+- `page` - Op te halen pagina (optioneel)
+- `per_page` - Aantal geretourneerde producten per pagina; moet een van de waarden `10`, `25`, `50`, `100` zijn (optioneel, standaard 10)
+
+**Voorbeeld met curl:**
+
+```bash
+curl -H 'X-API-Key: ***' 'https://itsgot.com/api/products?sku=JARFOOD'
+```
+
+**Respons (200 OK):**
+
+```json
+[
+  {
+    "id": 1,
+    "name": "Jar of Food",
+    "rating": 0.0,
+    "external_product_id": 123123123,
+    "variants": [
+      {
+        "name": "Spicy",
+        "size": null,
+        "servings_per_container": "1",
+        "serving_size": null,
+        "ingredients": null,
+        "barcode": "834325",
+        "external_variant_id": 789789789,
+        "warnings": null,
+        "instructions": null,
+        "claims": null,
+        "sku": "JARFOOD",
+        "origin_countries": null,
+        "allergens": null,
+        "created_at": "2026-07-30T13:32:38Z",
+        "updated_at": "2026-07-30T13:36:08Z",
+        "kosher": false,
+        "halal": false,
+        "glatt_kosher": true,
+        "organic": false,
+        "dairy": false,
+        "parve": true,
+        "vegan": true,
+        "vegetarian": true,
+        "gmos": null,
+        "gluten": null,
+        "wheat": null,
+        "preservatives": null,
+        "artificial_colors": null,
+        "artificial_flavors": null,
+        "casein": null,
+        "egg": null,
+        "soy": null,
+        "shellfish": null,
+        "tree_nuts": null,
+        "peanuts": null,
+        "fish": null,
+        "seeds": null,
+        "milk": null,
+        "nitrates": null,
+        "nitrites": null,
+        "sesame": null,
+        "coconut": null,
+        "rbst": null,
+        "rbgh": null,
+        "celery": null,
+        "translations": {},
+        "nutrition": [
+          {
+            "id": 1,
+            "calories": 28,
+            "calories_from_fat": null,
+            "calories_from_saturated_fat": null,
+            "comments": "Per 100g",
+            "number": 1,
+            "kilojoules": 114,
+            "created_at": "2026-08-04T18:48:07Z",
+            "updated_at": "2026-08-04T18:48:07Z",
+            "data": [
+              {
+                "id": 1,
+                "percent_allowance": null,
+                "comments": null,
+                "components": null,
+                "quantity": {
+                  "value": "1",
+                  "unit": "mg"
+                },
+                "type": "nutrient",
+                "source": {
+                  "id": 10,
+                  "name": "Iron",
+                  "translations": []
+                },
+                "created_at": "2026-08-04T18:48:07Z",
+                "updated_at": "2026-08-04T18:48:07Z"
+              },
+              {
+                "id": 2,
+                "percent_allowance": null,
+                "comments": null,
+                "components": null,
+                "quantity": {
+                  "value": "2",
+                  "unit": "g"
+                },
+                "type": "nutrient",
+                "source": {
+                  "id": 8,
+                  "name": "Protein",
+                  "translations": []
+                },
+                "created_at": "2026-08-04T18:48:07Z",
+                "updated_at": "2026-08-04T18:48:07Z"
+              }
+            ]
+          }
+        ],
+        "labels": [
+          {
+            "id": 10,
+            "format": "au_nutrition_facts_vertical",
+            "locale": "en-AU",
+            "target_device": null
+          }
+        ]
+      }
+    ]
+  }
+]
+```
+
+## Een label exporteren naar een opgegeven indeling
+
+### GET /api/products/PRODUCT_ID/labels/LABEL_ID/export.FORMAT
+
+**Vereiste parameters:**
+
+- `PRODUCT_ID` - Product-ID van het label dat je wilt exporteren
+- `LABEL_ID` - ID van het label dat je wilt exporteren
+- `FORMAT` - Indeling waarnaar je wilt exporteren. Een van `png`, `jpg`, `pdf` of `html`
+
+**Optionele queryparameters:**
+
+- `width` - Alleen voor afbeeldingen. Exporteer het label op de opgegeven breedte. Standaard 2 keer de breedte van het label.
+- `height` - Alleen voor afbeeldingen. Exporteer het label op de opgegeven hoogte. Standaard blijft de hoogte-breedteverhouding behouden en wordt de hoogte berekend op basis van de opgegeven breedte.
+- `background_color` - Alleen voor afbeeldingen. Te gebruiken achtergrondkleur als het formaat van het label wordt gewijzigd zonder behoud van de hoogte-breedteverhouding.
+
+**Voorbeeld met curl:**
+
+```bash
+curl -H 'X-API-Key: ***' 'https://itsgot.com/api/products/123/labels/789/export.jpg' > product.jpg
+```
+
+---
+
+## Veelgestelde vragen
+
+Source: https://help.screenstaring.com/nl/docs/itsgot/faq
+
+Staat je vraag er niet tussen? Neem gerust contact met ons op. We helpen je graag verder.
+
+## Labels zijn niet beschikbaar in mijn taal of de indeling van mijn land
+
+[Neem contact op met ons ondersteuningsteam](https://screenstaring.com/#contact), dan kunnen we de benodigde vertalingen en/of indeling(en) toevoegen.
+
+## Het label is slechts gedeeltelijk zichtbaar of wordt niet volledig geladen
+
+Dit gebeurt meestal wanneer het label in tabbladen, een accordeon of een soortgelijke widget wordt geplaatst. In de meeste gevallen kun je dit oplossen door het veld
+*Invoegvertraging* in te stellen op de instellingenpagina.
+
+De juiste vertraging verschilt per site, maar meestal lost een instelling van 3,5 seconden het probleem op.
+
+---
+
+## De app verwijderen
+
+Source: https://help.screenstaring.com/nl/docs/itsgot/uninstalling
+
+Voordat je de app verwijdert, moeten bestaande productlabels worden verwijderd.
+Dit omvat:
+
+1. Labels die automatisch aan je productbeschrijvingen zijn toegevoegd
+2. Labels die handmatig via een insluitcode zijn toegevoegd
+
+## Labels die automatisch aan je productbeschrijvingen zijn toegevoegd
+
+Deze labels kun je verwijderen door al je labels te wissen. Zo doe je dit:
+
+1. Ga naar de pagina Mijn labels
+2. Klik bij elk label dat automatisch is toegevoegd op de knop Verwijderen:
+
+Heb je hulp nodig, neem dan contact op met ons ondersteuningsteam.
+
+## Labels die handmatig via een insluitcode zijn toegevoegd
+
+Insluitcodes die je handmatig aan je site hebt toegevoegd, worden niet automatisch verwijderd. Je moet deze zelf verwijderen.
+Heb je hulp nodig, neem dan contact op met ons ondersteuningsteam.
+
+---
+
+## Wijzigingsoverzicht
+
+Source: https://help.screenstaring.com/nl/docs/itsgot/changelog
+
+Een overzicht van belangrijke wijzigingen in It's Got.
+
+## 2026
+
+### 25 augustus
+
+- Ondersteuning voor het toevoegen van zelfgedefinieerde aangepaste tekstblokken aan bepaalde labelindelingen
+- Ondersteuning voor het wijzigen van de achtergrondkleur van voedingsstoffen en voedingsingrediënten op labels
+- Ondersteuning voor het toevoegen van tekstlabels (*pills*) in de tekstverwerker
+- Ondersteuning voor het uploaden van afbeeldingen in de tekstverwerker uitgebreid naar extra labelindelingen
+- Optie toegevoegd aan de Shopify-thema-extensie om een productlabel in een pop-up te openen
+
+### 12 augustus
+
+- API-eindpunten toegevoegd voor het ophalen van product- en voedingswaardegegevens
+- API-eindpunt toegevoegd om labels naar verschillende indelingen te exporteren
+- Ondersteuning voor het opnemen van productnamen op Canadese labels
+- Ondersteuning voor de optie "Porties per" ("Servings per") op Amerikaanse en Australische labels
+
+### 5 augustus
+
+- Opties voor weergave-instellingen van voedingsstoffen uitgebreid naar extra labelindelingen
+- Tekstverwerker met opmaak ingevoerd voor Australische invoervelden voor allergenen, claims en waarschuwingen
+- Ondersteuning voor het invoegen van links in de tekstverwerker
+- Ondersteuning voor het invoegen van speciale tekens en horizontale lijnen in de tekstverwerker
+
+### 30 juli
+
+- Menuoptie toegevoegd aan de tekstverwerker om geselecteerde tekst om te zetten naar hoofdletters
+- Ondersteuning voor het verzamelen van productrecensies
+- Zelfgekozen volgorde van voedingsstoffen uitgebreid naar de meeste labelindelingen
+
+### 16 juli
+
+- Spatiëringsopties toegevoegd voor dagelijkse percentages en andere labelelementen
+- Ondersteuning voor het plaatsen van kaders rond tekst in de velden voor ingrediënten en claims
+
+### 17 juni
+
+- Ondersteuning voor het toepassen van nieuwe standaardinstellingen op bestaande labels
+- Ondersteuning voor algemene standaardwaarden voor lettergrootte en kleur van de tabel
+
+### 20 maart
+
+- Ondersteuning voor het uploaden van afbeeldingen in de tekstverwerker
+
+### 25 februari
+
+- Alle invoervelden voor voetnoten omgezet naar een tekstverwerker met opmaak
+- Ondersteuning voor het linken van voedingsstoffen en voedingsingrediënten naar webpagina's
+- Ondersteuning voor het aanpassen van de weergave van voedingsingrediënten
+- Ondersteuning voor zelfgedefinieerde kopteksten op Europese supplementenlabels
+- Ondersteuning voor het instellen van de lettergrootte van een voedingswaardetabel
+- Ondersteuning voor het toevoegen van aangepaste voedingsstoffen aan voedingswaardelabels
+- Ondersteuning voor het toevoegen van sterretjes aan "%DV"/"Daily Value"-kopteksten
+
+### 29 januari
+
+- Ondersteuning voor extra vormgeving van de voedingswaardetabel: randlijnstijlen, randkleur en opvulling
+- Ondersteuning voor het toevoegen van opgemaakte kopteksten aan de meeste labelindelingen
+
+## 2025
+
+### 11 december
+
+- Ondersteuning voor zelfgedefinieerde voetnoten op Amerikaanse, Britse, Australische, Canadese en supplementenlabels
+- Ondersteuning voor het groeperen van folaat en foliumzuur
+- Gebruikersinterface voor het beheren van aangepaste voedingsstoffen
+
+### 8 oktober
+
+- Ondersteuning voor een aangepaste volgorde van voedingsingrediënten
+- Ondersteuning voor zelfgedefinieerde voetnoten op Britse en Australische labels
+- Ondersteuning voor het bulksgewijs importeren van vertalingen voor productlabels
+
+### 30 juli
+
+- Ondersteuning voor een aangepaste volgorde van voedingsstoffen
+- Ondersteuning voor het opgeven van een eigen variantkiezer in de Shopify-thema-extensie
+
+### 22 mei
+
+- Shopify-thema-extensie om labels via thema-aanpassing als blok toe te voegen
+- Ondersteuning voor het exporteren van productlabels als afbeelding
+
+### 20 april
+
+- Ondersteuning voor het instellen van de breedte van een productlabel als percentage
+- Ondersteuning voor aangepaste voedingsstoffen bij Britse en Australische indelingen
+- Ondersteuning voor het vertalen van labeltekst in vele taalcodes en labelindelingen
+
+### 30 januari
+
+- Ondersteuning voor het weergeven van de productnaam op het label
+
+## 2024
+
+### 31 december
+
+- Ondersteuning voor het instellen van standaardwaarden voor stijlen van productlabels
+- Gebruik van een tekstverwerker met opmaak voor het wijzigen van de koptekst van een label
+- Porties op Amerikaanse labels optioneel gemaakt
+
+...
+
+---
+
+# Product Expiration Dates
+
+## Gebruikershandleiding voor Product Expiration Dates
+
+Source: https://help.screenstaring.com/nl/docs/product-expiration-dates/
+
+De [Product Expiration Dates-app](https://apps.shopify.com/expiration-dates?utm_source=screenstaring-documention&utm_medium=web&utm_campaign=app-link) is een compleet voorraadbeheersysteem voor bederfelijke producten waarmee je uiterste verkoopdatums, batchnummers en materialen kunt bijhouden vanaf ontvangst tot verkoop.
+Vervaldatumgegevens kunnen op verschillende manieren aan consumenten worden getoond. Ondersteunt FEFO-, FIFO- en aangepaste voorraadbeheermethoden.
+
+- [Je voorraadbeheermethode selecteren](https://help.screenstaring.com/nl/docs/product-expiration-dates/selecting-inventory-management-method)
+- [Vervaldatumgegevens toevoegen aan producten](https://help.screenstaring.com/nl/docs/product-expiration-dates/adding-expiration-data)
+- [Vervaldatumgegevens in bulk importeren](https://help.screenstaring.com/nl/docs/product-expiration-dates/batch-import)
+- [De datum- en tijdnotatie wijzigen](https://help.screenstaring.com/nl/docs/product-expiration-dates/date-format)
+- [Vervallende voorraadbatches automatisch verwijderen](https://help.screenstaring.com/nl/docs/product-expiration-dates/removing-expiring-batches)
+- [E-mailmeldingen](https://help.screenstaring.com/nl/docs/product-expiration-dates/notifications)
+- [Vervaldatumgegevens toevoegen aan je site](https://help.screenstaring.com/nl/docs/product-expiration-dates/shopify-pages)
+- [Vervallende producten met korting verkopen](https://help.screenstaring.com/nl/docs/product-expiration-dates/discounts)
+- [De datumnotatie laten variëren op basis van het geselecteerde land](https://help.screenstaring.com/nl/docs/product-expiration-dates/localizing-dates)
+- [Locatietoewijzing van voorraadbatches voor bestellingen](https://help.screenstaring.com/nl/docs/product-expiration-dates/order-batch-location-assignment)
+- [Voorraadoverdrachten](https://help.screenstaring.com/nl/docs/product-expiration-dates/inventory-transfers)
+- [Voorraadpush](https://help.screenstaring.com/nl/docs/product-expiration-dates/inventory-push)
+- [Meldingen, bestellingen afdrukken en pakbonnen](https://help.screenstaring.com/nl/docs/product-expiration-dates/notifications-and-packing-slip)
+- [Shopify Point of Sale (POS)-integratie](https://help.screenstaring.com/nl/docs/product-expiration-dates/pos-integration)
+- [Invoer via barcodescanner](https://help.screenstaring.com/nl/docs/product-expiration-dates/barcode-scanner)
+- [Vervaldatums en batchnummers van bestellingen bekijken in Shopify](https://help.screenstaring.com/nl/docs/product-expiration-dates/viewing-order-expiry-dates-and-batch-numbers)
+- [Voorraad delen tussen meerdere winkels](https://help.screenstaring.com/nl/docs/product-expiration-dates/sharing-inventory)
+- [Uitgeschakelde producten](https://help.screenstaring.com/nl/docs/product-expiration-dates/disabled-products)
+- [Metavelden voor vervaldatumgegevens](https://help.screenstaring.com/nl/docs/product-expiration-dates/expiration-data-metafields)
+- [Vervaldatumgegevens toegewezen aan een bestelling](https://help.screenstaring.com/nl/docs/product-expiration-dates/expiration-data-orders)
+- [API-integratie](https://help.screenstaring.com/nl/docs/product-expiration-dates/api-integration)
+
+---
+
+## Vervaldatumgegevens toevoegen aan producten
+
+Source: https://help.screenstaring.com/nl/docs/product-expiration-dates/adding-expiration-data/
+
+Vervaldatumgegevens kunnen aan je producten worden toegevoegd op de pagina voor voorraadbatches van het product. Je kunt [vervaldatumgegevens ook in bulk importeren](https://help.screenstaring.com/nl/docs/product-expiration-dates/batch-import) of invoeren door [de barcode van een product te scannen](https://help.screenstaring.com/nl/docs/product-expiration-dates/barcode-scanner). Er kunnen 3 soorten gegevens worden opgegeven:
+
+-   Voorraadbatches
+-   Gebruikstermijnen
+-   Productkortingen
+
+Je kunt [hier](https://youtu.be/vjLB_v1OHpw) een introductievideo bekijken.
+
+## Voorraadbatches
+
+Voorraadbatches vormen de belangrijkste set vervaldatumgegevens. De opgegeven waarden worden toegewezen aan bestellingen, gebruikt voor het verzenden van vervalmeldingen en bepalen wanneer een product met korting wordt aangeboden.
+Je kunt [informatie over voorraadbatches ook op je site weergeven](https://help.screenstaring.com/nl/docs/product-expiration-dates/shopify-pages) om klanten de houdbaarheidsdatum en/of de aanbevolen gebruikstermijn van producten te tonen.
+
+Zorg dat je vóór het aanmaken van batches [je voorraadbeheermethode selecteert](https://help.screenstaring.com/nl/docs/product-expiration-dates/selecting-inventory-management-method).
+
+### Wanneer voorraadbatches toewijzen
+
+Het veld "Voorraadbatches toewijzen wanneer" bepaalt wanneer een voorraadbatch aan een bestelling wordt toegewezen: wanneer de bestelling is geplaatst of wanneer een bestelregelartikel is afgehandeld. Standaard vindt de toewijzing plaats wanneer een bestelling is geplaatst. Als je bijvoorbeeld de voorraadbeheermethode First Expired, First Out (FEFO) gebruikt, wordt de eerst vervallende batch toegewezen aan nieuwe bestellingen. Zie [Locatietoewijzing van voorraadbatches voor bestellingen](https://help.screenstaring.com/nl/docs/product-expiration-dates/order-batch-location-assignment) om in te stellen welke locatie wordt gekozen.
+
+### Vervalt op, Batchnr., Aantal en Locatie
+
+"Vervalt op" is de vervaldatum voor de betreffende batch. "Aantal" is de beschikbare hoeveelheid (zie echter *Beschikbaar vs. voorradig aantal* hieronder). "Locatie" is de Shopify-locatie waar de batch zich bevindt. "Batchnr." is het batchnummer; dit veld is optioneel. Je kunt het beschikbare aantal in Shopify voor het betreffende product of de variant bekijken door op de link "Aantal" te klikken:
+
+Product A heeft bijvoorbeeld een aantal van 10 in Shopify op de locatie Warehouse. Van deze 10 vervallen er 6 in 2025 en 4 in 2024. Dit levert de volgende invoer in de app op:
+
+-   Vervalt op: `2025-01-01`, Aantal: `6`, Locatie: `Warehouse`
+-   Vervalt op: `2024-11-21`, Aantal: `4`, Locatie: `Warehouse`
+
+### Factuurnr., Lotnr., Ontvangen op, Prod.datum, Opmerkingen, enz...
+
+Aan elke voorraadbatch kunnen aanvullende gegevens worden gekoppeld. Je kunt hier waarden aan toewijzen door de weergave ervan in te schakelen op het tabblad Batches via het tandwielpictogram:
+
+Selecteer de gewenste velden en klik op de knop Opslaan.
+
+### Beschikbaar vs. voorradig aantal
+
+Als je Voorraadpush gebruikt, kun je kiezen of je het voorradige aantal of het beschikbare aantal wilt instellen. Zie de documentatie over [Voorraadpush](https://help.screenstaring.com/nl/docs/product-expiration-dates/inventory-push) voor meer informatie.
+
+### Afhandelingslocaties configureren
+
+Zie [Locatietoewijzing van voorraadbatches voor bestellingen](https://help.screenstaring.com/nl/docs/product-expiration-dates/order-batch-location-assignment).
+
+### Wat gebeurt er daarna?
+
+Stel dat je de voorraadbeheermethode First Expired, First Out (FEFO) gebruikt, gegevens van voorraadbatches voor een product hebt ingevoerd en bij "Voorraadbatches toewijzen wanneer" de optie "Bestelling is geplaatst" hebt geselecteerd. Wanneer er nu een bestelling voor dat product wordt geplaatst, wijst de app de eerst vervallende voorraadbatch toe vanaf de locatie die aan de bestelling is gekoppeld (voor winkelbestellingen) of, als de bestelling geen toegewezen locatie heeft, wijst de app de eerst vervallende voorraadbatch toe uit de ingevoerde waarden. Als een regelartikel opnieuw op voorraad wordt gezet of wordt terugbetaald enz., wordt de eerst vervallende voorraadbatch weer vrijgegeven en kan deze aan toekomstige bestellingen worden toegewezen.
+
+Op de pagina Bestellingen van de app kun je zien welke voorraadbatch aan een bestelling is toegewezen.
+
+Je kunt de vervaldatumgegevens ook [op je site weergeven](https://help.screenstaring.com/nl/docs/product-expiration-dates/shopify-pages) of [toevoegen aan je pakbon of meldingen](https://help.screenstaring.com/nl/docs/product-expiration-dates/notifications-and-packing-slip).
+
+## Gebruikstermijnen
+
+Dit is aanvullende informatie die op je site kan worden weergegeven. Deze waarde geeft de periode aan waarbinnen de fabrikant aanbeveelt een product na opening te gebruiken of te consumeren. Zo kun je bijvoorbeeld `Ten minste houdbaar tot 1 juli 2025` tonen vanuit de voorraadbatches en `Te gebruiken binnen 30 dagen` vanuit het tabblad Gebruikstermijn.
+
+## Productkortingen
+
+***Productkortingen zijn beschikbaar vanaf het Premium-abonnement***
+
+We raden aan om [Regelsets](https://help.screenstaring.com/nl/docs/product-expiration-dates/discounts#rulesets) te gebruiken voor het maken van productkortingen.
+Met Regelsets kun je meerfasige kortingen instellen, wat niet mogelijk is met de "klassieke" kortingen die via de instellingen of het tabblad Kortingen worden opgegeven.
+
+Productspecifieke kortingen kunnen worden ingevoerd op het tabblad Kortingen. Wanneer een voorraadbatch de vervaldatum nadert, wordt de prijs van het product verlaagd met het opgegeven percentage.
+
+Standaardwaarden voor deze velden kun je invoeren op de pagina met kortingsinstellingen onder de sectie Productstandaarden. Wanneer je nieuwe producten aan de app toevoegt, worden de hier ingevoerde waarden gebruikt om de velden op het tabblad Kortingen vooraf in te vullen.
+
+Zie [Vervallende producten met korting verkopen](https://help.screenstaring.com/nl/docs/product-expiration-dates/discounts) om algemene kortingen te configureren voor al je producten.
+
+---
+
+## De kostprijs per eenheid van een batch bijhouden
+
+Source: https://help.screenstaring.com/nl/docs/product-expiration-dates/adding-expiration-data/batch-unit-cost
+
+Het veld "Kosten per artikel" van Shopify slaat slechts één kostprijs per variant op. Wanneer je dit bijwerkt, verdwijnt het onderscheid tussen leveringen die tegen verschillende prijzen zijn ingekocht.
+Met de Product Expiration Dates-app kun je een kostprijs per batch invoeren, zodat je de kostprijsgeschiedenis van leveringen nauwkeurig kunt bijhouden.
+
+Je kunt aan elke levering waarden toewijzen via het veld voor de kostprijs per eenheid van een batch:
+
+1. Ga naar de pagina voor voorraadbatches
+1. Klik op het tabblad Batches op het tandwielpictogram:
+
+1. Hiermee wordt een menu met extra velden geopend
+1. Selecteer "Kostprijs/eenheid (batch)"
+1. Klik op Opslaan
+
+Vanaf nu wordt het veld "Kostprijs/eenheid" telkens weergegeven wanneer je batches toevoegt.
+
+Je kunt de kostprijs per eenheid (batch) op dezelfde manier ook laten weergeven op het overzichtsscherm van Voorraadbatches.
+
+---
+
+## Documenten uploaden naar een batch
+
+Source: https://help.screenstaring.com/nl/docs/product-expiration-dates/adding-expiration-data/uploading-documents-to-a-batch
+
+***Ondersteuning voor het uploaden van documenten is niet beschikbaar in het Basic-abonnement***
+
+Koppel analysecertificaten (COA's), biologische certificeringen, houdbaarheidsgegevens, veiligheids-/regelgevingsbladen en meer aan de voorraadbatches van je producten.
+Aan elke batch kunnen meerdere documenten worden toegevoegd. Geüploade documenten voor een batch worden automatisch gekoppeld aan bestellingen en zijn te bekijken op de bestelpagina in de app.
+
+Zo upload je een document:
+
+1. Ga in de app naar de pagina Voorraadbatches
+1. Zoek het product naar de batches waarvan je documenten wilt uploaden
+1. Zoek op het tabblad Batches de gewenste batch
+1. Klik op "Bekijken" > "Documenten"
+1. Klik op het bestandskiesveld en selecteer de documenten die je wilt uploaden
+
+De geselecteerde documenten zijn nu gekoppeld aan de batch.
+
+## Batchdocumenten toevoegen aan productpagina's
+
+Batchdocumenten kunnen aan productpagina's worden toegevoegd en toegankelijk worden gemaakt voor bezoekers via onze integratie met de [Shopify-thema-editor](https://help.shopify.com/nl/manual/online-store/themes/customizing-themes/theme-editor/using-the-theme-editor#access-the-theme-editor). Hiermee kun je [een sectie of blok](https://help.shopify.com/nl/manual/online-store/themes/customizing-themes/theme-editor/using-the-theme-editor#sections-and-blocks) toevoegen waarmee klanten beschikbare batchdocumenten voor het betreffende product kunnen bekijken.
+
+Alleen documenten met openbare zichtbaarheid worden weergegeven. Je stelt openbare zichtbaarheid in wanneer je de documenten van een batch in de app bekijkt door bij het veld "Zichtbaarheid" de optie "Openbaar" te selecteren.
+
+Documenten die gekoppeld zijn aan batches die niet langer verkrijgbaar zijn, worden niet weergegeven.
+
+Zo voeg je batchdocumenten toe aan je productpagina's:
+
+1.  Open je thema in de Shopify-thema-editor
+1.  Selecteer het productsjabloon in de thema-editor:
+
+1.  Kies de gewenste weergavelocatie binnen het productsjabloon door je muisaanwijzer boven het gewenste invoeggebied te houden:
+
+1.  Klik op de knop om een blok toe te voegen en selecteer *Inventory Batch Documents* in het gedeelte *Apps*:
+
+1.  Hiermee wordt een blok *Inventory Batch Documents* toegevoegd aan het productsjabloon:
+
+1.  Klik op het blok om de configuratieopties te openen. Houd er rekening mee dat een documentbeschrijving kan worden toegevoegd via het veld "Beschrijving" wanneer je de documenten van een batch in de app bekijkt.
+
+1.  Klik op Opslaan
+
+Bezoekers kunnen nu documenten bekijken die gekoppeld zijn aan de huidige voorraadbatch(es) van het product.
+
+## Batchdocumenten van een bestelregelartikel bekijken
+
+Zo bekijk je de documenten die horen bij de batches die aan een bestelregelartikel zijn toegewezen:
+
+1. Ga in de app naar de pagina Bestellingen
+1. Zoek de bestelling waarvan je de geüploade documenten wilt bekijken
+1. Klik op de bestelling en zoek het gewenste bestelregelartikel
+1. Klik op "Acties" > "Documenten bekijken"
+1. Klik op de naam van het document dat je wilt openen
+
+---
+
+## Vervaldatumgegevens in bulk importeren
+
+Source: https://help.screenstaring.com/nl/docs/product-expiration-dates/batch-import
+
+Je kunt meerdere vervaldatums en aantallen tegelijk importeren met ons CSV-bestand voor batchimport. Een voorbeeld hiervan vind je [hier](https://help.screenstaring.com/nl/product-expiration-dates/images/product-expiration-dates-import-template.csv).
+
+De kolommen "SKU", "Expiration Date", "Quantity" en "Location Name" zijn verplicht. **Vervaldatums moeten worden opgegeven in de notatie `YYYY-MM-DD`.** Wil je "Barcode" gebruiken in plaats van "SKU", selecteer dan op de pagina Batchimport bij "Rijen identificeren op basis van" de optie "Barcode".
+
+Zie [Vervaldatumgegevens toevoegen aan producten](https://help.screenstaring.com/nl/docs/product-expiration-dates/adding-expiration-data) voor meer informatie over de kolom "Allocate Quantities to Orders When".
+
+Het CSV-bestand moet UTF-8-codering gebruiken en de komma (",") als veldscheidingsteken hanteren.
+
+Zodra het bestand klaar is, upload je het via de importpagina.
+
+---
+
+## Invoer via barcodescanner
+
+Source: https://help.screenstaring.com/nl/docs/product-expiration-dates/barcode-scanner
+
+Maak de ontvangst van voorraad en het toewijzen van voorraadbatches efficiënter door de barcode van een product te scannen in plaats van naar het product te zoeken door de naam, SKU of barcode in te typen.
+Installeer om aan de slag te gaan [de Barcode Scanner-app](https://apps.shopify.com/barcode-scanner-1?utm_source=screenstaring-documention&utm_medium=web&utm_campaign=app-link).
+De Barcode Scanner-app moet worden gebruikt vanuit [de Shopify Mobile-app](https://www.shopify.com/mobile).
+
+---

@@ -1821,7 +1821,7 @@ Pour attribuer un lot d'inventaire provenant d'un emplacement déterminé par le
 
 **Ne définissez pas ceci si vous utilisez des [emplacements de traitement priorisés](https://help.shopify.com/fr/manual/locations/setting-up-your-location-fulfillments#set-locations-for-order-fulfillment-priority).**
 
-Si vous utilisez « La commande est passée » pour le paramètre [« Affecter les lots d'inventaire lorsque »](https://help.screenstaring.com/fr/docs/product-expiration-dates/adding-expiration-data) d'un produit et que vous avez plusieurs emplacements dans Shopify **mais que vous ne traitez les commandes qu'à partir d'un seul**, vous devez définir le champ « Affecter les lots d'inventaire depuis cet emplacement » pour qu'il corresponde à votre emplacement par défaut dans Shopify. Lorsque ce champ est défini et qu'une commande est passée sans emplacement, l'application Product Expiration Dates n'attribuera que la date d'expiration la plus proche provenant de cet emplacement. Si ce champ n'est pas défini, l'application attribuera la date d'expiration la plus proche parmi tous les emplacements.
+Si vous utilisez « La commande est passée » pour le paramètre [« Affecter les lots d'inventaire lorsque »](https://help.screenstaring.com/fr/docs/product-expiration-dates/adding-expiration-data) d'un produit et que vous avez plusieurs emplacements dans Shopify **mais que vous ne traitez les commandes qu'à partir d'un seul**, vous devez définir le champ « Affecter les lots d'inventaire depuis cet emplacement » pour qu'il corresponde à votre emplacement par défaut dans Shopify. Lorsque ce champ est défini et qu'une commande est passée sans emplacement, l'application Product Expiration Dates n'attribuera que des lots d'inventaire provenant de cet emplacement, conformément à [la méthode de gestion de l'inventaire que vous avez sélectionnée](https://help.screenstaring.com/fr/docs/product-expiration-dates/selecting-inventory-management-method/). Si ce champ n'est pas défini, l'application attribuera des lots parmi tous les emplacements.
 
 Notez que Shopify ne partage pas l'emplacement par défaut d'une boutique avec les applications tierces, il doit donc être défini explicitement.
 
@@ -2487,6 +2487,9 @@ Source: https://help.screenstaring.com/fr/docs/product-expiration-dates/api-inte
 -   `inventory_batches` - Les lots d'inventaire attribués à une ligne de commande. Chaque lot comprend l'identifiant d'attribution (`id`), le numéro de lot (`batch_number`), la quantité attribuée (`quantity`), la date d'expiration (`expires`), l'identifiant de composant/variante Shopify (`variant_id`), les horodatages (`created_at`, `updated_at`) et les détails de l'emplacement (`location`)
 
 ## Mise à jour des lots d'inventaire
+
+Les lots d'inventaire peuvent être attribués à une commande quel que soit son état actuel ou le statut de traitement d'une ligne de commande.
+Toute opération post-attribution configurée dans l'application, par exemple l'ajout des données d'expiration au champ de note d'une commande, sera (ré)appliquée lorsque les lots sont modifiés via l'API.
 
 ### Correspondance et validation des lots
 

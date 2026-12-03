@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /*/assets/files/
+
+Sitemap: https://help.screenstaring.com/sitemap_index.xml

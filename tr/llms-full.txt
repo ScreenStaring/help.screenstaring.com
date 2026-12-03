@@ -1802,7 +1802,7 @@ Shopify Sipariş Yönlendirme kuralları tarafından belirlenen bir konumdan env
 
 **[Önceliklendirilmiş gönderim konumları](https://help.shopify.com/tr/manual/locations/setting-up-your-location-fulfillments#set-locations-for-order-fulfillment-priority) kullanıyorsanız bu ayarı belirlemeyin.**
 
-Bir ürünün ["Envanter partilerini şu durumda ata"](https://help.screenstaring.com/tr/docs/product-expiration-dates/adding-expiration-data) ayarı için "Sipariş verildiğinde" seçeneğini kullanıyorsanız ve Shopify'da birden fazla konumunuz olduğu halde **yalnızca tek bir konumdan gönderim yapıyorsanız**, "Envanter partilerini bu konumdan ata" alanını Shopify'daki varsayılan konumunuzla eşleşecek şekilde ayarlamanız gerekir. Bu ayar belirlendiğinde konumu olmayan bir sipariş verilirse Product Expiration Dates uygulaması yalnızca bu konumdaki son kullanma tarihi en yakın partiyi tahsis eder. Ayarlanmazsa uygulama tüm konumlar genelinde son kullanma tarihi en yakın partiyi tahsis eder.
+Bir ürünün ["Envanter partilerini şu durumda ata"](https://help.screenstaring.com/tr/docs/product-expiration-dates/adding-expiration-data) ayarı için "Sipariş verildiğinde" seçeneğini kullanıyorsanız ve Shopify'da birden fazla konumunuz olduğu halde **yalnızca tek bir konumdan gönderim yapıyorsanız**, "Envanter partilerini bu konumdan ata" alanını Shopify'daki varsayılan konumunuzla eşleşecek şekilde ayarlamanız gerekir. Bu ayar belirlendiğinde konumu olmayan bir sipariş verilirse Product Expiration Dates uygulaması, [seçtiğiniz envanter yönetim yöntemine](https://help.screenstaring.com/tr/docs/product-expiration-dates/selecting-inventory-management-method/) uygun olarak yalnızca bu konumdan envanter partileri tahsis eder. Ayarlanmazsa uygulama tüm konumlar genelinden tahsis yapar.
 
 Shopify, mağazanın varsayılan konumunu üçüncü taraf uygulamalarla paylaşmadığından bu değerin açıkça ayarlanması gerektiğini unutmayın.
 
@@ -2468,6 +2468,9 @@ Source: https://help.screenstaring.com/tr/docs/product-expiration-dates/api-inte
 -   `inventory_batches` - Bir sipariş satır öğesine atanan envanter partileri. Her parti; tahsis kimliğini (`id`), parti numarasını (`batch_number`), atanan miktarı (`quantity`), son kullanma tarihini (`expires`), Shopify bileşen/varyant kimliğini (`variant_id`), zaman damgalarını (`created_at`, `updated_at`) ve konum ayrıntılarını (`location`) içerir
 
 ## Envanter Partilerini Güncelleme
+
+Envanter partileri, siparişin mevcut durumuna veya bir satır öğesinin gönderim durumuna bakılmaksızın siparişe atanabilir.
+Uygulamada yapılandırılmış tüm atama sonrası işlemler (örneğin, siparişin not alanına son kullanma verisi ekleme), partiler API aracılığıyla değiştirildiğinde (yeniden) uygulanır.
 
 ### Parti Eşleştirme ve Doğrulama
 

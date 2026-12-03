@@ -1774,7 +1774,7 @@ Product Expiration Dates 应用允许您自定义库存批次分配给订单的�
 
 **如果您正在使用[发货地点优先级](https://help.shopify.com/zh-CN/manual/locations/setting-up-your-location-fulfillments#set-locations-for-order-fulfillment-priority)，请勿配置此项。**
 
-如果您在产品的[“分配库存批次的时机”](https://help.screenstaring.com/zh/docs/product-expiration-dates/adding-expiration-data)设置中选择了“订单创建时”，且在 Shopify 中拥有多个地点**但仅从其中一个地点发货**，则必须将“从此地点分配库存批次”字段设置为与您在 Shopify 中的默认发货地点一致。配置此项后，当产生未指定地点的订单时，Product Expiration Dates 应用将仅从该指定地点分配最早到期的批次。若未配置此项，应用将在所有地点之间分配最早到期的批次。
+如果您在产品的[“分配库存批次的时机”](https://help.screenstaring.com/zh/docs/product-expiration-dates/adding-expiration-data)设置中选择了“订单创建时”，且在 Shopify 中拥有多个地点**但仅从其中一个地点发货**，则必须将“从此地点分配库存批次”字段设置为与您在 Shopify 中的默认发货地点一致。配置此项后，当产生未指定地点的订单时，Product Expiration Dates 应用将根据[您所选的库存管理方法](https://help.screenstaring.com/zh/docs/product-expiration-dates/selecting-inventory-management-method/)，仅从该指定地点分配库存批次。若未配置此项，应用将在所有地点之间进行分配。
 
 请注意，Shopify 不会直接向第三方应用共享店铺的默认地点信息，因此必须在此显式手动设置。
 
@@ -2440,6 +2440,9 @@ Source: https://help.screenstaring.com/zh/docs/product-expiration-dates/api-inte
 -   `inventory_batches` - 分配给订单明细项的库存批次。每个批次包括分配 ID（`id`）、批次号（`batch_number`）、分配数量（`quantity`）、到期日（`expires`）、Shopify 组件/多属性 ID（`variant_id`）、时间戳（`created_at`、`updated_at`）以及地点详情（`location`）
 
 ## 更新库存批次
+
+无论订单当前处于何种状态或明细项的发货状态如何，都可以将库存批次分配给订单。
+通过 API 更改批次时，应用中配置的任何分配后操作（例如向订单备注字段添加到期数据）都会（重新）应用。
 
 ### 批次匹配与验证
 

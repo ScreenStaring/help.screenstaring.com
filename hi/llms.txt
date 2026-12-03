@@ -1,0 +1,70 @@
+# ScreenStaring Documentation
+
+> ScreenStaring के Shopify ऐप्स के लिए दस्तावेज़ीकरण और सहायता: It's Got (पोषण तथ्य और सप्लीमेंट लेबल) और Product Expiration Dates (समाप्ति तिथियाँ, बैच नंबर और खराब होने वाले उत्पादों की इन्वेंट्री)।
+
+## It's Got: The Food Database
+
+- [It's Got उपयोगकर्ता मार्गदर्शिका](https://help.screenstaring.com/hi/docs/itsgot/): Shopify के लिए It's Got पोषण तथ्य (Nutrition Facts) ऐप का उपयोग कैसे करें।
+- [अपनी साइट पर पोषण लेबल जोड़ना](https://help.screenstaring.com/hi/docs/itsgot/adding-labels/): Shopify स्टोर पर पोषण लेबल, पूरक तथ्य पैनल और अन्य लेबल प्रकार जोड़ने के तरीके: थीम एडिटर, उत्पाद विवरण या एम्बेड कोड।
+- [लेबल एम्बेड कोड](https://help.screenstaring.com/hi/docs/itsgot/adding-labels/embed-code/): किसी लेबल का एम्बेड कोड कॉपी करें और उसे किसी भी Shopify पेज, ब्लॉग पोस्ट, कलेक्शन या उत्पाद में पेस्ट करें ताकि पोषण तथ्य लेबल ठीक वहीं दिखाई दे जहाँ आप चाहते हैं।
+- [Shopify थीम एडिटर](https://help.screenstaring.com/hi/docs/itsgot/adding-labels/shopify/theme-editor): थीम एडिटर में बिना किसी कोड के ऐप ब्लॉक के रूप में या मेटाफ़ील्ड के डायनेमिक सोर्स के माध्यम से Shopify उत्पाद टेम्पलेट में पोषण लेबल जोड़ें।
+- [उत्पाद के विवरण में जोड़ें बटन](https://help.screenstaring.com/hi/docs/itsgot/adding-labels/shopify/directly-from-app): किसी Shopify उत्पाद के विवरण के शीर्ष, नीचे या किसी कस्टम CSS अथवा XPath स्थान पर स्वचालित रूप से पोषण या पूरक तथ्य लेबल जोड़ें।
+- [अपनी थीम में हमारा Liquid स्निपेट जोड़कर स्वचालित रूप से](https://help.screenstaring.com/hi/docs/itsgot/adding-labels/shopify/liquid-snippet): किसी Shopify थीम में It's Got Liquid स्निपेट जोड़ें और उसे कस्टम Liquid ब्लॉक के साथ रेंडर करें ताकि उत्पाद पेजों पर उत्पाद लेबल स्वचालित रूप से दिखाई दें।
+- [लेबल पोषक तत्वों से वेब पेजों को लिंक करना](https://help.screenstaring.com/hi/docs/itsgot/display-settings-links): पोषण तथ्य या पूरक तथ्य लेबल पर किसी पोषक तत्व या आहारीय घटक को किसी भी वेब पेज के लिंक में बदलें, जो उसी विंडो या नए टैब में खुलता है।
+- [लेबल टेक्स्ट का अनुवाद करना](https://help.screenstaring.com/hi/docs/itsgot/translations): सामग्री, चेतावनियाँ और अन्य ब्लॉक टेक्स्ट सहित लेबल के लोकेल के लिए अनुवाद बनाकर पोषण लेबल पर किसी भी टेक्स्ट को बदलें।
+- [बल्क में उत्पाद इम्पोर्ट करना](https://help.screenstaring.com/hi/docs/itsgot/importing-products): कस्टम पोषक तत्वों, प्रतिशत दैनिक मूल्यों और प्रति उत्पाद एकाधिक सर्विंग्स सहित CSV फ़ाइल से उत्पादों और उनके पोषण डेटा को बल्क में इम्पोर्ट करें।
+- [कई भाषाओं में लेबल बनाना](https://help.screenstaring.com/hi/docs/itsgot/multi-language): प्रत्येक उत्पाद के लिए अलग लोकेल के साथ कई लेबल बनाएं, लेबल टेक्स्ट और सामग्री का अनुवाद करें, और अपनी Shopify साइट पर स्वचालित भाषा स्विचिंग सक्षम करें।
+- [लेबल जनरेट करने के लिए भोजन घटकों को संयोजित करना](https://help.screenstaring.com/hi/docs/itsgot/combine-api): भोजन के घटकों से पोषण लेबल बनाएं: प्रत्येक घटक की पोषण जानकारी एक बार दर्ज करें, फिर चयनित वैरिएंट को एक लेबल में मिलाने के लिए Combine API का उपयोग करें।
+- [बेहतर SEO और AIO के लिए संरचित डेटा का उपयोग करना](https://help.screenstaring.com/hi/docs/itsgot/structured-data): Shopify वैरिएंट मेटाफ़ील्ड के रूप में Schema.org पोषण जानकारी जोड़ें और SEO बेहतर बनाने के लिए उत्पाद पेजों पर JSON-LD संरचित डेटा आउटपुट करें।
+- [समीक्षा अनुरोध ईमेल डोमेन सत्यापन](https://help.screenstaring.com/hi/docs/itsgot/review-request-email): DNS रिकॉर्ड के साथ अपने डोमेन को सत्यापित करें ताकि समीक्षा अनुरोध ईमेल आपके अपने पते से भेजे जाएं, वितरण क्षमता बेहतर हो और वे स्पैम फ़ोल्डर से दूर रहें।
+- [API एकीकरण](https://help.screenstaring.com/hi/docs/itsgot/api-integration): SKU, बारकोड या Shopify ID द्वारा उत्पादों और उनके पोषण डेटा को प्राप्त करने और PNG, JPG, PDF या HTML के रूप में लेबल निर्यात करने के लिए It's Got API का उपयोग करें।
+- [अक्सर पूछे जाने वाले प्रश्न](https://help.screenstaring.com/hi/docs/itsgot/faq): It's Got से जुड़े सामान्य प्रश्नों के उत्तर: अनुपलब्ध लेबल प्रारूप या भाषा का अनुरोध करना, और टैब में आंशिक रूप से दिखने या लोड न होने वाले लेबल ठीक करना।
+- [ऐप अनइंस्टॉल करना](https://help.screenstaring.com/hi/docs/itsgot/uninstalling): अनइंस्टॉल करने से पहले It's Got लेबल हटाएं: उत्पाद विवरण में जोड़े गए लेबल हटाएं और अपनी साइट पर मैन्युअल रूप से जोड़ा गया कोई भी एम्बेड कोड हटाएं।
+- [चेंजलॉग](https://help.screenstaring.com/hi/docs/itsgot/changelog): Shopify के लिए It's Got पोषण तथ्य ऐप में उल्लेखनीय बदलाव और नई सुविधाएं, सबसे नई रिलीज़ तिथि से शुरू करके सूचीबद्ध।
+
+## Product Expiration Dates
+
+- [Product Expiration Dates उपयोगकर्ता गाइड](https://help.screenstaring.com/hi/docs/product-expiration-dates/): Shopify के लिए Product Expiration Dates ऐप का उपयोग कैसे करें।
+- [अपनी इन्वेंट्री प्रबंधन विधि चुनना](https://help.screenstaring.com/hi/docs/product-expiration-dates/selecting-inventory-management-method): चुनें कि Product Expiration Dates ऑर्डर को इन्वेंट्री बैच कैसे असाइन करता है — FEFO, FIFO, या कस्टम इन्वेंट्री प्रबंधन विधि।
+- [उत्पादों में समाप्ति डेटा जोड़ना](https://help.screenstaring.com/hi/docs/product-expiration-dates/adding-expiration-data/): Shopify उत्पादों में समाप्ति डेटा जोड़ें: इन्वेंट्री बैच, समाप्ति तिथियां, मात्राएं, बैच नंबर, स्थान, उपयोग अवधि मान और छूट।
+- [बैच की इकाई लागत ट्रैक करना](https://help.screenstaring.com/hi/docs/product-expiration-dates/adding-expiration-data/batch-unit-cost): बैच की इकाई लागत ट्रैक करना: Shopify के एकल प्रति-आइटम लागत फ़ील्ड की सीमाओं से बचने के लिए प्रति इन्वेंट्री बैच लागत दर्ज करें।
+- [बैच में दस्तावेज़ अपलोड करना](https://help.screenstaring.com/hi/docs/product-expiration-dates/adding-expiration-data/uploading-documents-to-a-batch): इन्वेंट्री बैच में दस्तावेज़ अपलोड करना: PDF, छवियां और अन्य फ़ाइलें अपलोड करके विश्लेषण प्रमाणपत्र (COA), ऑर्गेनिक प्रमाणन और सुरक्षा/नियामक शीट जोड़ें।
+- [थोक में समाप्ति डेटा इम्पोर्ट करना](https://help.screenstaring.com/hi/docs/product-expiration-dates/batch-import): CSV फ़ाइल के साथ थोक में समाप्ति तिथियां और मात्राएं इम्पोर्ट करें। आवश्यक कॉलम SKU, समाप्ति तिथि, मात्रा और स्थान हैं; तिथियां YYYY-MM-DD का उपयोग करती हैं।
+- [तारीख और समय का प्रारूप बदलना](https://help.screenstaring.com/hi/docs/product-expiration-dates/date-format): सेटिंग्स पेज पर अपनी भाषा और क्षेत्र सेट करके बदलें कि ऐप में समाप्ति तिथियां कैसे दिखाई देती हैं। यह केवल प्रारूप बदलता है, संग्रहीत बैच तिथियां नहीं।
+- [समाप्त हो रहे इन्वेंट्री बैच स्वचालित रूप से हटाना](https://help.screenstaring.com/hi/docs/product-expiration-dates/removing-expiring-batches): अपने स्टोर से अयोग्य स्टॉक को बाहर रखने के लिए इन्वेंट्री सेटिंग्स या नियम सेट कार्रवाई का उपयोग करके समाप्त हो रहे इन्वेंट्री बैचों को Shopify से स्वचालित रूप से हटाएं।
+- [ईमेल सूचनाएं](https://help.screenstaring.com/hi/docs/product-expiration-dates/notifications): उत्पादों के समाप्त होने से पहले ईमेल सूचनाएं सेट करें। ग्लोबल दिनों की संख्या चुनें, या उत्पाद कलेक्शन अथवा उत्पाद प्रकार के अनुसार अलर्ट कॉन्फ़िगर करें।
+- [अपनी साइट पर समाप्ति डेटा जोड़ना](https://help.screenstaring.com/hi/docs/product-expiration-dates/shopify-pages): थीम एडिटर ऐप ब्लॉक या कस्टम थीम के लिए Liquid स्निपेट का उपयोग करके अपने स्टोरफ़्रंट पर समाप्ति तिथियां, मात्राएं और उपयोग अवधि डेटा प्रदर्शित करें।
+- [समाप्त होने वाले उत्पादों को छूट पर बेचना](https://help.screenstaring.com/hi/docs/product-expiration-dates/discounts): उत्पाद, कलेक्शन या उत्पाद प्रकार के अनुसार कॉन्फ़िगर किए गए बहु-चरणीय नियम सेट या पुरानी विधि का उपयोग करके समाप्ति तिथि नज़दीक आने पर उत्पादों पर छूट दें।
+- [चयनित देश के आधार पर तारीख का प्रारूप बदलना](https://help.screenstaring.com/hi/docs/product-expiration-dates/localizing-dates): अपनी थीम में Shopify के लोकेल-आधारित तारीख प्रारूपों का उपयोग करके समाप्ति तिथि के प्रारूपों को अपने ग्राहकों द्वारा चयनित भाषा या क्षेत्र से मिलाएं।
+- [ऑर्डर इन्वेंट्री बैच स्थान असाइनमेंट](https://help.screenstaring.com/hi/docs/product-expiration-dates/order-batch-location-assignment): चुनें कि ऑर्डर को इन्वेंट्री बैच कैसे असाइन किए जाएं: सभी स्थानों में FEFO या FIFO, Shopify ऑर्डर रूटिंग नियम, या कोई विशिष्ट फ़ुलफ़िलमेंट स्थान।
+- [इन्वेंट्री ट्रांसफ़र](https://help.screenstaring.com/hi/docs/product-expiration-dates/inventory-transfers): स्टॉक स्थानांतरित होने पर बैच डेटा सटीक रखें: Shopify इन्वेंट्री ट्रांसफ़र सबसे जल्दी समाप्त होने वाले बैचों को स्रोत से गंतव्य स्थान पर स्थानांतरित करते हैं।
+- [इन्वेंट्री पुश (सिंक)](https://help.screenstaring.com/hi/docs/product-expiration-dates/inventory-push): Product Expiration Dates को सत्य का मुख्य स्रोत बनाएं: बंडलों सहित ऐप से बैच मात्राओं को Shopify पर उपलब्ध या स्टॉक में मौजूद इन्वेंट्री के रूप में पुश करें।
+- [सूचनाएं, ऑर्डर प्रिंटिंग और पैकिंग स्लिप](https://help.screenstaring.com/hi/docs/product-expiration-dates/notifications-and-packing-slip): तैयार Liquid स्निपेट का उपयोग करके ऑर्डर पुष्टि ईमेल, पैकिंग स्लिप और Order Printer टेम्प्लेट में समाप्ति तिथियां और बैच नंबर जोड़ें।
+- [Shopify पॉइंट ऑफ़ सेल (POS) एकीकरण](https://help.screenstaring.com/hi/docs/product-expiration-dates/pos-integration): चेकआउट के समय POS स्थान के स्टॉक से बैच उपलब्ध कराने वाली Shopify POS टाइल के साथ इन-स्टोर बिक्री के दौरान इन्वेंट्री बैच असाइन करें।
+- [बारकोड स्कैनर के माध्यम से प्रविष्टि](https://help.screenstaring.com/hi/docs/product-expiration-dates/barcode-scanner): इन्वेंट्री प्राप्ति के दौरान उत्पादों को तेज़ी से खोजने और समाप्ति तिथियां या इन्वेंट्री बैच असाइन करने के लिए Shopify मोबाइल ऐप में बारकोड स्कैन करें।
+- [Shopify में ऑर्डर की समाप्ति तिथियां और बैच नंबर देखना](https://help.screenstaring.com/hi/docs/product-expiration-dates/viewing-order-expiry-dates-and-batch-numbers): ऑर्डर ब्लॉक या अतिरिक्त विवरण अनुभाग का उपयोग करके Shopify एडमिन में किसी ऑर्डर को असाइन की गई समाप्ति तिथियां और बैच नंबर देखें।
+- [कई स्टोर के बीच इन्वेंट्री साझा करना](https://help.screenstaring.com/hi/docs/product-expiration-dates/sharing-inventory): मिलान करने वाले SKU या बारकोड और समान स्थान नामों का उपयोग करके कई Shopify स्टोर को लिंक करें और उनके बीच समाप्ति डेटा का एक ही सेट साझा करें।
+- [अक्षम उत्पाद](https://help.screenstaring.com/hi/docs/product-expiration-dates/disabled-products): Shopify में हटाए गए उत्पाद अक्षम उत्पादों के रूप में अपना बैच इतिहास बनाए रखते हैं। इन्वेंट्री साझा करते समय किसी डुप्लिकेट उत्पाद की प्रोसेसिंग रोकने के लिए उसे अक्षम करें।
+- [समाप्ति डेटा मेटाफ़ील्ड](https://help.screenstaring.com/hi/docs/product-expiration-dates/expiration-data-metafields): expiration_dates नेमस्पेस के अंतर्गत जोड़े गए समाप्ति तिथि मेटाफ़ील्ड के लिए संदर्भ, जिसमें आवंटन, उपयोग अवधि मान, बंडल और सबसे जल्दी समाप्त होने वाला बैच शामिल हैं।
+- [ऑर्डर को असाइन किया गया समाप्ति डेटा](https://help.screenstaring.com/hi/docs/product-expiration-dates/expiration-data-orders): प्रॉपर्टी प्रारूप और Liquid पार्सिंग उदाहरण सहित, ऑर्डर लाइन आइटम को असाइन की गई समाप्ति तिथियां और बैच नंबर Shopify ऑर्डर एट्रिब्यूट के रूप में उपलब्ध कराएं।
+- [API एकीकरण](https://help.screenstaring.com/hi/docs/product-expiration-dates/api-integration/): Product Expiration Dates API के साथ प्रोग्रामेटिक रूप से इन्वेंट्री बैच और ऑर्डर बैच असाइनमेंट प्रबंधित करें।
+- [इन्वेंट्री बैच](https://help.screenstaring.com/hi/docs/product-expiration-dates/api-integration/inventory-batches): Product Expiration Dates API से प्रोग्रामेटिक रूप से इन्वेंट्री बैच प्रबंधित करें: SKU, बारकोड या वेरिएंट आईडी द्वारा समाप्ति तिथियां और मात्राएं क्वेरी या सेट करें।
+- [ऑर्डर](https://help.screenstaring.com/hi/docs/product-expiration-dates/api-integration/orders): Product Expiration Dates API से प्रोग्रामेटिक रूप से ऑर्डर बैच असाइनमेंट प्रबंधित करें: ऑर्डर क्वेरी करें और ऑर्डर लाइन आइटम पर बैच असाइन या अपडेट करें।
+
+## अन्य भाषाएँ
+
+- [Deutsch](https://help.screenstaring.com/de/llms.txt)
+- [English](https://help.screenstaring.com/llms.txt)
+- [Español](https://help.screenstaring.com/es/llms.txt)
+- [Français](https://help.screenstaring.com/fr/llms.txt)
+- [日本語](https://help.screenstaring.com/ja/llms.txt)
+- [Nederlands](https://help.screenstaring.com/nl/llms.txt)
+- [Português (Brasil)](https://help.screenstaring.com/pt-BR/llms.txt)
+- [Português (Portugal)](https://help.screenstaring.com/pt-PT/llms.txt)
+- [Türkçe](https://help.screenstaring.com/tr/llms.txt)
+- [简体中文](https://help.screenstaring.com/zh/llms.txt)
+
+## सहायता
+
+- [सहायता](https://screenstaring.com/#contact)
+- [संपूर्ण दस्तावेज़ पाठ](https://help.screenstaring.com/hi/llms-full.txt): AI सहायकों और ऑफ़लाइन पढ़ने के लिए सभी दस्तावेज़ीकरण पृष्ठ एक ही फ़ाइल में।

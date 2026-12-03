@@ -13,7 +13,13 @@
     <loc>https://help.screenstaring.com/fr/sitemap.xml</loc>
   </sitemap>
   <sitemap>
+    <loc>https://help.screenstaring.com/hi/sitemap.xml</loc>
+  </sitemap>
+  <sitemap>
     <loc>https://help.screenstaring.com/ja/sitemap.xml</loc>
+  </sitemap>
+  <sitemap>
+    <loc>https://help.screenstaring.com/nl/sitemap.xml</loc>
   </sitemap>
   <sitemap>
     <loc>https://help.screenstaring.com/pt-BR/sitemap.xml</loc>
