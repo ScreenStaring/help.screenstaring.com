@@ -1,0 +1,79 @@
+---
+description: "Voeg zonder code voedingswaardelabels toe aan een Shopify-productsjabloon in de thema-editor, als app-blok of als dynamische bron via een metaveld."
+sidebar_position: 1
+---
+
+import ShopifyCurrentTheme from '@site/src/components/ShopifyCurrentTheme';
+
+# Shopify-thema-editor
+
+Met de [Shopify-thema-editor](https://help.shopify.com/nl/manual/online-store/themes/customizing-themes/theme-editor/using-the-theme-editor#access-the-theme-editor)
+(thema aanpassen) kun je labels
+[als sectie of blok](https://help.shopify.com/nl/manual/online-store/themes/customizing-themes/theme-editor/using-the-theme-editor#sections-and-blocks)
+toevoegen aan een productsjabloon of ze koppelen aan een bestaande sectie of bestaand blok
+[via een metaveld](https://help.shopify.com/nl/manual/custom-data/metafields/displaying-metafields-on-your-online-store#theme-editor-metafields)
+(dynamische bron).
+
+## Label toevoegen als blok
+
+1. <ShopifyCurrentTheme>Open je thema</ShopifyCurrentTheme> in de thema-editor
+1. Selecteer in de thema-editor het productsjabloon waaraan je labels wilt toevoegen:
+
+   <img src="/itsgot/shopify/images/nf-theme-editor-select-template.jpg" width="500" alt="Productsjabloon selecteren" />
+
+1. Selecteer de gewenste locatie binnen het productsjabloon. Je doet dit door de muisaanwijzer boven het gewenste invoeggebied te houden:
+
+   <img src="/itsgot/shopify/images/nf-theme-editor-add-block-button.jpg" height="500" alt="Knop Blok toevoegen" />
+
+1. Klik op de knop om een blok toe te voegen en selecteer *Voedingswaarden* (*Nutrition Facts*) in de sectie *Apps*:
+
+   <img src="/itsgot/shopify/images/nf-theme-editor-add-block-app.jpg" height="500" alt="Knop om het app-blok Voedingswaarden toe te voegen" />
+
+1. Hiermee wordt een blok *Voedingswaarden* toegevoegd aan het geselecteerde sjabloon:
+
+   <img src="/itsgot/shopify/images/nf-theme-editor-block-added.jpg" height="500" alt="App-blok Voedingswaarden configureren" />
+
+1. Klik op het blok *Voedingswaarden* om extra configuratieopties te openen
+1. Klik op <kbd>Opslaan</kbd>
+
+Productlabels worden nu op je site weergegeven.
+
+## Label toevoegen via een metaveld
+
+Dit werkt alleen als de doelsectie of het doelblok dynamische bronnen ondersteunt.
+
+1. <ShopifyCurrentTheme>Open je thema</ShopifyCurrentTheme> in de thema-editor
+1. Zoek in de thema-editor de sectie of het blok waaraan je labels wilt toevoegen en klik erop. In dit voorbeeld voegen we ze toe aan een blok *Tekst* (*Text*):
+
+   <img src="/itsgot/shopify/images/nf-theme-editor-dynamic-source-select-block.jpg" width="500" alt="Sectie- of blokselectie" />
+
+1. Klik binnen de configuratie van het blok *Tekst* op de knop <kbd>Dynamische bron koppelen</kbd>:
+
+   <img src="/itsgot/shopify/images/nf-theme-editor-dynamic-source-button.jpg" width="500" alt="Knop Dynamische bron koppelen" />
+
+1. Zorg ervoor dat de bronnen van het productsjabloon zijn geselecteerd:
+
+   <img src="/itsgot/shopify/images/nf-theme-editor-dynamic-source-heading.jpg" width="500" alt="Sectie voor dynamische bron" />
+
+   Als dit niet is geselecteerd, klik je op de momenteel geselecteerde kop en wijzig je de bron naar het productsjabloon
+
+   <img src="/itsgot/shopify/images/nf-theme-editor-dynamic-source-categories.jpg" width="500" alt="Categorieën voor dynamische bronnen" />
+
+1. Zoek in de lijst met dynamische bronnen naar *Nutrition Facts app label embed code* en selecteer deze:
+
+   <img src="/itsgot/shopify/images/nf-theme-editor-dynamic-source-label-embed-code.jpg" width="500" alt="Dynamische bron voor voedingswaardelabel" />
+
+1. Zodra deze is geselecteerd, zie je deze als bron in het bijbehorende veld:
+
+   <img src="/itsgot/shopify/images/nf-theme-editor-dynamic-source-label-embed-code-selected.jpg" width="500" alt="Voedingswaardelabel geselecteerd" />
+
+1. Klik op <kbd>Opslaan</kbd>
+
+Productlabels worden nu op je site weergegeven.
+
+## Elders op je site
+
+Als je labels wilt toevoegen op een locatie buiten het productsjabloon, of ergens anders op je site, probeer dan een van de volgende opties:
+
+- [Liquid-codefragment](/docs/itsgot/adding-labels/shopify/liquid-snippet)
+- [Label-insluitcode](/docs/itsgot/adding-labels/embed-code)

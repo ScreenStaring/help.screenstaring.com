@@ -1,0 +1,117 @@
+---
+description: "तैयार Liquid स्निपेट का उपयोग करके ऑर्डर पुष्टि ईमेल, पैकिंग स्लिप और Order Printer टेम्प्लेट में समाप्ति तिथियां और बैच नंबर जोड़ें।"
+sidebar_position: 12
+---
+
+import Link from '@site/src/components/ProductExpirationDates/Link';
+import SnippetGenerator from '@site/src/components/ProductExpirationDates/SnippetGenerator';
+
+# सूचनाएं, ऑर्डर प्रिंटिंग और पैकिंग स्लिप
+
+यह सुविधा आपको निम्नलिखित में समाप्ति तिथियां और बैच नंबर जोड़ने की अनुमति देती है:
+
+-   [Shopify सूचनाएं](https://www.shopify.com/admin/settings/notifications) (डिफ़ॉल्ट रूप से यह ऑर्डर पुष्टि ईमेल पर लागू नहीं होता क्योंकि ईमेल बैच असाइन होने से पहले ही भेज दिया जाता है)
+-   [Order Printer](https://apps.shopify.com/order-printer) और [Shopify Order Printer](https://apps.shopify.com/shopify-order-printer)
+-   [Order Printer Pro](https://apps.shopify.com/order-printer-pro)
+-   [Multi-Label Barcodes App](https://apps.shopify.com/multi-label-barcodes)
+-   और भी बहुत कुछ!
+
+शुरू करने के लिए आपको <Link path="/settings#orders">सेटिंग्स पेज से</Link> `तृतीय-पक्ष ऐप एकीकरण के लिए ऑर्डर में "अतिरिक्त विवरण" प्रविष्टि बनाएं` चुनकर ऑर्डर नोट एट्रिब्यूट सक्षम करने होंगे। सक्षम होने के बाद नीचे अपने एकीकरण के लिए कोड स्निपेट जनरेट करें।
+
+## कोड स्निपेट
+
+परिणामी कोड स्निपेट को आपके एकीकरण के उपयुक्त Liquid टेम्प्लेट में उस स्थान पर जोड़ा जा सकता है जहां आप समाप्ति डेटा प्रदर्शित करना चाहते हैं। यह स्निपेट समाप्ति डेटा प्रदर्शित करने के लिए मौजूदा टेम्प्लेट **के साथ** काम करता है; यह उसे बदलने के लिए नहीं है।
+
+यदि आपको सूची में अपना एकीकरण दिखाई नहीं देता है और आपको सहायता की आवश्यकता है, तो कृपया सहायता टीम से संपर्क करें।
+
+<SnippetGenerator />
+
+### यदि आपका एकीकरण सूचीबद्ध नहीं है
+
+```liquid
+{% comment %}
+  Code for the Product Expiration Dates app to display a product's expiration date and related
+  informtion in notifications, order printing, & packing slips.
+
+  If you want to hide the expiration date until it's close to a particular number of days
+  set the expires_window_days variable below to the number of desired days instead of blank.
+  For example:
+
+    {% assign expires_window_days = 30 %}
+
+  For assistance contact support at help@screenstaring.com
+{% endcomment %}
+
+{% assign expires_window_days = blank %}
+
+{% capture key %}Expiration Dates {{ line_item.sku }}{% endcapture %}
+{% if attributes[key] != blank %}
+    {% assign batches = attributes[key] | split: "|" %}
+    {% for batch in batches %}
+        {% assign batch_data = batch | split: "," %}
+        {% assign expires_date = batch_data[0] %}
+        {% assign expires_qty = batch_data[1] %}
+        {% assign expires_batch = batch_data[2] %}
+
+        {% assign now = "now" | date: "%s" %}
+        {% assign seconds_in_a_day = 86400 %}
+        {% assign expires_at = expires_date | date: "%s" | plus: seconds_in_day | minus: 1 %}
+        {% assign diff = expires_at | minus: now | divided_by: seconds_in_a_day %}
+        {% assign show_date = false %}
+
+        {% if expires_window_days == blank  %}
+          {% assign show_date = true %}
+        {% elsif diff >= 0 and diff < expires_window_days %}
+          {% assign show_date = true %}
+        {% endif %}
+
+        {% if show_date %}
+          {% comment %}
+            The date format can be adjust by changing the '%d/%m/%Y' portion below
+            to the desired date format codes. See: https://shopify.dev/api/liquid/filters#date
+            To use a tranlated date see: https://shopify.dev/docs/storefronts/themes/architecture/locales/storefront-locale-files
+          {% endcomment %}
+          Expires:
+          {{ expires_date | date: "%d/%m/%Y" }}
+
+          {% comment %}
+            Remove the following if you do not want the quantity and batch name displayed
+          {% endcomment %}
+          ({{ expires_qty }})
+          {% if expires_batch != blank %}
+              {{ expires_batch }}
+          {% endif %}
+        {% endif %}
+    {% endfor %}
+{% endif %}
+```
+
+आपको अपने मौजूदा कोड में उपयोग किए गए वेरिएबल से मिलान करने के लिए `line_item` या `line` वेरिएबल को बदलना पड़ सकता है।
+
+तारीख का प्रारूप [Liquid `date` फ़िल्टर](https://shopify.dev/api/liquid/filters#date) पर आधारित है। वांछित तारीख प्रारूप कोड का उपयोग करने के लिए `"%d/%m/%Y"` भाग को बदलकर इसे समायोजित किया जा सकता है। कोड की सूची के लिए `date` फ़िल्टर के दस्तावेज़ देखें। अनूदित तारीख का उपयोग करने के लिए [अपनी थीम की लोकेल फ़ाइलों से](https://shopify.dev/docs/storefronts/themes/architecture/locales/storefront-locale-files) एक तारीख प्रारूप निर्दिष्ट करें। उदाहरण के लिए, यदि `month_day_year` प्रारूप मौजूद है (जो हो सकता है), तो आप उपरोक्त स्निपेट में इसे:
+
+```liquid
+{{ expires_date | date: "%d/%m/%Y" }}
+```
+
+बदलकर यह कर सकते हैं:
+
+```liquid
+{{ expires_date | date: format: "month_day_year" }}
+```
+
+## तकनीकी विवरण
+
+प्रत्येक लाइन आइटम के लिए ऑर्डर में एक एट्रिब्यूट जोड़ा जाएगा। एट्रिब्यूट का नाम `"Expiration Dates [ID]"` होगा जहां `[ID]` लाइन आइटम का SKU, बारकोड या Shopify वेरिएंट आईडी है। किसका उपयोग किया जाएगा यह आपके स्टोर के सेटअप पर निर्भर करता है। यदि आप SKU का उपयोग करते हैं तो यह हमेशा SKU होगा। यदि आप केवल बारकोड का उपयोग करते हैं तो यह बारकोड होगा, आदि...
+
+एट्रिब्यूट का मान एक अल्पविराम से अलग की गई (comma-separated) स्ट्रिंग होती है जिसमें असाइन की गई समाप्ति तिथि, मात्रा और बैच नंबर शामिल होते हैं:
+
+```
+2023-04-22,2,BATCH-NUMBER
+```
+
+यदि किसी लाइन आइटम के लिए एक से अधिक असाइनमेंट हैं, तो प्रत्येक असाइनमेंट को पाइप वर्ण (`|`) द्वारा अलग किया जाएगा:
+
+```
+2023-04-22,2,BATCH-NUMBER-1|2023-12-25,1,BATCH-NUMBER-2
+```

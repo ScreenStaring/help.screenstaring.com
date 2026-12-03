@@ -1,0 +1,54 @@
+---
+description: "ऑर्डर ब्लॉक या अतिरिक्त विवरण अनुभाग का उपयोग करके Shopify एडमिन में किसी ऑर्डर को असाइन की गई समाप्ति तिथियां और बैच नंबर देखें।"
+sidebar_position: 15
+---
+
+import Link from '@site/src/components/ProductExpirationDates/Link';
+
+# Shopify में ऑर्डर की समाप्ति तिथियां और बैच नंबर देखना
+
+[Shopify एडमिन में ऑर्डर के पेज](https://help.shopify.com/hi/manual/orders/manage-orders#view-an-order) से किसी ऑर्डर को असाइन किए गए बैच नंबर और समाप्ति तिथियां देखने के कई तरीके हैं।
+
+## एडमिन ब्लॉक
+
+ऑर्डर पेज पर *Expiration Dates* ब्लॉक जोड़ना:
+
+1.  [Shopify एडमिन](https://help.shopify.com/hi/manual/orders/manage-orders#view-an-order) में अपना ऑर्डर खोलें
+2.  ऑर्डर के पेज पर नीचे स्क्रॉल करें और "ब्लॉक जोड़ें" ("Add block") चुनें:
+
+    <img src="/product-expiration-dates/shopify/images/admin-orders-add-block.jpg" width="700" alt="Shopify एडमिन में Expiration Dates ब्लॉक चुनें" />
+
+3.  पॉपअप मेनू से "Expiration Dates" चुनें
+4.  यदि ऑर्डर के लाइन आइटम को कोई समाप्ति तिथियां असाइन की गई हैं, तो यह उन्हें दिखाएगा। ध्यान दें कि केवल **11 सितंबर 2026 के बाद** के ऑर्डर की तिथियां ही दिखाई जाएंगी:
+
+    <img src="/product-expiration-dates/shopify/images/admin-orders-batches-block.jpg" width="700" alt="Shopify एडमिन में दिखाई गईं समाप्ति तिथियां" />
+
+5.  ब्लॉक को हमेशा ऑर्डर पेज पर दिखाई देने के लिए पिन आइकन पर क्लिक करें:
+
+    <img src="/product-expiration-dates/shopify/images/admin-orders-pin-block.jpg" width="700" alt="Expiration Dates ब्लॉक को Shopify एडमिन में पिन करें" />
+
+## अतिरिक्त विवरण अनुभाग
+
+ऑर्डर पेज पर *अतिरिक्त विवरण* (*Additional details*) अनुभाग के अंतर्गत बैच नंबर जोड़े जा सकते हैं:
+
+1.  ऐप की सेटिंग्स में <Link path="/settings#orders">ऑर्डर टैब</Link> पर जाएं
+1.  `ऑर्डर के इन्वेंट्री बैचों के साथ ऑर्डर में "अतिरिक्त विवरण" प्रविष्टि बनाएं` चुनें
+1.  सेव करने के लिए <kbd>अपडेट करें</kbd> बटन पर क्लिक करें
+
+नए ऑर्डर के लिए इन्वेंट्री बैच अब Shopify एडमिन में ऑर्डर के *अतिरिक्त विवरण* अनुभाग में जोड़ दिए जाएंगे:
+
+   <img src="/product-expiration-dates/shopify/images/admin-order-additional-details.jpg" width="400" alt="Shopify एडमिन में ऑर्डर के लिए इन्वेंट्री बैच असाइनमेंट" />
+
+निम्नलिखित जानकारी शामिल की जाती है:
+
+- `PB123`: लाइन आइटम का SKU
+- `B9001`: लाइन आइटम को असाइन किया गया बैच नंबर
+- `(2)`: मात्रा
+
+## ऐप में ऑर्डर देखना
+
+ऐप में किसी ऑर्डर का पेज खोलने के लिए:
+
+1.  Shopify एडमिन में अपना ऑर्डर खोलें
+2.  ऑर्डर के पेज पर "अधिक कार्रवाइयां" ("More actions") चुनें
+3.  "Expiration Dates" चुनें

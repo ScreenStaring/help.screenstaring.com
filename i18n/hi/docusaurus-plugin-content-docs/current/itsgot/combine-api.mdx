@@ -1,0 +1,101 @@
+---
+description: "भोजन के घटकों से पोषण लेबल बनाएं: प्रत्येक घटक की पोषण जानकारी एक बार दर्ज करें, फिर चयनित वैरिएंट को एक लेबल में मिलाने के लिए Combine API का उपयोग करें।"
+sidebar_position: 7
+---
+
+import Link from '@site/src/components/ItsGot/Link';
+
+# लेबल जनरेट करने के लिए भोजन घटकों को संयोजित करना
+
+
+यदि आपकी तैयार भोजन (prepared meals) या रेस्तरां की साइट है, तो आप अपने भोजन के घटकों को एक ही बार दर्ज करना चाहेंगे, और ग्राहक के चयन के आधार पर एक लेबल प्रदर्शित करना चाहेंगे। उदाहरण के लिए, यदि आप कार्बोहाइड्रेट के साथ प्रोटीन की पेशकश करते हैं, तो आप इनमें से प्रत्येक के चयन के आधार पर एक लेबल जनरेट करना चाहेंगे। यदि उपयोगकर्ता चिकन और चावल चुनता है, तो लेबल में चिकन और चावल के संयुक्त पोषक तत्व होने चाहिए। यदि वे चिकन और बेक्ड आलू चुनते हैं, तो लेबल में चिकन और बेक्ड आलू के संयुक्त पोषक तत्व होने चाहिए। आदि।
+
+इसे निम्नलिखित चरणों के माध्यम से प्राप्त किया जा सकता है:
+
+1. [ऐसे लेबल बनाएं जो किसी Shopify उत्पाद से संबद्ध नहीं हैं](#combine-api-create-component-label)
+2. [पैरेंट Shopify उत्पाद के लिए एक लेबल बनाएं](#combine-api-create-product-label)
+3. [अपनी साइट पर Combine API कोड जोड़ें](#combine-api-add-code)
+
+## ऐसे लेबल बनाएं जो किसी Shopify उत्पाद से संबद्ध नहीं हैं {/* #combine-api-create-component-label */}
+
+भोजन घटकों का उपयोग करने में सक्षम होने के लिए आपको *Shopify उत्पाद से संबद्ध नहीं है* चेक करके एक लेबल बनाना होगा:
+
+<img src="/itsgot/shopify/images/combine-api-not-associated-with-product.jpg" alt="Shopify उत्पाद से संबद्ध नहीं है" />
+
+*नाम* के लिए, भोजन घटक का नाम *बिल्कुल वैसा ही* दर्ज करें जैसा वह आपकी साइट पर दिखाई देता है, उदाहरण के लिए *Sweet Potato Fries (Large)*।
+इसके बाद पोषण संबंधी जानकारी दर्ज करें और लेबल सहेजें।
+
+## पैरेंट Shopify उत्पाद के लिए एक लेबल बनाएं {/* #combine-api-create-product-label */}
+
+यदि उत्पाद एक बंडल या कंटेनर है, अर्थात ऐसी चीज़ जिसमें पोषण डेटा नहीं होता है, उदाहरण के लिए *10 day lunch plan*, तो आप इस भाग को छोड़ सकते हैं।
+यदि उत्पाद कोई व्यंजन या भोजन घटक है, तो आपको उसके लिए भी पोषण संबंधी जानकारी दर्ज करनी होगी।
+
+इस स्थिति में आपको *Shopify उत्पाद से संबद्ध नहीं है* को चेक नहीं करना चाहिए। इसके बजाय उत्पाद के नाम के शुरुआती कुछ वर्ण दर्ज करें,
+सूची से उसे चुनें, और पोषण संबंधी जानकारी दर्ज करके सहेजें।
+
+## अपनी साइट पर Combine API कोड जोड़ें {/* #combine-api-add-code */}
+
+एक बार जब आप ऐप में पोषण संबंधी जानकारी दर्ज कर लेते हैं, तो आपको ग्राहक के चयन के आधार पर लेबल प्राप्त करने और सम्मिलित करने के लिए अपनी साइट पर कोड जोड़ना होगा।
+इस कोड को चयनित वैरिएंट प्राप्त करने होंगे और उन्हें It's Got के Combine API में पास करना होगा। इसमें दो चरण शामिल हैं:
+
+### 1. Combine API और स्निपेट लोड करें
+
+यह स्निपेट <Link path="/settings/edit#combine-api-snippet">सेटिंग्स पृष्ठ</Link> पर मिल सकता है। इस स्निपेट को जहाँ भी रखा जाएगा, लेबल वहीं दिखाया जाएगा। इसे आपकी साइट पर कहीं भी डाला जा सकता है। [यह उदाहरण](/docs/itsgot/adding-labels/embed-code) देखें।
+
+### 2. चयनित वैरिएंट प्राप्त करें और Combine API कॉल करें
+
+यही ऊपर चरण 1 में जोड़े गए स्निपेट में चयनित वैरिएंट के आधार पर लेबल लोड करेगा।
+चयनित वैरिएंट कैसे प्राप्त करें, यह आपकी थीम पर निर्भर करता है। इसका कोई एक सार्वभौमिक समाधान नहीं है।
+आप मार्गदर्शन के लिए [सहायता से संपर्क करें](https://screenstaring.com/#contact) का उपयोग कर सकते हैं, लेकिन पहले [नीचे दिया गया उदाहरण](#combine-api-example) आज़माएं।
+
+Combine API के लिए निम्नलिखित JavaScript कॉल करना आवश्यक है:
+
+`ItsGot.combine(components, options)`
+
+| आर्ग्यूमेंट | विवरण |
+| ----------- | ----------- |
+| `components` | उन भोजन घटकों वाले स्ट्रिंग्स का एक ऐरे (array) जिनके लिए लेबल बनाया जाना है। ये मान वर्तमान में चयनित वैरिएंट से आएंगे। |
+| `options`   | वैकल्पिक। एक ऑब्जेक्ट जिसमें निम्नलिखित प्रॉपर्टी हो सकती हैं: |
+|             | `format` - रेंडर करने के लिए लेबल का प्रारूप। डिफ़ॉल्ट `us:2016:nutrition_facts:emblems` है। अन्य समर्थित प्रारूप हैं: `ca:legacy:nutrition_facts:vertical`, `de:eu:nutrition_facts:vertical`, `dk:eu:nutrition_facts:vertical`, `se:eu:nutrition_facts:vertical`, `uk:eu:nutrition_facts:vertical`, `us:2016:nutrition_facts:tabular`, `us:2016:nutrition_facts:vertical`, `us:legacy:nutrition_facts:vertical`, `us:legacy:supplement_facts:vertical_columns`, `us:legacy:supplement_facts:vertical`, `us:2016:supplement_facts:vertical_columns`, और `us:2016:supplement_facts:vertical` |
+|             | `only` - प्रदर्शित करने के लिए पोषक तत्वों का एक ऐरे। निर्दिष्ट होने पर केवल दिए गए पोषक तत्वों के पोषण मान दिखाए जाएंगे, जैसे `sodium`, `calories`। केवल `us:2016:nutrition_facts:emblems` प्रारूप के लिए मान्य। |
+
+### Combine API उदाहरण {/* #combine-api-example */}
+
+इसे उत्पाद के विवरण में या उपयुक्त Liquid फ़ाइल में उस स्थान पर जोड़ें जहाँ आप लेबल दिखाना चाहते हैं
+(ध्यान दें कि आपके खाते के लिए स्निपेट <Link path="/settings/edit#combine-api-snippet">सेटिंग्स पृष्ठ</Link> पर मिल सकता है):
+
+```html
+<script async="async" src="//itsgot.com/embed.js"></script>
+<div data-itsgot-user="YOUR_ID" data-itsgot-combine></div>
+```
+
+फिर, इसे उत्पाद (या समान) Liquid टेम्पलेट में जोड़ें:
+
+```html
+<script>
+  document.addEventListener('DOMContentLoaded', _ => {
+    // ====================
+    // NOTICE: getSelectedVariants() is an example and will not work with all Shopify themes.
+    // How to get the selected variants is dependent on your theme. There is no one-size-fits-all solution.
+    // ====================
+    function getSelectedVariants() {
+      return document.querySelectorAll('[class^=single-option-selector]');
+    }
+
+    function showLabel() {
+      const components = [];
+
+      getSelectedVariants().forEach(element => {
+        if(element.value) components.push(element.value);
+      });
+
+      ItsGot.combineLabels(components, {
+        format: 'us:2016:nutrition_facts:emblems',
+        only: ['calories', 'protein', 'total carbohydrate', 'total fat', 'dietary fiber', 'total sugars']
+      });
+    }
+
+    getSelectedVariants().forEach(element => element.addEventListener('change', showLabel));
+  });
+</script>
+```

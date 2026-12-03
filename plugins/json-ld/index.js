@@ -48,11 +48,23 @@ const LOCALES = {
     description:
       "Dokumentation und Support für die Shopify-Apps von ScreenStaring: It's Got (Nährwert- und Nahrungsergänzungsmittel-Etiketten) und Product Expiration Dates (Mindesthaltbarkeitsdaten, Chargennummern und Bestandsverwaltung für verderbliche Produkte).",
   },
+  hi: {
+    prefix: '/hi',
+    htmlLang: 'hi',
+    description:
+      "ScreenStaring के Shopify ऐप्स के लिए दस्तावेज़ीकरण और सहायता: It's Got (पोषण तथ्य और सप्लीमेंट लेबल) और Product Expiration Dates (समाप्ति तिथियाँ, बैच नंबर और खराब होने वाले उत्पादों की इन्वेंट्री)।",
+  },
   ja: {
     prefix: '/ja',
     htmlLang: 'ja',
     description:
       "ScreenStaringのShopifyアプリ「It's Got」（栄養成分表示・サプリメントラベル）および「Product Expiration Dates」（賞味・消費期限、バッチ番号、生鮮在庫管理）のドキュメントとサポート。",
+  },
+  nl: {
+    prefix: '/nl',
+    htmlLang: 'nl',
+    description:
+      "Documentatie en ondersteuning voor de Shopify-apps van ScreenStaring: It's Got (voedingswaarde- en supplementlabels) en Product Expiration Dates (vervaldatums, batchnummers en voorraadbeheer voor bederfelijke producten).",
   },
   tr: {
     prefix: '/tr',

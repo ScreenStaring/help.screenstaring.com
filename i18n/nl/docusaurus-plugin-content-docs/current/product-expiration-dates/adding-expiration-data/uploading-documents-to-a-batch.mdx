@@ -1,0 +1,67 @@
+---
+description: "Documenten uploaden naar een voorraadbatch: koppel analysecertificaten (COA's), biologische certificeringen en veiligheidsbladen via PDF's of afbeeldingen."
+sidebar_position: 2
+---
+
+import Link from '@site/src/components/ProductExpirationDates/Link';
+import ShopifyCurrentTheme from '@site/src/components/ShopifyCurrentTheme';
+
+# Documenten uploaden naar een batch
+
+***Ondersteuning voor het uploaden van documenten is niet beschikbaar in het <Link path="/charges/recurring/new">Basic-abonnement</Link>***
+
+Koppel analysecertificaten (COA's), biologische certificeringen, houdbaarheidsgegevens, veiligheids-/regelgevingsbladen en meer aan de voorraadbatches van je producten.
+Aan elke batch kunnen meerdere documenten worden toegevoegd. Geüploade documenten voor een batch worden automatisch gekoppeld aan bestellingen en zijn te bekijken op de bestelpagina in de app.
+
+Zo upload je een document:
+
+1. Ga in de app naar de <Link path="/inventory_expiration_date_allocations">pagina Voorraadbatches</Link>
+1. Zoek het product naar de batches waarvan je documenten wilt uploaden
+1. Zoek op het tabblad Batches de gewenste batch
+1. Klik op "Bekijken" > "Documenten"
+1. Klik op het bestandskiesveld en selecteer de documenten die je wilt uploaden
+
+De geselecteerde documenten zijn nu gekoppeld aan de batch.
+
+## Batchdocumenten toevoegen aan productpagina's
+
+Batchdocumenten kunnen aan productpagina's worden toegevoegd en toegankelijk worden gemaakt voor bezoekers via onze integratie met de [Shopify-thema-editor](https://help.shopify.com/nl/manual/online-store/themes/customizing-themes/theme-editor/using-the-theme-editor#access-the-theme-editor). Hiermee kun je [een sectie of blok](https://help.shopify.com/nl/manual/online-store/themes/customizing-themes/theme-editor/using-the-theme-editor#sections-and-blocks) toevoegen waarmee klanten beschikbare batchdocumenten voor het betreffende product kunnen bekijken.
+
+Alleen documenten met openbare zichtbaarheid worden weergegeven. Je stelt openbare zichtbaarheid in wanneer je de documenten van een batch in de app bekijkt door bij het veld "Zichtbaarheid" de optie "Openbaar" te selecteren.
+
+Documenten die gekoppeld zijn aan batches die niet langer verkrijgbaar zijn, worden niet weergegeven.
+
+Zo voeg je batchdocumenten toe aan je productpagina's:
+
+1.  <ShopifyCurrentTheme>Open je thema</ShopifyCurrentTheme> in de Shopify-thema-editor
+1.  Selecteer het productsjabloon in de thema-editor:
+
+    <img src="/product-expiration-dates/shopify/images/theme-editor-select-template.jpg" height="500" alt="Themasjabloon selecteren" />
+
+1.  Kies de gewenste weergavelocatie binnen het productsjabloon door je muisaanwijzer boven het gewenste invoeggebied te houden:
+
+    <img src="/product-expiration-dates/shopify/images/theme-editor-add-block-button.jpg" height="500" alt="Knop Blok toevoegen" />
+
+1.  Klik op de knop om een blok toe te voegen en selecteer *Inventory Batch Documents* in het gedeelte *Apps*:
+
+    <img src="/product-expiration-dates/shopify/images/theme-editor-add-documents-block.jpg" height="500" alt="Knop om het app-blok Expiration Dates toe te voegen" />
+
+1.  Hiermee wordt een blok *Inventory Batch Documents* toegevoegd aan het productsjabloon:
+
+    <img src="/product-expiration-dates/shopify/images/theme-editor-documents-block-added.jpg" height="500" alt="App-blok Expiration Dates toegevoegd" />
+
+1.  Klik op het blok om de configuratieopties te openen. Houd er rekening mee dat een documentbeschrijving kan worden toegevoegd via het veld "Beschrijving" wanneer je de documenten van een batch in de app bekijkt.
+
+1.  Klik op <kbd>Opslaan</kbd>
+
+Bezoekers kunnen nu documenten bekijken die gekoppeld zijn aan de huidige voorraadbatch(es) van het product.
+
+## Batchdocumenten van een bestelregelartikel bekijken
+
+Zo bekijk je de documenten die horen bij de batches die aan een bestelregelartikel zijn toegewezen:
+
+1. Ga in de app naar de <Link path="/order_line_items">pagina Bestellingen</Link>
+1. Zoek de bestelling waarvan je de geüploade documenten wilt bekijken
+1. Klik op de bestelling en zoek het gewenste bestelregelartikel
+1. Klik op "Acties" > "Documenten bekijken"
+1. Klik op de naam van het document dat je wilt openen

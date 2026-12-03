@@ -95,6 +95,17 @@ const LOCALES = {
     fullTextSummary:
       'Alle Dokumentationsseiten in einer einzigen Datei, für KI-Assistenten und zum Offline-Lesen.',
   },
+  hi: {
+    prefix: '/hi',
+    docsDir: 'i18n/hi/docusaurus-plugin-content-docs/current',
+    description:
+      "ScreenStaring के Shopify ऐप्स के लिए दस्तावेज़ीकरण और सहायता: It's Got (पोषण तथ्य और सप्लीमेंट लेबल) और Product Expiration Dates (समाप्ति तिथियाँ, बैच नंबर और खराब होने वाले उत्पादों की इन्वेंट्री)।",
+    otherLanguagesTitle: 'अन्य भाषाएँ',
+    supportTitle: 'सहायता',
+    fullTextLink: 'संपूर्ण दस्तावेज़ पाठ',
+    fullTextSummary:
+      'AI सहायकों और ऑफ़लाइन पढ़ने के लिए सभी दस्तावेज़ीकरण पृष्ठ एक ही फ़ाइल में।',
+  },
   ja: {
     prefix: '/ja',
     docsDir: 'i18n/ja/docusaurus-plugin-content-docs/current',
@@ -105,6 +116,17 @@ const LOCALES = {
     fullTextLink: 'ドキュメント全文',
     fullTextSummary:
       'AIアシスタントおよびオフライン閲覧向けに、すべてのドキュメントページを1つのファイルにまとめたものです。',
+  },
+  nl: {
+    prefix: '/nl',
+    docsDir: 'i18n/nl/docusaurus-plugin-content-docs/current',
+    description:
+      "Documentatie en ondersteuning voor de Shopify-apps van ScreenStaring: It's Got (voedingswaarde- en supplementlabels) en Product Expiration Dates (vervaldatums, batchnummers en voorraadbeheer voor bederfelijke producten).",
+    otherLanguagesTitle: 'Andere talen',
+    supportTitle: 'Ondersteuning',
+    fullTextLink: 'Volledige documentatietekst',
+    fullTextSummary:
+      'Alle documentatiepagina\'s in één bestand, voor AI-assistenten en offline lezen.',
   },
   tr: {
     prefix: '/tr',
@@ -135,7 +157,9 @@ const LOCALE_NAMES = {
   en: 'English',
   es: 'Español',
   fr: 'Français',
+  hi: 'हिन्दी',
   ja: '日本語',
+  nl: 'Nederlands',
   'pt-BR': 'Português (Brasil)',
   'pt-PT': 'Português (Portugal)',
   tr: 'Türkçe',

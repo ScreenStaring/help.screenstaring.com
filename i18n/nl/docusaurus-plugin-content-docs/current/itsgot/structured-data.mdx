@@ -1,0 +1,65 @@
+---
+description: "Voeg Schema.org-voedingswaarde-informatie toe als Shopify-variantmetavelden en genereer gestructureerde JSON-LD-gegevens op productpagina's voor betere SEO."
+sidebar_position: 8
+---
+
+import Link from '@site/src/components/ItsGot/Link';
+import StructuredDataAppEmbedLink from '@site/src/components/ItsGot/StructuredDataAppEmbedLink';
+
+# Gestructureerde gegevens gebruiken voor betere SEO en AIO
+
+Gestructureerde gegevens voegen op de achtergrond productinformatie toe aan de pagina's van je winkel, zodat zoekmachines en AI-assistenten belangrijke gegevens zoals prijzen, voorraad en producteigenschappen direct kunnen begrijpen.
+Zo kunnen zoekplatformen opvallende uitgebreide resultaten (*Rich Snippets*) tonen en AI-systemen je producten nauwkeurig aanhalen in antwoorden, wat zorgt voor een betere zichtbaarheid en hogere doorklikratio's.
+
+It's Got kan voedingswaardegegevens uitvoeren als onderdeel van de gestructureerde gegevens van je product. Als je onze functie voor productrecensies gebruikt, worden de recensiegegevens eveneens meegenomen.
+
+## Shopify
+
+Shopify-gebruikers moeten in hun thema <StructuredDataAppEmbedLink>de app-insluiting *Gestructureerde gegevens voor SEO* inschakelen</StructuredDataAppEmbedLink>. Zodra deze is ingeschakeld, worden de gestructureerde product- en variantgegevens van de app automatisch op productpagina's geplaatst.
+
+### Product-ID's {/* #product-identifiers */}
+
+Met ID's (*identifiers*) worden verschillende fragmenten met gestructureerde gegevens aan elkaar gekoppeld.
+Als je Shopify-thema al gestructureerde productgegevens bevat, wordt de voedingswaarde- en/of recensie-informatie uit de app daar normaal gesproken automatisch aan gekoppeld.
+Gebeurt dat niet automatisch, dan moet je zelf opgeven welke ID moet worden gebruikt.
+
+Met de [Test voor uitgebreide resultaten](https://search.google.com/test/rich-results) van Google kun je controleren of je handmatig een ID moet instellen:
+
+1. Ga naar de [Test voor uitgebreide resultaten](https://search.google.com/test/rich-results)
+1. Voer de URL van een productpagina in
+1. Klik op "URL testen"
+
+Als je ziet dat je product meer dan één keer wordt vermeld:
+
+<div>
+  <img src="/itsgot/images/rich-text-results-different-id.jpg" width="700" alt="Google Test voor uitgebreide resultaten met verschillende JSON-LD-ID's"/>
+</div>
+
+Dan moet je [de product-ID in de app configureren](#setting-a-default-product-identifier).
+
+### Een standaard product-ID instellen {/* #setting-a-default-product-identifier */}
+
+Het instellen van een product-ID is alleen nodig als je niet de [standaard product-/variant-ID van Shopify](#product-identifiers) gebruikt.
+
+Om een product-ID in de app in te stellen, moet je eerst achterhalen welke ID je thema op dit moment gebruikt:
+
+1. Ga naar de [Test voor uitgebreide resultaten van Google](https://search.google.com/test/rich-results)
+1. Voer de URL van een productpagina in
+1. Klik op "URL testen"
+1. Klik op de resultatenpagina op de naam van het product. Zie je de naam van je product niet direct, klik dan eerst op "Productfragmenten"
+1. Zoek onder de naam van het product de vermelding "id":
+   <div>
+     <img src="/itsgot/images/rich-text-results-id.jpg" width="700" alt="JSON-LD-ID in de Google Test voor uitgebreide resultaten"/>
+   </div>
+1. Hier is je ID `#product-ID`, waarbij `ID` het productnummer in Shopify is. Het domeingedeelte (`https://example.com`) kun je negeren.
+1. Ga naar het tabblad <Link path="/settings/edit#structured_data">*Gestructureerde gegevens* op de instellingenpagina</Link>
+1. Voer in het veld *Product-ID* het volgende in: `#product-{{product_id}}`
+1. Klik op <kbd>Opslaan</kbd>
+
+Nu sluiten de door de app gegenereerde gestructureerde gegevens aan op de bestaande uitvoer van je thema.
+
+Voor varianten kun je dezelfde stappen herhalen (bij het veld *Variant-ID*), maar gebruik in dat geval niet de eerste vermelding van "id" in de Test voor uitgebreide resultaten, maar de vermelding onder "hasVariant":
+
+<div>
+  <img src="/itsgot/images/rich-text-results-variant-id.jpg" width="700" alt="JSON-LD-variant-ID in de Google Test voor uitgebreide resultaten"/>
+</div>

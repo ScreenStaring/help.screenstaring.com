@@ -1,0 +1,228 @@
+---
+description: "Product Expiration Dates API से प्रोग्रामेटिक रूप से इन्वेंट्री बैच प्रबंधित करें: SKU, बारकोड या वेरिएंट आईडी द्वारा समाप्ति तिथियां और मात्राएं क्वेरी या सेट करें।"
+sidebar_position: 1
+---
+
+# इन्वेंट्री बैच
+
+## एट्रिब्यूट
+
+-   `id` - इन्वेंट्री बैच के लिए Product Expiration Dates ऐप आईडी (स्थानों और इन्वेंट्री के लिए भी उपयोग की जाती है)
+-   `expires` - `YYYY-MM-DD` प्रारूप में समाप्ति तिथि
+-   `quantity` - बैच में उपलब्ध मात्रा
+-   `batch_number` - बैच नंबर
+-   `location` - वह स्थान जहां बैच संग्रहीत है। इसमें इसकी Product Expiration Dates ऐप आईडी (`id`), Shopify लोकेशन आईडी (`external_id`), और स्थान का नाम (`name`) शामिल हैं
+-   `inventory` - उत्पाद/वेरिएंट इन्वेंट्री विवरण। इसमें इसकी Product Expiration Dates ऐप आईडी (`id`), SKU (`sku`), बारकोड (`barcode`), Shopify वेरिएंट आईडी (`variant_id`), और Shopify उत्पाद आईडी (`product_id`) शामिल हैं
+
+## API एंडपॉइंट
+
+### GET `/api/inventories/expiration_dates`
+
+किसी उत्पाद या वेरिएंट के लिए इन्वेंट्री बैच प्राप्त करें। अनुरोधों के लिए उत्पाद या वेरिएंट पहचानकर्ता आवश्यक है: `sku`, `barcode`, या `variant_id`।
+
+**क्वेरी पैरामीटर:**
+
+-   `sku` - वेरिएंट का SKU (वैकल्पिक)
+-   `barcode` - वेरिएंट का बारकोड (वैकल्पिक)
+-   `variant_id` - Shopify वेरिएंट आईडी; यदि उत्पाद का कोई वेरिएंट नहीं है तो डिफ़ॉल्ट वेरिएंट की आईडी का उपयोग करें (वैकल्पिक)
+-   `external_location_id` - परिणामों को Shopify लोकेशन आईडी से फ़िल्टर करें (वैकल्पिक)
+
+**curl का उपयोग करते हुए उदाहरण:**
+
+```bash
+curl -H "X-API-Key: YOUR_API_KEY" https://apps.screenstaring.com/ed/api/inventories/expiration_dates?sku=PRODUCT-SKU
+```
+
+**प्रतिक्रिया (200 OK):**
+
+```json
+[
+  {
+    "id": 1,
+    "expires": "2026-12-31",
+    "quantity": 10,
+    "batch_number": "BATCH-001",
+    "location": {
+      "id": 10,
+      "external_id": "123456",
+      "name": "Main Warehouse"
+    },
+    "inventory": {
+      "id": 789,
+      "sku": "PRODUCT-SKU",
+      "barcode": "0123456789012",
+      "variant_id": "456789",
+      "product_id": "123456"
+    }
+  },
+  {
+    "id": 2,
+    "expires": "2027-01-15",
+    "quantity": 20,
+    "batch_number": "BATCH-002",
+    "location": {
+      "id": 10,
+      "external_id": "123456",
+      "name": "Main Warehouse"
+    },
+    "inventory": {
+      "id": 789,
+      "sku": "PRODUCT-SKU",
+      "barcode": "0123456789012",
+      "variant_id": "456789",
+      "product_id": "123456"
+    }
+  }
+]
+```
+
+### POST `/api/inventories/expiration_dates`
+
+कोई इन्वेंट्री बैच बनाएं या अपडेट करें। अनुरोधों के लिए उत्पाद या वेरिएंट पहचानकर्ता (`sku`, `barcode`, या `variant_id`) आवश्यक है। अपडेट SKU/बारकोड के साथ इनमें से किसी एक के संयोजन पर आधारित होते हैं: a) समाप्ति तिथि और स्थान या b) बैच नंबर और स्थान। अन्यथा, एक नया बैच बनाया जाता है।
+
+**अनुरोध पैरामीटर:**
+
+-   `sku` - वेरिएंट का SKU (वैकल्पिक)
+-   `barcode` - वेरिएंट का बारकोड (वैकल्पिक)
+-   `variant_id` - Shopify वेरिएंट आईडी; यदि उत्पाद का कोई वेरिएंट नहीं है तो डिफ़ॉल्ट वेरिएंट की आईडी का उपयोग करें (वैकल्पिक)
+-   `expires` - समाप्ति तिथि, **`YYYY-MM-DD` प्रारूप में होनी चाहिए** (आवश्यक)
+-   `quantity` - उपलब्ध मात्रा (आवश्यक)
+-   `batch_number` - बैच नंबर (वैकल्पिक)
+-   `external_location_id` - Shopify लोकेशन आईडी (यदि `location_id` प्रदान नहीं किया गया है तो आवश्यक)
+-   `location_id` - Product Expiration Dates ऐप स्थान आईडी (यदि `external_location_id` प्रदान नहीं किया गया है तो आवश्यक)
+-   `inventory_batch_assignment_event` - ऑर्डर को इन्वेंट्री बैच कब असाइन करें। केवल उत्पाद बनाते समय मान्य। या तो `"order_placed"` या `"order_item_fulfilled"`। यदि आप [इन्वेंट्री पुश](/docs/product-expiration-dates/inventory-push) का उपयोग कर रहे हैं तो यह हमेशा `"order_placed"` होगा।
+-   `invoice_number` - इनवॉइस नंबर (वैकल्पिक)
+-   `lot_number` - लॉट नंबर (वैकल्पिक)
+-   `manufactured_at` - निर्माण तिथि, **`YYYY-MM-DD` प्रारूप में होनी चाहिए** (वैकल्पिक)
+-   `received_at` - प्राप्ति तिथि, **`YYYY-MM-DD` प्रारूप में होनी चाहिए** (वैकल्पिक)
+-   `comments` - मुक्त-प्रारूप टिप्पणियां (वैकल्पिक)
+-   `batch_unit_cost` - बैच के लिए इकाई लागत (वैकल्पिक)
+
+**curl का उपयोग करते हुए उदाहरण:**
+
+```bash
+curl -X POST -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
+    "sku": "PRODUCT-SKU",
+    "barcode": "0123456789012",
+    "expires": "2026-12-31",
+    "quantity": 10,
+    "batch_number": "BATCH-001",
+    "id": "9876",
+    "external_location_id": "123456"
+  }' "https://apps.screenstaring.com/ed/api/inventories/expiration_dates"
+```
+
+**प्रतिक्रिया (200 OK):**
+
+```json
+{
+  "id": 1,
+  "expires": "2026-12-31",
+  "quantity": 10,
+  "batch_number": "BATCH-001",
+  "location": {
+    "id": "9876",
+    "external_id": "123456",
+    "name": "Main Warehouse"
+  },
+  "inventory": {
+    "id": 789,
+    "sku": "PRODUCT-SKU",
+    "barcode": "0123456789012",
+    "variant_id": "456789",
+    "product_id": "123456"
+  }
+}
+```
+
+### PATCH `/api/inventories/expiration_dates/:id`
+
+किसी मौजूदा इन्वेंट्री बैच को अपडेट करें।
+
+**URL पैरामीटर:**
+
+-   `:id` - इन्वेंट्री बैच के लिए Product Expiration Dates ऐप आईडी (आवश्यक)
+
+**अनुरोध पैरामीटर:**
+
+-   `expires` - समाप्ति तिथि, **`YYYY-MM-DD` प्रारूप में होनी चाहिए** (वैकल्पिक)
+-   `quantity` - उपलब्ध मात्रा (वैकल्पिक)
+-   `external_location_id` - Shopify लोकेशन आईडी (वैकल्पिक)
+-   `location_id` - Product Expiration Dates ऐप स्थान आईडी (वैकल्पिक)
+-   `batch_number` - बैच नंबर (वैकल्पिक)
+-   `invoice_number` - इनवॉइस नंबर (वैकल्पिक)
+-   `lot_number` - लॉट नंबर (वैकल्पिक)
+-   `manufactured_at` - निर्माण तिथि, **`YYYY-MM-DD` प्रारूप में होनी चाहिए** (वैकल्पिक)
+-   `received_at` - प्राप्ति तिथि, **`YYYY-MM-DD` प्रारूप में होनी चाहिए** (वैकल्पिक)
+-   `comments` - मुक्त-प्रारूप टिप्पणियां (वैकल्पिक)
+-   `batch_unit_cost` - बैच के लिए इकाई लागत (वैकल्पिक)
+
+**curl का उपयोग करते हुए उदाहरण:**
+
+```bash
+curl -X PATCH -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" -d '{
+  "expires": "2027-01-15",
+  "quantity": 20,
+  "batch_number": "BATCH-002"
+}' "https://apps.screenstaring.com/ed/api/inventories/expiration_dates/1"
+```
+
+**प्रतिक्रिया (200 OK):**
+
+```json
+{
+  "id": 1,
+  "expires": "2027-01-15",
+  "quantity": 20,
+  "batch_number": "BATCH-002",
+  "location": {
+    "id": 10,
+    "external_id": "123456",
+    "name": "Main Warehouse"
+  },
+  "inventory": {
+    "id": 789,
+    "sku": "PRODUCT-SKU",
+    "barcode": "0123456789012",
+    "variant_id": "456789",
+    "product_id": "123456"
+  }
+}
+```
+
+### DELETE `/api/inventories/expiration_dates/:id`
+
+किसी इन्वेंट्री बैच को उसकी आईडी द्वारा हटाएं।
+
+**URL पैरामीटर:**
+
+-   `:id` - इन्वेंट्री बैच के लिए Product Expiration Dates ऐप आईडी
+
+**curl का उपयोग करते हुए उदाहरण:**
+
+```bash
+curl -X DELETE -H "X-API-Key: YOUR_API_KEY" https://apps.screenstaring.com/ed/api/inventories/expiration_dates/1
+```
+
+**प्रतिक्रिया (200 OK):**
+
+```json
+{
+  "id": 1,
+  "expires": "2026-12-31",
+  "quantity": 10,
+  "batch_number": "BATCH-001",
+  "location": {
+    "id": 10,
+    "external_id": "123456",
+    "name": "Main Warehouse"
+  },
+  "inventory": {
+    "id": 789,
+    "sku": "PRODUCT-SKU",
+    "barcode": "0123456789012",
+    "variant_id": "456789",
+    "product_id": "123456"
+  }
+}
+```

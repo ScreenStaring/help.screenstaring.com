@@ -1,0 +1,186 @@
+---
+description: "Gebruik de API van It's Got om producten en voedingswaarden op te halen op basis van SKU, barcode of Shopify-ID, en exporteer labels als PNG, JPG, PDF of HTML."
+sidebar_position: 10
+---
+
+import Link from '@site/src/components/ItsGot/Link';
+
+# API-integratie
+
+
+**API-integratie is alleen beschikbaar binnen het <Link path="/app/plans">Premium-abonnement</Link>.**
+
+API-verzoeken worden geauthenticeerd met je API-sleutel.
+Stuur je API-sleutel bij elk verzoek mee in de header `X-API-Key`.
+Neem contact op met ondersteuning om je API-sleutel aan te vragen.
+
+## Basis-URL
+
+Alle API-eindpunten zijn relatief ten opzichte van: `https://itsgot.com`
+
+## Paginering
+
+Voor eindpunten die paginering ondersteunen zijn de URL's naar de volgende en vorige pagina te vinden in de HTTP-header `Link`.
+
+## Producten ophalen
+
+### GET /api/products
+
+**Queryparameters:**
+
+- `sku` - De SKU van de variant (optioneel)
+- `barcode` - De barcode van de variant (optioneel)
+- `external_product_id` - Shopify-product-ID (optioneel)
+- `external_variant_id` - Shopify-variant-ID (optioneel)
+- `page` - Op te halen pagina (optioneel)
+- `per_page` - Aantal geretourneerde producten per pagina; moet een van de waarden `10`, `25`, `50`, `100` zijn (optioneel, standaard 10)
+
+**Voorbeeld met curl:**
+
+```bash
+curl -H 'X-API-Key: ***' 'https://itsgot.com/api/products?sku=JARFOOD'
+```
+
+**Respons (200 OK):**
+
+```json
+[
+  {
+    "id": 1,
+    "name": "Jar of Food",
+    "rating": 0.0,
+    "external_product_id": 123123123,
+    "variants": [
+      {
+        "name": "Spicy",
+        "size": null,
+        "servings_per_container": "1",
+        "serving_size": null,
+        "ingredients": null,
+        "barcode": "834325",
+        "external_variant_id": 789789789,
+        "warnings": null,
+        "instructions": null,
+        "claims": null,
+        "sku": "JARFOOD",
+        "origin_countries": null,
+        "allergens": null,
+        "created_at": "2026-07-30T13:32:38Z",
+        "updated_at": "2026-07-30T13:36:08Z",
+        "kosher": false,
+        "halal": false,
+        "glatt_kosher": true,
+        "organic": false,
+        "dairy": false,
+        "parve": true,
+        "vegan": true,
+        "vegetarian": true,
+        "gmos": null,
+        "gluten": null,
+        "wheat": null,
+        "preservatives": null,
+        "artificial_colors": null,
+        "artificial_flavors": null,
+        "casein": null,
+        "egg": null,
+        "soy": null,
+        "shellfish": null,
+        "tree_nuts": null,
+        "peanuts": null,
+        "fish": null,
+        "seeds": null,
+        "milk": null,
+        "nitrates": null,
+        "nitrites": null,
+        "sesame": null,
+        "coconut": null,
+        "rbst": null,
+        "rbgh": null,
+        "celery": null,
+        "translations": {},
+        "nutrition": [
+          {
+            "id": 1,
+            "calories": 28,
+            "calories_from_fat": null,
+            "calories_from_saturated_fat": null,
+            "comments": "Per 100g",
+            "number": 1,
+            "kilojoules": 114,
+            "created_at": "2026-08-04T18:48:07Z",
+            "updated_at": "2026-08-04T18:48:07Z",
+            "data": [
+              {
+                "id": 1,
+                "percent_allowance": null,
+                "comments": null,
+                "components": null,
+                "quantity": {
+                  "value": "1",
+                  "unit": "mg"
+                },
+                "type": "nutrient",
+                "source": {
+                  "id": 10,
+                  "name": "Iron",
+                  "translations": []
+                },
+                "created_at": "2026-08-04T18:48:07Z",
+                "updated_at": "2026-08-04T18:48:07Z"
+              },
+              {
+                "id": 2,
+                "percent_allowance": null,
+                "comments": null,
+                "components": null,
+                "quantity": {
+                  "value": "2",
+                  "unit": "g"
+                },
+                "type": "nutrient",
+                "source": {
+                  "id": 8,
+                  "name": "Protein",
+                  "translations": []
+                },
+                "created_at": "2026-08-04T18:48:07Z",
+                "updated_at": "2026-08-04T18:48:07Z"
+              }
+            ]
+          }
+        ],
+        "labels": [
+          {
+            "id": 10,
+            "format": "au_nutrition_facts_vertical",
+            "locale": "en-AU",
+            "target_device": null
+          }
+        ]
+      }
+    ]
+  }
+]
+```
+
+## Een label exporteren naar een opgegeven indeling
+
+### GET /api/products/PRODUCT_ID/labels/LABEL_ID/export.FORMAT
+
+**Vereiste parameters:**
+
+- `PRODUCT_ID` - Product-ID van het label dat je wilt exporteren
+- `LABEL_ID` - ID van het label dat je wilt exporteren
+- `FORMAT` - Indeling waarnaar je wilt exporteren. Een van `png`, `jpg`, `pdf` of `html`
+
+**Optionele queryparameters:**
+
+- `width` - Alleen voor afbeeldingen. Exporteer het label op de opgegeven breedte. Standaard 2 keer de breedte van het label.
+- `height` - Alleen voor afbeeldingen. Exporteer het label op de opgegeven hoogte. Standaard blijft de hoogte-breedteverhouding behouden en wordt de hoogte berekend op basis van de opgegeven breedte.
+- `background_color` - Alleen voor afbeeldingen. Te gebruiken achtergrondkleur als het formaat van het label wordt gewijzigd zonder behoud van de hoogte-breedteverhouding.
+
+**Voorbeeld met curl:**
+
+```bash
+curl -H 'X-API-Key: ***' 'https://itsgot.com/api/products/123/labels/789/export.jpg' > product.jpg
+```

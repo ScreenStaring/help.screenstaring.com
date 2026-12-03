@@ -1,0 +1,105 @@
+---
+description: "Stel een voedingswaardelabel samen uit maaltijdcomponenten: voer elk ingrediënt één keer in en gebruik de Combine-API om geselecteerde varianten te combineren."
+sidebar_position: 7
+---
+
+import Link from '@site/src/components/ItsGot/Link';
+
+# Maaltijdcomponenten combineren om een label te genereren
+
+
+Als je een website voor kant-en-klaarmaaltijden of een restaurant hebt, wil je de afzonderlijke maaltijdcomponenten waarschijnlijk één keer invoeren en vervolgens een label weergeven
+op basis van de keuze van de klant. Als je bijvoorbeeld een eiwitbron met een koolhydraatbron aanbiedt, wil je
+een label genereren op basis van de selectie van elk onderdeel. Kiest de klant kip en rijst, dan moet het label de
+gecombineerde voedingswaarden van kip en rijst bevatten. Kiest de klant kip en gepofte aardappel, dan moet het label de gecombineerde
+voedingswaarden van kip en gepofte aardappel bevatten, enzovoort.
+
+Dit bereik je met de volgende stappen:
+
+1. [Labels aanmaken die niet gekoppeld zijn aan een Shopify-product](#combine-api-create-component-label)
+2. [Een label aanmaken voor het bovenliggende Shopify-product](#combine-api-create-product-label)
+3. [Combine-API-code toevoegen aan je site](#combine-api-add-code)
+
+## Labels aanmaken die niet gekoppeld zijn aan een Shopify-product {/* #combine-api-create-component-label */}
+
+Om maaltijdcomponenten te kunnen gebruiken, moet je een label aanmaken waarbij *Niet gekoppeld aan een Shopify-product* is aangevinkt:
+
+<img src="/itsgot/shopify/images/combine-api-not-associated-with-product.jpg" alt="Niet gekoppeld aan een Shopify-product" />
+
+Voer bij *Naam* de naam van het maaltijdcomponent in, *precies* zoals deze op je site wordt weergegeven, bijvoorbeeld *Sweet Potato Fries (Large)*.
+Vul daarna de voedingswaarde-informatie in en sla het label op.
+
+## Een label aanmaken voor het bovenliggende Shopify-product {/* #combine-api-create-product-label */}
+
+Als het product een bundel of verzamelproduct is zonder eigen voedingswaardegegevens, bijvoorbeeld een *10-daags lunchpakket*, kun je dit onderdeel overslaan.
+Is het product zelf een gerecht of maaltijdcomponent, dan moet je hier ook de voedingswaarde-informatie voor invoeren.
+
+In dat geval vink je *Niet gekoppeld aan een Shopify-product* **niet** aan. Typ in plaats daarvan de eerste tekens van de productnaam,
+selecteer het product in de lijst, voer de voedingswaarde-informatie in en sla het label op.
+
+## Combine-API-code toevoegen aan je site {/* #combine-api-add-code */}
+
+Zodra je de voedingswaarde-informatie in de app hebt ingevoerd, moet je code aan je site toevoegen om het label op basis van de selectie van de klant op te halen en weer te geven.
+Deze code haalt de geselecteerde varianten op en geeft deze door aan de Combine-API van It's Got. Dit bestaat uit twee stappen:
+
+### 1. De Combine-API en het codefragment laden
+
+Het codefragment (*Combine-API-codefragment*) vind je op de <Link path="/settings/edit#combine-api-snippet">instellingenpagina</Link>. Waar je dit codefragment plaatst, zal het label verschijnen. Het kan overal op je site worden ingevoegd. Bekijk ook [dit voorbeeld](/docs/itsgot/adding-labels/embed-code).
+
+### 2. De geselecteerde varianten ophalen en de Combine-API aanroepen
+
+Hiermee wordt het label op basis van de geselecteerde varianten ingeladen in het codefragment dat je hierboven in stap 1 hebt toegevoegd.
+Hoe je de geselecteerde varianten ophaalt, hangt af van je thema; er bestaat geen standaardoplossing die voor elk thema werkt.
+Je kunt [contact opnemen met ondersteuning](https://screenstaring.com/#contact) voor advies, maar probeer eerst het [onderstaande voorbeeld](#combine-api-example).
+
+De Combine-API vereist de volgende JavaScript-aanroep:
+
+`ItsGot.combine(components, options)`
+
+| Argument | Beschrijving |
+| ----------- | ----------- |
+| `components` | Een array van strings met de maaltijdcomponenten waarvoor het label moet worden opgebouwd. Deze waarden zijn afkomstig van de op dat moment geselecteerde varianten. |
+| `options`   | Optioneel. Een object dat de volgende eigenschappen kan bevatten: |
+|             | `format` - De indeling waarin het label wordt weergegeven. Standaard `us:2016:nutrition_facts:emblems`. Andere ondersteunde indelingen zijn: `ca:legacy:nutrition_facts:vertical`, `de:eu:nutrition_facts:vertical`, `dk:eu:nutrition_facts:vertical`, `se:eu:nutrition_facts:vertical`, `uk:eu:nutrition_facts:vertical`, `us:2016:nutrition_facts:tabular`, `us:2016:nutrition_facts:vertical`, `us:legacy:nutrition_facts:vertical`, `us:legacy:supplement_facts:vertical_columns`, `us:legacy:supplement_facts:vertical`, `us:2016:supplement_facts:vertical_columns` en `us:2016:supplement_facts:vertical` |
+|             | `only` - Een array van weer te geven voedingsstoffen. Wanneer opgegeven, worden alleen de voedingswaarden voor de opgegeven voedingsstoffen getoond, bijv. `sodium`, `calories`. Alleen geldig voor de indeling `us:2016:nutrition_facts:emblems`. |
+
+### Voorbeeld van de Combine-API {/* #combine-api-example */}
+
+Voeg het onderstaande toe aan de productbeschrijving of aan het juiste Liquid-bestand op de plek waar je het label wilt laten verschijnen
+(let op: het codefragment voor jouw account vind je op de <Link path="/settings/edit#combine-api-snippet">instellingenpagina</Link>):
+
+```html
+<script async="async" src="//itsgot.com/embed.js"></script>
+<div data-itsgot-user="YOUR_ID" data-itsgot-combine></div>
+```
+
+Voeg vervolgens het volgende toe aan het Liquid-productsjabloon (of een vergelijkbaar sjabloon):
+
+```html
+<script>
+  document.addEventListener('DOMContentLoaded', _ => {
+    // ====================
+    // NOTICE: getSelectedVariants() is an example and will not work with all Shopify themes.
+    // How to get the selected variants is dependent on your theme. There is no one-size-fits-all solution.
+    // ====================
+    function getSelectedVariants() {
+      return document.querySelectorAll('[class^=single-option-selector]');
+    }
+
+    function showLabel() {
+      const components = [];
+
+      getSelectedVariants().forEach(element => {
+        if(element.value) components.push(element.value);
+      });
+
+      ItsGot.combineLabels(components, {
+        format: 'us:2016:nutrition_facts:emblems',
+        only: ['calories', 'protein', 'total carbohydrate', 'total fat', 'dietary fiber', 'total sugars']
+      });
+    }
+
+    getSelectedVariants().forEach(element => element.addEventListener('change', showLabel));
+  });
+</script>
+```

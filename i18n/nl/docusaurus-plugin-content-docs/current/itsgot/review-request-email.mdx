@@ -1,0 +1,53 @@
+---
+description: "Verifieer je domein met DNS-records zodat e-mails met beoordelingsverzoeken vanaf je eigen adres worden verzonden en niet in de spammap belanden."
+sidebar_position: 9
+---
+
+import Link from '@site/src/components/ItsGot/Link';
+
+# Domeinverificatie voor e-mails met beoordelingsverzoeken
+
+
+Om e-mails voor beoordelingsverzoeken te verzenden met je eigen e-mailadres en domein, moet je eerst verifiëren dat je eigenaar bent van het domein.
+Door je domein te verifiëren zien ontvangers dat de e-mail rechtstreeks van jou afkomstig is, en zullen e-mailproviders het bericht eerder vertrouwen.
+Dit verbetert de afleverbaarheid en vergroot de kans dat je berichten in de inbox terechtkomen in plaats van als spam te worden gemarkeerd.
+De onderstaande schermafbeeldingen laten het verschil zien tussen e-mails met en zonder een geverifieerd domein.
+
+**Zonder geverifieerd domein**
+
+<img src="/itsgot/images/review-request-reply-to.png" width="500" alt="E-mail zonder geverifieerd domein" />
+
+Let op dat het afzenderadres (*From*) het adres van de app gebruikt en dat het e-mailadres van je site als antwoordadres (*Reply-to*) is ingesteld.
+
+**Met geverifieerd domein**
+
+<img src="/itsgot/images/review-request-custom-domain.png" width="500" alt="E-mail met geverifieerd domein" />
+
+Met een geverifieerd domein kun je je eigen adres gebruiken in het veld *Afzender e-mailadres* (*From*), waardoor een apart *Antwoord e-mailadres* (*Reply-to*) niet meer nodig is.
+
+Domeinverificatie voor e-mail vindt plaats door DNS-records toe te voegen aan de configuratie van je domein waarmee onze verzendinfrastructuur wordt geautoriseerd.
+Zodra het domein is geverifieerd, wordt het veld *Afzender e-mailadres* op de <Link path="/app/reviews/email/edit">instellingenpagina voor e-mails voor beoordelingsverzoeken</Link> ingeschakeld.
+
+## Je domein verifiëren
+
+1. Ga naar de <Link path="/app/reviews/email/edit">instellingenpagina voor e-mails voor beoordelingsverzoeken</Link>
+2. Klik op de knop <kbd>Domein verifiëren</kbd> naast het veld *Afzender e-mailadres*
+3. Voer je verzendende domein in (bijv. `mail.example.com`) en klik op <kbd>Domein verifiëren</kbd>.
+4. Hiermee worden verschillende DNS-records gegenereerd die je aan de DNS-instellingen van je domein moet toevoegen.
+   Je kunt de records bekijken door op de knop <kbd>Verificatie in behandeling</kbd> / <kbd>Domein verifiëren</kbd> te klikken op de <Link path="/app/reviews/email/edit">pagina voor e-mailconfiguratie</Link>.
+5. Voeg de gegenereerde records toe aan de DNS-configuratie van je site.
+   Zie [Records toevoegen aan de DNS-configuratie van je site](#adding-dns-records) voor meer informatie.
+6. Klik nadat de records zijn toegevoegd op de knop <kbd>Records toegevoegd</kbd> in het <Link path="/app/reviews/email/edit#verification">verificatievenster</Link>
+7. Wacht tot de DNS-wijzigingen zijn doorgevoerd en de verificatie is voltooid. Dit kan tot 24 uur duren.
+   Zodra het domein is geverifieerd, wordt het veld *Afzender e-mailadres* ingeschakeld en kun je een eigen afzenderadres instellen.
+8. Je kunt de verificatiestatus volgen op de <Link path="/app/reviews/email/edit">instellingenpagina voor e-mails voor beoordelingsverzoeken</Link>
+
+## Records toevoegen aan de DNS-configuratie van je site {/* #adding-dns-records */}
+
+Domeinauthenticatie werkt met een aantal DNS-vermeldingen waarmee je aantoont dat jij het domein beheert waarvan je verzendt.
+Voeg deze toe in het beheerpaneel van je DNS-provider terwijl je deze app in een ander tabblad geopend houdt — je kopieert de waarden namelijk heen en weer tussen beide schermen.
+
+De omgeving ziet er bij elke DNS-provider net iets anders uit, waardoor de veldnamen die hier worden genoemd mogelijk niet exact overeenkomen met wat je ziet.
+Beheer je de DNS voor je organisatie normaal gesproken niet zelf, schakel dan degene in die dat wel doet — je IT-afdeling of hostingprovider kan deze records meestal binnen enkele minuten toevoegen.
+
+Geef de wijzigingen na het toevoegen een paar minuten de tijd om actief te worden en controleer de status op de <Link path="/app/reviews/email/edit">instellingenpagina voor e-mails voor beoordelingsverzoeken</Link>. Zodra de app heeft bevestigd dat de records aanwezig zijn, is de configuratie voltooid.

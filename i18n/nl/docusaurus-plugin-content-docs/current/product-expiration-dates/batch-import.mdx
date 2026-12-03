@@ -1,0 +1,18 @@
+---
+description: "Importeer vervaldatums en aantallen in bulk via een CSV-bestand. Verplichte kolommen zijn SKU, vervaldatum, aantal en locatie; datums gebruiken YYYY-MM-DD."
+sidebar_position: 2
+---
+
+import Link from '@site/src/components/ProductExpirationDates/Link';
+
+# Vervaldatumgegevens in bulk importeren
+
+Je kunt meerdere vervaldatums en aantallen tegelijk importeren met ons CSV-bestand voor batchimport. Een voorbeeld hiervan vind je [hier](/product-expiration-dates/images/product-expiration-dates-import-template.csv).
+
+De kolommen "SKU", "Expiration Date", "Quantity" en "Location Name" zijn verplicht. **Vervaldatums moeten worden opgegeven in de notatie `YYYY-MM-DD`.** Wil je "Barcode" gebruiken in plaats van "SKU", selecteer dan op de pagina Batchimport bij "Rijen identificeren op basis van" de optie "Barcode".
+
+Zie [Vervaldatumgegevens toevoegen aan producten](/docs/product-expiration-dates/adding-expiration-data) voor meer informatie over de kolom "Allocate Quantities to Orders When".
+
+Het CSV-bestand moet UTF-8-codering gebruiken en de komma (",") als veldscheidingsteken hanteren.
+
+Zodra het bestand klaar is, upload je het via <Link path="/import">de importpagina</Link>.

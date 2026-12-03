@@ -1,0 +1,104 @@
+---
+description: "थीम एडिटर ऐप ब्लॉक या कस्टम थीम के लिए Liquid स्निपेट का उपयोग करके अपने स्टोरफ़्रंट पर समाप्ति तिथियां, मात्राएं और उपयोग अवधि डेटा प्रदर्शित करें।"
+sidebar_position: 6
+---
+
+import ShopifyLink from '@theme/ShopifyAdminLink';
+import ShopifyCurrentTheme from '@site/src/components/ShopifyCurrentTheme';
+
+# अपनी साइट पर समाप्ति डेटा जोड़ना
+
+अपनी साइट से समाप्ति डेटा को एक्सेस करना और/या प्रदर्शित करना संभव है। इसमें समाप्ति तिथियां, उनकी मात्राएं और उपयोग अवधि डेटा शामिल हैं। इस जानकारी को प्रदर्शित करने का सबसे आसान तरीका हमारे [Shopify थीम एडिटर](https://help.shopify.com/hi/manual/online-store/themes/customizing-themes/theme-editor/using-the-theme-editor#access-the-theme-editor) एकीकरण का उपयोग करना है, जिससे समाप्ति डेटा को [एक सेक्शन या ब्लॉक के रूप में](https://help.shopify.com/hi/manual/online-store/themes/customizing-themes/theme-editor/using-the-theme-editor#sections-and-blocks) जोड़ा जा सकता है।
+
+1.  थीम एडिटर में <ShopifyCurrentTheme>अपनी थीम खोलें</ShopifyCurrentTheme>
+1.  थीम एडिटर में वह टेम्प्लेट चुनें जिसमें आप समाप्ति डेटा जोड़ना चाहते हैं:
+
+    <img src="/product-expiration-dates/shopify/images/theme-editor-select-template.jpg" height="500" alt="थीम टेम्प्लेट चुनें" />
+
+1.  टेम्प्लेट के भीतर वांछित स्थान चुनें। यह अपने कर्सर को वांछित क्षेत्र पर ले जाकर किया जा सकता है:
+
+    <img src="/product-expiration-dates/shopify/images/theme-editor-add-block-button.jpg" height="500" alt="ब्लॉक जोड़ें बटन" />
+
+1.  ब्लॉक जोड़ें (Add block) बटन पर क्लिक करें और *ऐप्स* (*Apps*) सेक्शन से *Expiration Data* चुनें:
+
+    <img src="/product-expiration-dates/shopify/images/theme-editor-add-app-block.jpg" height="500" alt="Expiration Dates ऐप ब्लॉक जोड़ें बटन" />
+
+1.  यह चयनित टेम्प्लेट में एक *Expiration Data* ब्लॉक जोड़ देगा:
+
+    <img src="/product-expiration-dates/shopify/images/theme-editor-block-added.jpg" height="500" alt="Expiration Dates ऐप ब्लॉक जोड़ा गया" />
+
+1.  अतिरिक्त कॉन्फ़िगरेशन विकल्पों को एक्सेस करने के लिए *Expiration Data* ब्लॉक पर क्लिक करें। कई वेरिएंट वाले उत्पादों के लिए, चयनित वेरिएंट का समाप्ति डेटा दिखाया जाएगा। अलग-अलग उपयोग मामलों को पूरा करने के लिए कई ब्लॉक जोड़े जा सकते हैं। उदाहरण के लिए, आप समाप्ति तिथियां दिखाने के लिए 1 ब्लॉक और उपयोग अवधि डेटा दिखाने के लिए दूसरा ब्लॉक जोड़ सकते हैं।
+1.  <kbd>सेव करें</kbd> पर क्लिक करें
+
+## अपनी थीम में हमारा स्निपेट जोड़ना {/* #adding-liquid-snippet */}
+
+**समाप्ति डेटा जोड़ने का कार्य [हमारे Shopify थीम एकीकरण](/docs/product-expiration-dates/shopify-pages) के माध्यम से किया जाना चाहिए। स्निपेट को अलग से जोड़ना केवल विशेष मामलों में ही आवश्यक है।**
+
+1.  <ShopifyLink href={(shopify) => shopify.toString()}>Shopify एडमिन पर जाएं</ShopifyLink>
+2.  [अपनी थीम का कोड एडिटर खोलें](https://shopify.dev/docs/storefronts/themes/tools/code-editor#accessing-the-code-editor)
+3.  [एक नई थीम फ़ाइल जोड़ें](https://shopify.dev/docs/storefronts/themes/tools/code-editor#adding-theme-files)
+    -   "snippets" डायरेक्टरी पर क्लिक करें
+    -   "नया स्निपेट जोड़ें" ("Add new snippet") पर क्लिक करें
+    -   फ़ाइल नाम के लिए `ss-product-expiration-dates` का उपयोग करें
+    -   "पूर्ण" ("Done") पर क्लिक करें
+4.  इससे एडिटर में `snippets/ss-product-expiration-dates.liquid` नाम का एक नया खाली टैब खुल जाएगा
+5.  [हमारे Liquid स्निपेट](/product-expiration-dates/images/ss-product-expiration-dates.txt) से कोड कॉपी करें और उसे टैब में पेस्ट करें
+6.  <kbd>सेव करें</kbd> पर क्लिक करें
+
+## समाप्ति डेटा प्रदर्शित करना
+
+एक बार जब आप [अपनी थीम में हमारा स्निपेट जोड़ लेते हैं](/docs/product-expiration-dates/shopify-pages#adding-liquid-snippet), तो अगला चरण इसे उस स्थान पर रेंडर करना है जहां आप समाप्ति डेटा प्रदर्शित करना चाहते हैं। यह Shopify एडमिन से थीम कस्टमाइज़ेशन पेज के माध्यम से किया जा सकता है।
+
+1.  थीम एडिटर में <ShopifyCurrentTheme>अपनी थीम खोलें</ShopifyCurrentTheme>
+1.  थीम एडिटर में "उत्पाद" ("Products") और फिर "डिफ़ॉल्ट उत्पाद" ("Default product") (या जो भी वांछित टेम्प्लेट हो) चुनें
+1.  टेम्प्लेट (Template) सेक्शन में "ब्लॉक जोड़ें" ("Add block") पर क्लिक करें
+1.  "कस्टम Liquid" ("Custom liquid") या, यदि उपलब्ध न हो, तो "HTML" चुनें (ध्यान दें कि "HTML" ब्लॉक में Liquid समर्थित होना चाहिए)
+
+-   यदि आपकी थीम में "कस्टम Liquid" या "HTML" विकल्प नहीं है, तो आपको स्निपेट को अपनी थीम में मैन्युअल रूप से रेंडर करना होगा
+-   यह [थीम कोड एडिटर](https://shopify.dev/docs/themes/tools/code-editor) के माध्यम से किया जा सकता है
+-   यदि आपको सहायता चाहिए तो कृपया [सहायता टीम से संपर्क करें](https://screenstaring.com/#contact)
+
+1.  चयन हो जाने के बाद आप कस्टम Liquid ब्लॉक को उस स्थान पर ले जा सकते हैं जहां आप समाप्ति डेटा प्रदर्शित करना चाहते हैं
+1.  अभी जोड़े गए कस्टम Liquid ब्लॉक पर क्लिक करें
+1.  "कस्टम Liquid" (या समान) फ़ील्ड में वांछित रेंडर कोड पेस्ट करें (उदाहरणों के लिए नीचे समाप्ति डेटा प्रदर्शन विकल्प देखें)
+1.  <kbd>सेव करें</kbd> पर क्लिक करें
+
+## उपयोगकर्ता की भाषा/क्षेत्र के आधार पर समाप्ति तिथियां प्रदर्शित करना {/* #display-language-region */}
+
+यदि आप अपनी साइट को कई भाषाओं में प्रदर्शित कर रहे हैं, तो आप वर्तमान में चयनित भाषा और/या क्षेत्र के आधार पर समाप्ति तिथि का प्रारूप और टेक्स्ट बदल सकते हैं। डिफ़ॉल्ट कोड के माध्यम से समाप्ति तिथि रेंडर करने के बजाय:
+
+```liquid
+{% render "ss-product-expiration-dates", product: product, prefix: "Best by:", format: "%B %d, %Y" %}
+```
+
+आप चयनित भाषा और/या क्षेत्र की जांच करने और समाप्ति तिथि व टेक्स्ट को किसी विशिष्ट प्रारूप में प्रदर्शित करने के लिए निम्नलिखित कोड का उपयोग कर सकते हैं:
+
+```liquid
+{% assign locale = request.locale.iso_code %}
+{% assign lang = locale | split: "-" | first %}
+{% if lang == "es" %}
+  {% render "ss-product-expiration-dates", product: product, prefix: "Consúmase antes de:", format: "%d/%m/%Y" %}
+{% elsif lang == "de" %}
+  {% render "ss-product-expiration-dates", product: product, prefix: "Mindestens haltbar bis:", format: "%d.%m.%Y" %}
+{% else %}
+  {% render "ss-product-expiration-dates", product: product, prefix: "Best by:", format: "%B %d, %Y" %}
+{% endif %}
+```
+
+यहां यदि भाषा स्पैनिश (`"es"`) है, तो `"Consúmase antes de:"` टेक्स्ट दिखाया जाता है और तारीख `DD/MM/YYYY` प्रारूप में प्रदर्शित होती है। यदि भाषा जर्मन (`"de"`) है, तो टेक्स्ट और तारीख जर्मन भाषी उपयोगकर्ताओं के लिए उपयुक्त प्रारूप में प्रदर्शित होते हैं। और, यदि भाषा इन दोनों में से कोई नहीं है, तो हम तारीख को अंग्रेज़ी भाषी उपयोगकर्ताओं के लिए उपयुक्त प्रारूप में प्रदर्शित करते हैं।
+
+यदि आप उपयोगकर्ता की भाषा **और** देश के आधार पर टेक्स्ट प्रदर्शित करना चाहते हैं, तो आप एक ऐसी शर्त जोड़ सकते हैं जो `locale` वेरिएबल की जांच करती हो। इस उदाहरण में यदि उपयोगकर्ता स्पेन में है तो हम तारीख को `YYYY/MM/DD` प्रारूप में दिखाते हैं, और यदि वह किसी अन्य स्पैनिश भाषी देश में है तो तारीख को `DD/MM/YYYY` में दिखाते हैं:
+
+```liquid
+{% assign locale = request.locale.iso_code %}
+{% assign lang = locale | split: "-" | first %}
+{% if locale == "es-ES" %}
+ {% render "ss-product-expiration-dates", product: product, prefix: "Consúmase antes de:", format: "%Y/%m/%d" %}
+{% elsif lang == "es" %}
+  {% render "ss-product-expiration-dates", product: product, prefix: "Consúmase antes de:", format: "%d/%m/%Y" %}
+{% elsif lang == "de" %}
+  {% render "ss-product-expiration-dates", product: product, prefix: "Mindestens haltbar bis:", format: "%d.%m.%Y" %}
+{% else %}
+  {% render "ss-product-expiration-dates", product: product, prefix: "Best by:", format: "%B %d, %Y" %}
+{% endif %}
+```

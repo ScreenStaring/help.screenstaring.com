@@ -1,0 +1,186 @@
+---
+description: "SKU, बारकोड या Shopify ID द्वारा उत्पादों और उनके पोषण डेटा को प्राप्त करने और PNG, JPG, PDF या HTML के रूप में लेबल निर्यात करने के लिए It's Got API का उपयोग करें।"
+sidebar_position: 10
+---
+
+import Link from '@site/src/components/ItsGot/Link';
+
+# API एकीकरण
+
+
+**API एकीकरण केवल <Link path="/app/plans">Premium प्लान</Link> के अंतर्गत उपलब्ध है।**
+
+API अनुरोध आपकी API कुंजी का उपयोग करके प्रमाणित किए जाते हैं।
+प्रत्येक अनुरोध के साथ `X-API-Key` हेडर में अपनी API कुंजी शामिल करें।
+अपनी API कुंजी प्राप्त करने के लिए सहायता से संपर्क करें।
+
+## बेस URL
+
+सभी API एंडपॉइंट इसके सापेक्ष हैं: `https://itsgot.com`
+
+## पेजिनेशन (Pagination)
+
+पेजिनेशन का समर्थन करने वाले एंडपॉइंट के लिए अगले और पिछले पेज के URL HTTP `Link` हेडर में देखे जा सकते हैं।
+
+## उत्पाद प्राप्त करना
+
+### GET /api/products
+
+**क्वेरी पैरामीटर:**
+
+- `sku` - वैरिएंट का SKU (वैकल्पिक)
+- `barcode` - वैरिएंट का बारकोड (वैकल्पिक)
+- `external_product_id` - Shopify उत्पाद ID (वैकल्पिक)
+- `external_variant_id` - Shopify वैरिएंट ID (वैकल्पिक)
+- `page` - प्राप्त करने के लिए पेज (वैकल्पिक)
+- `per_page` - प्रति पेज लौटाए जाने वाले उत्पादों की संख्या, `10`, `25`, `50`, `100` में से एक होनी चाहिए (वैकल्पिक, डिफ़ॉल्ट 10 है)
+
+**curl का उपयोग करके उदाहरण:**
+
+```bash
+curl -H 'X-API-Key: ***' 'https://itsgot.com/api/products?sku=JARFOOD'
+```
+
+**प्रतिक्रिया (200 OK):**
+
+```json
+[
+  {
+    "id": 1,
+    "name": "Jar of Food",
+    "rating": 0.0,
+    "external_product_id": 123123123,
+    "variants": [
+      {
+        "name": "Spicy",
+        "size": null,
+        "servings_per_container": "1",
+        "serving_size": null,
+        "ingredients": null,
+        "barcode": "834325",
+        "external_variant_id": 789789789,
+        "warnings": null,
+        "instructions": null,
+        "claims": null,
+        "sku": "JARFOOD",
+        "origin_countries": null,
+        "allergens": null,
+        "created_at": "2026-07-30T13:32:38Z",
+        "updated_at": "2026-07-30T13:36:08Z",
+        "kosher": false,
+        "halal": false,
+        "glatt_kosher": true,
+        "organic": false,
+        "dairy": false,
+        "parve": true,
+        "vegan": true,
+        "vegetarian": true,
+        "gmos": null,
+        "gluten": null,
+        "wheat": null,
+        "preservatives": null,
+        "artificial_colors": null,
+        "artificial_flavors": null,
+        "casein": null,
+        "egg": null,
+        "soy": null,
+        "shellfish": null,
+        "tree_nuts": null,
+        "peanuts": null,
+        "fish": null,
+        "seeds": null,
+        "milk": null,
+        "nitrates": null,
+        "nitrites": null,
+        "sesame": null,
+        "coconut": null,
+        "rbst": null,
+        "rbgh": null,
+        "celery": null,
+        "translations": {},
+        "nutrition": [
+          {
+            "id": 1,
+            "calories": 28,
+            "calories_from_fat": null,
+            "calories_from_saturated_fat": null,
+            "comments": "Per 100g",
+            "number": 1,
+            "kilojoules": 114,
+            "created_at": "2026-08-04T18:48:07Z",
+            "updated_at": "2026-08-04T18:48:07Z",
+            "data": [
+              {
+                "id": 1,
+                "percent_allowance": null,
+                "comments": null,
+                "components": null,
+                "quantity": {
+                  "value": "1",
+                  "unit": "mg"
+                },
+                "type": "nutrient",
+                "source": {
+                  "id": 10,
+                  "name": "Iron",
+                  "translations": []
+                },
+                "created_at": "2026-08-04T18:48:07Z",
+                "updated_at": "2026-08-04T18:48:07Z"
+              },
+              {
+                "id": 2,
+                "percent_allowance": null,
+                "comments": null,
+                "components": null,
+                "quantity": {
+                  "value": "2",
+                  "unit": "g"
+                },
+                "type": "nutrient",
+                "source": {
+                  "id": 8,
+                  "name": "Protein",
+                  "translations": []
+                },
+                "created_at": "2026-08-04T18:48:07Z",
+                "updated_at": "2026-08-04T18:48:07Z"
+              }
+            ]
+          }
+        ],
+        "labels": [
+          {
+            "id": 10,
+            "format": "au_nutrition_facts_vertical",
+            "locale": "en-AU",
+            "target_device": null
+          }
+        ]
+      }
+    ]
+  }
+]
+```
+
+## निर्दिष्ट प्रारूप में लेबल निर्यात करना
+
+### GET /api/products/PRODUCT_ID/labels/LABEL_ID/export.FORMAT
+
+**आवश्यक पैरामीटर:**
+
+- `PRODUCT_ID` - उस लेबल का उत्पाद ID जिसे आप निर्यात करना चाहते हैं
+- `LABEL_ID` - उस लेबल की ID जिसे आप निर्यात करना चाहते हैं
+- `FORMAT` - निर्यात करने का प्रारूप। `png`, `jpg`, `pdf` या `html` में से एक
+
+**वैकल्पिक क्वेरी पैरामीटर:**
+
+- `width` - केवल छवि के लिए। लेबल को दी गई चौड़ाई में निर्यात करें। डिफ़ॉल्ट रूप से लेबल की चौड़ाई x 2 होता है।
+- `height` - केवल छवि के लिए। लेबल को दी गई ऊंचाई में निर्यात करें। डिफ़ॉल्ट रूप से पहलू अनुपात (एस्पेक्ट रेशियो) बनाए रखा जाता है और ऊंचाई दी गई चौड़ाई पर आधारित होती है।
+- `background_color` - केवल छवि के लिए। उपयोग किया जाने वाला पृष्ठभूमि का रंग यदि लेबल का आकार बदला जाता है और वह अपना पहलू अनुपात बनाए नहीं रखता है
+
+**curl का उपयोग करके उदाहरण:**
+
+```bash
+curl -H 'X-API-Key: ***' 'https://itsgot.com/api/products/123/labels/789/export.jpg' > product.jpg
+```

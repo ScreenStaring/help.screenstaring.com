@@ -1,0 +1,18 @@
+---
+description: "CSV फ़ाइल के साथ थोक में समाप्ति तिथियां और मात्राएं इम्पोर्ट करें। आवश्यक कॉलम SKU, समाप्ति तिथि, मात्रा और स्थान हैं; तिथियां YYYY-MM-DD का उपयोग करती हैं।"
+sidebar_position: 2
+---
+
+import Link from '@site/src/components/ProductExpirationDates/Link';
+
+# थोक में समाप्ति डेटा इम्पोर्ट करना
+
+हमारी बैच इम्पोर्ट CSV फ़ाइल का उपयोग करके एक साथ कई समाप्ति तिथियां और मात्राएं इम्पोर्ट की जा सकती हैं। इसका एक उदाहरण [यहां](/product-expiration-dates/images/product-expiration-dates-import-template.csv) देखा जा सकता है।
+
+"SKU", "Expiration Date", "Quantity" और "Location Name" कॉलम आवश्यक हैं। **समाप्ति तिथियां `YYYY-MM-DD` प्रारूप में प्रदान की जानी चाहिए।** "SKU" के बजाय "Barcode" का उपयोग करने के लिए बैच इम्पोर्ट पेज पर "पंक्तियों की पहचान इसके द्वारा करें" में "बारकोड" चुनें।
+
+"Allocate Quantities to Orders When" कॉलम के बारे में अधिक जानकारी के लिए [उत्पादों में समाप्ति डेटा जोड़ना](/docs/product-expiration-dates/adding-expiration-data) देखें।
+
+CSV फ़ाइल में UTF-8 एन्कोडिंग का उपयोग होना चाहिए और फ़ील्ड विभाजक के रूप में अल्पविराम वर्ण (",") का उपयोग किया जाना चाहिए।
+
+तैयार होने के बाद इसे <Link path="/import">बैच इम्पोर्ट पेज</Link> के माध्यम से अपलोड करें।

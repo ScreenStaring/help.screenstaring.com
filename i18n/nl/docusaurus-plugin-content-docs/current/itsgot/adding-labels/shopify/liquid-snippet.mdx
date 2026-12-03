@@ -1,0 +1,67 @@
+---
+description: "Voeg het Liquid-codefragment van It's Got toe aan een Shopify-thema en geef het weer met een blok Aangepaste Liquid zodat productlabels automatisch verschijnen."
+sidebar_position: 3
+---
+
+import ShopifyLink from '@theme/ShopifyAdminLink';
+import ShopifyCurrentTheme from '@site/src/components/ShopifyCurrentTheme';
+
+# Automatisch door ons Liquid-codefragment aan je thema toe te voegen
+
+:::info
+De beste manier om productlabels toe te voegen aan je Shopify-site is [via de Shopify-thema-editor](./theme-editor.mdx).
+De instructies hier zijn alleen bedoeld voor situaties die niet met de thema-editor kunnen worden opgelost.
+:::
+
+Dit proces bestaat uit twee stappen: 1) voeg ons Liquid-codefragment toe aan je thema en 2) geef het fragment weer op de locatie waar je het label wilt tonen.
+
+## Ons codefragment toevoegen aan je thema {/* #adding-labels-liquid-snippet-theme */}
+
+1. <ShopifyLink href={(shopify) => shopify.toString()}>Ga naar het Shopify-beheercentrum</ShopifyLink>
+2. [Open de code-editor van je thema](https://shopify.dev/docs/storefronts/themes/tools/code-editor#accessing-the-code-editor)
+3. [Voeg een nieuw themabestand toe](https://shopify.dev/docs/storefronts/themes/tools/code-editor#adding-theme-files)
+   - Klik op de map *snippets*
+   - Klik op <kbd>Nieuw fragment toevoegen</kbd> (*Add new snippet*)
+   - Gebruik als bestandsnaam `itsgot-product-label-embed-code.liquid`
+   - Klik op <kbd>Gereed</kbd> (*Done*)
+4. Hiermee wordt een nieuw leeg tabblad in de editor geopend met de naam `snippets/itsgot-product-label-embed-code.liquid`
+5. Kopieer de code uit [ons Liquid-codefragment](/itsgot/images/itsgot-product-label-embed-code.txt) en plak deze in het tabblad
+6. Klik op <kbd>Opslaan</kbd>
+7. Klik opnieuw op [Een nieuw themabestand toevoegen](https://shopify.dev/docs/storefronts/themes/tools/code-editor#adding-theme-files)
+   - Klik op de map *snippets*
+   - Klik op <kbd>Nieuw fragment toevoegen</kbd> (*Add new snippet*)
+   - Gebruik als bestandsnaam `itsgot-product-label.liquid`
+   - Klik op <kbd>Gereed</kbd> (*Done*)
+8. Hiermee wordt een nieuw leeg tabblad in de editor geopend met de naam `snippets/itsgot-product-label.liquid`
+9. Kopieer de code uit [ons Liquid-codefragment](/itsgot/images/itsgot-product-label.txt) en plak deze in het tabblad
+10. Klik op <kbd>Opslaan</kbd>
+
+## Het productlabel weergeven
+
+Zodra je [ons codefragment aan je thema hebt toegevoegd](#adding-labels-liquid-snippet-theme), is de volgende stap om het weer te geven
+op de locatie waar je het label wilt tonen. Dit kan vanuit het Shopify-beheercentrum via de pagina om je thema aan te passen.
+
+1. <ShopifyCurrentTheme>Open je thema</ShopifyCurrentTheme> in de thema-editor
+1. Selecteer in de thema-editor *Producten* (*Products*) en vervolgens *Standaardproduct* (*Default product*, of een ander gewenst sjabloon)
+1. Als je het label aan een bestaande sectie wilt toevoegen, klik je in die sectie op de knop om een blok toe te voegen en selecteer je *Aangepaste Liquid* (*Custom liquid*)
+   of, indien niet beschikbaar, *HTML* (let op dat het *HTML*-blok wel Liquid moet ondersteunen):
+
+   <img src="/itsgot/shopify/images/add-liquid-block.png" width="500" alt="Blok Aangepaste Liquid toevoegen" />
+
+1. Als je het label aan een nieuwe sectie wilt toevoegen, klik je op de knop <kbd>Sectie toevoegen</kbd> (*Add section*) en selecteer je *Aangepaste Liquid* (*Custom liquid*) of *HTML*, afhankelijk van wat je thema aanbiedt:
+
+   <img src="/itsgot/shopify/images/add-liquid-section.png" width="500" alt="Sectie Aangepaste Liquid toevoegen" />
+
+1. Als je thema geen optie voor *Aangepaste Liquid* of *HTML* heeft, moet je het codefragment handmatig in je thema aanroepen.
+   Dit kan via [de code-editor van het thema](https://shopify.dev/docs/themes/tools/code-editor).
+   Heb je hulp nodig, [neem dan contact op met ondersteuning](https://screenstaring.com/#contact).
+1. Klik op het blok of de sectie *Aangepaste Liquid* die je zojuist hebt toegevoegd
+1. Plak in het veld *Aangepaste Liquid* (of vergelijkbaar) de volgende code:
+
+   `{% render "itsgot-product-label", product: product %}`
+
+   <img src="/itsgot/shopify/images/custom-liquid-block-contents.png" width="500" alt="Inhoud van blok Aangepaste Liquid" />
+
+1. Klik op <kbd>Opslaan</kbd>
+
+Huidige en toekomstige labels verschijnen nu automatisch op de productpagina.

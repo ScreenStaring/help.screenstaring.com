@@ -1,0 +1,52 @@
+---
+description: "Importeer producten en voedingswaarden bulksgewijs via een CSV-bestand, inclusief eigen voedingsstoffen, dagelijkse percentages en meerdere porties."
+sidebar_position: 5
+---
+
+import Link from '@site/src/components/ItsGot/Link';
+
+# Producten bulksgewijs importeren
+
+
+Zo importeer je je producten bulksgewijs:
+
+1. [Download onze CSV-sjabloon](/itsgot/images/product-import-template.csv)
+2. Voeg je product- en voedingswaardegegevens toe
+3. Ga naar de pagina <Link path="/products/import/new">Producten importeren</Link> en upload je CSV-bestand
+4. Let op dat het voorbeeldspreadsheet niet alle mogelijke voedingsstoffen bevat; zie [Voedingsstoffen toevoegen aan het spreadsheet](#adding-nutrients-to-the-spreadsheet)
+
+De CSV-sjabloon vereist waarden voor de volgende kolommen:
+
+- **Label Format**
+  Moet een van de volgende zijn:
+
+  - `ca:legacy:nutrition_facts:vertical`
+  - `de:eu:nutrition_facts:vertical`
+  - `dk:eu:nutrition_facts:vertical`
+  - `se:eu:nutrition_facts:vertical`
+  - `uk:eu:nutrition_facts:vertical`
+  - `us:2016:nutrition_facts:tabular`
+  - `us:2016:nutrition_facts:vertical`
+  - `us:2016:nutrition_facts:emblems`
+  - `us:legacy:nutrition_facts:vertical`
+  - `us:legacy:supplement_facts:vertical_columns`
+  - `us:legacy:supplement_facts:vertical`
+  - `us:2016:supplement_facts:vertical_columns`
+  - `us:2016:supplement_facts:vertical`
+
+- **Een product-ID-kolom**
+  Moet een van de volgende zijn: *Product ID*/*Variant ID* of *SKU*. Deze worden gebruikt om het product te koppelen aan een overeenkomend Shopify-product.
+
+## Voedingsstoffen toevoegen aan het spreadsheet {/* #adding-nutrients-to-the-spreadsheet */}
+
+Elke voedingsstof kan worden geïmporteerd. Om bijvoorbeeld Omega 3 te importeren met een hoeveelheid van 1000mg, voeg je een kolom *Omega 3* toe met de waarde *1000mg* op de rij van het betreffende product.
+Als je een percentage van de dagelijkse referentie-inname wilt opgeven, voeg je een kolom *Omega 3 %* toe:
+
+<img src="/itsgot/images/extra-nutrient-column-product-import-template.jpg" height="150" alt="Extra kolom voor een voedingsstof in de importsjabloon" />
+
+## Voedingswaardegegevens met meerdere porties
+
+Gebruik een kolom *Comments* om verschillende reeksen voedingswaardegegevens voor hetzelfde product van elkaar te scheiden.
+Als je bijvoorbeeld voedingswaarden *Per serving* en *Per 100g* hebt, scheid je elke gegevensreeks met een kolom *Comments*:
+
+<img src="/itsgot/images/per-serving-product-import-template.jpg" height="150" alt="Meerdere porties in de importsjabloon" />

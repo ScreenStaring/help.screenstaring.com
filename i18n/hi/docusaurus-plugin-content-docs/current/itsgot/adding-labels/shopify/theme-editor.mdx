@@ -1,0 +1,79 @@
+---
+description: "थीम एडिटर में बिना किसी कोड के ऐप ब्लॉक के रूप में या मेटाफ़ील्ड के डायनेमिक सोर्स के माध्यम से Shopify उत्पाद टेम्पलेट में पोषण लेबल जोड़ें।"
+sidebar_position: 1
+---
+
+import ShopifyCurrentTheme from '@site/src/components/ShopifyCurrentTheme';
+
+# Shopify थीम एडिटर
+
+[Shopify थीम एडिटर](https://help.shopify.com/hi/manual/online-store/themes/customizing-themes/theme-editor/using-the-theme-editor#access-the-theme-editor)
+(थीम कस्टमाइज़ेशन) का उपयोग करके आप किसी उत्पाद टेम्पलेट में लेबल को
+[सेक्शन या ब्लॉक के रूप में](https://help.shopify.com/hi/manual/online-store/themes/customizing-themes/theme-editor/using-the-theme-editor#sections-and-blocks)
+जोड़ सकते हैं या उन्हें किसी मौजूदा सेक्शन या ब्लॉक से
+[मेटाफ़ील्ड के माध्यम से](https://help.shopify.com/hi/manual/custom-data/metafields/displaying-metafields-on-your-online-store#theme-editor-metafields)
+(डायनेमिक सोर्स) कनेक्ट कर सकते हैं।
+
+## ब्लॉक के रूप में लेबल जोड़ें
+
+1. थीम एडिटर में <ShopifyCurrentTheme>अपनी थीम खोलें</ShopifyCurrentTheme>
+1. थीम एडिटर में वह उत्पाद टेम्पलेट चुनें जिसमें आप लेबल जोड़ना चाहते हैं:
+
+   <img src="/itsgot/shopify/images/nf-theme-editor-select-template.jpg" width="500" alt="उत्पाद टेम्पलेट चुनें" />
+
+1. उत्पाद टेम्पलेट के भीतर इच्छित स्थान चुनें। इसके लिए आप इच्छित स्थान पर अपना कर्सर ले जा सकते हैं:
+
+   <img src="/itsgot/shopify/images/nf-theme-editor-add-block-button.jpg" height="500" alt="ब्लॉक जोड़ें बटन" />
+
+1. ब्लॉक जोड़ें बटन पर क्लिक करें और *Apps* (ऐप्स) सेक्शन से *Nutrition Facts* चुनें:
+
+   <img src="/itsgot/shopify/images/nf-theme-editor-add-block-app.jpg" height="500" alt="Nutrition Facts ऐप ब्लॉक जोड़ें बटन" />
+
+1. इससे चयनित टेम्पलेट में एक *Nutrition Facts* ब्लॉक जुड़ जाएगा:
+
+   <img src="/itsgot/shopify/images/nf-theme-editor-block-added.jpg" height="500" alt="Nutrition Facts ऐप ब्लॉक कॉन्फ़िगर करें" />
+
+1. अतिरिक्त कॉन्फ़िगरेशन विकल्पों तक पहुँचने के लिए *Nutrition Facts* ब्लॉक पर क्लिक करें
+1. <kbd>सेव करें</kbd> पर क्लिक करें
+
+अब उत्पाद लेबल आपकी साइट पर दिखाए जाएंगे।
+
+## मेटाफ़ील्ड के माध्यम से लेबल जोड़ें
+
+यह तरीका केवल तभी काम करता है जब लक्षित सेक्शन या ब्लॉक डायनेमिक सोर्स का समर्थन करता हो।
+
+1. थीम एडिटर में <ShopifyCurrentTheme>अपनी थीम खोलें</ShopifyCurrentTheme>
+1. थीम एडिटर में वह सेक्शन या ब्लॉक ढूंढें जिसमें आप लेबल जोड़ना चाहते हैं और उस पर क्लिक करें। इस उदाहरण में हम उन्हें एक *Text* (टेक्स्ट) ब्लॉक में जोड़ रहे हैं:
+
+   <img src="/itsgot/shopify/images/nf-theme-editor-dynamic-source-select-block.jpg" width="500" alt="सेक्शन या ब्लॉक चयन" />
+
+1. *Text* ब्लॉक के कॉन्फ़िगरेशन के भीतर से <kbd>डायनेमिक सोर्स कनेक्ट करें</kbd> (*Connect dynamic source*) बटन पर क्लिक करें:
+
+   <img src="/itsgot/shopify/images/nf-theme-editor-dynamic-source-button.jpg" width="500" alt="डायनेमिक सोर्स बटन" />
+
+1. सुनिश्चित करें कि उत्पाद टेम्पलेट के सोर्स चुने गए हैं:
+
+   <img src="/itsgot/shopify/images/nf-theme-editor-dynamic-source-heading.jpg" width="500" alt="डायनेमिक सोर्स सेक्शन" />
+
+   यदि यह चयनित नहीं है तो वर्तमान में चयनित शीर्षक पर क्लिक करें और सोर्स को बदलकर उत्पाद टेम्पलेट करें
+
+   <img src="/itsgot/shopify/images/nf-theme-editor-dynamic-source-categories.jpg" width="500" alt="डायनेमिक सोर्स श्रेणियाँ" />
+
+1. डायनेमिक सोर्स की सूची में *Nutrition Facts app label embed code* खोजें और चुनें:
+
+   <img src="/itsgot/shopify/images/nf-theme-editor-dynamic-source-label-embed-code.jpg" width="500" alt="Nutrition Facts लेबल डायनेमिक सोर्स" />
+
+1. चुन लिए जाने के बाद आप इसे संबद्ध फ़ील्ड में एक सोर्स के रूप में देखेंगे:
+
+   <img src="/itsgot/shopify/images/nf-theme-editor-dynamic-source-label-embed-code-selected.jpg" width="500" alt="Nutrition Facts लेबल चयनित" />
+
+1. <kbd>सेव करें</kbd> पर क्लिक करें
+
+अब उत्पाद लेबल आपकी साइट पर दिखाए जाएंगे।
+
+## अन्य स्थानों पर
+
+यदि आप उत्पाद टेम्पलेट के बाहर किसी स्थान पर या अपनी साइट पर कहीं और लेबल जोड़ना चाहते हैं, तो निम्नलिखित में से कोई एक तरीका आज़माएं:
+
+- [Liquid स्निपेट](/docs/itsgot/adding-labels/shopify/liquid-snippet)
+- [लेबल एम्बेड कोड](/docs/itsgot/adding-labels/embed-code)

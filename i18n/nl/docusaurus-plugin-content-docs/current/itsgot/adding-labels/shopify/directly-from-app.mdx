@@ -1,0 +1,37 @@
+---
+description: "Voeg automatisch een voedingswaarde- of supplementenlabel toe aan de bovenkant, onderkant of een aangepaste CSS- of XPath-locatie in een productbeschrijving."
+sidebar_position: 2
+---
+
+import Link from '@site/src/components/ItsGot/Link';
+
+# Knop Toevoegen aan productbeschrijving
+
+Een voedingswaardelabel kan worden toegevoegd aan de bovenkant, onderkant of op een aangepaste locatie in de productbeschrijving.
+Je kunt een van deze opties als standaard instellen via de <Link path="/settings/edit">instellingenpagina van je account</Link>.
+
+Een aangepaste locatie wordt meestal gebruikt wanneer de beschrijving tabbladen of een accordeon bevat en je wilt
+dat het label aan een specifiek paneel wordt toegevoegd (zie de onderstaande instructies voor meer informatie).
+
+Een label toevoegen aan de productbeschrijving:
+
+1. <Link path="/nutrition_facts/new">Maak een productlabel aan</Link>. Als het product al bestaat, zoek je het op via de pagina <Link path="/nutrition_facts">Mijn labels</Link> en klik je op de naam van het product.
+
+2. Zoek op de pagina van het product de sectie *Toevoegen aan productbeschrijving*
+3. Selecteer waar je het label wilt toevoegen: *Bovenkant*, *Onderkant* of *Aangepaste locatie*:
+
+   <img src="/itsgot/shopify/images/nf-edit-add-to-product.jpg" alt="Toevoegen aan productbeschrijving" />
+
+   De waarde voor een aangepaste locatie moet [een CSS- of XPath-selector](https://www.awesome-testing.com/2017/05/how-to-find-test-cssselector-using.html) zijn.
+
+4. Klik op de knop <kbd>Toevoegen</kbd>
+
+Het label wordt ingevoegd in de productbeschrijving. Het kan tot 1 minuut duren voordat het label op de productpagina verschijnt.
+
+:::warning
+
+Let op dat je de insluitcode van het label niet verwijdert wanneer je de productbeschrijving bewerkt in het Shopify-beheercentrum
+
+:::
+
+Je kunt labels ook aan je productbeschrijvingen toevoegen wanneer je [producten bulksgewijs importeert](/docs/itsgot/importing-products).

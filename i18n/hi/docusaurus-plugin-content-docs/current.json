@@ -1,0 +1,34 @@
+{
+  "version.label": {
+    "message": "वर्तमान",
+    "description": "The label for version current"
+  },
+  "sidebar.itsgotSidebar.category.Adding Nutrition Labels to Your Site": {
+    "message": "अपनी साइट पर पोषण लेबल जोड़ना",
+    "description": "The label for category 'Adding Nutrition Labels to Your Site' in sidebar 'itsgotSidebar'"
+  },
+  "sidebar.itsgotSidebar.category.Shopify": {
+    "message": "Shopify",
+    "description": "The label for category 'Shopify' in sidebar 'itsgotSidebar'"
+  },
+  "sidebar.itsgotSidebar.category.Setting a Label's Width": {
+    "message": "लेबल की चौड़ाई सेट करना",
+    "description": "The label for category 'Setting a Label's Width' in sidebar 'itsgotSidebar'"
+  },
+  "sidebar.itsgotSidebar.category.Modifying a Label's Design": {
+    "message": "लेबल का डिज़ाइन बदलना",
+    "description": "The label for category 'Modifying a Label's Design' in sidebar 'itsgotSidebar'"
+  },
+  "sidebar.itsgotSidebar.category.Nutrients, Ingredients, and Other Text": {
+    "message": "पोषक तत्व, सामग्री और अन्य टेक्स्ट",
+    "description": "The label for category 'Nutrients, Ingredients, and Other Text' in sidebar 'itsgotSidebar'"
+  },
+  "sidebar.productExpirationDatesSidebar.category.Adding Expiration Data to Products": {
+    "message": "उत्पादों में समाप्ति डेटा जोड़ना",
+    "description": "The label for category 'Adding Expiration Data to Products' in sidebar 'productExpirationDatesSidebar'"
+  },
+  "sidebar.productExpirationDatesSidebar.category.API Integration": {
+    "message": "API एकीकरण",
+    "description": "The label for category 'API Integration' in sidebar 'productExpirationDatesSidebar'"
+  }
+}

@@ -1,0 +1,52 @@
+---
+description: "कस्टम पोषक तत्वों, प्रतिशत दैनिक मूल्यों और प्रति उत्पाद एकाधिक सर्विंग्स सहित CSV फ़ाइल से उत्पादों और उनके पोषण डेटा को बल्क में इम्पोर्ट करें।"
+sidebar_position: 5
+---
+
+import Link from '@site/src/components/ItsGot/Link';
+
+# बल्क में उत्पाद इम्पोर्ट करना
+
+
+अपने उत्पादों को बल्क में इम्पोर्ट करने के लिए:
+
+1. [हमारा CSV टेम्पलेट डाउनलोड करें](/itsgot/images/product-import-template.csv)
+2. अपना उत्पाद और पोषण डेटा जोड़ें
+3. <Link path="/products/import/new">उत्पाद इम्पोर्ट</Link> पृष्ठ पर जाएं और अपनी CSV फ़ाइल अपलोड करें
+4. ध्यान दें कि सैंपल स्प्रेडशीट में सभी संभावित पोषक तत्व शामिल नहीं हैं, [स्प्रेडशीट में पोषक तत्व जोड़ना](#adding-nutrients-to-the-spreadsheet) देखें
+
+CSV टेम्पलेट में निम्नलिखित कॉलम के लिए मान आवश्यक हैं:
+
+- **Label Format** (लेबल प्रारूप)
+  इनमें से एक होना चाहिए:
+
+  - `ca:legacy:nutrition_facts:vertical`
+  - `de:eu:nutrition_facts:vertical`
+  - `dk:eu:nutrition_facts:vertical`
+  - `se:eu:nutrition_facts:vertical`
+  - `uk:eu:nutrition_facts:vertical`
+  - `us:2016:nutrition_facts:tabular`
+  - `us:2016:nutrition_facts:vertical`
+  - `us:2016:nutrition_facts:emblems`
+  - `us:legacy:nutrition_facts:vertical`
+  - `us:legacy:supplement_facts:vertical_columns`
+  - `us:legacy:supplement_facts:vertical`
+  - `us:2016:supplement_facts:vertical_columns`
+  - `us:2016:supplement_facts:vertical`
+
+- **उत्पाद पहचानकर्ता कॉलम**
+  इनमें से एक होना चाहिए: `Product ID` / `Variant ID` या `SKU`। इनका उपयोग उत्पाद को मेल खाने वाले Shopify उत्पाद से जोड़ने के लिए किया जाएगा।
+
+## स्प्रेडशीट में पोषक तत्व जोड़ना {/* #adding-nutrients-to-the-spreadsheet */}
+
+किसी भी पोषक तत्व को इम्पोर्ट किया जा सकता है। उदाहरण के लिए, 1000mg की मात्रा के साथ Omega 3 को इम्पोर्ट करने के लिए आप संबंधित उत्पाद की पंक्ति के लिए *1000mg* मान के साथ एक *Omega 3* कॉलम जोड़ेंगे।
+यदि आप प्रतिशत दैनिक मूल्य निर्दिष्ट करना चाहते हैं, तो आप एक *Omega 3 %* कॉलम जोड़ेंगे:
+
+<img src="/itsgot/images/extra-nutrient-column-product-import-template.jpg" height="150" alt="इम्पोर्ट टेम्पलेट में अतिरिक्त पोषक तत्व कॉलम" />
+
+## एकाधिक सर्विंग्स वाला पोषण डेटा
+
+एक ही उत्पाद के पोषण डेटा के विभिन्न सेटों को अलग करने के लिए *Comments* कॉलम का उपयोग करें।
+उदाहरण के लिए, यदि आपके पास *Per serving* और *Per 100g* पोषण डेटा है, तो आप प्रत्येक डेटा सेट को *Comments* कॉलम का उपयोग करके अलग करेंगे:
+
+<img src="/itsgot/images/per-serving-product-import-template.jpg" height="150" alt="इम्पोर्ट टेम्पलेट में एकाधिक सर्विंग्स" />

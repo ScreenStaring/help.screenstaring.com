@@ -1,0 +1,29 @@
+---
+description: "चुनें कि ऑर्डर को इन्वेंट्री बैच कैसे असाइन किए जाएं: सभी स्थानों में FEFO या FIFO, Shopify ऑर्डर रूटिंग नियम, या कोई विशिष्ट फ़ुलफ़िलमेंट स्थान।"
+sidebar_position: 9
+---
+
+import Link from '@site/src/components/ProductExpirationDates/Link';
+import ShopifyLink from '@theme/ShopifyAdminLink';
+
+# ऑर्डर इन्वेंट्री बैच स्थान असाइनमेंट
+
+Product Expiration Dates ऐप आपको यह कॉन्फ़िगर करने की अनुमति देता है कि किसी ऑर्डर को इन्वेंट्री बैच कब असाइन किए जाएं: ऑर्डर दिए जाने पर या ऑर्डर लाइन फ़ुलफ़िल होने पर। [उत्पादों में समाप्ति डेटा जोड़ना](/docs/product-expiration-dates/adding-expiration-data) देखें।
+
+डिफ़ॉल्ट रूप से सभी स्थानों में किसी उत्पाद का सबसे जल्दी समाप्त होने वाला इन्वेंट्री बैच ऑर्डर लाइन को असाइन किया जाता है (FEFO: फ़र्स्ट एक्सपायर्ड, फ़र्स्ट आउट प्रबंधन रणनीति)। यदि आने वाले ऑर्डर को पहले से कोई स्थान असाइन है &mdash; आमतौर पर [Shopify पॉइंट ऑफ़ सेल (POS) ऑर्डर](/docs/product-expiration-dates/pos-integration) &mdash; तो उसी स्थान का उपयोग किया जाएगा।
+
+आप <Link path="/settings#inventory">सेटिंग्स पेज के इन्वेंट्री टैब</Link> पर अपनी इन्वेंट्री प्रबंधन रणनीति को फ़र्स्ट इन, फ़र्स्ट आउट (FIFO) में बदल सकते हैं।
+
+## Shopify ऑर्डर रूटिंग नियम
+
+***Shopify ऑर्डर रूटिंग नियमों के लिए समर्थन केवल <Link path="/charges/recurring/new">Pro प्लान</Link> और उससे ऊपर के प्लान के अंतर्गत उपलब्ध है***
+
+Shopify ऑर्डर रूटिंग नियमों द्वारा निर्धारित स्थान से इन्वेंट्री बैच असाइन करने के लिए, <Link path="/settings#inventory">सेटिंग्स पेज के इन्वेंट्री टैब</Link> से "Shopify ऑर्डर रूटिंग के आधार पर इन्वेंट्री बैच असाइन करें" चुनें। Shopify ऑर्डर रूटिंग को <ShopifyLink href={(shopify) => shopify.toString() + '/settings/shipping/order_routing'}>Shopify एडमिन</ShopifyLink> में कॉन्फ़िगर किया जा सकता है।
+
+## किसी विशिष्ट स्थान से इन्वेंट्री बैच असाइन करना {/* #order-placed-allocation-location */}
+
+**यदि आप [प्राथमिकता वाले फ़ुलफ़िलमेंट स्थानों](https://help.shopify.com/hi/manual/locations/setting-up-your-location-fulfillments#set-locations-for-order-fulfillment-priority) का उपयोग करते हैं तो इसे सेट न करें।**
+
+यदि आप किसी उत्पाद की ["इन्वेंट्री बैच कब असाइन करें"](/docs/product-expiration-dates/adding-expiration-data) सेटिंग के लिए "ऑर्डर दिए जाने पर" का उपयोग कर रहे हैं और आपके पास Shopify में कई स्थान हैं **लेकिन आप केवल एक स्थान से ही फ़ुलफ़िल करते हैं**, तो आपको Shopify में अपने डिफ़ॉल्ट स्थान से मिलान करने के लिए <Link path="/settings#inventory">"इस स्थान से इन्वेंट्री बैच असाइन करें" फ़ील्ड</Link> सेट करना होगा। जब यह सेट होता है और बिना किसी स्थान के कोई ऑर्डर दिया जाता है, तो Product Expiration Dates ऐप [आपकी चयनित इन्वेंट्री प्रबंधन विधि](/docs/product-expiration-dates/selecting-inventory-management-method/) के अनुसार केवल इसी स्थान से इन्वेंट्री बैच आवंटित करेगा। यदि यह सेट नहीं है, तो ऐप सभी स्थानों में से बैच आवंटित करेगा।
+
+ध्यान दें कि Shopify किसी स्टोर के डिफ़ॉल्ट स्थान को थर्ड-पार्टी ऐप्स के साथ साझा नहीं करता है, इसलिए इसे स्पष्ट रूप से सेट किया जाना आवश्यक है।

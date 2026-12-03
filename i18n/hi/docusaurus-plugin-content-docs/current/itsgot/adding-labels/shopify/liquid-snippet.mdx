@@ -1,0 +1,67 @@
+---
+description: "किसी Shopify थीम में It's Got Liquid स्निपेट जोड़ें और उसे कस्टम Liquid ब्लॉक के साथ रेंडर करें ताकि उत्पाद पेजों पर उत्पाद लेबल स्वचालित रूप से दिखाई दें।"
+sidebar_position: 3
+---
+
+import ShopifyLink from '@theme/ShopifyAdminLink';
+import ShopifyCurrentTheme from '@site/src/components/ShopifyCurrentTheme';
+
+# अपनी थीम में हमारा Liquid स्निपेट जोड़कर स्वचालित रूप से
+
+:::info
+अपनी Shopify साइट पर उत्पाद लेबल जोड़ने का सबसे अच्छा तरीका [Shopify थीम एडिटर के माध्यम से](./theme-editor.mdx) है।
+यहाँ दिए गए निर्देश केवल उन मामलों के लिए हैं जिन्हें थीम एडिटर द्वारा संभाला नहीं जा सकता है।
+:::
+
+यह दो-चरणीय प्रक्रिया है: 1) अपनी थीम में हमारा Liquid कोड स्निपेट जोड़ें और 2) स्निपेट को उस स्थान पर रेंडर करें जहाँ आप लेबल प्रदर्शित करना चाहते हैं।
+
+## अपनी थीम में हमारा स्निपेट जोड़ना {/* #adding-labels-liquid-snippet-theme */}
+
+1. <ShopifyLink href={(shopify) => shopify.toString()}>Shopify एडमिन पर जाएं</ShopifyLink>
+2. [अपनी थीम का कोड एडिटर खोलें](https://shopify.dev/docs/storefronts/themes/tools/code-editor#accessing-the-code-editor)
+3. [एक नई थीम फ़ाइल जोड़ें](https://shopify.dev/docs/storefronts/themes/tools/code-editor#adding-theme-files)
+   - *snippets* डायरेक्टरी पर क्लिक करें
+   - <kbd>Add new snippet</kbd> (नया स्निपेट जोड़ें) पर क्लिक करें
+   - फ़ाइल नाम के लिए `itsgot-product-label-embed-code.liquid` का उपयोग करें
+   - <kbd>Done</kbd> (पूर्ण) पर क्लिक करें
+4. इससे एडिटर में `snippets/itsgot-product-label-embed-code.liquid` नाम का एक नया खाली टैब खुल जाएगा
+5. [हमारे Liquid स्निपेट](/itsgot/images/itsgot-product-label-embed-code.txt) से कोड कॉपी करें और उसे टैब में पेस्ट करें
+6. <kbd>सेव करें</kbd> पर क्लिक करें
+7. फिर से [एक नई थीम फ़ाइल जोड़ें](https://shopify.dev/docs/storefronts/themes/tools/code-editor#adding-theme-files) पर क्लिक करें
+   - *snippets* डायरेक्टरी पर क्लिक करें
+   - <kbd>Add new snippet</kbd> (नया स्निपेट जोड़ें) पर क्लिक करें
+   - फ़ाइल नाम के लिए `itsgot-product-label.liquid` का उपयोग करें
+   - <kbd>Done</kbd> (पूर्ण) पर क्लिक करें
+8. इससे एडिटर में `snippets/itsgot-product-label.liquid` नाम का एक नया खाली टैब खुल जाएगा
+9. [हमारे Liquid स्निपेट](/itsgot/images/itsgot-product-label.txt) से कोड कॉपी करें और उसे टैब में पेस्ट करें
+10. <kbd>सेव करें</kbd> पर क्लिक करें
+
+## उत्पाद लेबल प्रदर्शित करना
+
+एक बार जब आप [अपनी थीम में हमारा स्निपेट जोड़ लेते हैं](#adding-labels-liquid-snippet-theme), तो अगला कदम उसे
+उस स्थान पर रेंडर करना है जहाँ आप लेबल प्रदर्शित करना चाहते हैं। यह Shopify एडमिन से थीम कस्टमाइज़ करें पेज के माध्यम से किया जा सकता है।
+
+1. थीम एडिटर में <ShopifyCurrentTheme>अपनी थीम खोलें</ShopifyCurrentTheme>
+1. थीम एडिटर में *Products* (उत्पाद) और फिर *Default product* (डिफ़ॉल्ट उत्पाद, या जो भी इच्छित टेम्पलेट हो) चुनें
+1. यदि आप किसी मौजूदा सेक्शन में लेबल जोड़ना चाहते हैं, तो उस सेक्शन के भीतर ब्लॉक जोड़ें बटन पर क्लिक करें और *Custom liquid* चुनें
+   या, यदि उपलब्ध न हो, तो *HTML* चुनें (ध्यान दें कि *HTML* ब्लॉक में Liquid समर्थित होना चाहिए):
+
+   <img src="/itsgot/shopify/images/add-liquid-block.png" width="500" alt="Custom liquid ब्लॉक जोड़ें" />
+
+1. यदि आप किसी नए सेक्शन में लेबल जोड़ना चाहते हैं, तो <kbd>सेक्शन जोड़ें</kbd> (*Add section*) बटन पर क्लिक करें और आपकी थीम जो भी प्रदान करती हो उसके अनुसार *Custom liquid* या *HTML* चुनें:
+
+   <img src="/itsgot/shopify/images/add-liquid-section.png" width="500" alt="Custom liquid सेक्शन जोड़ें" />
+
+1. यदि आपकी थीम में न तो *Custom liquid* और न ही *HTML* विकल्प है, तो आपको अपनी थीम में स्निपेट को मैन्युअल रूप से रेंडर करना होगा।
+   यह [थीम कोड एडिटर](https://shopify.dev/docs/themes/tools/code-editor) के माध्यम से किया जा सकता है।
+   यदि आपको सहायता की आवश्यकता है, तो कृपया [सहायता से संपर्क करें](https://screenstaring.com/#contact)।
+1. अभी जोड़े गए *Custom liquid* ब्लॉक या सेक्शन पर क्लिक करें
+1. *Custom liquid* (या समान) फ़ील्ड में निम्नलिखित कोड पेस्ट करें:
+
+   `{% render "itsgot-product-label", product: product %}`
+
+   <img src="/itsgot/shopify/images/custom-liquid-block-contents.png" width="500" alt="Custom liquid ब्लॉक की सामग्री" />
+
+1. <kbd>सेव करें</kbd> पर क्लिक करें
+
+अब वर्तमान और भविष्य के लेबल उत्पाद पेज पर स्वचालित रूप से दिखाई देंगे।
