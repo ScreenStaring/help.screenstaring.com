@@ -1,0 +1,7 @@
+SKU,Barcode,Batch Number,Expiration Date,Quantity,Location Name,Use Within,Allocate Quantities to Orders When,Invoice Number,Comments,Batch Unit Cost,Lot Number,Manufactured At,Received At
+234555E,,,2021-02-22,43,Some location's name,,Order placed,,,,,,
+353551E,,,2020-12-30,11,Some location's name,,Order placed,,,,,,
+353543E,,,2020-11-21,,,,,,,,,,
+353544E,,,2021-08-18,83,Another location's name,180 days,Order item fulfilled,INV-001,Sample batch comment,1.25,LOT-1,2021-01-15,2021-02-01
+234345F,,,2021-08-18,,,,,,,,,,
+992342E,,,2021-09-22,,,1 year,,INV-002,,3.50,LOT-2,,2021-09-01
