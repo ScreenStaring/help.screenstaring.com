@@ -1220,6 +1220,7 @@ Source: https://help.screenstaring.com/zh/docs/product-expiration-dates/
 
 - [选择库存管理方法](https://help.screenstaring.com/zh/docs/product-expiration-dates/selecting-inventory-management-method)
 - [为产品添加到期数据](https://help.screenstaring.com/zh/docs/product-expiration-dates/adding-expiration-data)
+- [为捆绑产品添加到期数据](https://help.screenstaring.com/zh/docs/product-expiration-dates/adding-expiration-data-to-bundles)
 - [批量导入到期数据](https://help.screenstaring.com/zh/docs/product-expiration-dates/batch-import)
 - [更改日期和时间格式](https://help.screenstaring.com/zh/docs/product-expiration-dates/date-format)
 - [自动移除即将到期的库存批次](https://help.screenstaring.com/zh/docs/product-expiration-dates/removing-expiring-batches)
@@ -1435,6 +1436,92 @@ Source: https://help.screenstaring.com/zh/docs/product-expiration-dates/adding-e
 1. 点击进入该订单，找到相应的订单明细项
 1. 点击“操作” > “查看文档”
 1. 点击您要查看的文档名称
+
+---
+
+## 为捆绑产品添加到期数据
+
+Source: https://help.screenstaring.com/zh/docs/product-expiration-dates/adding-expiration-data-to-bundles
+
+与标准产品不同，捆绑产品没有自己的库存批次——它们的到期日期和批次号来自[添加到其组件产品的到期数据](https://help.screenstaring.com/zh/docs/product-expiration-dates/adding-expiration-data)。捆绑产品可以在添加库存批次页面上[手动创建](#creating-a-bundle)，或在同步捆绑产品页面上从捆绑应用[导入并同步](#importing-bundles)。
+
+## 何时配置捆绑产品
+
+在 Shopify 上销售捆绑产品时，订单行项目的创建方式决定了您是否需要在 Product Expiration Dates 应用中配置捆绑产品：
+
+- **订单行项目是捆绑产品的组件** - 某些捆绑应用（例如 [Shopify 的 Bundles 应用](#shopifys-bundles-app)）会展开已购买的捆绑产品，使订单的行项目成为各个组件产品本身。在这种情况下，您**无需**在 Product Expiration Dates 中配置捆绑产品来进行订单批次分配——应用已经会在订单中收到每个组件产品并直接为其分配库存批次。不过，配置或导入您的捆绑产品仍然很有用：
+  - **组织管理** - 在捆绑产品页面上一站式查看哪些产品是捆绑产品，并查看、搜索和导出其组件明细。
+  - **店面到期日期** - 在捆绑产品的产品页面上[显示最早到期的组件日期](https://help.screenstaring.com/zh/docs/product-expiration-dates/shopify-pages)。
+  - **规则集与折扣** - 每当捆绑产品中任何组件产品的批次符合到期规则时，将[规则集](https://help.screenstaring.com/zh/docs/product-expiration-dates/discounts#rulesets)（例如自动价格折扣、产品标签或标题更改）应用于该捆绑产品。
+  - **库存推送** - 当启用[库存推送](https://help.screenstaring.com/zh/docs/product-expiration-dates/inventory-push/#bundles)时，根据其组件的批次可用性计算并将捆绑产品的可用数量推送到 Shopify（包括[跨共享商店](https://help.screenstaring.com/zh/docs/product-expiration-dates/sharing-inventory)）。
+- **订单行项目是捆绑产品本身** - 其他捆绑应用（例如 [Gazebo 的 Bundles.app](#bundlesapp-by-gazebo)）或独立捆绑产品会为**捆绑产品本身**向订单添加单个行项目，而不会将各个组件产品列为单独的行项目。由于库存批次是在组件产品而非捆绑产品上追踪的，因此您必须在 Product Expiration Dates 中配置该捆绑产品，以便应用知道哪些组件产品以及各自的数量属于该捆绑产品。
+
+## 创建捆绑产品
+
+在手动创建捆绑产品之前，请确保其每个组件产品都已[连同其到期数据添加到应用中](https://help.screenstaring.com/zh/docs/product-expiration-dates/adding-expiration-data)（或[批量导入](https://help.screenstaring.com/zh/docs/product-expiration-dates/batch-import)），以便可供选择。不支持嵌套捆绑产品（包含另一个捆绑产品的捆绑产品）。
+
+例如，假设**我的捆绑产品**（SKU `B999`）由以下组件产品组成：
+
+| 产品 | SKU | 捆绑数量 |
+| --- | --- | --- |
+| 产品 A | X123 | 1 |
+| 产品 B | Y456 | 3 |
+
+要在应用中配置**我的捆绑产品**：
+
+1. 点击应用导航栏中的 添加，打开添加库存批次页面（如果您还没有捆绑产品，也可以点击捆绑产品页面上的 创建）。
+1. 在**产品**字段中，按产品标题、SKU（`B999`）或条形码搜索**我的捆绑产品**并选择它。如果捆绑产品有多个多属性，请选择相应的**多属性**（捆绑产品的每个多属性都会配置各自的捆绑内包含的产品）。
+1. 勾选**此产品为捆绑产品**。勾选此项会隐藏库存批次选项卡并显示**捆绑内包含的产品**部分。
+1. 从**分配库存批次的时机**中选择何时分配组件批次（**订单创建时**或**订单商品发货时**；当启用[库存推送](https://help.screenstaring.com/zh/docs/product-expiration-dates/inventory-push)时，此项锁定为**订单创建时**）。
+1. 在**捆绑内包含的产品**下：
+   - 在第一行中，搜索并选择**产品 A**（`X123`），然后输入 `1` 作为其数量。
+   - 点击**添加更多**以添加另一个组件行。
+   - 在第二行中，搜索并选择**产品 B**（`Y456`），然后输入 `3` 作为其数量。
+   - 选择组件产品后，该行旁边会出现**库存批次**链接，用于查看该产品的批次。点击任意行旁边的 × 按钮可移除组件。
+1. 点击 保存。
+
+您可以随时点击导航栏中的**捆绑产品**，从捆绑产品页面查看、搜索（按捆绑产品标题、SKU 或条形码）并下载已配置捆绑产品的 CSV 导出文件。
+
+### 批次如何分配
+
+配置好**我的捆绑产品**后，当收到包含**我的捆绑产品**作为行项目的订单时，应用会从每个组件产品（**产品 A** 和**产品 B**）中分配乘以其捆绑数量的库存批次。例如，订购数量为 `2` 的**我的捆绑产品**时，将从**产品 A** 的批次中分配 `2` 件（`2 × 1`），并从**产品 B** 的批次中分配 `6` 件（`2 × 3`）。
+
+对于每个组件产品，批次都会根据您的库存管理方法和地点分配规则进行选择——如果行项目被退款或重新入库，则会释放回库存——方式与标准产品相同。详情请参阅[为产品添加到期数据](https://help.screenstaring.com/zh/docs/product-expiration-dates/adding-expiration-data)。
+
+## 导入捆绑产品
+
+除了手动创建捆绑产品外，您还可以在同步捆绑产品页面上从第三方捆绑应用导入并同步捆绑产品（也可以在捆绑产品页面上点击**与第三方应用同步**，或在启用集成后点击**配置**来访问）。如果您使用的捆绑应用未在**来源**中列出，请[联系支持](https://screenstaring.com/#contact)。
+
+同步捆绑产品时请记住以下几点：
+
+- **捆绑产品在关联的应用中管理** - 在配置捆绑集成期间，无法在 Product Expiration Dates 中手动创建或编辑捆绑产品。请在您的捆绑应用中进行更改，然后进行同步。
+- **同步时会移除过时的捆绑产品** - 同步会从 Product Expiration Dates 中移除关联应用中已不存在的任何捆绑产品。其组件产品和库存批次会被保留。
+- **组件批次与分配时机** - 同步会在 Product Expiration Dates 中创建捆绑产品和任何缺失的组件产品，之后您可以为组件产品[添加](https://help.screenstaring.com/zh/docs/product-expiration-dates/adding-expiration-data)或[导入](https://help.screenstaring.com/zh/docs/product-expiration-dates/batch-import)库存批次。新导入的捆绑产品使用设置页面库存选项卡中的默认**分配库存批次的时机**设置。
+- **运行或移除同步** - 在同步捆绑产品页面上点击 更新 会保存您的同步设置。要立即触发同步，请在捆绑产品页面上点击**从 ... 导入**（当您还没有捆绑产品时）或**与 ... 同步**。要断开集成，请在同步捆绑产品页面上点击 移除。
+
+如果启用了[库存推送](https://help.screenstaring.com/zh/docs/product-expiration-dates/inventory-push)，请确保您同步的捆绑产品中的所有组件产品都已在 Product Expiration Dates 中录入了库存批次（或使用下方的标签或产品系列选项排除未配置的捆绑产品）。否则，库存推送会将没有批次的组件产品视为缺货，并将其在 Shopify 中的数量设为 `0`。
+
+### Shopify 的 Bundles 应用
+
+由于 [Shopify 的 Bundles 应用](https://apps.shopify.com/shopify-bundles)会将捆绑产品的各个组件产品作为订单行项目添加（并在 Shopify 中自动管理捆绑产品库存），因此**无需**导入捆绑产品即可进行订单批次分配。不过，与 Shopify Bundles 同步可让您无需手动重新创建捆绑产品，即可利用上述的组织管理、店面显示以及[规则集](https://help.screenstaring.com/zh/docs/product-expiration-dates/discounts#rulesets)功能。
+
+在同步捆绑产品页面上，与 Shopify 的 Bundles 应用同步时可使用以下选项：
+
+- **来源** - 选择 **Shopify Bundles**。
+- **仅同步带有此标签的捆绑产品** - 可选。留空以同步在 Shopify Bundles 中创建的所有捆绑产品，或输入产品标签（或逗号分隔的标签列表）以仅同步带有指定标签的捆绑产品。
+- **同步此产品系列中的捆绑产品** - 可选。搜索并选择一个 Shopify 产品系列，以仅同步该产品系列中的捆绑产品（如果设置了**仅同步带有此标签的捆绑产品**，则需同时满足该标签条件）。
+- **自动同步** - 可选。勾选后，捆绑产品每 4 小时自动同步一次。
+
+### Gazebo 的 Bundles.app
+
+Gazebo 的 [Bundles.app](https://apps.shopify.com/bundles) 是一款第三方捆绑应用（并非 Shopify Bundles 应用）。由于 Bundles.app 捆绑产品的订单将捆绑产品本身作为行项目，而不是其各个组件产品，因此您应导入并同步您的捆绑产品，以便 Product Expiration Dates 可以将组件库存批次分配给订单。
+
+在同步捆绑产品页面上，与 Bundles.app 同步时可使用以下选项：
+
+- **来源** - 选择 **Bundles.app**。
+- **仅同步带有此标签的捆绑产品** - **必需**（默认为 `bundle`）。Shopify 中只有带有此标签的产品才会被检查并作为 Bundles.app 捆绑产品进行同步。请确保您在 Shopify 中想要同步的捆绑产品已相应添加标签。
+- **同步此产品系列中的捆绑产品** - 可选。搜索并选择一个 Shopify 产品系列。设置后，仅同步此产品系列中带有指定标签的捆绑产品，且此产品系列之外的任何组件产品都将从导入的捆绑产品中排除（当捆绑产品包含您不追踪到期日期的非易腐商品时非常有用）。
+- **自动同步** - 可选。勾选后，捆绑产品每 4 小时自动同步一次。
 
 ---
 

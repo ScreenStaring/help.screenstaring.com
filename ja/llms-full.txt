@@ -1222,6 +1222,7 @@ Source: https://help.screenstaring.com/ja/docs/product-expiration-dates/
 
 - [在庫管理方法の選択](https://help.screenstaring.com/ja/docs/product-expiration-dates/selecting-inventory-management-method)
 - [商品への有効期限データの追加](https://help.screenstaring.com/ja/docs/product-expiration-dates/adding-expiration-data)
+- [バンドルへの有効期限データの追加](https://help.screenstaring.com/ja/docs/product-expiration-dates/adding-expiration-data-to-bundles)
 - [有効期限データの一括インポート](https://help.screenstaring.com/ja/docs/product-expiration-dates/batch-import)
 - [日付・時刻の表示形式の変更](https://help.screenstaring.com/ja/docs/product-expiration-dates/date-format)
 - [期限切れ間近の在庫バッチの自動削除](https://help.screenstaring.com/ja/docs/product-expiration-dates/removing-expiring-batches)
@@ -1437,6 +1438,92 @@ PDF、画像などのファイルをアップロードすることで、分析�
 1. 注文をクリックし、対象の注文明細を見つけます
 1. 「アクション」>「ドキュメントを表示」をクリックします
 1. 確認したいドキュメント名をクリックします
+
+---
+
+## バンドルへの有効期限データの追加
+
+Source: https://help.screenstaring.com/ja/docs/product-expiration-dates/adding-expiration-data-to-bundles
+
+通常の商品とは異なり、バンドルには独自の在庫バッチがありません。有効期限とバッチ番号は[構成商品に追加された有効期限データ](https://help.screenstaring.com/ja/docs/product-expiration-dates/adding-expiration-data)から取得されます。バンドルは「バッチ番号の追加」ページで[手動で作成](#creating-a-bundle)するか、「バンドル同期」ページでバンドルアプリから[インポートおよび同期](#importing-bundles)できます。
+
+## バンドルを設定するタイミング
+
+Shopifyで商品バンドルを販売する場合、注文のラインアイテムがどのように作成されるかによって、Product Expiration Datesアプリでバンドルを設定する必要があるかどうかが決まります。
+
+- **注文のラインアイテムがバンドルの構成商品である場合** - 一部のバンドルアプリ（[ShopifyのBundlesアプリ](#shopifys-bundles-app)など）は、購入されたバンドルを展開して、注文のラインアイテムが個々の構成商品そのものになるようにします。この場合、注文へのバッチ割り当てのためにProduct Expiration Datesでバンドルを設定する必要は**ありません**。アプリはすでに注文内の各構成商品を受け取り、それらに直接在庫バッチを割り当てます。ただし、バンドルを設定またはインポートしておくことには次のようなメリットがあります。
+  - **管理のしやすさ** - 「バンドル」ページでどの商品がバンドルであるかを確認し、構成商品の内訳を一箇所で閲覧、検索、エクスポートできます。
+  - **ストアフロントでの有効期限表示** - バンドルの商品ページに[最も有効期限が近い構成商品の日付を表示](https://help.screenstaring.com/ja/docs/product-expiration-dates/shopify-pages)できます。
+  - **ルールセットと割引** - 構成商品のバッチのいずれかが有効期限ルールに一致したときに、バンドル商品に[ルールセット](https://help.screenstaring.com/ja/docs/product-expiration-dates/discounts#rulesets)（自動価格割引、商品タグの付与、商品タイトルの変更など）を適用できます。
+  - **在庫プッシュ** - [在庫プッシュ](https://help.screenstaring.com/ja/docs/product-expiration-dates/inventory-push/#bundles)が有効な場合、構成商品のバッチ在庫状況からバンドルの利用可能数量を計算し、Shopify（[共有ストア間](https://help.screenstaring.com/ja/docs/product-expiration-dates/sharing-inventory)を含む）にプッシュできます。
+- **注文のラインアイテムがバンドル自体である場合** - 他のバンドルアプリ（[GazeboのBundles.app](#bundlesapp-by-gazebo)など）や単独のバンドル商品は、個々の構成商品を別のラインアイテムとしてリストせず、**バンドル商品自体**を1つのラインアイテムとして注文に追加します。在庫バッチはバンドル商品ではなく構成商品側で管理されているため、どの構成商品がいくつ含まれているかをアプリが把握できるよう、Product Expiration Datesでバンドルを設定する必要があります。
+
+## バンドルの作成
+
+バンドルを手動で作成する前に、各構成商品が選択できるようになるように、あらかじめ[有効期限データとともにアプリに追加](https://help.screenstaring.com/ja/docs/product-expiration-dates/adding-expiration-data)（または[一括インポート](https://help.screenstaring.com/ja/docs/product-expiration-dates/batch-import)）されていることを確認してください。入れ子になったバンドル（別のバンドルを含むバンドル）はサポートされていません。
+
+たとえば、次の構成商品で構成される**マイバンドル**（SKU `B999`）を例に挙げます。
+
+| 商品 | SKU | バンドル数量 |
+| --- | --- | --- |
+| 商品A | X123 | 1 |
+| 商品B | Y456 | 3 |
+
+アプリで**マイバンドル**を設定するには：
+
+1. アプリのナビゲーションバーにある追加をクリックして「バッチ番号の追加」ページを開きます（まだバンドルがない場合は、「バンドル」ページの作成をクリックすることもできます）。
+1. **商品**フィールドで、商品名、SKU（`B999`）、またはバーコードで**マイバンドル**を検索して選択します。バンドル商品に複数のバリアントがある場合は、該当する**バリアント**を選択します（バンドル商品のバリアントごとに独自のバンドル商品が設定されます）。
+1. **この商品はバンドルです**にチェックを入れます。チェックを入れると在庫バッチのタブが非表示になり、**バンドル商品**セクションが表示されます。
+1. **在庫バッチを割り当てるタイミング**から構成商品のバッチをいつ割り当てるかを選択します（**注文が行われたとき**または**注文アイテムのフルフィルメント完了時**。[在庫プッシュ](https://help.screenstaring.com/ja/docs/product-expiration-dates/inventory-push)が有効な場合は**注文が行われたとき**に固定されます）。
+1. **バンドル商品**の下で：
+   - 1行目で**商品A**（`X123`）を検索して選択し、数量に `1` を入力します。
+   - **さらに追加**をクリックして別の構成商品行を追加します。
+   - 2行目で**商品B**（`Y456`）を検索して選択し、数量に `3` を入力します。
+   - 構成商品を選択すると、その商品のバッチを確認できる**在庫バッチ**リンクが行の横に表示されます。構成商品を削除するには、行の横にある×ボタンをクリックします。
+1. 保存をクリックします。
+
+設定したバンドルは、ナビゲーションバーの**バンドル**をクリックして「バンドル」ページからいつでも閲覧、検索（バンドル名、SKU、バーコードで検索）、およびCSVエクスポートのダウンロードができます。
+
+### バッチの割り当て方法
+
+**マイバンドル**を設定すると、**マイバンドル**をラインアイテムとして含む注文が入った際、アプリは各構成商品（**商品A**および**商品B**）の在庫バッチから、バンドル数量を乗じた数を割り当てます。たとえば、**マイバンドル**を数量 `2` で注文した場合、**商品A**のバッチから `2` 個（`2 × 1`）、**商品B**のバッチから `6` 個（`2 × 3`）が割り当てられます。
+
+各構成商品について、バッチは通常の商品と同じように在庫管理方法とロケーション割り当てルールに従って選択され、ラインアイテムが返金または再入荷された場合は解放されます。詳細は[商品への有効期限データの追加](https://help.screenstaring.com/ja/docs/product-expiration-dates/adding-expiration-data)をご覧ください。
+
+## バンドルのインポート
+
+バンドルを手動で作成する代わりに、「バンドル同期」ページ（「バンドル」ページから**サードパーティ製アプリとの同期**、または連携が有効な場合は**設定**をクリックしてもアクセス可能）でサードパーティ製バンドルアプリからバンドルをインポートして同期できます。ご利用のバンドルアプリが**連携元アプリ**に表示されない場合は、[サポートまでお問い合わせください](https://screenstaring.com/#contact)。
+
+バンドルを同期する際は、以下の点にご注意ください。
+
+- **バンドルは連携先アプリで管理されます** - バンドル連携が設定されている間は、Product Expiration Dates内でバンドルを手動で作成または編集することはできません。バンドルアプリ側で変更を行い、同期してください。
+- **同期時に古いバンドルは削除されます** - 同期を行うと、連携先アプリに存在しなくなったバンドルはProduct Expiration Datesから削除されます。構成商品と在庫バッチは保持されます。
+- **構成商品のバッチと割り当てタイミング** - 同期によりProduct Expiration Datesにバンドルと不足している構成商品が作成されます。その後、構成商品の在庫バッチを[追加](https://help.screenstaring.com/ja/docs/product-expiration-dates/adding-expiration-data)または[インポート](https://help.screenstaring.com/ja/docs/product-expiration-dates/batch-import)できます。新しくインポートされたバンドルには、設定ページの「在庫」タブにあるデフォルトの**在庫バッチを割り当てるタイミング**設定が適用されます。
+- **同期の実行または解除** - 「バンドル同期」ページで更新をクリックすると同期設定が保存されます。今すぐ同期を実行するには、「バンドル」ページで**... からインポート**（まだバンドルがない場合）または**... と同期**をクリックします。連携を解除するには、「バンドル同期」ページで削除をクリックします。
+
+[在庫プッシュ](https://help.screenstaring.com/ja/docs/product-expiration-dates/inventory-push)が有効な場合は、同期するバンドル内のすべての構成商品についてProduct Expiration Datesに在庫バッチが入力されていることを確認してください（または、下記のタグやコレクションのオプションを使用して未設定のバンドルを除外してください）。そうしないと、在庫プッシュはバッチのない構成商品を在庫切れとみなし、Shopify上の数量を `0` に設定します。
+
+### ShopifyのBundlesアプリ
+
+[ShopifyのBundlesアプリ](https://apps.shopify.com/shopify-bundles)はバンドルの個々の構成商品を注文のラインアイテムとして追加する（そしてShopify上でバンドル在庫を自動管理する）ため、注文へのバッチ割り当てを機能させるためにバンドルをインポートする必要は**ありません**。ただし、Shopify Bundlesと同期することで、バンドルを手動で再作成することなく、上記の整理機能、ストアフロント表示、[ルールセット](https://help.screenstaring.com/ja/docs/product-expiration-dates/discounts#rulesets)機能を活用できます。
+
+「バンドル同期」ページでは、ShopifyのBundlesアプリと同期する際に次のオプションを利用できます。
+
+- **連携元アプリ** - **Shopify Bundles**を選択します。
+- **このタグが付いたバンドルのみ同期** - 任意。Shopify Bundlesで作成されたすべてのバンドルを同期する場合は空欄のままにするか、指定したタグを持つバンドルのみを同期する場合は商品タグ（またはカンマ区切りのタグリスト）を入力します。
+- **このコレクションのバンドルを同期** - 任意。Shopifyコレクションを検索して選択すると、そのコレクション内のバンドルのみが同期されます（**このタグが付いたバンドルのみ同期**が設定されている場合はその条件も満たすもの）。
+- **自動同期** - 任意。チェックを入れると、4時間ごとにバンドルが自動的に同期されます。
+
+### GazeboのBundles.app
+
+Gazeboの[Bundles.app](https://apps.shopify.com/bundles)はサードパーティ製のバンドルアプリです（Shopify公式の「Shopify Bundles」アプリとは異なります）。Bundles.appのバンドルに関する注文では、個々の構成商品ではなくバンドル商品自体がラインアイテムとして含まれるため、Product Expiration Datesが注文に構成商品の在庫バッチを割り当てられるよう、バンドルをインポートして同期する必要があります。
+
+「バンドル同期」ページでは、Bundles.appと同期する際に次のオプションを利用できます。
+
+- **連携元アプリ** - **Bundles.app**を選択します。
+- **このタグが付いたバンドルのみ同期** - **必須**（デフォルトは `bundle`）。Shopifyでこのタグが付いた商品のみが確認され、Bundles.appのバンドルとして同期されます。Shopifyで同期したいバンドルに適切なタグが付いていることを確認してください。
+- **このコレクションのバンドルを同期** - 任意。Shopifyコレクションを検索して選択します。設定すると、このコレクション内で指定されたタグが付いたバンドルのみが同期され、このコレクション以外の構成商品はインポートされたバンドルから除外されます（有効期限を管理しない非生鮮品がバンドルに含まれている場合に便利です）。
+- **自動同期** - 任意。チェックを入れると、4時間ごとにバンドルが自動的に同期されます。
 
 ---
 

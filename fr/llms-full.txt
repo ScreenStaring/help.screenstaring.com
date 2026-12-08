@@ -1254,6 +1254,7 @@ Les informations relatives aux dates de péremption peuvent être affichées aux
 
 - [Sélectionner votre méthode de gestion de l'inventaire](https://help.screenstaring.com/fr/docs/product-expiration-dates/selecting-inventory-management-method)
 - [Ajouter les données de péremption aux produits](https://help.screenstaring.com/fr/docs/product-expiration-dates/adding-expiration-data)
+- [Ajouter des dates d'expiration aux packs](https://help.screenstaring.com/fr/docs/product-expiration-dates/adding-expiration-data-to-bundles)
 - [Importer des données de péremption en masse](https://help.screenstaring.com/fr/docs/product-expiration-dates/batch-import)
 - [Modifier les formats de date et d'heure](https://help.screenstaring.com/fr/docs/product-expiration-dates/date-format)
 - [Supprimer automatiquement les lots de stock proches de leur date de péremption](https://help.screenstaring.com/fr/docs/product-expiration-dates/removing-expiring-batches)
@@ -1484,6 +1485,92 @@ Pour afficher les documents associés aux lots attribués à une ligne de comman
 1. Cliquez sur la commande et trouvez la ligne de commande souhaitée
 1. Cliquez sur « Actions » > « Afficher les documents »
 1. Cliquez sur le nom du document que vous souhaitez afficher
+
+---
+
+## Ajouter des dates d'expiration aux packs
+
+Source: https://help.screenstaring.com/fr/docs/product-expiration-dates/adding-expiration-data-to-bundles
+
+Contrairement aux produits standard, les packs ne disposent pas de leurs propres lots d'inventaire : leurs dates d'expiration et numéros de lot proviennent des [données d'expiration ajoutées à leurs produits composants](https://help.screenstaring.com/fr/docs/product-expiration-dates/adding-expiration-data). Les packs peuvent être [créés manuellement](#creating-a-bundle) sur la page Ajouter un lot d'inventaire ou [importés et synchronisés](#importing-bundles) depuis une application de packs sur la page Synchroniser les packs.
+
+## Quand configurer les packs
+
+Lorsque vous vendez des packs de produits sur Shopify, la façon dont les articles d'une commande sont créés détermine si vous devez configurer les packs dans l'application Product Expiration Dates :
+
+- **Les articles de la commande sont les composants du pack** — Certaines applications de packs (comme [l'application Bundles de Shopify](#shopifys-bundles-app)) décomposent le pack acheté afin que les articles de la commande soient les produits composants individuels eux-mêmes. Dans ce cas, vous n'avez **pas** besoin de configurer les packs dans Product Expiration Dates pour l'affectation des lots aux commandes : l'application reçoit déjà chaque produit composant dans la commande et lui affecte directement des lots d'inventaire. Toutefois, configurer ou importer vos packs peut rester utile :
+  - **Organisation** — Visualisez quels produits sont des packs et consultez, recherchez et exportez le détail de leurs composants au même endroit sur la page Packs.
+  - **Dates d'expiration sur la boutique** — [Affichez la date d'expiration la plus proche parmi les composants](https://help.screenstaring.com/fr/docs/product-expiration-dates/shopify-pages) sur la page produit du pack.
+  - **Ensembles de règles et réductions** — Appliquez des [ensembles de règles](https://help.screenstaring.com/fr/docs/product-expiration-dates/discounts#rulesets) (tels que des réductions automatiques de prix, des balises de produit ou des modifications de titre) au produit du pack dès que l'un des lots de ses produits composants correspond à une règle d'expiration.
+  - **Mise à jour du stock (Inventory Push)** — Calculez et envoyez la quantité disponible d'un pack vers Shopify (y compris [entre boutiques partagées](https://help.screenstaring.com/fr/docs/product-expiration-dates/sharing-inventory)) à partir de la disponibilité des lots de ses composants lorsque la [mise à jour du stock](https://help.screenstaring.com/fr/docs/product-expiration-dates/inventory-push/#bundles) est activée.
+- **L'article de la commande est le pack lui-même** — D'autres applications de packs (comme [Bundles.app de Gazebo](#bundlesapp-by-gazebo)) ou des produits de pack autonomes ajoutent un seul article à la commande pour le **produit du pack lui-même**, sans lister les produits composants individuels comme des articles distincts. Comme les lots d'inventaire sont suivis sur les produits composants plutôt que sur le produit du pack, vous devez configurer le pack dans Product Expiration Dates afin que l'application sache quels produits composants — et en quelles quantités — lui appartiennent.
+
+## Créer un pack
+
+Avant de créer un pack manuellement, assurez-vous que chacun de ses produits composants a déjà été [ajouté à l'application avec ses données d'expiration](https://help.screenstaring.com/fr/docs/product-expiration-dates/adding-expiration-data) (ou [importé en masse](https://help.screenstaring.com/fr/docs/product-expiration-dates/batch-import)) afin qu'il puisse être sélectionné. Les packs imbriqués (un pack contenant un autre pack) ne sont pas pris en charge.
+
+Par exemple, prenons **Mon pack** (SKU `B999`), composé des produits composants suivants :
+
+| Produit | SKU | Quantité dans le pack |
+| --- | --- | --- |
+| Produit A | X123 | 1 |
+| Produit B | Y456 | 3 |
+
+Pour configurer **Mon pack** dans l'application :
+
+1. Cliquez sur Ajouter dans la barre de navigation de l'application pour ouvrir la page Ajouter un lot d'inventaire (ou, si vous n'avez pas encore de packs, cliquez sur Créer sur la page Packs).
+1. Dans le champ **Produit**, recherchez **Mon pack** par titre de produit, SKU (`B999`) ou code-barres et sélectionnez-le. Si le produit du pack possède plusieurs variantes, sélectionnez la **Variante** appropriée (chaque variante d'un produit de pack est configurée avec ses propres produits de l'ensemble).
+1. Cochez **Ce produit est un ensemble**. Cela masque les onglets des lots d'inventaire et affiche la section **Produits de l'ensemble**.
+1. Sélectionnez quand les lots des composants doivent être affectés dans **Affecter les lots d'inventaire lorsque** (**La commande est passée** ou **L'article de commande est exécuté** ; lorsque la [mise à jour du stock](https://help.screenstaring.com/fr/docs/product-expiration-dates/inventory-push) est activée, ce paramètre est verrouillé sur **La commande est passée**).
+1. Sous **Produits de l'ensemble** :
+   - Sur la première ligne, recherchez et sélectionnez **Produit A** (`X123`), puis saisissez `1` comme quantité.
+   - Cliquez sur **En ajouter** pour ajouter une autre ligne de composant.
+   - Sur la deuxième ligne, recherchez et sélectionnez **Produit B** (`Y456`), puis saisissez `3` comme quantité.
+   - Une fois qu'un produit composant est sélectionné, un lien **Lots d'inventaire** apparaît à côté de la ligne pour consulter les lots de ce produit. Cliquez sur le bouton × à côté d'une ligne pour supprimer un composant.
+1. Cliquez sur Enregistrer.
+
+Vous pouvez consulter, rechercher (par titre du pack, SKU ou code-barres) et télécharger un export CSV de vos packs configurés à tout moment depuis la page Packs en cliquant sur **Packs** dans la barre de navigation.
+
+### Comment les lots sont affectés
+
+Une fois **Mon pack** configuré, lorsqu'une commande arrive avec **Mon pack** comme article de commande, l'application affecte des lots d'inventaire de chaque produit composant (**Produit A** et **Produit B**) multipliés par sa quantité dans le pack. Par exemple, une commande d'une quantité de `2` de **Mon pack** affecte `2` unités (`2 × 1`) des lots du **Produit A** et `6` unités (`2 × 3`) des lots du **Produit B**.
+
+Pour chaque produit composant, les lots sont sélectionnés selon votre méthode de gestion des stocks et vos règles d'attribution d'emplacement — et libérés si l'article de la commande est remboursé ou remis en stock — de la même manière que pour les produits standard. Consultez [Ajouter des données d'expiration aux produits](https://help.screenstaring.com/fr/docs/product-expiration-dates/adding-expiration-data) pour plus de détails.
+
+## Importer des packs
+
+Au lieu de créer des packs manuellement, vous pouvez importer et synchroniser des packs depuis une application de packs tierce sur la page Synchroniser les packs (également accessible depuis la page Packs en cliquant sur **Synchro. app tierce**, ou sur **Configurer** une fois l'intégration activée). Si l'application de packs que vous utilisez ne figure pas dans **Source**, veuillez [contacter le support](https://screenstaring.com/#contact).
+
+Gardez les points suivants à l'esprit lors de la synchronisation des packs :
+
+- **Les packs sont gérés dans l'application connectée** — Tant qu'une intégration de packs est configurée, les packs ne peuvent pas être créés ou modifiés manuellement dans Product Expiration Dates. Effectuez vos modifications dans votre application de packs, puis synchronisez-les.
+- **Les packs obsolètes sont supprimés lors de la synchronisation** — La synchronisation supprime de Product Expiration Dates tous les packs qui n'existent plus dans l'application connectée. Leurs produits composants et leurs lots d'inventaire sont conservés.
+- **Lots des composants et événement d'affectation** — La synchronisation crée le pack et tous les produits composants manquants dans Product Expiration Dates, après quoi vous pouvez [ajouter](https://help.screenstaring.com/fr/docs/product-expiration-dates/adding-expiration-data) ou [importer](https://help.screenstaring.com/fr/docs/product-expiration-dates/batch-import) des lots d'inventaire pour les produits composants. Les packs nouvellement importés utilisent votre paramètre par défaut **Affecter les lots d'inventaire lorsque** de l'onglet Inventaire de la page des paramètres.
+- **Exécuter ou supprimer une synchronisation** — Cliquer sur Mettre à jour sur la page Synchroniser les packs enregistre vos paramètres de synchronisation. Pour déclencher une synchronisation immédiate, cliquez sur **Importer depuis ...** (lorsque vous n'avez pas encore de packs) ou sur **Synchroniser avec ...** sur la page Packs. Pour déconnecter l'intégration, cliquez sur Supprimer sur la page Synchroniser les packs.
+
+Si la [mise à jour du stock](https://help.screenstaring.com/fr/docs/product-expiration-dates/inventory-push) est activée, assurez-vous que tous les produits composants des packs que vous synchronisez ont leurs lots d'inventaire saisis dans Product Expiration Dates (ou excluez les packs non configurés à l'aide des options d'étiquette ou de collection ci-dessous). Sinon, la mise à jour du stock considérera les produits composants sans lots comme en rupture de stock et définira leurs quantités sur `0` dans Shopify.
+
+### Application Bundles de Shopify
+
+Comme [l'application Bundles de Shopify](https://apps.shopify.com/shopify-bundles) ajoute les produits composants individuels d'un pack en tant qu'articles de commande (et gère automatiquement le stock du pack dans Shopify), l'importation des packs n'est **pas** requise pour que l'affectation des lots aux commandes fonctionne. Toutefois, la synchronisation avec Shopify Bundles vous permet de profiter des fonctionnalités d'organisation, d'affichage sur la boutique et d'[ensembles de règles](https://help.screenstaring.com/fr/docs/product-expiration-dates/discounts#rulesets) décrites ci-dessus sans recréer vos packs manuellement.
+
+Sur la page Synchroniser les packs, les options suivantes sont disponibles lors de la synchronisation avec l'application Bundles de Shopify :
+
+- **Source** — Sélectionnez **Shopify Bundles**.
+- **Ne synchroniser que les packs portant cette étiquette** — Facultatif. Laissez vide pour synchroniser tous les packs créés dans Shopify Bundles, ou saisissez une étiquette de produit (ou une liste d'étiquettes séparées par des virgules) pour ne synchroniser que les packs portant les étiquettes spécifiées.
+- **Synchroniser les packs de la collection** — Facultatif. Recherchez et sélectionnez une collection Shopify pour ne synchroniser que les packs de cette collection (qui correspondent également à **Ne synchroniser que les packs portant cette étiquette**, si défini).
+- **Synchroniser automatiquement** — Facultatif. Lorsque cette case est cochée, les packs sont automatiquement synchronisés toutes les 4 heures.
+
+### Bundles.app de Gazebo
+
+[Bundles.app](https://apps.shopify.com/bundles) de Gazebo est une application de packs tierce (distincte de l'application Bundles de Shopify). Comme les commandes pour les packs Bundles.app contiennent le produit du pack lui-même comme article de commande plutôt que ses produits composants individuels, vous devez importer et synchroniser vos packs afin que Product Expiration Dates puisse affecter les lots d'inventaire des composants aux commandes.
+
+Sur la page Synchroniser les packs, les options suivantes sont disponibles lors de la synchronisation avec Bundles.app :
+
+- **Source** — Sélectionnez **Bundles.app**.
+- **Ne synchroniser que les packs portant cette étiquette** — **Obligatoire** (la valeur par défaut est `bundle`). Seuls les produits dans Shopify portant cette étiquette sont vérifiés et synchronisés en tant que packs Bundles.app. Assurez-vous que les packs que vous souhaitez synchroniser dans Shopify sont étiquetés en conséquence.
+- **Synchroniser les packs de la collection** — Facultatif. Recherchez et sélectionnez une collection Shopify. Lorsqu'elle est définie, seuls les packs de cette collection portant l'étiquette spécifiée sont synchronisés, et tout produit composant en dehors de cette collection est exclu des packs importés (utile lorsqu'un pack comprend des articles non périssables pour lesquels vous ne suivez pas les dates d'expiration).
+- **Synchroniser automatiquement** — Facultatif. Lorsque cette case est cochée, les packs sont automatiquement synchronisés toutes les 4 heures.
 
 ---
 

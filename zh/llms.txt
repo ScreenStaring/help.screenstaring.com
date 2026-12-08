@@ -43,6 +43,7 @@
 - [为产品添加到期数据](https://help.screenstaring.com/zh/docs/product-expiration-dates/adding-expiration-data/): 为 Shopify 产品添加到期数据：库存批次、到期日、数量、批次号、地点、开封后使用期限数值以及折扣。
 - [跟踪批次单位成本](https://help.screenstaring.com/zh/docs/product-expiration-dates/adding-expiration-data/batch-unit-cost): 跟踪批次单位成本：为每个库存批次录入成本，避免 Shopify 单一“单位成本”字段所带来的局限性。
 - [为批次上传文档](https://help.screenstaring.com/zh/docs/product-expiration-dates/adding-expiration-data/uploading-documents-to-a-batch): 为库存批次上传文档：通过上传 PDF、图片等文件，将分析证书 (COA)、有机认证、保质期检测报告及安全合规文件关联至库存批次。
+- [为捆绑产品添加到期数据](https://help.screenstaring.com/zh/docs/product-expiration-dates/adding-expiration-data-to-bundles): 手动配置捆绑产品，或从 Shopify 的 Bundles 应用或 Gazebo 的 Bundles.app 导入并同步捆绑产品，以便将组件库存批次分配给订单。
 - [批量导入到期数据](https://help.screenstaring.com/zh/docs/product-expiration-dates/batch-import): 通过 CSV 文件批量导入到期日和数量。必填列为 SKU、到期日、数量和地点；日期格式需为 YYYY-MM-DD。
 - [更改日期和时间格式](https://help.screenstaring.com/zh/docs/product-expiration-dates/date-format): 通过在设置页面配置语言区域，更改应用中到期日的显示格式。此设置仅调整显示格式，不会影响已保存的批次日期。
 - [自动移除即将到期的库存批次](https://help.screenstaring.com/zh/docs/product-expiration-dates/removing-expiring-batches): 通过库存设置或规则集操作自动从 Shopify 中移除即将到期的库存批次，避免不可售库存留在店铺中。

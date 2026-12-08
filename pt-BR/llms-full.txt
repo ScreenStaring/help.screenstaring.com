@@ -1243,6 +1243,7 @@ O [aplicativo Product Expiration Dates](https://apps.shopify.com/expiration-date
 As informações de validade podem ser apresentadas aos consumidores de diversas maneiras. Suporta os métodos de gerenciamento de estoque FEFO, FIFO e personalizados.
 
 - [Adicionando Dados de Validade aos Produtos](https://help.screenstaring.com/pt-BR/docs/product-expiration-dates/adding-expiration-data)
+- [Adicionando Datas de Validade a Pacotes](https://help.screenstaring.com/pt-BR/docs/product-expiration-dates/adding-expiration-data-to-bundles)
 - [Importando Dados de Validade em Massa](https://help.screenstaring.com/pt-BR/docs/product-expiration-dates/batch-import)
 - [Alterando o Formato de Data e Hora](https://help.screenstaring.com/pt-BR/docs/product-expiration-dates/date-format)
 - [Removendo Automaticamente Lotes de Estoque a Vencer](https://help.screenstaring.com/pt-BR/docs/product-expiration-dates/removing-expiring-batches)
@@ -1464,6 +1465,92 @@ Para visualizar os documentos associados aos lotes atribuídos a um item do pedi
 1. Clique no pedido e encontre o item do pedido desejado
 1. Clique em "Ações" > "Ver documentos"
 1. Clique no nome do documento que você deseja visualizar
+
+---
+
+## Adicionar datas de validade a pacotes
+
+Source: https://help.screenstaring.com/pt-BR/docs/product-expiration-dates/adding-expiration-data-to-bundles
+
+Diferentemente dos produtos padrão, os pacotes não têm seus próprios lotes de estoque — suas datas de validade e números de lote vêm dos [dados de validade adicionados aos seus produtos componentes](https://help.screenstaring.com/pt-BR/docs/product-expiration-dates/adding-expiration-data). Os pacotes podem ser [criados manualmente](#creating-a-bundle) na página Adicionar lote de estoque ou [importados e sincronizados](#importing-bundles) de um app de pacotes na página Sincronizar pacotes.
+
+## Quando configurar pacotes
+
+Ao vender pacotes de produtos na Shopify, a forma como os itens de linha de um pedido são criados determina se você precisa configurar pacotes no app Product Expiration Dates:
+
+- **Os itens de linha do pedido são os componentes do pacote** - Alguns apps de pacotes (como [o app Shopify Bundles](#shopifys-bundles-app)) expandem um pacote comprado para que os itens de linha do pedido sejam os próprios produtos componentes individuais. Quando esse for o caso, você **não** precisa configurar pacotes no Product Expiration Dates para a atribuição de lotes nos pedidos — o app já recebe cada produto componente no pedido e atribui lotes de estoque a eles diretamente. No entanto, configurar ou importar seus pacotes ainda pode ser útil:
+  - **Organização** - Veja quais produtos são pacotes e visualize, pesquise e exporte o detalhamento de seus componentes em um só lugar na página Pacotes.
+  - **Datas de validade na loja virtual** - [Exiba a data de validade mais próxima entre os componentes](https://help.screenstaring.com/pt-BR/docs/product-expiration-dates/shopify-pages) na página do produto do pacote.
+  - **Rulesets e descontos** - Aplique [rulesets](https://help.screenstaring.com/pt-BR/docs/product-expiration-dates/discounts#rulesets) (como descontos automáticos de preço, tags de produto ou alterações de título) ao produto do pacote sempre que qualquer lote de seus produtos componentes corresponder a uma regra de validade.
+  - **Envio de Estoque (Inventory Push)** - Calcule e envie a quantidade disponível de um pacote para a Shopify (inclusive [entre lojas compartilhadas](https://help.screenstaring.com/pt-BR/docs/product-expiration-dates/sharing-inventory)) a partir da disponibilidade dos lotes de seus componentes quando o [Envio de Estoque](https://help.screenstaring.com/pt-BR/docs/product-expiration-dates/inventory-push/#bundles) estiver habilitado.
+- **O item de linha do pedido é o próprio pacote** - Outros apps de pacotes (como [Bundles.app da Gazebo](#bundlesapp-by-gazebo)) ou produtos de pacote avulsos adicionam um único item de linha ao pedido para o **próprio produto do pacote**, sem listar os produtos componentes individuais como itens separados. Como os lotes de estoque são rastreados nos produtos componentes e não no produto do pacote, você deve configurar o pacote no Product Expiration Dates para que o app saiba quais produtos componentes — e quais quantidades de cada um — pertencem a ele.
+
+## Criar um pacote
+
+Antes de criar um pacote manualmente, certifique-se de que cada um dos seus produtos componentes já foi [adicionado ao app com seus dados de validade](https://help.screenstaring.com/pt-BR/docs/product-expiration-dates/adding-expiration-data) (ou [importado em massa](https://help.screenstaring.com/pt-BR/docs/product-expiration-dates/batch-import)) para que esteja disponível para seleção. Pacotes aninhados (um pacote que contém outro pacote) não são suportados.
+
+Por exemplo, considere **Meu pacote** (SKU `B999`), que é composto pelos seguintes produtos componentes:
+
+| Produto | SKU | Quantidade no pacote |
+| --- | --- | --- |
+| Produto A | X123 | 1 |
+| Produto B | Y456 | 3 |
+
+Para configurar **Meu pacote** no app:
+
+1. Clique em Adicionar na barra de navegação do app para abrir a página Adicionar lote de estoque (ou, se você ainda não tiver pacotes, clique em Criar na página Pacotes).
+1. No campo **Produto**, pesquise por **Meu pacote** pelo título do produto, SKU (`B999`) ou código de barras e selecione-o. Se o produto do pacote tiver múltiplas variantes, selecione a **Variante** apropriada (cada variante de um produto de pacote é configurada com seus próprios produtos do pacote).
+1. Marque **Este produto é um pacote**. Marcar essa opção oculta as abas de lotes de estoque e exibe a seção **Produtos do pacote**.
+1. Selecione quando os lotes dos componentes devem ser atribuídos em **Atribuir lotes de estoque quando** (**Pedido é realizado** ou **Item de linha do pedido é processado**; quando o [Envio de Estoque](https://help.screenstaring.com/pt-BR/docs/product-expiration-dates/inventory-push) está habilitado, essa opção fica bloqueada em **Pedido é realizado**).
+1. Em **Produtos do pacote**:
+   - Na primeira linha, pesquise e selecione **Produto A** (`X123`) e insira `1` para sua quantidade.
+   - Clique em **Adicionar mais** para adicionar outra linha de componente.
+   - Na segunda linha, pesquise e selecione **Produto B** (`Y456`) e insira `3` para sua quantidade.
+   - Assim que um produto componente for selecionado, um link **Lotes de estoque** aparecerá ao lado da linha para visualizar os lotes desse produto. Clique no botão × ao lado de qualquer linha para remover um componente.
+1. Clique em Salvar.
+
+Você pode visualizar, pesquisar (por título do pacote, SKU ou código de barras) e baixar uma exportação CSV dos seus pacotes configurados a qualquer momento na página Pacotes clicando em **Pacotes** na barra de navegação.
+
+### Como os lotes são atribuídos
+
+Depois que **Meu pacote** estiver configurado, quando entrar um pedido contendo **Meu pacote** como um item de linha, o app atribuirá lotes de estoque de cada produto componente (**Produto A** e **Produto B**) multiplicados pela sua quantidade no pacote. Por exemplo, um pedido de uma quantidade de `2` de **Meu pacote** atribui `2` unidades (`2 × 1`) dos lotes do **Produto A** e `6` unidades (`2 × 3`) dos lotes do **Produto B**.
+
+Para cada produto componente, os lotes são escolhidos de acordo com o seu método de gerenciamento de estoque e regras de atribuição de locais — e liberados de volta caso o item de linha seja reembolsado ou reabastecido — da mesma forma que os produtos padrão. Consulte [Adicionar dados de validade a produtos](https://help.screenstaring.com/pt-BR/docs/product-expiration-dates/adding-expiration-data) para obter detalhes.
+
+## Importar pacotes
+
+Em vez de criar pacotes manualmente, você pode importar e sincronizar pacotes de um app de pacotes de terceiros na página Sincronizar pacotes (também acessível pela página Pacotes clicando em **Sincronizar com um app de terceiros** / **Sincronizar com app de terceiros**, ou **Configurar** quando uma integração estiver habilitada). Se o app de pacotes que você usa não estiver listado em **Origem**, [entre em contato com o suporte](https://screenstaring.com/#contact).
+
+Tenha o seguinte em mente ao sincronizar pacotes:
+
+- **Os pacotes são gerenciados no app conectado** - Enquanto uma integração de pacotes estiver configurada, os pacotes não podem ser criados ou editados manualmente no Product Expiration Dates. Faça as alterações no seu app de pacotes e sincronize-as.
+- **Pacotes obsoletos são removidos na sincronização** - A sincronização remove do Product Expiration Dates quaisquer pacotes que não existam mais no app conectado. Seus produtos componentes e lotes de estoque são preservados.
+- **Lotes dos componentes e evento de atribuição** - A sincronização cria o pacote e quaisquer produtos componentes ausentes no Product Expiration Dates, após o que você pode [adicionar](https://help.screenstaring.com/pt-BR/docs/product-expiration-dates/adding-expiration-data) ou [importar](https://help.screenstaring.com/pt-BR/docs/product-expiration-dates/batch-import) lotes de estoque para os produtos componentes. Os pacotes recém-importados usam a configuração padrão de **Atribuir lotes de estoque quando** da aba Estoque da página de configurações.
+- **Executar ou remover uma sincronização** - Clicar em Atualizar na página Sincronizar pacotes salva suas configurações de sincronização. Para acionar uma sincronização imediata, clique em **Importar de ...** (quando ainda não houver pacotes) ou **Sincronizar com ...** na página Pacotes. Para desconectar a integração, clique em Remover na página Sincronizar pacotes.
+
+Se o [Envio de Estoque](https://help.screenstaring.com/pt-BR/docs/product-expiration-dates/inventory-push) estiver habilitado, certifique-se de que todos os produtos componentes nos pacotes que você sincronizar tenham seus lotes de estoque inseridos no Product Expiration Dates (ou exclua os pacotes não configurados usando as opções de tag ou coleção abaixo). Caso contrário, o Envio de Estoque tratará os produtos componentes sem lotes como esgotados e definirá suas quantidades como `0` na Shopify.
+
+### App Shopify Bundles
+
+Como o [app Shopify Bundles](https://apps.shopify.com/shopify-bundles) adiciona os produtos componentes individuais de um pacote como itens de linha do pedido (e gerencia o estoque do pacote na Shopify automaticamente), **não** é necessário importar pacotes para que a atribuição de lotes aos pedidos funcione. No entanto, sincronizar com o Shopify Bundles permite aproveitar os recursos de organização, exibição na loja virtual e [rulesets](https://help.screenstaring.com/pt-BR/docs/product-expiration-dates/discounts#rulesets) descritos acima sem recriar seus pacotes manualmente.
+
+Na página Sincronizar pacotes, as seguintes opções estão disponíveis ao sincronizar com o app Shopify Bundles:
+
+- **Origem** - Selecione **Shopify Bundles**.
+- **Sincronizar apenas pacotes com esta tag** - Opcional. Deixe em branco para sincronizar todos os pacotes criados no Shopify Bundles, ou insira uma tag de produto (ou uma lista de tags separadas por vírgula) para sincronizar apenas os pacotes que possuem as tags especificadas.
+- **Sincronizar pacotes nesta coleção** - Opcional. Pesquise e selecione uma coleção da Shopify para sincronizar apenas pacotes nessa coleção (que também correspondam a **Sincronizar apenas pacotes com esta tag**, se definido).
+- **Sincronizar automaticamente** - Opcional. Quando marcado, os pacotes são sincronizados automaticamente a cada 4 horas.
+
+### Bundles.app da Gazebo
+
+[Bundles.app](https://apps.shopify.com/bundles) da Gazebo é um app de pacotes de terceiros (distinto do app Shopify Bundles). Como os pedidos de pacotes do Bundles.app contêm o próprio produto do pacote como item de linha em vez de seus produtos componentes individuais, você deve importar e sincronizar seus pacotes para que o Product Expiration Dates possa atribuir os lotes de estoque dos componentes aos pedidos.
+
+Na página Sincronizar pacotes, as seguintes opções estão disponíveis ao sincronizar com o Bundles.app:
+
+- **Origem** - Selecione **Bundles.app**.
+- **Sincronizar apenas pacotes com esta tag** - **Obrigatório** (o padrão é `bundle`). Apenas produtos na Shopify com essa tag são verificados e sincronizados como pacotes do Bundles.app. Certifique-se de que os pacotes que você deseja sincronizar na Shopify tenham a tag correspondente.
+- **Sincronizar pacotes nesta coleção** - Opcional. Pesquise e selecione uma coleção da Shopify. Quando definido, apenas pacotes nessa coleção com a tag especificada são sincronizados, e quaisquer produtos componentes fora dessa coleção são excluídos dos pacotes importados (útil quando um pacote inclui itens não perecíveis para os quais você não rastreia datas de validade).
+- **Sincronizar automaticamente** - Opcional. Quando marcado, os pacotes são sincronizados automaticamente a cada 4 horas.
 
 ---
 

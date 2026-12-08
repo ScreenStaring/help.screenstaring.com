@@ -1225,6 +1225,7 @@ Ablauf- und Verfallsinformationen können den Kunden auf vielfältige Weise ange
 
 - [Auswahl Ihres Verfahrens zur Bestandsverwaltung](https://help.screenstaring.com/de/docs/product-expiration-dates/selecting-inventory-management-method)
 - [Ablaufdaten zu Produkten hinzufügen](https://help.screenstaring.com/de/docs/product-expiration-dates/adding-expiration-data)
+- [Ablaufdaten zu Bundles hinzufügen](https://help.screenstaring.com/de/docs/product-expiration-dates/adding-expiration-data-to-bundles)
 - [Ablaufdaten per Stapelimport importieren](https://help.screenstaring.com/de/docs/product-expiration-dates/batch-import)
 - [Datums- und Uhrzeitformat ändern](https://help.screenstaring.com/de/docs/product-expiration-dates/date-format)
 - [Ablaufende Bestandschargen automatisch entfernen](https://help.screenstaring.com/de/docs/product-expiration-dates/removing-expiring-batches)
@@ -1440,6 +1441,92 @@ So zeigen Sie die Dokumente an, die den einer Bestellposition zugewiesenen Charg
 1. Klicken Sie auf die Bestellung und suchen Sie die gewünschte Bestellposition
 1. Klicken Sie auf „Aktionen“ > „Dokumente anzeigen“
 1. Klicken Sie auf den Namen des Dokuments, das Sie anzeigen möchten
+
+---
+
+## Ablaufdaten zu Bundles hinzufügen
+
+Source: https://help.screenstaring.com/de/docs/product-expiration-dates/adding-expiration-data-to-bundles
+
+Im Gegensatz zu Standardprodukten verfügen Bundles über keine eigenen Bestandschargen – ihre Ablaufdaten und Chargennummern stammen aus den [Ablaufdaten, die ihren Komponentenprodukten hinzugefügt wurden](https://help.screenstaring.com/de/docs/product-expiration-dates/adding-expiration-data). Bundles können [manuell erstellt](#creating-a-bundle) auf der Seite „Bestandscharge hinzufügen“ oder [importiert und synchronisiert](#importing-bundles) aus einer Bundle-App auf der Seite „Synchronisierungs-Bundle“ werden.
+
+## Wann Bundles konfiguriert werden müssen
+
+Beim Verkauf von Produktpaketen (Bundles) auf Shopify bestimmt die Art und Weise, wie die Bestellpositionen einer Bestellung erstellt werden, ob Sie Bundles in der App Product Expiration Dates konfigurieren müssen:
+
+- **Bestellpositionen sind die Komponenten des Bundles** – Einige Bundle-Apps (wie die [Shopify-App „Bundles“](#shopifys-bundles-app)) lösen ein gekauftes Bundle so auf, dass die Bestellpositionen die einzelnen Komponentenprodukte selbst sind. In diesem Fall müssen Sie Bundles in Product Expiration Dates **nicht** für die Bestell-Chargenzuweisung konfigurieren – die App erhält bereits jedes Komponentenprodukt in der Bestellung und weist ihnen direkt Bestandschargen zu. Das Konfigurieren oder Importieren Ihrer Bundles kann jedoch dennoch nützlich sein:
+  - **Organisation** – Sehen Sie auf der Seite „Bundle“ an einem Ort, welche Produkte Bundles sind, und zeigen Sie deren Komponentenaufschlüsselung an, durchsuchen Sie sie und exportieren Sie sie.
+  - **Ablaufdaten im Storefront** – [Zeigen Sie das am frühesten ablaufende Komponentendatum](https://help.screenstaring.com/de/docs/product-expiration-dates/shopify-pages) auf der Produktseite des Bundles an.
+  - **Regelsätze und Rabatte** – Wenden Sie [Regelsätze](https://help.screenstaring.com/de/docs/product-expiration-dates/discounts#rulesets) (wie automatische Preisrabatte, Produkt-Tags oder Titeländerungen) auf das Bundle-Produkt an, sobald eine der Bestandschargen seiner Komponentenprodukte einer Ablaufregel entspricht.
+  - **Bestandsübermittlung (Inventory Push)** – Berechnen und übermitteln Sie die verfügbare Menge eines Bundles an Shopify (einschließlich [über gemeinsam genutzte Shops hinweg](https://help.screenstaring.com/de/docs/product-expiration-dates/sharing-inventory)) anhand der Chargenverfügbarkeit seiner Komponenten, wenn die [Bestandsübermittlung](https://help.screenstaring.com/de/docs/product-expiration-dates/inventory-push/#bundles) aktiviert ist.
+- **Bestellposition ist das Bundle selbst** – Andere Bundle-Apps (wie [Bundles.app von Gazebo](#bundlesapp-by-gazebo)) oder eigenständige Bundle-Produkte fügen der Bestellung eine einzige Position für das **Bundle-Produkt selbst** hinzu, ohne die einzelnen Komponentenprodukte als separate Bestellpositionen aufzuführen. Da Bestandschargen auf den Komponentenprodukten und nicht auf dem Bundle-Produkt erfasst werden, müssen Sie das Bundle in Product Expiration Dates konfigurieren, damit die App weiß, welche Komponentenprodukte – und in welchen Mengen – dazugehören.
+
+## Ein Bundle erstellen
+
+Bevor Sie ein Bundle manuell erstellen, stellen Sie sicher, dass jedes seiner Komponentenprodukte bereits [mit seinen Ablaufdaten zur App hinzugefügt](https://help.screenstaring.com/de/docs/product-expiration-dates/adding-expiration-data) (oder [per Stapelimport importiert](https://help.screenstaring.com/de/docs/product-expiration-dates/batch-import)) wurde, damit es ausgewählt werden kann. Verschachtelte Bundles (ein Bundle, das ein weiteres Bundle enthält) werden nicht unterstützt.
+
+Betrachten wir beispielsweise **Mein Bundle** (SKU `B999`), das aus den folgenden Komponentenprodukten besteht:
+
+| Produkt | SKU | Gebündelte Menge |
+| --- | --- | --- |
+| Produkt A | X123 | 1 |
+| Produkt B | Y456 | 3 |
+
+So konfigurieren Sie **Mein Bundle** in der App:
+
+1. Klicken Sie in der Navigationsleiste der App auf Neu, um die Seite „Bestandscharge hinzufügen“ zu öffnen (oder klicken Sie auf der Seite „Bundle“ auf Erstellen, falls Sie noch keine Bundles haben).
+1. Suchen Sie im Feld **Produkt** nach **Mein Bundle** über den Produkttitel, die SKU (`B999`) oder den Barcode und wählen Sie es aus. Wenn das Bundle-Produkt mehrere Varianten hat, wählen Sie die entsprechende **Variante** aus (jede Variante eines Bundle-Produkts wird mit ihren eigenen Produktpaketen konfiguriert).
+1. Aktivieren Sie **Bei diesem Produkt handelt es sich um ein Bundle**. Dadurch werden die Registerkarten für Bestandschargen ausgeblendet und der Abschnitt **Produktpakete** angezeigt.
+1. Wählen Sie unter **Lagerstapel zuweisen, wenn** aus, wann Komponentenchargen zugewiesen werden sollen (**Die Bestellung wurde aufgegeben** oder **Die Bestellung wurde ausgeführt**; wenn die [Bestandsübermittlung](https://help.screenstaring.com/de/docs/product-expiration-dates/inventory-push) aktiviert ist, ist dies auf **Die Bestellung wurde aufgegeben** festgelegt).
+1. Unter **Produktpakete**:
+   - Suchen Sie in der ersten Zeile nach **Produkt A** (`X123`), wählen Sie es aus und geben Sie `1` als Menge ein.
+   - Klicken Sie auf **Mehr hinzufügen**, um eine weitere Komponentenzeile hinzuzufügen.
+   - Suchen Sie in der zweiten Zeile nach **Produkt B** (`Y456`), wählen Sie es aus und geben Sie `3` als Menge ein.
+   - Sobald ein Komponentenprodukt ausgewählt ist, erscheint neben der Zeile ein Link **Bestandschargen**, über den Sie die Chargen dieses Produkts einsehen können. Klicken Sie auf die Schaltfläche × neben einer beliebigen Zeile, um eine Komponente zu entfernen.
+1. Klicken Sie auf Speichern.
+
+Sie können Ihre konfigurierten Bundles jederzeit auf der Seite „Bundle“ anzeigen, durchsuchen (nach Bundle-Titel, SKU oder Barcode) und als CSV-Export herunterladen, indem Sie in der Navigationsleiste auf **Bundle** klicken.
+
+### Wie Chargen zugewiesen werden
+
+Sobald **Mein Bundle** konfiguriert ist und eine Bestellung eingeht, die **Mein Bundle** als Bestellposition enthält, weist die App Bestandschargen von jedem Komponentenprodukt (**Produkt A** und **Produkt B**) multipliziert mit dessen gebündelter Menge zu. Beispielsweise weist eine Bestellung über eine Menge von `2` von **Mein Bundle** `2` Einheiten (`2 × 1`) aus den Chargen von **Produkt A** und `6` Einheiten (`2 × 3`) aus den Chargen von **Produkt B** zu.
+
+Für jedes Komponentenprodukt werden die Chargen entsprechend Ihrem Verfahren zur Bestandsverwaltung und den Regeln für die Standortzuweisung ausgewählt – und bei Erstattung oder Wiedereinlagerung der Bestellposition wieder freigegeben – genau wie bei Standardprodukten. Weitere Informationen finden Sie unter [Ablaufdaten zu Produkten hinzufügen](https://help.screenstaring.com/de/docs/product-expiration-dates/adding-expiration-data).
+
+## Bundles importieren
+
+Anstatt Bundles manuell zu erstellen, können Sie Bundles aus einer Drittanbieter-Bundle-App auf der Seite „Synchronisierungs-Bundle“ importieren und synchronisieren (auch erreichbar über die Seite „Bundle“ durch Klicken auf **Mit einer Drittanbieter-App synchronisieren**, oder **Konfigurieren**, sobald eine Integration aktiviert ist). Wenn die von Ihnen verwendete Bundle-App nicht unter **Quelle** aufgeführt ist, wenden Sie sich bitte an den [Support](https://screenstaring.com/#contact).
+
+Beachten Sie beim Synchronisieren von Bundles Folgendes:
+
+- **Bundles werden in der verbundenen App verwaltet** – Solange eine Bundle-Integration konfiguriert ist, können Bundles in Product Expiration Dates nicht manuell erstellt oder bearbeitet werden. Nehmen Sie Änderungen stattdessen in Ihrer Bundle-App vor und synchronisieren Sie sie.
+- **Veraltete Bundles werden bei der Synchronisierung entfernt** – Bei der Synchronisierung werden alle Bundles aus Product Expiration Dates entfernt, die in der verbundenen App nicht mehr existieren. Ihre Komponentenprodukte und Bestandschargen bleiben erhalten.
+- **Komponentenchargen und Zuweisungsereignis** – Durch die Synchronisierung werden das Bundle und alle fehlenden Komponentenprodukte in Product Expiration Dates erstellt. Danach können Sie Bestandschargen für die Komponentenprodukte [hinzufügen](https://help.screenstaring.com/de/docs/product-expiration-dates/adding-expiration-data) oder [importieren](https://help.screenstaring.com/de/docs/product-expiration-dates/batch-import). Neu importierte Bundles verwenden Ihre Standardeinstellung für **Lagerstapel zuweisen, wenn** auf der Registerkarte „Bestand“ der Einstellungsseite.
+- **Synchronisierung ausführen oder entfernen** – Ein Klick auf Aktualisierung auf der Seite „Synchronisierungs-Bundle“ speichert Ihre Synchronisierungseinstellungen. Um eine sofortige Synchronisierung auszulösen, klicken Sie auf der Seite „Bundle“ auf **Importieren aus ...** (wenn Sie noch keine Bundles haben) oder **Mit … synchronisieren ...**. Um die Integration zu trennen, klicken Sie auf der Seite „Synchronisierungs-Bundle“ auf Entfernen.
+
+Wenn die [Bestandsübermittlung](https://help.screenstaring.com/de/docs/product-expiration-dates/inventory-push) aktiviert ist, stellen Sie sicher, dass für alle Komponentenprodukte in den von Ihnen synchronisierten Bundles Bestandschargen in Product Expiration Dates eingetragen sind (oder schließen Sie nicht konfigurierte Bundles mithilfe der unten stehenden Tag- oder Sammlungsoptionen aus). Andernfalls behandelt die Bestandsübermittlung Komponentenprodukte ohne Chargen als nicht vorrätig und setzt deren Mengen in Shopify auf `0`.
+
+### Shopify-App „Bundles“
+
+Da die [Shopify-App „Bundles“](https://apps.shopify.com/shopify-bundles) die einzelnen Komponentenprodukte eines Bundles als Bestellpositionen hinzufügt (und den Bundle-Bestand in Shopify automatisch verwaltet), ist der Import von Bundles für die Bestell-Chargenzuweisung **nicht** erforderlich. Durch die Synchronisierung mit Shopify Bundles können Sie jedoch die oben beschriebenen Organisations-, Storefront-Anzeige- und [Regelsatzfunktionen](https://help.screenstaring.com/de/docs/product-expiration-dates/discounts#rulesets) nutzen, ohne Ihre Bundles manuell neu anlegen zu müssen.
+
+Auf der Seite „Synchronisierungs-Bundle“ stehen bei der Synchronisierung mit der Shopify-App „Bundles“ folgende Optionen zur Verfügung:
+
+- **Quelle** – Wählen Sie **Shopify Bundles**.
+- **Nur Bundles mit diesem Tag synchronisieren** – Optional. Lassen Sie das Feld leer, um alle in Shopify Bundles erstellten Bundles zu synchronisieren, oder geben Sie ein Produkt-Tag (oder eine kommagetrennte Liste von Tags) ein, um nur Bundles zu synchronisieren, die die angegebenen Tags besitzen.
+- **Bundle in dieser Sammlung synchronisieren** – Optional. Suchen und wählen Sie eine Shopify-Sammlung aus, um nur Bundles in dieser Sammlung zu synchronisieren (die zusätzlich zu **Nur Bundles mit diesem Tag synchronisieren** passen, falls festgelegt).
+- **Automatisch synchronisieren** – Optional. Wenn diese Option aktiviert ist, werden Bundles alle 4 Stunden automatisch synchronisiert.
+
+### Bundles.app von Gazebo
+
+[Bundles.app](https://apps.shopify.com/bundles) von Gazebo ist eine Drittanbieter-Bundle-App (nicht identisch mit der Shopify-App „Bundles“). Da Bestellungen für Bundles.app-Bundles das Bundle-Produkt selbst als Bestellposition enthalten und nicht die einzelnen Komponentenprodukte, sollten Sie Ihre Bundles importieren und synchronisieren, damit Product Expiration Dates den Bestellungen Bestandschargen der Komponenten zuweisen kann.
+
+Auf der Seite „Synchronisierungs-Bundle“ stehen bei der Synchronisierung mit Bundles.app folgende Optionen zur Verfügung:
+
+- **Quelle** – Wählen Sie **Bundles.app**.
+- **Nur Bundles mit diesem Tag synchronisieren** – **Erforderlich** (Standardwert ist `bundle`). Nur Produkte in Shopify mit diesem Tag werden geprüft und als Bundles.app-Bundles synchronisiert. Stellen Sie sicher, dass die zu synchronisierenden Bundles in Shopify entsprechend getaggt sind.
+- **Bundle in dieser Sammlung synchronisieren** – Optional. Suchen und wählen Sie eine Shopify-Sammlung aus. Wenn festgelegt, werden nur Bundles in dieser Sammlung mit dem angegebenen Tag synchronisiert, und alle Komponentenprodukte außerhalb dieser Sammlung werden aus den importierten Bundles ausgeschlossen (nützlich, wenn ein Bundle nicht verderbliche Artikel enthält, für die Sie keine Ablaufdaten verfolgen).
+- **Automatisch synchronisieren** – Optional. Wenn diese Option aktiviert ist, werden Bundles alle 4 Stunden automatisch synchronisiert.
 
 ---
 

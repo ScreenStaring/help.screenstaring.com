@@ -43,6 +43,7 @@
 - [商品への有効期限データの追加](https://help.screenstaring.com/ja/docs/product-expiration-dates/adding-expiration-data/): Shopify商品に有効期限データを追加：在庫バッチ、有効期限、数量、バッチ番号、ロケーション、使用期限、および割引。
 - [バッチ単価の追跡](https://help.screenstaring.com/ja/docs/product-expiration-dates/adding-expiration-data/batch-unit-cost): バッチ単価の追跡：在庫バッチごとに原価を入力し、Shopifyの単一の「商品ごとの費用」項目の問題を回避します
 - [バッチへのドキュメントのアップロード](https://help.screenstaring.com/ja/docs/product-expiration-dates/adding-expiration-data/uploading-documents-to-a-batch): 在庫バッチへのドキュメントのアップロード：PDFや画像などのファイルをアップロードして、分析証明書（COA）、オーガニック認証、賞味期限データ、安全性・規制関連シートを在庫バッチに関連付けます
+- [バンドルへの有効期限データの追加](https://help.screenstaring.com/ja/docs/product-expiration-dates/adding-expiration-data-to-bundles): ShopifyのBundlesアプリまたはGazeboのBundles.appからバンドルをインポートして同期するか、商品バンドルを手動で設定して、構成商品の在庫バッチが注文に割り当てられるようにします。
 - [有効期限データの一括インポート](https://help.screenstaring.com/ja/docs/product-expiration-dates/batch-import): CSVファイルを使用して有効期限と数量を一括インポートします。必須の列はSKU、有効期限、数量、およびロケーション名で、日付はYYYY-MM-DD形式を使用します。
 - [日付・時刻の表示形式の変更](https://help.screenstaring.com/ja/docs/product-expiration-dates/date-format): 設定ページでロケールを設定し、アプリ内の有効期限の表示形式を変更します。これは表示形式のみを変更し、保存されているバッチの日付には影響しません。
 - [期限切れ間近の在庫バッチの自動削除](https://help.screenstaring.com/ja/docs/product-expiration-dates/removing-expiring-batches): 在庫設定またはルールセットのアクションを使用して、期限切れ間近の在庫バッチをShopifyから自動的に削除し、販売不能な在庫をストアに残さないようにします。
