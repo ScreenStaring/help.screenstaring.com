@@ -1,0 +1,90 @@
+---
+description: Configure product bundles manually or import and sync bundles from Shopify's Bundles app or Bundles.app by Gazebo so component inventory batches are assigned to orders.
+sidebar_position: 1.5
+---
+
+import Link from '@site/src/components/ProductExpirationDates/Link';
+
+# Adding Expiration Data to Bundles
+
+Unlike standard products, bundles do not have their own inventory batches—their expiration dates and batch numbers come from the [expiration data added to their component products](/docs/product-expiration-dates/adding-expiration-data). Bundles can be [created manually](#creating-a-bundle) on <Link path="/inventories/new">the Add Inventory Batch page</Link> or [imported and synced](#importing-bundles) from a bundle app on <Link path="/bundles/integration/edit">the Sync Bundles page</Link>.
+
+## When to Configure Bundles
+
+When selling product bundles on Shopify, how an order's line items are created determines whether you need to configure bundles in the Product Expiration Dates app:
+
+- **Order line items are the bundle's components** - Some bundle apps (such as [Shopify's Bundles app](#shopifys-bundles-app)) expand a purchased bundle so that the order's line items are the individual component products themselves. When this is the case, you do **not** need to configure bundles in Product Expiration Dates for order batch assignment—the app already receives each component product on the order and assigns inventory batches to them directly. However, configuring or importing your bundles can still be useful:
+  - **Organization** - See which products are bundles and view, search, and export their component breakdowns in one place on <Link path="/bundles">the Bundles page</Link>.
+  - **Storefront expiration dates** - [Display the soonest expiring component date](/docs/product-expiration-dates/shopify-pages) on the bundle's product page.
+  - **Rulesets and discounts** - Apply [rulesets](/docs/product-expiration-dates/discounts#rulesets) (such as automatic price discounts, product tags, or title changes) to the bundle product whenever any of its component products' batches match an expiration rule.
+  - **Inventory Push** - Calculate and push a bundle's available quantity to Shopify (including [across shared stores](/docs/product-expiration-dates/sharing-inventory)) from its components' batch availability when [Inventory Push](/docs/product-expiration-dates/inventory-push/#bundles) is enabled.
+- **Order line item is the bundle itself** - Other bundle apps (such as [Bundles.app by Gazebo](#bundlesapp-by-gazebo)) or standalone bundle products add a single line item to the order for the **bundle product itself**, without listing the individual component products as separate line items. Because inventory batches are tracked on the component products rather than on the bundle product, you must configure the bundle in Product Expiration Dates so the app knows which component products—and what quantities of each—belong to it.
+
+## Creating a Bundle
+
+Before creating a bundle manually, make sure each of its component products has already been [added to the app with its expiration data](/docs/product-expiration-dates/adding-expiration-data) (or [imported in bulk](/docs/product-expiration-dates/batch-import)) so that it is available to select. Nested bundles (a bundle containing another bundle) are not supported.
+
+For example, consider **My Bundle** (SKU `B999`), which is made up of the following component products:
+
+| Product | SKU | Bundled Quantity |
+| --- | --- | --- |
+| Product A | X123 | 1 |
+| Product B | Y456 | 3 |
+
+To configure **My Bundle** in the app:
+
+1. Click <kbd>Add</kbd> in the app's navigation bar to open <Link path="/inventories/new">the Add Inventory Batch page</Link> (or, if you have no bundles yet, click <kbd>Create</kbd> on <Link path="/bundles">the Bundles page</Link>).
+1. In the **Product** field, search for **My Bundle** by product title, SKU (`B999`), or barcode and select it. If the bundle product has multiple variants, select the appropriate **Variant** (each variant of a bundle product is configured with its own bundled products).
+1. Check **This product is a bundle**. Checking this hides the inventory batch tabs and displays the **Bundled Products** section.
+1. Select when component batches should be assigned from **Assign inventory batches when** (**Order is placed** or **Order item is fulfilled**; when [Inventory Push](/docs/product-expiration-dates/inventory-push) is enabled, this is locked to **Order is placed**).
+1. Under **Bundled Products**:
+   - In the first row, search for and select **Product A** (`X123`), then enter `1` for its quantity.
+   - Click **Add more** to add another component row.
+   - In the second row, search for and select **Product B** (`Y456`), then enter `3` for its quantity.
+   - Once a component product is selected, an **Inventory batches** link appears next to the row to view that product's batches. Click the <kbd>×</kbd> button next to any row to remove a component.
+1. Click <kbd>Save</kbd>.
+
+You can view, search (by bundle title, SKU, or barcode), and download a CSV export of your configured bundles at any time from <Link path="/bundles">the Bundles page</Link> by clicking **Bundles** in the navigation bar.
+
+### How Batches Are Assigned
+
+Once **My Bundle** is configured, when an order comes in containing **My Bundle** as a line item, the app assigns inventory batches from each component product (**Product A** and **Product B**) multiplied by its bundled quantity. For instance, an order for a quantity of `2` of **My Bundle** assigns `2` units (`2 × 1`) from **Product A**'s batches and `6` units (`2 × 3`) from **Product B**'s batches.
+
+For each component product, batches are chosen according to your inventory management method and location assignment rules—and released back if the line item is refunded or restocked—in the same way as standard products. See [Adding Expiration Data to Products — What Happens Next?](/docs/product-expiration-dates/adding-expiration-data/#what-happens-next) for details.
+
+## Importing Bundles
+
+Instead of creating bundles manually, you can import and sync bundles from a 3rd-party bundle app on <Link path="/bundles/integration/edit">the Sync Bundles page</Link> (also accessible from <Link path="/bundles">the Bundles page</Link> by clicking **Sync with a 3rd-party app** / **Sync with 3rd-party app**, or **Configure** once an integration is enabled). If the bundle app you use is not listed in **Source**, please [contact support](https://screenstaring.com/#contact).
+
+Keep the following in mind when syncing bundles:
+
+- **Bundles are managed in the connected app** - While a bundle integration is configured, bundles cannot be manually created or edited in Product Expiration Dates. Make changes in your bundle app and sync them instead.
+- **Stale bundles are removed on sync** - Syncing removes any bundles from Product Expiration Dates that no longer exist in the connected app. Their component products and inventory batches are preserved.
+- **Component batches and assignment event** - Syncing creates the bundle and any missing component products in Product Expiration Dates, after which you can [add](/docs/product-expiration-dates/adding-expiration-data) or [import](/docs/product-expiration-dates/batch-import) inventory batches for the component products. Newly imported bundles use your default **Assign inventory batches when** setting from <Link path="/settings#inventory">the settings page's Inventory tab</Link>.
+- **Running or removing a sync** - Clicking <kbd>Update</kbd> on <Link path="/bundles/integration/edit">the Sync Bundles page</Link> saves your sync settings. To trigger an immediate sync, click **Import from ...** (when you have no bundles yet) or **Sync with ...** on <Link path="/bundles">the Bundles page</Link>. To disconnect the integration, click <kbd>Remove</kbd> on <Link path="/bundles/integration/edit">the Sync Bundles page</Link>.
+
+:::warning
+If [Inventory Push](/docs/product-expiration-dates/inventory-push) is enabled, make sure all component products in the bundles you sync have their inventory batches entered in Product Expiration Dates (or exclude unconfigured bundles using the tag or collection options below). Otherwise, Inventory Push will treat component products without batches as out of stock and set their quantities to `0` in Shopify.
+:::
+
+### Shopify's Bundles App
+
+Because [Shopify's Bundles app](https://apps.shopify.com/shopify-bundles) adds a bundle's individual component products as the order line items (and manages bundle inventory in Shopify automatically), importing bundles is **not** required for order batch assignment to work. However, syncing with Shopify Bundles lets you take advantage of the organizational, storefront display, and [ruleset](/docs/product-expiration-dates/discounts#rulesets) features described above without recreating your bundles manually.
+
+On <Link path="/bundles/integration/edit">the Sync Bundles page</Link>, the following options are available when syncing with Shopify's Bundles app:
+
+- **Source** - Select **Shopify Bundles**.
+- **Only sync bundles with this tag** - Optional. Leave blank to sync all bundles created in Shopify Bundles, or enter a product tag (or a comma-separated list of tags) to only sync bundles that have the specified tag(s).
+- **Sync bundles in this collection** - Optional. Search for and select a Shopify collection to only sync bundles in that collection (that also match **Only sync bundles with this tag**, if set).
+- **Automatically sync** - Optional. When checked, bundles are automatically synced every 4 hours.
+
+### Bundles.app by Gazebo
+
+[Bundles.app](https://apps.shopify.com/bundles) by Gazebo is a 3rd-party bundle app (distinct from Shopify's Bundles app). Because orders for Bundles.app bundles contain the bundle product itself as the line item rather than its individual component products, you should import and sync your bundles so Product Expiration Dates can assign component inventory batches to orders.
+
+On <Link path="/bundles/integration/edit">the Sync Bundles page</Link>, the following options are available when syncing with Bundles.app:
+
+- **Source** - Select **Bundles.app**.
+- **Only sync bundles with this tag** - **Required** (defaults to `bundle`). Only products in Shopify with this tag are checked and synced as Bundles.app bundles. Make sure the bundles you want to sync in Shopify are tagged accordingly.
+- **Sync bundles in this collection** - Optional. Search for and select a Shopify collection. When set, only bundles in this collection with the specified tag are synced, and any component products outside of this collection are excluded from the imported bundles (useful when a bundle includes non-perishable items that you do not track expiration dates for).
+- **Automatically sync** - Optional. When checked, bundles are automatically synced every 4 hours.

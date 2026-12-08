@@ -9,6 +9,7 @@ Expiration information can be presented to consumers in a variety of ways. Suppo
 
 - [Selecting your Inventory Management Method](/docs/product-expiration-dates/selecting-inventory-management-method)
 - [Adding Expiration Data to Products](/docs/product-expiration-dates/adding-expiration-data)
+- [Adding Expiration Data to Bundles](/docs/product-expiration-dates/adding-expiration-data-to-bundles)
 - [Importing Expiration Data in Bulk](/docs/product-expiration-dates/batch-import)
 - [Changing the Date and Time Format](/docs/product-expiration-dates/date-format)
 - [Automatically Removing Expiring Inventory Batches](/docs/product-expiration-dates/removing-expiring-batches)
