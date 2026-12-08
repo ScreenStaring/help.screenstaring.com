@@ -1423,15 +1423,51 @@ Zo bekijk je de documenten die horen bij de batches die aan een bestelregelartik
 
 Source: https://help.screenstaring.com/nl/docs/product-expiration-dates/batch-import
 
-Je kunt meerdere vervaldatums en aantallen tegelijk importeren met ons CSV-bestand voor batchimport. Een voorbeeld hiervan vind je [hier](https://help.screenstaring.com/nl/product-expiration-dates/images/product-expiration-dates-import-template.csv).
+Je kunt meerdere voorraadbatches tegelijk in de app importeren met ons CSV-bestand voor batchimport. Een voorbeeld hiervan vind je [hier](https://help.screenstaring.com/nl/product-expiration-dates/images/product-expiration-dates-import-template.csv).
 
-De kolommen "SKU", "Expiration Date", "Quantity" en "Location Name" zijn verplicht. **Vervaldatums moeten worden opgegeven in de notatie `YYYY-MM-DD`.** Wil je "Barcode" gebruiken in plaats van "SKU", selecteer dan op de pagina Batchimport bij "Rijen identificeren op basis van" de optie "Barcode".
+**Vervaldatums moeten worden opgegeven in de notatie `YYYY-MM-DD`.** Dezelfde notatie geldt voor de kolommen "Manufactured At" en "Received At".
+
+## Verplichte kolommen
+
+- **SKU** - De SKU van de productvariant waartoe de batch behoort. Om varianten in plaats daarvan op basis van barcode te identificeren, selecteer je op de pagina Batchimport bij "Rijen identificeren op basis van" de optie "Barcode" en gebruik je de kolom "Barcode" in plaats van "SKU".
+- **Expiration Date** - De datum waarop de batch vervalt, in de notatie `YYYY-MM-DD`. Deze datum wordt gebruikt bij het toepassen van [je voorraadbeheermethode](https://help.screenstaring.com/nl/docs/product-expiration-dates/selecting-inventory-management-method/) op de bestelling.
+- **Quantity** - Het aantal eenheden in de batch. Dit is de beschikbare hoeveelheid om aan bestellingen toe te wijzen.
+- **Location Name** - De naam van de Shopify-locatie waar de batch is opgeslagen. Deze moet exact overeenkomen met de naam van een bestaande locatie.
+
+## Optionele kolommen
+
+- **Barcode** - De barcode van de productvariant. Gebruik deze in plaats van "SKU" wanneer je rijen identificeert op basis van barcode.
+- **Batch Number** - Een identificatiecode voor de batch, zoals een nummer dat door je leverancier is toegekend. Hiermee kun je een batch opzoeken en bijwerken, en deze wordt getoond bij bestellingen.
+- **Use Within** - Het aantal dagen dat het product goed blijft nadat het is geopend of geleverd. Zo weten klanten hoe lang ze het product kunnen gebruiken.
+- **Allocate Quantities to Orders When** - Bepaalt wanneer het aantal van de batch aan een bestelling wordt toegewezen, bijvoorbeeld wanneer de bestelling wordt geplaatst.
+- **Invoice Number** - Het factuurnummer van de leverancier voor de batch. Handig om je voorraad te koppelen aan inkoopadministratie.
+- **Comments** - Vrije notities over de batch voor eigen gebruik.
+- **Batch Unit Cost** - De kostprijs per eenheid in deze batch. Hiermee houd je een kostprijs per batch bij in plaats van één enkele kostprijs per artikel in Shopify.
+- **Lot Number** - Het lotnummer van de fabrikant voor de batch. Handig voor traceerbaarheid en terugroepacties.
+- **Manufactured At** - De datum waarop de batch is geproduceerd, in de notatie `YYYY-MM-DD`.
+- **Received At** - De datum waarop de batch in je voorraad is ontvangen, in de notatie `YYYY-MM-DD`.
 
 Zie [Vervaldatumgegevens toevoegen aan producten](https://help.screenstaring.com/nl/docs/product-expiration-dates/adding-expiration-data) voor meer informatie over de kolom "Allocate Quantities to Orders When".
 
 Het CSV-bestand moet UTF-8-codering gebruiken en de komma (",") als veldscheidingsteken hanteren.
 
-Zodra het bestand klaar is, upload je het via de importpagina.
+Zodra de spreadsheet klaar is, upload je deze via de importpagina.
+
+---
+
+## Voorraadoverdrachten
+
+Source: https://help.screenstaring.com/nl/docs/product-expiration-dates/inventory-transfers
+
+***Ondersteuning voor voorraadoverdrachten is alleen beschikbaar in het Premium- en Platinum-abonnement***
+
+Zo schakel je ondersteuning in voor [Shopify-voorraadoverdrachten](https://help.shopify.com/nl/manual/products/inventory/inventory-transfers):
+
+-   Ga naar het tabblad Voorraad op de instellingenpagina
+-   Vink "Voorraadbatches verplaatsen wanneer Shopify-voorraadoverdrachten plaatsvinden" aan
+-   Klik op "Bijwerken"
+
+Wanneer er nu een voorraadoverdracht plaatsvindt in Shopify, worden de voorraadbatches voor het overgedragen aantal verplaatst van de bronlocatie van de overdracht naar de bestemmingslocatie. Aantallen worden verplaatst met behulp van [je voorraadbeheermethode](https://help.screenstaring.com/nl/docs/product-expiration-dates/selecting-inventory-management-method/).
 
 ---
 

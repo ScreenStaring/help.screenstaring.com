@@ -1444,15 +1444,35 @@ PDF、画像などのファイルをアップロードすることで、分析�
 
 Source: https://help.screenstaring.com/ja/docs/product-expiration-dates/batch-import
 
-一括インポート用CSVファイルを使用して、複数の有効期限と数量をまとめてインポートできます。サンプルファイルは[こちら](https://help.screenstaring.com/ja/product-expiration-dates/images/product-expiration-dates-import-template.csv)からダウンロードできます。
+一括インポート用CSVファイルを使用して、複数の在庫バッチをアプリにまとめてインポートできます。サンプルファイルは[こちら](https://help.screenstaring.com/ja/product-expiration-dates/images/product-expiration-dates-import-template.csv)からダウンロードできます。
 
-「SKU」、「Expiration Date（有効期限）」、「Quantity（数量）」、「Location Name（ロケーション名）」の各列は必須です。**有効期限は必ず `YYYY-MM-DD` 形式で指定してください。**「SKU」の代わりに「バーコード」を使用する場合は、一括インポートページで「行をバーコードで識別（Identify rows by Barcode）」を選択してください。
+**有効期限は必ず `YYYY-MM-DD` 形式で指定してください。**「Manufactured At」および「Received At」列にも同じ形式が適用されます。
+
+## 必須の列
+
+- **SKU** - バッチが属する商品バリエーションのSKUです。代わりにバーコードでバリエーションを識別する場合は、一括インポートページで「行をバーコードで識別（Identify rows by Barcode）」を選択し、「SKU」の代わりに「Barcode」列を使用してください。
+- **Expiration Date**（有効期限） - バッチの有効期限です（`YYYY-MM-DD` 形式）。この日付は、注文に[設定した在庫管理方法](https://help.screenstaring.com/ja/docs/product-expiration-dates/selecting-inventory-management-method/)を適用する際に使用されます。
+- **Quantity**（数量） - バッチ内のユニット数です。これは注文に割り当て可能な数量となります。
+- **Location Name**（ロケーション名） - バッチが保管されているShopifyロケーションの名前です。既存のロケーション名と完全に一致している必要があります。
+
+## 任意の列
+
+- **Barcode**（バーコード） - 商品バリエーションのバーコードです。バーコードで行を識別する場合に、「SKU」の代わりに使用します。
+- **Batch Number**（バッチ番号） - 仕入先が割り当てた番号など、バッチの識別子です。バッチの検索や更新に使用でき、注文にも表示されます。
+- **Use Within**（使用期限） - 開封後または配送後に商品が品質を保てる日数です。顧客にいつまでに使用すべきかを知らせることができます。
+- **Allocate Quantities to Orders When**（注文への数量割り当てタイミング） - 注文が行われたときなど、バッチの数量を注文に割り当てるタイミングを制御します。
+- **Invoice Number**（請求書番号） - バッチに対する仕入先の請求書番号です。在庫を仕入れ記録と紐付けるのに役立ちます。
+- **Comments**（メモ） - 社内参照用のバッチに関する自由記述のメモです。
+- **Batch Unit Cost**（バッチ単価） - このバッチの1ユニットあたりの原価です。Shopifyの単一の「商品ごとの費用」の代わりに、バッチごとの原価を追跡できます。
+- **Lot Number**（ロット番号） - バッチに対する製造元のロット番号です。トレーサビリティやリコール対応に役立ちます。
+- **Manufactured At**（製造日） - バッチが製造された日付です（`YYYY-MM-DD` 形式）。
+- **Received At**（入荷日） - バッチが在庫として入荷された日付です（`YYYY-MM-DD` 形式）。
 
 「Allocate Quantities to Orders When（注文への数量割り当てタイミング）」列の詳細については、[商品への有効期限データの追加](https://help.screenstaring.com/ja/docs/product-expiration-dates/adding-expiration-data)をご覧ください。
 
 CSVファイルはUTF-8エンコーディングを使用し、フィールド区切り文字としてカンマ（","）を使用する必要があります。
 
-準備が整ったら、インポートページからファイルをアップロードしてください。
+スプレッドシートの準備が整ったら、インポートページからアップロードしてください。
 
 ---
 
@@ -1794,7 +1814,7 @@ Source: https://help.screenstaring.com/ja/docs/product-expiration-dates/inventor
 -   「Shopifyでの在庫振替が行われた際に、在庫バッチを移動する」にチェックを入れます
 -   「更新」をクリックします
 
-これで、Shopifyで在庫振替が行われた際に、振替された数量分の在庫バッチが移動元ロケーションから移動先ロケーションへ移動するようになります。数量の移動は、有効期限が最も近い在庫バッチから順に行われます。別のアルゴリズムが必要な場合は、サポートにお問い合わせください。
+これで、Shopifyで在庫振替が行われた際に、振替された数量分の在庫バッチが移動元ロケーションから移動先ロケーションへ移動するようになります。数量は[設定した在庫管理方法](https://help.screenstaring.com/ja/docs/product-expiration-dates/selecting-inventory-management-method/)を使用して移動されます。
 
 ---
 

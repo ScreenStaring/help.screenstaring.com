@@ -1442,15 +1442,35 @@ Source: https://help.screenstaring.com/zh/docs/product-expiration-dates/adding-e
 
 Source: https://help.screenstaring.com/zh/docs/product-expiration-dates/batch-import
 
-您可以使用我们的批量导入 CSV 模版一次性导入多个到期日和库存数量。示例文件可点击[此处](https://help.screenstaring.com/zh/product-expiration-dates/images/product-expiration-dates-import-template.csv)下载。
+您可以使用我们的批量导入 CSV 模版一次性将多个库存批次导入到应用中。示例文件可点击[此处](https://help.screenstaring.com/zh/product-expiration-dates/images/product-expiration-dates-import-template.csv)下载。
 
-“SKU”、“Expiration Date”（到期日）、“Quantity”（数量）和“Location Name”（地点名称）列为必填项。**到期日必须采用 `YYYY-MM-DD` 格式。**如果您希望使用“条码”而非“SKU”，可在批量导入页面中的“数据行识别依据”选项中选择“条码”。
+**到期日必须采用 `YYYY-MM-DD` 格式。**同样的格式要求也适用于“Manufactured At”和“Received At”列。
+
+## 必填列
+
+- **SKU** - 该批次所属产品多属性的 SKU。若要改为通过条码识别多属性，请在批量导入页面中的“数据行识别依据”选项中选择“条码”，并使用“Barcode”列替代“SKU”列。
+- **Expiration Date**（到期日） - 批次的过期日期，格式为 `YYYY-MM-DD`。对订单应用[您的库存管理方法](https://help.screenstaring.com/zh/docs/product-expiration-dates/selecting-inventory-management-method/)时将使用此日期。
+- **Quantity**（数量） - 批次中的商品数量，即可供分配给订单的数量。
+- **Location Name**（地点名称） - 存放该批次的 Shopify 地点名称，必须与现有地点的名称完全一致。
+
+## 选填列
+
+- **Barcode**（条码） - 产品多属性的条码。在通过条码识别数据行时，用它替代“SKU”列。
+- **Batch Number**（批次号） - 批次的标识符（例如供应商分配的编号）。可用于查找和更新批次，并会显示在订单中。
+- **Use Within**（开封后使用期限） - 产品在开封或送达后仍保持良好品质的天数，用于告知顾客产品的可用期限。
+- **Allocate Quantities to Orders When**（分配库存批次的时机） - 控制何时将该批次的数量分配给订单，例如在订单创建时。
+- **Invoice Number**（发票号） - 该批次对应的供应商发票编号，便于将库存与采购记录关联。
+- **Comments**（备注） - 关于该批次的自由格式备注，供您内部参考。
+- **Batch Unit Cost**（批次单位成本） - 该批次中每件商品的成本。可用于按批次跟踪成本，而不受限于 Shopify 单一的“单位成本”字段。
+- **Lot Number**（批号） - 制造商为该批次指定的批号，便于溯源与产品召回管理。
+- **Manufactured At**（生产日期） - 批次的生产日期，格式为 `YYYY-MM-DD`。
+- **Received At**（入库日期） - 批次入库接收的日期，格式为 `YYYY-MM-DD`。
 
 有关“Allocate Quantities to Orders When”（分配库存批次的时机）列的详细说明，请参阅[为产品添加到期数据](https://help.screenstaring.com/zh/docs/product-expiration-dates/adding-expiration-data)。
 
 CSV 文件必须采用 UTF-8 编码，并使用英文半角逗号（`,`）作为字段分隔符。
 
-文件准备就绪后，即可通过批量导入页面进行上传。
+电子表格准备就绪后，即可通过批量导入页面进行上传。
 
 ---
 
@@ -1792,7 +1812,7 @@ Source: https://help.screenstaring.com/zh/docs/product-expiration-dates/inventor
 -   勾选“当发生 Shopify 库存转移时移动库存批次”
 -   点击“更新”
 
-启用后，每当在 Shopify 中发生库存转移时，转移数量所对应的库存批次将自动从调拨源地点移动到目的地点。批次数量将优先从最早到期的库存批次开始依次扣减转移。如果您需要采用不同的转移算法规则，请联系支持团队。
+启用后，每当在 Shopify 中发生库存转移时，转移数量所对应的库存批次将自动从调拨源地点移动到目的地点。批次数量将按照[您的库存管理方法](https://help.screenstaring.com/zh/docs/product-expiration-dates/selecting-inventory-management-method/)进行移动。
 
 ---
 

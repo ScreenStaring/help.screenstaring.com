@@ -1485,15 +1485,35 @@ Para ver los documentos asociados a los lotes asignados a un artículo del pedid
 
 Source: https://help.screenstaring.com/es/docs/product-expiration-dates/batch-import
 
-Puedes importar varias fechas de vencimiento y cantidades mediante nuestro archivo CSV de importación de lotes. Encontrarás un ejemplo [aquí](https://help.screenstaring.com/es/product-expiration-dates/images/product-expiration-dates-import-template.csv).
+Puedes importar varios lotes de inventario en la aplicación mediante nuestro archivo CSV de importación de lotes. Encontrarás un ejemplo [aquí](https://help.screenstaring.com/es/product-expiration-dates/images/product-expiration-dates-import-template.csv).
 
-Las columnas «SKU», «Expiration Date», «Quantity» y «Location Name» son obligatorias. **Las fechas de vencimiento deben proporcionarse en el formato `YYYY-MM-DD`.** Para utilizar «Barcode» en lugar de «SKU», selecciona «Identificar filas por código de barras» en la página de importación de lotes.
+**Las fechas de vencimiento deben proporcionarse en el formato `YYYY-MM-DD`.** El mismo formato se aplica a las columnas «Manufactured At» y «Received At».
+
+## Columnas obligatorias
+
+- **SKU** - El SKU de la variante del producto a la que pertenece el lote. Para identificar las variantes por código de barras en su lugar, selecciona «Identificar filas por código de barras» en la página de importación de lotes y utiliza la columna «Barcode» en lugar de «SKU».
+- **Expiration Date** - La fecha en que vence el lote, en formato `YYYY-MM-DD`. Esta fecha se utiliza al aplicar [tu método de gestión de inventario](https://help.screenstaring.com/es/docs/product-expiration-dates/selecting-inventory-management-method/) al pedido.
+- **Quantity** - La cantidad de unidades en el lote. Es la cantidad disponible para asignarse a los pedidos.
+- **Location Name** - El nombre de la ubicación de Shopify donde se almacena el lote. Debe coincidir exactamente con el nombre de una ubicación existente.
+
+## Columnas opcionales
+
+- **Barcode** - El código de barras de la variante del producto. Utilízalo en lugar de «SKU» cuando identifiques las filas por código de barras.
+- **Batch Number** - Un identificador para el lote, como el asignado por tu proveedor. Se puede utilizar para buscar y actualizar un lote, y se muestra en los pedidos.
+- **Use Within** - El número de días que el producto se mantiene en buen estado una vez abierto o entregado. Permite informar a los clientes cuánto tiempo tienen para utilizarlo.
+- **Allocate Quantities to Orders When** - Controla cuándo se asigna la cantidad del lote a un pedido; por ejemplo, cuando se realiza el pedido.
+- **Invoice Number** - El número de factura del proveedor correspondiente al lote. Resulta útil para vincular el inventario con los registros de compras.
+- **Comments** - Notas de texto libre sobre el lote para tu propia referencia.
+- **Batch Unit Cost** - El costo de cada unidad en este lote. Permite llevar el seguimiento de un costo por lote en lugar del único costo por artículo de Shopify.
+- **Lot Number** - El número de lote del fabricante correspondiente al lote. Resulta útil para la trazabilidad y las retiradas de productos.
+- **Manufactured At** - La fecha en que se fabricó el lote, en formato `YYYY-MM-DD`.
+- **Received At** - La fecha en que se recibió el lote en tu inventario, en formato `YYYY-MM-DD`.
 
 Para obtener más información sobre la columna «Allocate Quantities to Orders When», consulta [Agregar datos de vencimiento a los productos](https://help.screenstaring.com/es/docs/product-expiration-dates/adding-expiration-data).
 
 El archivo CSV debe utilizar la codificación UTF-8 y la coma (`,`) como separador de campos.
 
-Cuando el archivo esté listo, súbelo desde la página de importación.
+Cuando la hoja de cálculo esté lista, súbela desde la página de importación.
 
 ---
 
@@ -1839,7 +1859,7 @@ Para activar la compatibilidad con las [transferencias de inventario de Shopify]
 -   Marca "Mover lotes de inventario cuando ocurran transferencias de inventario de Shopify"
 -   Haz clic en "Actualizar"
 
-Ahora, cuando ocurre una transferencia de inventario en Shopify, los lotes de inventario de la cantidad transferida se moverán desde la ubicación de origen de la transferencia hasta su ubicación de destino. Las cantidades se mueven comenzando por el lote de inventario que vence primero. Si necesitas un algoritmo diferente, contacta a soporte.
+Ahora, cuando ocurre una transferencia de inventario en Shopify, los lotes de inventario de la cantidad transferida se moverán desde la ubicación de origen de la transferencia hasta su ubicación de destino. Las cantidades se mueven utilizando [tu método de gestión de inventario](https://help.screenstaring.com/es/docs/product-expiration-dates/selecting-inventory-management-method/).
 
 ---
 

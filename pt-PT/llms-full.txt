@@ -1471,15 +1471,35 @@ Para visualizar os documentos associados aos lotes atribuídos a um item do pedi
 
 Source: https://help.screenstaring.com/pt-PT/docs/product-expiration-dates/batch-import
 
-Várias datas de validade e quantidades podem ser importadas usando nosso CSV de importação em massa. Um exemplo pode ser encontrado [aqui](https://help.screenstaring.com/pt-PT/product-expiration-dates/images/product-expiration-dates-import-template.csv).
+Vários lotes de estoque podem ser importados para o aplicativo usando nosso CSV de importação em massa. Um exemplo pode ser encontrado [aqui](https://help.screenstaring.com/pt-PT/product-expiration-dates/images/product-expiration-dates-import-template.csv).
 
-As colunas "SKU", "Expiration Date", "Quantity" e "Location Name" são obrigatórias. **As datas de validade devem ser fornecidas no formato `YYYY-MM-DD`.** Para usar "Barcode" em vez de "SKU", selecione "Identify rows by Barcode" na página de importação em massa.
+**As datas de validade devem ser fornecidas no formato `YYYY-MM-DD`.** O mesmo formato aplica-se às colunas "Manufactured At" e "Received At".
+
+## Colunas Obrigatórias
+
+- **SKU** - O SKU da variante do produto à qual o lote pertence. Para identificar variantes pelo código de barras, selecione "Identify rows by Barcode" na página de importação em massa e utilize a coluna "Barcode" em vez de "SKU".
+- **Expiration Date** - A data em que o lote expira, no formato `YYYY-MM-DD`. Esta data é utilizada ao aplicar [o seu Método de Gerenciamento de Estoque](https://help.screenstaring.com/pt-PT/docs/product-expiration-dates/selecting-inventory-management-method/) ao pedido.
+- **Quantity** - O número de unidades no lote. Esta é a quantidade disponível para ser atribuída aos pedidos.
+- **Location Name** - O nome do local da Shopify onde o lote está armazenado. Deve corresponder exatamente ao nome de um local existente.
+
+## Colunas Opcionais
+
+- **Barcode** - O código de barras da variante do produto. Utilize-o em vez de "SKU" ao identificar linhas por código de barras.
+- **Batch Number** - Um identificador para o lote, como um código atribuído pelo seu fornecedor. Pode ser utilizado para encontrar e atualizar um lote e é apresentado nos pedidos.
+- **Use Within** - O número de dias durante os quais o produto permanece em boas condições após ser aberto ou entregue. Permite informar os clientes sobre o prazo que têm para o utilizar.
+- **Allocate Quantities to Orders When** - Controla quando a quantidade do lote é atribuída a um pedido, por exemplo, quando o pedido é efetuado.
+- **Invoice Number** - O número da fatura do fornecedor referente ao lote. Útil para associar o estoque aos registos de compras.
+- **Comments** - Notas livres sobre o lote para sua própria referência.
+- **Batch Unit Cost** - Quanto custou cada unidade deste lote. Isto permite acompanhar um custo por lote em vez do custo único por artigo da Shopify.
+- **Lot Number** - O número de lote do fabricante referente ao lote. Útil para rastreabilidade e recolhas de produtos.
+- **Manufactured At** - A data em que o lote foi produzido, no formato `YYYY-MM-DD`.
+- **Received At** - A data em que o lote foi recebido no seu estoque, no formato `YYYY-MM-DD`.
 
 Para mais informações sobre a coluna "Allocate Quantities to Orders When", veja [Adicionando Dados de Validade aos Produtos](https://help.screenstaring.com/pt-PT/docs/product-expiration-dates/adding-expiration-data).
 
 O CSV deve usar codificação UTF-8 e usar o caractere vírgula (",") como separador de campos.
 
-Quando estiver pronto, faça o upload pela página de importação.
+Quando a folha de cálculo estiver pronta, faça o carregamento pela página de importação.
 
 ---
 
@@ -1823,7 +1843,7 @@ Para habilitar o suporte às [transferências de estoque da Shopify](https://hel
 -   Marque "Move inventory batches when Shopify inventory transfers occur"
 -   Clique em "Update"
 
-Agora, quando ocorrer uma transferência de estoque na Shopify, os lotes de estoque da quantidade transferida serão movidos do local de origem da transferência para o local de destino. As quantidades são movidas começando pelo lote de estoque que vence primeiro. Se você precisar de um algoritmo diferente, contate o suporte.
+Agora, quando ocorrer uma transferência de estoque na Shopify, os lotes de estoque da quantidade transferida serão movidos do local de origem da transferência para o local de destino. As quantidades são movidas usando [o seu Método de Gerenciamento de Estoque](https://help.screenstaring.com/pt-PT/docs/product-expiration-dates/selecting-inventory-management-method/).
 
 ---
 
