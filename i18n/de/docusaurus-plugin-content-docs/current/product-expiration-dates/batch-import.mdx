@@ -7,12 +7,32 @@ import Link from '@site/src/components/ProductExpirationDates/Link';
 
 # Ablaufdaten per Stapelimport importieren
 
-Mehrere Ablaufdaten und Mengen können mithilfe unserer CSV-Vorlage für den Stapelimport importiert werden. Eine Beispieldatei finden Sie [hier](/product-expiration-dates/images/product-expiration-dates-import-template.csv).
+Mehrere Bestandschargen können mithilfe unserer CSV-Vorlage für den Stapelimport in die App importiert werden. Eine Beispieldatei finden Sie [hier](/product-expiration-dates/images/product-expiration-dates-import-template.csv).
 
-Die Spalten „SKU“, „Expiration Date“, „Quantity“ und „Location Name“ sind Pflichtfelder. **Ablaufdaten müssen im Format `JJJJ-MM-TT` (z. B. `2026-12-31`) angegeben werden.** Um „Barcode“ anstelle von „SKU“ zu verwenden, wählen Sie auf der Stapelimportseite die Option „Identifizieren Sie Zeilen anhand von Barcode“.
+**Ablaufdaten müssen im Format `JJJJ-MM-TT` (z. B. `2026-12-31`) angegeben werden.** Dasselbe Format gilt für die Spalten „Manufactured At“ und „Received At“.
+
+## Erforderliche Spalten
+
+- **SKU** - Die SKU der Produktvariante, zu der die Charge gehört. Um Varianten stattdessen anhand des Barcodes zu identifizieren, wählen Sie auf der Stapelimportseite die Option „Identifizieren Sie Zeilen anhand von Barcode“ und verwenden Sie die Spalte „Barcode“ anstelle von „SKU“.
+- **Expiration Date** - Das Datum, an dem die Charge abläuft, im Format `JJJJ-MM-TT`. Dieses Datum wird verwendet, wenn [Ihr Verfahren zur Bestandsverwaltung](/docs/product-expiration-dates/selecting-inventory-management-method/) auf die Bestellung angewendet wird.
+- **Quantity** - Die Anzahl der Einheiten in der Charge. Dies ist die verfügbare Menge, die Bestellungen zugewiesen werden kann.
+- **Location Name** - Der Name des Shopify-Standorts, an dem die Charge gelagert wird. Er muss exakt mit dem Namen eines vorhandenen Standorts übereinstimmen.
+
+## Optionale Spalten
+
+- **Barcode** - Der Barcode der Produktvariante. Verwenden Sie diese Spalte anstelle von „SKU“, wenn Sie Zeilen anhand des Barcodes identifizieren.
+- **Batch Number** - Eine Kennung für die Charge, z. B. eine von Ihrem Lieferanten vergebene Nummer. Sie kann verwendet werden, um eine Charge zu suchen und zu aktualisieren, und wird bei Bestellungen angezeigt.
+- **Use Within** - Die Anzahl der Tage, die das Produkt nach dem Öffnen oder der Lieferung haltbar bleibt. Damit erfahren Kunden, wie lange sie das Produkt verbrauchen können.
+- **Allocate Quantities to Orders When** - Steuert, wann die Menge der Charge einer Bestellung zugewiesen wird, beispielsweise wenn die Bestellung aufgegeben wird.
+- **Invoice Number** - Die Rechnungsnummer des Lieferanten für die Charge. Nützlich, um den Bestand mit Einkaufsunterlagen zu verknüpfen.
+- **Comments** - Freitext-Notizen zur Charge für Ihre eigenen Unterlagen.
+- **Batch Unit Cost** - Die Kosten pro Einheit in dieser Charge. Damit können Sie Kosten pro Charge erfassen, anstelle des einzelnen Kosten-pro-Artikel-Werts von Shopify.
+- **Lot Number** - Die Losnummer des Herstellers für die Charge. Nützlich für Rückverfolgbarkeit und Rückrufe.
+- **Manufactured At** - Das Herstellungsdatum der Charge im Format `JJJJ-MM-TT`.
+- **Received At** - Das Datum, an dem die Charge in Ihren Bestand aufgenommen wurde, im Format `JJJJ-MM-TT`.
 
 Weitere Informationen zur Spalte „Allocate Quantities to Orders When“ finden Sie unter [Ablaufdaten zu Produkten hinzufügen](/docs/product-expiration-dates/adding-expiration-data).
 
 Die CSV-Datei muss UTF-8-kodiert sein und das Komma-Zeichen („,“) als Trennzeichen verwenden.
 
-Sobald Ihre Datei fertiggestellt ist, laden Sie sie über <Link path="/import">die Importseite</Link> hoch.
+Sobald die Tabelle fertiggestellt ist, laden Sie sie über <Link path="/import">die Importseite</Link> hoch.

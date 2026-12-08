@@ -7,14 +7,32 @@ import Link from '@site/src/components/ProductExpirationDates/Link';
 
 # Importer des données de péremption en masse
 
-Vous pouvez importer en masse des dates de péremption, des numéros de lot et des quantités de stock à l'aide d'une feuille de calcul CSV. Un modèle est disponible [ici](/product-expiration-dates/images/product-expiration-dates-import-template.csv).
+Plusieurs lots de stock peuvent être importés dans l'application à l'aide de notre fichier CSV d'import par lots. Un modèle est disponible [ici](/product-expiration-dates/images/product-expiration-dates-import-template.csv).
 
-Les colonnes « SKU », « Expiration Date », « Quantity » et « Location Name » sont obligatoires. **Les dates de péremption doivent être au format `YYYY-MM-DD` (année-mois-jour).**
+**Les dates de péremption doivent être au format `YYYY-MM-DD` (année-mois-jour).** Ce même format s'applique aux colonnes « Manufactured At » et « Received At ».
 
-Pour utiliser le code-barres à la place du SKU, sélectionnez l'option « Code-barres » pour « Identifier les lignes par » sur la page d'import par lots.
+## Colonnes obligatoires
+
+- **SKU** - Le SKU de la variante du produit à laquelle appartient le lot. Pour identifier les variantes par code-barres à la place, sélectionnez l'option « Code-barres » pour « Identifier les lignes par » sur la page d'import par lots et utilisez la colonne « Barcode » à la place de « SKU ».
+- **Expiration Date** - La date d'expiration du lot, au format `YYYY-MM-DD`. Cette date est utilisée lors de l'application de [votre méthode de gestion de l'inventaire](/docs/product-expiration-dates/selecting-inventory-management-method/) à la commande.
+- **Quantity** - Le nombre d'unités dans le lot. Il s'agit de la quantité disponible pouvant être attribuée aux commandes.
+- **Location Name** - Le nom de l'emplacement Shopify où le lot est stocké. Il doit correspondre exactement au nom d'un emplacement existant.
+
+## Colonnes facultatives
+
+- **Barcode** - Le code-barres de la variante du produit. Utilisez cette colonne à la place de « SKU » lorsque vous identifiez les lignes par code-barres.
+- **Batch Number** - Un identifiant pour le lot, tel que celui attribué par votre fournisseur. Il permet de rechercher et de mettre à jour un lot, et s'affiche sur les commandes.
+- **Use Within** - Le nombre de jours pendant lesquels le produit reste consommable ou utilisable après ouverture ou livraison. Il permet d'indiquer aux clients le délai dont ils disposent pour l'utiliser.
+- **Allocate Quantities to Orders When** - Détermine à quel moment la quantité du lot est attribuée à une commande, par exemple lorsque la commande est passée.
+- **Invoice Number** - Le numéro de facture du fournisseur pour le lot. Utile pour relier le stock aux registres d'achats.
+- **Comments** - Des notes libres concernant le lot, pour votre propre référence.
+- **Batch Unit Cost** - Le coût de chaque unité de ce lot. Permet de suivre un coût par lot plutôt que le champ unique « Coût par article » de Shopify.
+- **Lot Number** - Le numéro de lot du fabricant. Utile pour la traçabilité et les rappels de produits.
+- **Manufactured At** - La date de fabrication du lot, au format `YYYY-MM-DD`.
+- **Received At** - La date de réception du lot dans votre stock, au format `YYYY-MM-DD`.
 
 Pour en savoir plus sur la colonne « Allocate Quantities to Orders When », consultez la documentation [Ajouter les données de péremption aux produits](/docs/product-expiration-dates/adding-expiration-data).
 
 Le fichier CSV doit être encodé en UTF-8 et utiliser la virgule (`,`) comme séparateur de champs.
 
-Une fois le fichier prêt, importez-le depuis <Link path="/import">la page d'importation</Link>.
+Une fois la feuille de calcul prête, importez-la depuis <Link path="/import">la page d'importation</Link>.

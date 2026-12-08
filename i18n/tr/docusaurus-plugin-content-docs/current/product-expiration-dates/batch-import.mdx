@@ -7,12 +7,32 @@ import Link from '@site/src/components/ProductExpirationDates/Link';
 
 # Son Kullanma Verilerini Toplu Olarak İçeri Aktarma
 
-Toplu içeri aktarma CSV dosyamızı kullanarak birden fazla son kullanma tarihini ve miktarı tek seferde içeri aktarabilirsiniz. Örnek bir dosyaya [buradan](/product-expiration-dates/images/product-expiration-dates-import-template.csv) ulaşabilirsiniz.
+Toplu içeri aktarma CSV dosyamızı kullanarak uygulamaya birden fazla envanter partisini tek seferde içeri aktarabilirsiniz. Örnek bir dosyaya [buradan](/product-expiration-dates/images/product-expiration-dates-import-template.csv) ulaşabilirsiniz.
 
-"SKU", "Expiration Date", "Quantity" ve "Location Name" sütunları zorunludur. **Son kullanma tarihleri `YYYY-MM-DD` biçiminde sağlanmalıdır.** "SKU" yerine "Barcode" kullanmak için *Parti İçeri Aktarma* sayfasındaki "Satırları şuna göre tanımla" alanında "Barkod" seçeneğini belirleyin.
+**Son kullanma tarihleri `YYYY-MM-DD` biçiminde sağlanmalıdır.** Aynı biçim "Manufactured At" ve "Received At" sütunları için de geçerlidir.
+
+## Zorunlu Sütunlar
+
+- **SKU** - Partinin ait olduğu ürün varyantının SKU'su. Varyantları bunun yerine barkoda göre tanımlamak için *Parti İçeri Aktarma* sayfasındaki "Satırları şuna göre tanımla" alanında "Barkod" seçeneğini belirleyin ve "SKU" yerine "Barcode" sütununu kullanın.
+- **Expiration Date** - Partinin son kullanma tarihi (`YYYY-MM-DD` biçiminde). Bu tarih, siparişe [Envanter Yönetim Yönteminiz](/docs/product-expiration-dates/selecting-inventory-management-method/) uygulanırken kullanılır.
+- **Quantity** - Partideki birim sayısı. Bu, siparişlere atanabilecek kullanılabilir miktardır.
+- **Location Name** - Partinin depolandığı Shopify konumunun adı. Mevcut bir konumun adıyla birebir eşleşmelidir.
+
+## İsteğe Bağlı Sütunlar
+
+- **Barcode** - Ürün varyantının barkodu. Satırları barkoda göre tanımlarken "SKU" yerine bu sütunu kullanın.
+- **Batch Number** - Tedarikçiniz tarafından atanan numara gibi, partiye ait bir tanımlayıcı. Bir partiyi bulmak ve güncellemek için kullanılabilir ve siparişlerde gösterilir.
+- **Use Within** - Ürün açıldıktan veya teslim edildikten sonra bozulmadan kullanılabileceği gün sayısı. Müşterilere ürünü kullanmak için ne kadar süreleri olduğunu bildirir.
+- **Allocate Quantities to Orders When** - Parti miktarının bir siparişe ne zaman atanacağını kontrol eder (örneğin, sipariş verildiğinde).
+- **Invoice Number** - Partiye ait tedarikçi fatura numarası. Envanteri satın alma kayıtlarıyla ilişkilendirmek için kullanışlıdır.
+- **Comments** - Kendi referansınız için parti hakkında serbest biçimli notlar.
+- **Batch Unit Cost** - Bu partideki her bir birimin size maliyeti. Shopify'ın tekli ürün başına maliyeti yerine parti başına maliyet takibi yapmanıza olanak tanır.
+- **Lot Number** - Partiye ait üretici lot numarası. İzlenebilirlik ve geri çağırma işlemleri için kullanışlıdır.
+- **Manufactured At** - Partinin üretildiği tarih (`YYYY-MM-DD` biçiminde).
+- **Received At** - Partinin envanterinize teslim alındığı tarih (`YYYY-MM-DD` biçiminde).
 
 "Allocate Quantities to Orders When" sütunu hakkında daha fazla bilgi için [Ürünlere Son Kullanma Verisi Ekleme](/docs/product-expiration-dates/adding-expiration-data) sayfasına bakın.
 
 CSV dosyası UTF-8 kodlamasını ve alan ayırıcı olarak virgül karakterini (",") kullanmalıdır.
 
-Dosyanız hazır olduğunda <Link path="/import">içeri aktarma sayfasından</Link> yükleyin.
+Hesap tablosu hazır olduğunda <Link path="/import">içeri aktarma sayfasından</Link> yükleyin.
