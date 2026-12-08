@@ -9,6 +9,7 @@ Ablauf- und Verfallsinformationen können den Kunden auf vielfältige Weise ange
 
 - [Auswahl Ihres Verfahrens zur Bestandsverwaltung](/docs/product-expiration-dates/selecting-inventory-management-method)
 - [Ablaufdaten zu Produkten hinzufügen](/docs/product-expiration-dates/adding-expiration-data)
+- [Ablaufdaten zu Bundles hinzufügen](/docs/product-expiration-dates/adding-expiration-data-to-bundles)
 - [Ablaufdaten per Stapelimport importieren](/docs/product-expiration-dates/batch-import)
 - [Datums- und Uhrzeitformat ändern](/docs/product-expiration-dates/date-format)
 - [Ablaufende Bestandschargen automatisch entfernen](/docs/product-expiration-dates/removing-expiring-batches)

@@ -8,6 +8,7 @@ O [aplicativo Product Expiration Dates](https://apps.shopify.com/expiration-date
 As informações de validade podem ser apresentadas aos consumidores de diversas maneiras. Suporta os métodos de gerenciamento de estoque FEFO, FIFO e personalizados.
 
 - [Adicionando Dados de Validade aos Produtos](/docs/product-expiration-dates/adding-expiration-data)
+- [Adicionando Datas de Validade a Pacotes](/docs/product-expiration-dates/adding-expiration-data-to-bundles)
 - [Importando Dados de Validade em Massa](/docs/product-expiration-dates/batch-import)
 - [Alterando o Formato de Data e Hora](/docs/product-expiration-dates/date-format)
 - [Removendo Automaticamente Lotes de Estoque a Vencer](/docs/product-expiration-dates/removing-expiring-batches)

@@ -1,0 +1,90 @@
+---
+description: Configureer productbundels handmatig of importeer en synchroniseer bundels vanuit de Shopify Bundles-app of Bundles.app van Gazebo, zodat voorraadbatches van componenten aan bestellingen worden toegewezen.
+sidebar_position: 1.5
+---
+
+import Link from '@site/src/components/ProductExpirationDates/Link';
+
+# Vervaldata aan bundels toevoegen
+
+In tegenstelling tot standaardproducten hebben bundels geen eigen voorraadbatches—hun vervaldata en batchnummers zijn afkomstig van de [vervalgegevens die aan hun componentproducten zijn toegevoegd](/docs/product-expiration-dates/adding-expiration-data). Bundels kunnen [handmatig worden aangemaakt](#creating-a-bundle) op <Link path="/inventories/new">de pagina Voorraadbatch toevoegen</Link> of [worden geïmporteerd en gesynchroniseerd](#importing-bundles) vanuit een bundel-app op <Link path="/bundles/integration/edit">de pagina Bundels synchroniseren</Link>.
+
+## Wanneer je bundels moet configureren
+
+Wanneer je productbundels op Shopify verkoopt, bepaalt de manier waarop de bestelregels van een bestelling worden aangemaakt of je bundels moet configureren in de Product Expiration Dates-app:
+
+- **Bestelregels zijn de componenten van de bundel** - Sommige bundel-apps (zoals [de Shopify Bundles-app](#shopifys-bundles-app)) vouwen een gekochte bundel uit zodat de bestelregels de afzonderlijke componentproducten zelf zijn. Wanneer dit het geval is, hoef je bundels **niet** te configureren in Product Expiration Dates voor het toewijzen van batches aan bestellingen—de app ontvangt elk componentproduct al in de bestelling en wijst er rechtstreeks voorraadbatches aan toe. Het configureren of importeren van je bundels kan echter nog steeds nuttig zijn:
+  - **Organisatie** - Bekijk welke producten bundels zijn en bekijk, doorzoek en exporteer hun componentoverzichten op één plek op <Link path="/bundles">de pagina Bundels</Link>.
+  - **Vervaldata in de winkel** - [Toon de eerst vervallende componentdatum](/docs/product-expiration-dates/shopify-pages) op de productpagina van de bundel.
+  - **Regelsets en kortingen** - Pas [regelsets](/docs/product-expiration-dates/discounts#rulesets) (zoals automatische prijskortingen, producttags of titelwijzigingen) toe op het bundelproduct wanneer een van de batches van de componentproducten overeenkomt met een vervalregel.
+  - **Voorraadpush (Inventory Push)** - Bereken en push de beschikbare hoeveelheid van een bundel naar Shopify (inclusief [tussen gekoppelde winkels](/docs/product-expiration-dates/sharing-inventory)) op basis van de batchbeschikbaarheid van de componenten wanneer [Voorraadpush](/docs/product-expiration-dates/inventory-push/#bundles) is ingeschakeld.
+- **Bestelregel is de bundel zelf** - Andere bundel-apps (zoals [Bundles.app van Gazebo](#bundlesapp-by-gazebo)) of op zichzelf staande bundelproducten voegen één bestelregel toe voor het **bundelproduct zelf**, zonder de afzonderlijke componentproducten als aparte bestelregels te vermelden. Omdat voorraadbatches worden bijgehouden op de componentproducten en niet op het bundelproduct, moet je de bundel in Product Expiration Dates configureren zodat de app weet welke componentproducten—en welke aantallen van elk—erbij horen.
+
+## Een bundel aanmaken {/* #creating-a-bundle */}
+
+Voordat je handmatig een bundel aanmaakt, moet je ervoor zorgen dat elk componentproduct al [aan de app is toegevoegd met zijn vervalgegevens](/docs/product-expiration-dates/adding-expiration-data) (of [in bulk is geïmporteerd](/docs/product-expiration-dates/batch-import)), zodat het beschikbaar is om te selecteren. Geneste bundels (een bundel die een andere bundel bevat) worden niet ondersteund.
+
+Neem bijvoorbeeld **Mijn bundel** (SKU `B999`), die bestaat uit de volgende componentproducten:
+
+| Product | SKU | Gebundeld aantal |
+| --- | --- | --- |
+| Product A | X123 | 1 |
+| Product B | Y456 | 3 |
+
+Om **Mijn bundel** in de app te configureren:
+
+1. Klik op <kbd>Nieuw</kbd> in de navigatiebalk van de app om <Link path="/inventories/new">de pagina Voorraadbatch toevoegen</Link> te openen (of klik op <kbd>Aanmaken</kbd> op <Link path="/bundles">de pagina Bundels</Link> als je nog geen bundels hebt).
+1. Zoek in het veld **Product** naar **Mijn bundel** op producttitel, SKU (`B999`) of barcode en selecteer het. Als het bundelproduct meerdere varianten heeft, selecteer dan de juiste **Variant** (elke variant van een bundelproduct wordt geconfigureerd met zijn eigen gebundelde producten).
+1. Vink **Dit product is een bundel** aan. Hierdoor worden de tabbladen voor voorraadbatches verborgen en wordt de sectie **Gebundelde producten** weergegeven.
+1. Selecteer wanneer componentbatches moeten worden toegewezen bij **Voorraadbatches toewijzen wanneer** (**Bestelling is geplaatst** of **Bestelregelartikel is afgehandeld**; wanneer [Voorraadpush](/docs/product-expiration-dates/inventory-push) is ingeschakeld, is dit vergrendeld op **Bestelling is geplaatst**).
+1. Onder **Gebundelde producten**:
+   - Zoek en selecteer in de eerste rij **Product A** (`X123`) en voer `1` in als aantal.
+   - Klik op **Meer toevoegen** om nog een componentrij toe te voegen.
+   - Zoek en selecteer in de tweede rij **Product B** (`Y456`) en voer `3` in als aantal.
+   - Zodra een componentproduct is geselecteerd, verschijnt naast de rij de link **Voorraadbatches** om de batches van dat product te bekijken. Klik op de knop <kbd>×</kbd> naast een rij om een component te verwijderen.
+1. Klik op <kbd>Opslaan</kbd>.
+
+Je kunt je geconfigureerde bundels op elk moment bekijken, doorzoeken (op bundeltitel, SKU of barcode) en als CSV-export downloaden via <Link path="/bundles">de pagina Bundels</Link> door in de navigatiebalk op **Bundels** te klikken.
+
+### Hoe batches worden toegewezen
+
+Zodra **Mijn bundel** is geconfigureerd en er een bestelling binnenkomt met **Mijn bundel** als bestelregel, wijst de app voorraadbatches toe van elk componentproduct (**Product A** en **Product B**) vermenigvuldigd met het gebundelde aantal. Een bestelling voor een aantal van `2` van **Mijn bundel** wijst bijvoorbeeld `2` eenheden (`2 × 1`) toe uit de batches van **Product A** en `6` eenheden (`2 × 3`) uit de batches van **Product B**.
+
+Voor elk componentproduct worden batches gekozen volgens je voorraadbeheermethode en locatietoewijzingsregels—en weer vrijgegeven als de bestelregel wordt terugbetaald of opnieuw op voorraad wordt genomen—op dezelfde manier als bij standaardproducten. Zie [Vervaldata aan producten toevoegen](/docs/product-expiration-dates/adding-expiration-data) voor meer informatie.
+
+## Bundels importeren {/* #importing-bundles */}
+
+In plaats van bundels handmatig aan te maken, kun je bundels importeren en synchroniseren vanuit een externe bundel-app op <Link path="/bundles/integration/edit">de pagina Bundels synchroniseren</Link> (ook bereikbaar vanaf <Link path="/bundles">de pagina Bundels</Link> door te klikken op **Synchroniseren met een externe app** / **Synchroniseren met externe app**, of **Configureren** zodra een integratie is ingeschakeld). Als de bundel-app die je gebruikt niet wordt vermeld bij **Bron**, neem dan [contact op met support](https://screenstaring.com/#contact).
+
+Houd bij het synchroniseren van bundels rekening met het volgende:
+
+- **Bundels worden beheerd in de gekoppelde app** - Zolang een bundelintegratie is geconfigureerd, kunnen bundels niet handmatig worden aangemaakt of bewerkt in Product Expiration Dates. Breng wijzigingen aan in je bundel-app en synchroniseer ze.
+- **Verouderde bundels worden bij synchronisatie verwijderd** - Synchroniseren verwijdert alle bundels uit Product Expiration Dates die niet meer bestaan in de gekoppelde app. Hun componentproducten en voorraadbatches blijven behouden.
+- **Componentbatches en toewijzingsgebeurtenis** - Synchroniseren maakt de bundel en eventuele ontbrekende componentproducten aan in Product Expiration Dates, waarna je voorraadbatches voor de componentproducten kunt [toevoegen](/docs/product-expiration-dates/adding-expiration-data) of [importeren](/docs/product-expiration-dates/batch-import). Nieuw geïmporteerde bundels gebruiken je standaardinstelling voor **Voorraadbatches toewijzen wanneer** van <Link path="/settings#inventory">het tabblad Voorraad op de instellingenpagina</Link>.
+- **Een synchronisatie uitvoeren of verwijderen** - Door op <kbd>Bijwerken</kbd> te klikken op <Link path="/bundles/integration/edit">de pagina Bundels synchroniseren</Link> sla je je synchronisatie-instellingen op. Om direct een synchronisatie te starten, klik je op **Importeren vanuit ...** (wanneer je nog geen bundels hebt) of **Synchroniseren met ...** op <Link path="/bundles">de pagina Bundels</Link>. Om de integratie te verbreken, klik je op <kbd>Verwijderen</kbd> op <Link path="/bundles/integration/edit">de pagina Bundels synchroniseren</Link>.
+
+:::warning
+Als [Voorraadpush](/docs/product-expiration-dates/inventory-push) is ingeschakeld, zorg er dan voor dat voor alle componentproducten in de bundels die je synchroniseert de voorraadbatches zijn ingevoerd in Product Expiration Dates (of sluit niet-geconfigureerde bundels uit met de onderstaande tag- of collectieopties). Anders behandelt Voorraadpush componentproducten zonder batches als niet op voorraad en zet hun aantallen in Shopify op `0`.
+:::
+
+### Shopify Bundles-app {/* #shopifys-bundles-app */}
+
+Omdat [de Shopify Bundles-app](https://apps.shopify.com/shopify-bundles) de afzonderlijke componentproducten van een bundel als bestelregels toevoegt (en de bundelvoorraad in Shopify automatisch beheert), is het importeren van bundels **niet** vereist voor het toewijzen van batches aan bestellingen. Door te synchroniseren met Shopify Bundles kun je echter profiteren van de hierboven beschreven organisatie-, winkelweergave- en [regelsetfuncties](/docs/product-expiration-dates/discounts#rulesets) zonder je bundels handmatig opnieuw aan te maken.
+
+Op <Link path="/bundles/integration/edit">de pagina Bundels synchroniseren</Link> zijn de volgende opties beschikbaar bij het synchroniseren met de Shopify Bundles-app:
+
+- **Bron** - Selecteer **Shopify Bundles**.
+- **Alleen bundels met deze tag synchroniseren** - Optioneel. Laat leeg om alle bundels die in Shopify Bundles zijn aangemaakt te synchroniseren, of voer een producttag (of een door komma's gescheiden lijst van tags) in om alleen bundels met de opgegeven tag(s) te synchroniseren.
+- **Bundels in deze collectie synchroniseren** - Optioneel. Zoek en selecteer een Shopify-collectie om alleen bundels in die collectie te synchroniseren (die ook overeenkomen met **Alleen bundels met deze tag synchroniseren**, indien ingesteld).
+- **Automatisch synchroniseren** - Optioneel. Indien aangevinkt worden bundels automatisch elke 4 uur gesynchroniseerd.
+
+### Bundles.app van Gazebo {/* #bundlesapp-by-gazebo */}
+
+[Bundles.app](https://apps.shopify.com/bundles) van Gazebo is een externe bundel-app (niet hetzelfde als de Shopify Bundles-app). Omdat bestellingen voor Bundles.app-bundels het bundelproduct zelf als bestelregel bevatten in plaats van de afzonderlijke componentproducten, moet je je bundels importeren en synchroniseren zodat Product Expiration Dates voorraadbatches van de componenten aan bestellingen kan toewijzen.
+
+Op <Link path="/bundles/integration/edit">de pagina Bundels synchroniseren</Link> zijn de volgende opties beschikbaar bij het synchroniseren met Bundles.app:
+
+- **Bron** - Selecteer **Bundles.app**.
+- **Alleen bundels met deze tag synchroniseren** - **Vereist** (standaard `bundle`). Alleen producten in Shopify met deze tag worden gecontroleerd en gesynchroniseerd als Bundles.app-bundels. Zorg ervoor dat de bundels die je wilt synchroniseren in Shopify dienovereenkomstig zijn getagd.
+- **Bundels in deze collectie synchroniseren** - Optioneel. Zoek en selecteer een Shopify-collectie. Indien ingesteld worden alleen bundels in deze collectie met de opgegeven tag gesynchroniseerd en worden alle componentproducten buiten deze collectie uitgesloten van de geïmporteerde bundels (handig wanneer een bundel niet-bederfelijke artikelen bevat waarvoor je geen vervaldata bijhoudt).
+- **Automatisch synchroniseren** - Optioneel. Indien aangevinkt worden bundels automatisch elke 4 uur gesynchroniseerd.

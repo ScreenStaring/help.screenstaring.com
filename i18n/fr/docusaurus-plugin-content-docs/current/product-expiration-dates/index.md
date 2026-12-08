@@ -12,6 +12,7 @@ Les informations relatives aux dates de péremption peuvent être affichées aux
 
 - [Sélectionner votre méthode de gestion de l'inventaire](/docs/product-expiration-dates/selecting-inventory-management-method)
 - [Ajouter les données de péremption aux produits](/docs/product-expiration-dates/adding-expiration-data)
+- [Ajouter des dates d'expiration aux packs](/docs/product-expiration-dates/adding-expiration-data-to-bundles)
 - [Importer des données de péremption en masse](/docs/product-expiration-dates/batch-import)
 - [Modifier les formats de date et d'heure](/docs/product-expiration-dates/date-format)
 - [Supprimer automatiquement les lots de stock proches de leur date de péremption](/docs/product-expiration-dates/removing-expiring-batches)

@@ -9,6 +9,7 @@ description: "Shopify के लिए Product Expiration Dates ऐप का �
 
 - [अपनी इन्वेंट्री प्रबंधन विधि चुनना](/docs/product-expiration-dates/selecting-inventory-management-method)
 - [उत्पादों में समाप्ति डेटा जोड़ना](/docs/product-expiration-dates/adding-expiration-data)
+- [बंडल में समाप्ति तिथि डेटा जोड़ना](/docs/product-expiration-dates/adding-expiration-data-to-bundles)
 - [थोक में समाप्ति डेटा इम्पोर्ट करना](/docs/product-expiration-dates/batch-import)
 - [तारीख और समय का प्रारूप बदलना](/docs/product-expiration-dates/date-format)
 - [समाप्त हो रहे इन्वेंट्री बैच स्वचालित रूप से हटाना](/docs/product-expiration-dates/removing-expiring-batches)

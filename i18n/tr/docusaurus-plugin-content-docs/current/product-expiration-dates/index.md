@@ -9,6 +9,7 @@ Son kullanma bilgileri tüketicilere çeşitli şekillerde sunulabilir. FEFO, FI
 
 - [Envanter Yönetim Yönteminizi Seçme](/docs/product-expiration-dates/selecting-inventory-management-method)
 - [Ürünlere Son Kullanma Verisi Ekleme](/docs/product-expiration-dates/adding-expiration-data)
+- [Paketlere Son Kullanma Tarihi Verisi Ekleme](/docs/product-expiration-dates/adding-expiration-data-to-bundles)
 - [Son Kullanma Verilerini Toplu Olarak İçeri Aktarma](/docs/product-expiration-dates/batch-import)
 - [Tarih ve Saat Biçimini Değiştirme](/docs/product-expiration-dates/date-format)
 - [Son Kullanma Tarihi Yaklaşan Envanter Partilerini Otomatik Olarak Kaldırma](/docs/product-expiration-dates/removing-expiring-batches)

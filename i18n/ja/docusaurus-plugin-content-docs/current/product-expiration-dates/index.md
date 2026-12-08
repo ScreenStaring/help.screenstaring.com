@@ -9,6 +9,7 @@ description: Shopify向けProduct Expiration Datesアプリの使い方。
 
 - [在庫管理方法の選択](/docs/product-expiration-dates/selecting-inventory-management-method)
 - [商品への有効期限データの追加](/docs/product-expiration-dates/adding-expiration-data)
+- [バンドルへの有効期限データの追加](/docs/product-expiration-dates/adding-expiration-data-to-bundles)
 - [有効期限データの一括インポート](/docs/product-expiration-dates/batch-import)
 - [日付・時刻の表示形式の変更](/docs/product-expiration-dates/date-format)
 - [期限切れ間近の在庫バッチの自動削除](/docs/product-expiration-dates/removing-expiring-batches)

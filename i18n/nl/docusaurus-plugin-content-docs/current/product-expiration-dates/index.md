@@ -9,6 +9,7 @@ Vervaldatumgegevens kunnen op verschillende manieren aan consumenten worden geto
 
 - [Je voorraadbeheermethode selecteren](/docs/product-expiration-dates/selecting-inventory-management-method)
 - [Vervaldatumgegevens toevoegen aan producten](/docs/product-expiration-dates/adding-expiration-data)
+- [Vervaldata aan bundels toevoegen](/docs/product-expiration-dates/adding-expiration-data-to-bundles)
 - [Vervaldatumgegevens in bulk importeren](/docs/product-expiration-dates/batch-import)
 - [De datum- en tijdnotatie wijzigen](/docs/product-expiration-dates/date-format)
 - [Vervallende voorraadbatches automatisch verwijderen](/docs/product-expiration-dates/removing-expiring-batches)

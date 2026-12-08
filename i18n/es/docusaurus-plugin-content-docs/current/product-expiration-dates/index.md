@@ -8,6 +8,7 @@ La [aplicación Product Expiration Dates](https://apps.shopify.com/expiration-da
 La información sobre las fechas de vencimiento se puede presentar a los consumidores de diversas maneras. La aplicación admite los métodos de gestión de inventario FEFO, FIFO y otros métodos personalizados.
 
 - [Agregar datos de vencimiento a los productos](/docs/product-expiration-dates/adding-expiration-data)
+- [Agregar fechas de vencimiento a los paquetes](/docs/product-expiration-dates/adding-expiration-data-to-bundles)
 - [Importar datos de vencimiento de forma masiva](/docs/product-expiration-dates/batch-import)
 - [Cambiar el formato de fecha y hora](/docs/product-expiration-dates/date-format)
 - [Eliminar automáticamente los lotes de inventario próximos a vencer](/docs/product-expiration-dates/removing-expiring-batches)

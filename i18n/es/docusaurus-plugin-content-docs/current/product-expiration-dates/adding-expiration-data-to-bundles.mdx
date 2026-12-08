@@ -1,0 +1,90 @@
+---
+description: Configura paquetes de productos manualmente o importa y sincroniza paquetes desde la aplicación Bundles de Shopify o Bundles.app de Gazebo para que los lotes de inventario de los componentes se asignen a los pedidos.
+sidebar_position: 1.5
+---
+
+import Link from '@site/src/components/ProductExpirationDates/Link';
+
+# Agregar fechas de vencimiento a los paquetes
+
+A diferencia de los productos estándar, los paquetes no tienen sus propios lotes de inventario; sus fechas de vencimiento y números de lote provienen de los [datos de vencimiento agregados a sus productos componentes](/docs/product-expiration-dates/adding-expiration-data). Los paquetes pueden [crearse manualmente](#creating-a-bundle) en <Link path="/inventories/new">la página Agregar lote de inventario</Link> o [importarse y sincronizarse](#importing-bundles) desde una aplicación de paquetes en <Link path="/bundles/integration/edit">la página Sincronizar paquetes</Link>.
+
+## Cuándo configurar los paquetes
+
+Al vender paquetes de productos en Shopify, la forma en que se crean los artículos del pedido determina si necesitas configurar los paquetes en la aplicación Product Expiration Dates:
+
+- **Los artículos del pedido son los componentes del paquete**: algunas aplicaciones de paquetes (como [la aplicación Bundles de Shopify](#shopifys-bundles-app)) expanden el paquete comprado para que los artículos del pedido sean los propios productos componentes individuales. Cuando esto ocurre, **no** necesitas configurar los paquetes en Product Expiration Dates para la asignación de lotes del pedido: la aplicación ya recibe cada producto componente en el pedido y les asigna lotes de inventario directamente. Sin embargo, configurar o importar tus paquetes puede seguir siendo útil:
+  - **Organización**: consulta qué productos son paquetes y visualiza, busca y exporta el desglose de sus componentes en un solo lugar en <Link path="/bundles">la página Paquetes</Link>.
+  - **Fechas de vencimiento en la tienda**: [muestra la fecha de vencimiento más próxima entre los componentes](/docs/product-expiration-dates/shopify-pages) en la página de producto del paquete.
+  - **Conjuntos de reglas y descuentos**: aplica [conjuntos de reglas](/docs/product-expiration-dates/discounts#rulesets) (como descuentos automáticos de precio, etiquetas de producto o cambios de título) al producto del paquete siempre que alguno de los lotes de sus productos componentes coincida con una regla de vencimiento.
+  - **Envío de inventario (Inventory Push)**: calcula y envía la cantidad disponible de un paquete a Shopify (incluso [entre tiendas compartidas](/docs/product-expiration-dates/sharing-inventory)) a partir de la disponibilidad de lotes de sus componentes cuando el [envío de inventario](/docs/product-expiration-dates/inventory-push/#bundles) está habilitado.
+- **El artículo del pedido es el paquete en sí**: otras aplicaciones de paquetes (como [Bundles.app de Gazebo](#bundlesapp-by-gazebo)) o los productos de paquete independientes agregan un único artículo al pedido para el **producto del paquete en sí**, sin incluir los productos componentes individuales como artículos separados. Dado que los lotes de inventario se registran en los productos componentes y no en el producto del paquete, debes configurar el paquete en Product Expiration Dates para que la aplicación sepa qué productos componentes —y qué cantidades de cada uno— pertenecen a él.
+
+## Crear un paquete {/* #creating-a-bundle */}
+
+Antes de crear un paquete manualmente, asegúrate de que cada uno de sus productos componentes ya haya sido [agregado a la aplicación con sus datos de vencimiento](/docs/product-expiration-dates/adding-expiration-data) (o [importado en masa](/docs/product-expiration-dates/batch-import)) para que esté disponible para seleccionarlo. No se admiten paquetes anidados (un paquete que contenga otro paquete).
+
+Por ejemplo, considera **Mi paquete** (SKU `B999`), que está compuesto por los siguientes productos componentes:
+
+| Producto | SKU | Cantidad en el paquete |
+| --- | --- | --- |
+| Producto A | X123 | 1 |
+| Producto B | Y456 | 3 |
+
+Para configurar **Mi paquete** en la aplicación:
+
+1. Haz clic en <kbd>Agregar</kbd> en la barra de navegación de la aplicación para abrir <Link path="/inventories/new">la página Agregar lote de inventario</Link> (o, si aún no tienes paquetes, haz clic en <kbd>Crear</kbd> en <Link path="/bundles">la página Paquetes</Link>).
+1. En el campo **Producto**, busca **Mi paquete** por título del producto, SKU (`B999`) o código de barras y selecciónalo. Si el producto del paquete tiene múltiples variantes, selecciona la **Variante** adecuada (cada variante de un producto de paquete se configura con sus propios productos del paquete).
+1. Marca **Este producto es un paquete**. Al marcar esta opción se ocultan las pestañas de lotes de inventario y se muestra la sección **Productos del paquete**.
+1. Selecciona cuándo deben asignarse los lotes de los componentes en **Asignar lotes de inventario cuando** (**Se realiza el pedido** o **Se completa el artículo del pedido**; cuando el [envío de inventario](/docs/product-expiration-dates/inventory-push) está habilitado, esta opción queda fijada en **Se realiza el pedido**).
+1. En **Productos del paquete**:
+   - En la primera fila, busca y selecciona **Producto A** (`X123`) e ingresa `1` como cantidad.
+   - Haz clic en **Agregar más** para añadir otra fila de componente.
+   - En la segunda fila, busca y selecciona **Producto B** (`Y456`) e ingresa `3` como cantidad.
+   - Una vez seleccionado un producto componente, aparece un enlace **Lotes de inventario** junto a la fila para ver los lotes de ese producto. Haz clic en el botón <kbd>×</kbd> junto a cualquier fila para quitar un componente.
+1. Haz clic en <kbd>Guardar</kbd>.
+
+Puedes ver, buscar (por título del paquete, SKU o código de barras) y descargar una exportación CSV de tus paquetes configurados en cualquier momento desde <Link path="/bundles">la página Paquetes</Link> haciendo clic en **Paquetes** en la barra de navegación.
+
+### Cómo se asignan los lotes
+
+Una vez configurado **Mi paquete**, cuando llega un pedido que contiene **Mi paquete** como artículo del pedido, la aplicación asigna lotes de inventario de cada producto componente (**Producto A** y **Producto B**) multiplicados por su cantidad en el paquete. Por ejemplo, un pedido de una cantidad de `2` de **Mi paquete** asigna `2` unidades (`2 × 1`) de los lotes de **Producto A** y `6` unidades (`2 × 3`) de los lotes de **Producto B**.
+
+Para cada producto componente, los lotes se eligen según tu método de gestión de inventario y las reglas de asignación de ubicaciones —y se liberan si el artículo del pedido se reembolsa o se repone en inventario— del mismo modo que los productos estándar. Consulta [Agregar datos de vencimiento a los productos](/docs/product-expiration-dates/adding-expiration-data) para obtener más detalles.
+
+## Importar paquetes {/* #importing-bundles */}
+
+En lugar de crear paquetes manualmente, puedes importar y sincronizar paquetes desde una aplicación de paquetes de terceros en <Link path="/bundles/integration/edit">la página Sincronizar paquetes</Link> (también accesible desde <Link path="/bundles">la página Paquetes</Link> haciendo clic en **Sincronizar app de terceros**, o en **Configurar** una vez habilitada la integración). Si la aplicación de paquetes que usas no aparece en **Origen**, por favor [contacta con soporte](https://screenstaring.com/#contact).
+
+Ten en cuenta lo siguiente al sincronizar paquetes:
+
+- **Los paquetes se gestionan en la aplicación conectada**: mientras haya una integración de paquetes configurada, no se pueden crear ni editar paquetes manualmente en Product Expiration Dates. Realiza los cambios en tu aplicación de paquetes y sincronízalos.
+- **Los paquetes obsoletos se eliminan al sincronizar**: la sincronización elimina de Product Expiration Dates cualquier paquete que ya no exista en la aplicación conectada. Sus productos componentes y lotes de inventario se conservan.
+- **Lotes de componentes y evento de asignación**: la sincronización crea el paquete y cualquier producto componente faltante en Product Expiration Dates, tras lo cual puedes [agregar](/docs/product-expiration-dates/adding-expiration-data) o [importar](/docs/product-expiration-dates/batch-import) lotes de inventario para los productos componentes. Los paquetes recién importados usan tu configuración predeterminada de **Asignar lotes de inventario cuando** de <Link path="/settings#inventory">la pestaña Inventario de la página de configuración</Link>.
+- **Ejecutar o quitar una sincronización**: al hacer clic en <kbd>Actualizar</kbd> en <Link path="/bundles/integration/edit">la página Sincronizar paquetes</Link> se guardan tus ajustes de sincronización. Para iniciar una sincronización inmediata, haz clic en **Importar desde ...** (cuando aún no tengas paquetes) o en **Sincronizar con ...** en <Link path="/bundles">la página Paquetes</Link>. Para desconectar la integración, haz clic en <kbd>Quitar</kbd> en <Link path="/bundles/integration/edit">la página Sincronizar paquetes</Link>.
+
+:::warning
+Si el [envío de inventario](/docs/product-expiration-dates/inventory-push) está habilitado, asegúrate de que todos los productos componentes de los paquetes que sincronices tengan sus lotes de inventario ingresados en Product Expiration Dates (o excluye los paquetes sin configurar usando las opciones de etiqueta o colección a continuación). De lo contrario, el envío de inventario tratará los productos componentes sin lotes como agotados y establecerá sus cantidades en `0` en Shopify.
+:::
+
+### Aplicación Bundles de Shopify {/* #shopifys-bundles-app */}
+
+Dado que [la aplicación Bundles de Shopify](https://apps.shopify.com/shopify-bundles) agrega los productos componentes individuales de un paquete como artículos del pedido (y gestiona el inventario del paquete en Shopify automáticamente), **no** es necesario importar paquetes para que funcione la asignación de lotes del pedido. Sin embargo, sincronizar con Shopify Bundles te permite aprovechar las funciones de organización, visualización en la tienda y [conjuntos de reglas](/docs/product-expiration-dates/discounts#rulesets) descritas anteriormente sin recrear tus paquetes manualmente.
+
+En <Link path="/bundles/integration/edit">la página Sincronizar paquetes</Link>, están disponibles las siguientes opciones al sincronizar con la aplicación Bundles de Shopify:
+
+- **Origen**: selecciona **Shopify Bundles**.
+- **Sincronizar solo los paquetes con esta etiqueta**: opcional. Déjalo en blanco para sincronizar todos los paquetes creados en Shopify Bundles, o ingresa una etiqueta de producto (o una lista de etiquetas separadas por comas) para sincronizar solo los paquetes que tengan las etiquetas especificadas.
+- **Sincronizar los paquetes de esta colección**: opcional. Busca y selecciona una colección de Shopify para sincronizar únicamente los paquetes de esa colección (que también coincidan con **Sincronizar solo los paquetes con esta etiqueta**, si se configuró).
+- **Sincronizar automáticamente**: opcional. Cuando está marcada, los paquetes se sincronizan automáticamente cada 4 horas.
+
+### Bundles.app de Gazebo {/* #bundlesapp-by-gazebo */}
+
+[Bundles.app](https://apps.shopify.com/bundles) de Gazebo es una aplicación de paquetes de terceros (distinta de la aplicación Bundles de Shopify). Dado que los pedidos de paquetes de Bundles.app contienen el producto del paquete en sí como artículo del pedido en lugar de sus productos componentes individuales, debes importar y sincronizar tus paquetes para que Product Expiration Dates pueda asignar los lotes de inventario de los componentes a los pedidos.
+
+En <Link path="/bundles/integration/edit">la página Sincronizar paquetes</Link>, están disponibles las siguientes opciones al sincronizar con Bundles.app:
+
+- **Origen**: selecciona **Bundles.app**.
+- **Sincronizar solo los paquetes con esta etiqueta**: **obligatorio** (el valor predeterminado es `bundle`). Solo los productos en Shopify con esta etiqueta se verifican y sincronizan como paquetes de Bundles.app. Asegúrate de que los paquetes que deseas sincronizar en Shopify estén etiquetados en consecuencia.
+- **Sincronizar los paquetes de esta colección**: opcional. Busca y selecciona una colección de Shopify. Cuando se configura, solo se sincronizan los paquetes de esta colección con la etiqueta especificada, y cualquier producto componente fuera de esta colección se excluye de los paquetes importados (útil cuando un paquete incluye artículos no perecederos para los que no rastreas fechas de vencimiento).
+- **Sincronizar automáticamente**: opcional. Cuando está marcada, los paquetes se sincronizan automáticamente cada 4 horas.

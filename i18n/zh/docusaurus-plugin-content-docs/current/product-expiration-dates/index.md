@@ -9,6 +9,7 @@ description: 如何使用适用于 Shopify 的 Product Expiration Dates 应用�
 
 - [选择库存管理方法](/docs/product-expiration-dates/selecting-inventory-management-method)
 - [为产品添加到期数据](/docs/product-expiration-dates/adding-expiration-data)
+- [为捆绑产品添加到期数据](/docs/product-expiration-dates/adding-expiration-data-to-bundles)
 - [批量导入到期数据](/docs/product-expiration-dates/batch-import)
 - [更改日期和时间格式](/docs/product-expiration-dates/date-format)
 - [自动移除即将到期的库存批次](/docs/product-expiration-dates/removing-expiring-batches)

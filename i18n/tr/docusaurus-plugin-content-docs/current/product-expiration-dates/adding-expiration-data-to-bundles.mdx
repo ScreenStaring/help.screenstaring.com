@@ -1,0 +1,90 @@
+---
+description: Bileşen envanter partilerinin siparişlere atanması için ürün paketlerini manuel olarak yapılandırın veya Shopify Bundles uygulamasından ya da Gazebo tarafından sunulan Bundles.app uygulamasından paketleri içeri aktarıp eşitleyin.
+sidebar_position: 1.5
+---
+
+import Link from '@site/src/components/ProductExpirationDates/Link';
+
+# Paketlere Son Kullanma Tarihi Verisi Ekleme
+
+Standart ürünlerin aksine paketlerin kendi envanter partileri yoktur; son kullanma tarihleri ve parti numaraları [bileşen ürünlerine eklenen son kullanma tarihi verilerinden](/docs/product-expiration-dates/adding-expiration-data) gelir. Paketler <Link path="/inventories/new">Envanter Partisi Ekle sayfasında</Link> [manuel olarak oluşturulabilir](#creating-a-bundle) veya <Link path="/bundles/integration/edit">Paketleri Eşitle sayfasında</Link> bir paket uygulamasından [içeri aktarılıp eşitlenebilir](#importing-bundles).
+
+## Paketler Ne Zaman Yapılandırılmalıdır?
+
+Shopify'da ürün paketleri satarken, bir siparişin satır öğelerinin nasıl oluşturulduğu, Product Expiration Dates uygulamasında paketleri yapılandırmanız gerekip gerekmediğini belirler:
+
+- **Sipariş satır öğeleri paketin bileşenleridir** - Bazı paket uygulamaları ([Shopify Bundles uygulaması](#shopifys-bundles-app) gibi) satın alınan bir paketi açarak sipariş satır öğelerinin bireysel bileşen ürünlerin kendileri olmasını sağlar. Durum buysa, sipariş parti ataması için Product Expiration Dates içinde paketleri yapılandırmanız **gerekmez**—uygulama siparişte her bir bileşen ürünü zaten alır ve doğrudan bunlara envanter partisi atar. Ancak paketlerinizi yapılandırmak veya içeri aktarmak yine de faydalı olabilir:
+  - **Düzenleme** - Hangi ürünlerin paket olduğunu görün ve <Link path="/bundles">Paketler sayfasında</Link> bileşen dökümlerini tek bir yerden görüntüleyin, arayın ve dışa aktarın.
+  - **Mağaza vitrininde son kullanma tarihleri** - Paketin ürün sayfasında [en yakın son kullanma tarihine sahip bileşenin tarihini görüntüleyin](/docs/product-expiration-dates/shopify-pages).
+  - **Kural kümeleri ve indirimler** - Bileşen ürünlerinin partilerinden herhangi biri bir son kullanma kuralıyla eşleştiğinde paket ürününe [kural kümeleri](/docs/product-expiration-dates/discounts#rulesets) (otomatik fiyat indirimleri, ürün etiketleri veya başlık değişiklikleri gibi) uygulayın.
+  - **Envanter Gönderimi (Inventory Push)** - [Envanter Gönderimi](/docs/product-expiration-dates/inventory-push/#bundles) etkinleştirildiğinde, bileşenlerinin parti kullanılabilirliğinden bir paketin kullanılabilir miktarını hesaplayın ve Shopify'a ([paylaşılan mağazalar arası](/docs/product-expiration-dates/sharing-inventory) dahil) gönderin.
+- **Sipariş satır öğesi paketin kendisidir** - Diğer paket uygulamaları ([Gazebo tarafından sunulan Bundles.app](#bundlesapp-by-gazebo) gibi) veya tek başına paket ürünleri, bireysel bileşen ürünlerini ayrı satır öğeleri olarak listelemeden **paket ürününün kendisi** için siparişe tek bir satır öğesi ekler. Envanter partileri paket ürünü yerine bileşen ürünlerde takip edildiğinden, uygulamanın hangi bileşen ürünlerin—ve her birinden hangi miktarların—pakete ait olduğunu bilmesi için paketi Product Expiration Dates içinde yapılandırmanız gerekir.
+
+## Paket Oluşturma {/* #creating-a-bundle */}
+
+Manuel olarak bir paket oluşturmadan önce, bileşen ürünlerinin her birinin seçilebilmesi için [son kullanma tarihi verileriyle birlikte uygulamaya eklenmiş](/docs/product-expiration-dates/adding-expiration-data) (veya [toplu olarak içeri aktarılmış](/docs/product-expiration-dates/batch-import)) olduğundan emin olun. İç içe paketler (başka bir paketi içeren bir paket) desteklenmez.
+
+Örneğin, aşağıdaki bileşen ürünlerden oluşan **Paketim** (SKU `B999`) ürününü ele alalım:
+
+| Ürün | SKU | Paket Miktarı |
+| --- | --- | --- |
+| Ürün A | X123 | 1 |
+| Ürün B | Y456 | 3 |
+
+**Paketim** ürününü uygulamada yapılandırmak için:
+
+1. <Link path="/inventories/new">Envanter Partisi Ekle sayfasını</Link> açmak için uygulamanın gezinme çubuğunda <kbd>Ekle</kbd> düğmesine tıklayın (veya henüz paketiniz yoksa <Link path="/bundles">Paketler sayfasında</Link> <kbd>Oluştur</kbd> düğmesine tıklayın).
+1. **Ürün** alanında ürün başlığı, SKU (`B999`) veya barkoda göre **Paketim** ürününü arayın ve seçin. Paket ürününün birden fazla varyantı varsa uygun **Varyant** seçeneğini seçin (bir paket ürününün her varyantı kendi paket ürünleriyle yapılandırılır).
+1. **Bu ürün bir pakettir** seçeneğini işaretleyin. Bu seçeneği işaretlemek envanter partisi sekmelerini gizler ve **Paket Ürünleri** bölümünü görüntüler.
+1. **Envanter partilerini şu durumda ata** bölümünden bileşen partilerinin ne zaman atanacağını seçin (**Sipariş verildiğinde** veya **Sipariş kalemi gönderildiğinde**; [Envanter Gönderimi](/docs/product-expiration-dates/inventory-push) etkinleştirildiğinde bu seçenek **Sipariş verildiğinde** olarak kilitlenir).
+1. **Paket Ürünleri** altında:
+   - İlk satırda **Ürün A** (`X123`) ürününü arayıp seçin, ardından miktarı için `1` girin.
+   - Başka bir bileşen satırı eklemek için **Daha fazla ekle** seçeneğine tıklayın.
+   - İkinci satırda **Ürün B** (`Y456`) ürününü arayıp seçin, ardından miktarı için `3` girin.
+   - Bir bileşen ürünü seçildiğinde, o ürünün partilerini görüntülemek için satırın yanında **Envanter partileri** bağlantısı görünür. Bir bileşeni kaldırmak için herhangi bir satırın yanındaki <kbd>×</kbd> düğmesine tıklayın.
+1. <kbd>Kaydet</kbd> düğmesine tıklayın.
+
+Gezinme çubuğunda **Paketler**'e tıklayarak <Link path="/bundles">Paketler sayfasından</Link> yapılandırılmış paketlerinizi istediğiniz zaman görüntüleyebilir, arayabilir (paket başlığı, SKU veya barkoda göre) ve CSV dışa aktarımı olarak indirebilirsiniz.
+
+### Partiler Nasıl Atanır?
+
+**Paketim** yapılandırıldıktan sonra, satır öğesi olarak **Paketim** içeren bir sipariş geldiğinde uygulama, her bileşen ürününden (**Ürün A** ve **Ürün B**) paket miktarıyla çarpılmış sayıda envanter partisi atar. Örneğin, `2` adet **Paketim** siparişi **Ürün A** partilerinden `2` birim (`2 × 1`) ve **Ürün B** partilerinden `6` birim (`2 × 3`) atar.
+
+Her bileşen ürünü için partiler, standart ürünlerle aynı şekilde envanter yönetim yönteminize ve konum atama kurallarınıza göre seçilir ve satır öğesi iade edilirse veya yeniden stoklanırsa serbest bırakılır. Ayrıntılar için [Ürünlere Son Kullanma Tarihi Verisi Ekleme](/docs/product-expiration-dates/adding-expiration-data) sayfasına bakın.
+
+## Paketleri İçeri Aktarma {/* #importing-bundles */}
+
+Paketleri manuel olarak oluşturmak yerine, <Link path="/bundles/integration/edit">Paketleri Eşitle sayfasından</Link> (entegrasyon etkinleştirildiğinde <Link path="/bundles">Paketler sayfasından</Link> **Üçüncü taraf bir uygulama ile eşitle** / **Üçüncü taraf uygulama ile eşitle** veya **Yapılandır** seçeneklerine tıklayarak da ulaşabilirsiniz) üçüncü taraf bir paket uygulamasından paketleri içeri aktarabilir ve eşitleyebilirsiniz. Kullandığınız paket uygulaması **Kaynak** listesinde yer almıyorsa lütfen [destek ile iletişime geçin](https://screenstaring.com/#contact).
+
+Paketleri eşitlerken aşağıdakileri göz önünde bulundurun:
+
+- **Paketler bağlı uygulamada yönetilir** - Bir paket entegrasyonu yapılandırıldığı sürece paketler Product Expiration Dates içinde manuel olarak oluşturulamaz veya düzenlenemez. Değişiklikleri paket uygulamanızda yapın ve eşitleyin.
+- **Eski paketler eşitlemede kaldırılır** - Eşitleme, bağlı uygulamada artık bulunmayan tüm paketleri Product Expiration Dates içinden kaldırır. Bileşen ürünleri ve envanter partileri korunur.
+- **Bileşen partileri ve atama olayı** - Eşitleme, paketi ve eksik bileşen ürünlerini Product Expiration Dates içinde oluşturur; ardından bileşen ürünleri için envanter partileri [ekleyebilir](/docs/product-expiration-dates/adding-expiration-data) veya [içeri aktarabilirsiniz](/docs/product-expiration-dates/batch-import). Yeni içeri aktarılan paketler, <Link path="/settings#inventory">ayarlar sayfasının Envanter sekmesindeki</Link> varsayılan **Envanter partilerini şu durumda ata** ayarınızı kullanır.
+- **Eşitlemeyi çalıştırma veya kaldırma** - <Link path="/bundles/integration/edit">Paketleri Eşitle sayfasında</Link> <kbd>Güncelle</kbd> düğmesine tıklamak eşitleme ayarlarınızı kaydeder. Anında eşitleme başlatmak için <Link path="/bundles">Paketler sayfasında</Link> **... uygulamasından içeri aktar** (henüz paketiniz yoksa) veya **... ile eşitle** seçeneğine tıklayın. Entegrasyonun bağlantısını kesmek için <Link path="/bundles/integration/edit">Paketleri Eşitle sayfasında</Link> <kbd>Kaldır</kbd> düğmesine tıklayın.
+
+:::warning
+[Envanter Gönderimi](/docs/product-expiration-dates/inventory-push) etkinleştirilmişse, eşitlediğiniz paketlerdeki tüm bileşen ürünlerinin Product Expiration Dates içinde envanter partilerinin girilmiş olduğundan emin olun (veya aşağıdaki etiket ya da koleksiyon seçeneklerini kullanarak yapılandırılmamış paketleri hariç tutun). Aksi takdirde Envanter Gönderimi, partisi olmayan bileşen ürünlerini stokta yok olarak kabul eder ve Shopify'da miktarlarını `0` olarak ayarlar.
+:::
+
+### Shopify Bundles Uygulaması {/* #shopifys-bundles-app */}
+
+[Shopify Bundles uygulaması](https://apps.shopify.com/shopify-bundles) bir paketin bireysel bileşen ürünlerini sipariş satır öğeleri olarak eklediğinden (ve Shopify'da paket envanterini otomatik olarak yönettiğinden), sipariş parti atamasının çalışması için paketlerin içeri aktarılması **gerekli değildir**. Ancak Shopify Bundles ile eşitleme yapmak, paketlerinizi manuel olarak yeniden oluşturmadan yukarıda açıklanan düzenleme, mağaza vitrini görüntüleme ve [kural kümeleri](/docs/product-expiration-dates/discounts#rulesets) özelliklerinden yararlanmanızı sağlar.
+
+<Link path="/bundles/integration/edit">Paketleri Eşitle sayfasında</Link>, Shopify Bundles uygulamasıyla eşitlerken aşağıdaki seçenekler kullanılabilir:
+
+- **Kaynak** - **Shopify Bundles** seçeneğini seçin.
+- **Yalnızca bu etikete sahip paketleri eşitle** - İsteğe bağlı. Shopify Bundles içinde oluşturulan tüm paketleri eşitlemek için boş bırakın veya yalnızca belirtilen etiketlere sahip paketleri eşitlemek için bir ürün etiketi (veya virgülle ayrılmış bir etiket listesi) girin.
+- **Bu koleksiyondaki paketleri eşitle** - İsteğe bağlı. Yalnızca o koleksiyondaki (ve ayarlandıysa **Yalnızca bu etikete sahip paketleri eşitle** ile de eşleşen) paketleri eşitlemek için bir Shopify koleksiyonu arayın ve seçin.
+- **Otomatik olarak eşitle** - İsteğe bağlı. İşaretlendiğinde paketler her 4 saatte bir otomatik olarak eşitlenir.
+
+### Gazebo tarafından sunulan Bundles.app {/* #bundlesapp-by-gazebo */}
+
+Gazebo tarafından sunulan [Bundles.app](https://apps.shopify.com/bundles), üçüncü taraf bir paket uygulamasıdır (Shopify Bundles uygulamasından farklıdır). Bundles.app paketlerine ait siparişler bireysel bileşen ürünleri yerine paket ürününün kendisini satır öğesi olarak içerdiğinden, Product Expiration Dates uygulamasının siparişlere bileşen envanter partilerini atayabilmesi için paketlerinizi içeri aktarmanız ve eşitlemeniz gerekir.
+
+<Link path="/bundles/integration/edit">Paketleri Eşitle sayfasında</Link>, Bundles.app ile eşitlerken aşağıdaki seçenekler kullanılabilir:
+
+- **Kaynak** - **Bundles.app** seçeneğini seçin.
+- **Yalnızca bu etikete sahip paketleri eşitle** - **Zorunlu** (varsayılan değer `bundle`). Shopify'da yalnızca bu etikete sahip ürünler kontrol edilir ve Bundles.app paketleri olarak eşitlenir. Shopify'da eşitlemek istediğiniz paketlerin buna göre etiketlendiğinden emin olun.
+- **Bu koleksiyondaki paketleri eşitle** - İsteğe bağlı. Bir Shopify koleksiyonu arayın ve seçin. Ayarlandığında, yalnızca bu koleksiyonda belirtilen etikete sahip paketler eşitlenir ve bu koleksiyon dışındaki tüm bileşen ürünleri içeri aktarılan paketlerden hariç tutulur (bir paket son kullanma tarihi takip etmediğiniz bozulmayan ürünler içerdiğinde kullanışlıdır).
+- **Otomatik olarak eşitle** - İsteğe bağlı. İşaretlendiğinde paketler her 4 saatte bir otomatik olarak eşitlenir.
