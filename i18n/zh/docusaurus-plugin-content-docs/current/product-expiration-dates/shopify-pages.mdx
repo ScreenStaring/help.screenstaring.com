@@ -30,6 +30,10 @@ import ShopifyCurrentTheme from '@site/src/components/ShopifyCurrentTheme';
 1.  点击 Expiration Data 分块可调整更多配置选项。对于包含多个多属性的产品，系统将展示当前选中多属性的到期数据。您还可以添加多个分块以满足不同的展示需求。例如，添加 1 个分块展示到期日，再添加 1 个分块展示开封后使用期限数据。
 1.  点击 <kbd>保存</kbd>
 
+## 展示捆绑产品的到期日期
+
+要展示[捆绑产品](/docs/product-expiration-dates/adding-expiration-data-to-bundles)的到期日期，您必须在[到期数据模版集成](/docs/product-expiration-dates/shopify-pages)的**捆绑产品**（**Bundles**）部分中将其启用。系统仅会显示该捆绑产品所有组件产品中最早的到期日期。
+
 ## 向模版中添加代码片段 {/* #adding-liquid-snippet */}
 
 **推荐优先通过[我们的 Shopify 模版集成功能](/docs/product-expiration-dates/shopify-pages)添加到期数据。只有在特定定制需求下，才需要显式手动添加代码片段。**
@@ -45,7 +49,7 @@ import ShopifyCurrentTheme from '@site/src/components/ShopifyCurrentTheme';
 5.  复制[我们的 Liquid 代码片段](/product-expiration-dates/images/ss-product-expiration-dates.txt)中的全部代码，并粘贴到该标签页中
 6.  点击 <kbd>保存</kbd>
 
-## 展示到期数据
+### 展示到期数据
 
 [将代码片段添加到模版](/docs/product-expiration-dates/shopify-pages#adding-liquid-snippet)后，下一步是在您希望显示到期数据的位置进行渲染。此操作可在 Shopify 后台通过模版自定义页面完成。
 
