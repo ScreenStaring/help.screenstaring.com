@@ -1628,6 +1628,10 @@ Source: https://help.screenstaring.com/ja/docs/product-expiration-dates/shopify-
 1.  「Expiration Data」ブロックをクリックして、詳細設定オプションを開きます。複数のバリエーションがある商品の場合、選択されたバリエーションの有効期限データが表示されます。異なるユースケースに合わせて複数のブロックを追加することも可能です。例えば、有効期限を表示するブロックを1つ、使用期限データを表示するブロックをもう1つ追加することができます。
 1.  「保存」をクリックします
 
+## バンドルの有効期限の表示
+
+[バンドル](https://help.screenstaring.com/ja/docs/product-expiration-dates/adding-expiration-data-to-bundles)の有効期限を表示するには、[Expiration Dataテーマ連携](https://help.screenstaring.com/ja/docs/product-expiration-dates/shopify-pages)の**バンドル**（**Bundles**）セクションから有効にする必要があります。バンドルの構成商品のうち、最も早い有効期限のみが表示されます。
+
 ## テーマへの独自スニペットの追加
 
 **有効期限データの追加は、通常[Shopifyテーマエディタ連携](https://help.screenstaring.com/ja/docs/product-expiration-dates/shopify-pages)を使用して行ってください。スニペットを明示的に追加するのは、特殊なカスタマイズが必要な場合のみです。**
@@ -1643,7 +1647,7 @@ Source: https://help.screenstaring.com/ja/docs/product-expiration-dates/shopify-
 5.  [当社のLiquidスニペット](https://help.screenstaring.com/ja/product-expiration-dates/images/ss-product-expiration-dates.txt)からコードをコピーし、そのタブに貼り付けます
 6.  「保存」をクリックします
 
-## 有効期限データの表示
+### 有効期限データの表示
 
 [テーマにスニペットを追加](https://help.screenstaring.com/ja/docs/product-expiration-dates/shopify-pages#adding-liquid-snippet)したら、次は有効期限データを表示したい場所にレンダリングします。これは、Shopify管理画面のテーマカスタマイズページから行えます。
 

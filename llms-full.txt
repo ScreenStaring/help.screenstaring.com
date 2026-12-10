@@ -1657,6 +1657,10 @@ It is possible to access and/or display expiration data from your site. This inc
 1.  Click on the Expiration Data block to access additional configuration options. For products with multiple variants, the selected variant's expiration data will be shown. Multiple blocks can be added to address diffrent use cases. For example, you can add 1 block to show expiration dates, and another to show use within data.
 1.  Click Save
 
+## Displaying a Bundle's Expiration Date
+
+To display a [bundle's](https://help.screenstaring.com/docs/product-expiration-dates/adding-expiration-data-to-bundles) expiration date, you must enable it from the **Bundles** section in the [Expiration Data theme integration](https://help.screenstaring.com/docs/product-expiration-dates/shopify-pages). Only the soonest expiration date among the bundle's component products is shown.
+
 ## Adding our Snippet to Your Theme
 
 **Adding expiration data should be done via [our Shopify theme integration](https://help.screenstaring.com/docs/product-expiration-dates/shopify-pages). Explicitly adding the snippet is only necessary for specialized cases.**
@@ -1672,7 +1676,7 @@ It is possible to access and/or display expiration data from your site. This inc
 5.  Copy the code from [our Liquid snippet](https://help.screenstaring.com/product-expiration-dates/images/ss-product-expiration-dates.txt) and paste it into the tab
 6.  Click Save
 
-## Displaying the Expiration Data
+### Displaying the Expiration Data
 
 Once you've [added our snippet to your theme](https://help.screenstaring.com/docs/product-expiration-dates/shopify-pages#adding-liquid-snippet) the next step is to render it in the location you want the expiration data displayed. This can be done from the Shopify Admin via the customize theme page.
 

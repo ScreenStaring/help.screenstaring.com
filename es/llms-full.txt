@@ -1670,6 +1670,10 @@ Es posible acceder a los datos de vencimiento de tu sitio o mostrarlos en él. E
 7.  Haz clic en el bloque Datos de vencimiento para acceder a opciones de configuración adicionales. En el caso de los productos con varias variantes, se mostrarán los datos de vencimiento de la variante seleccionada. Se pueden agregar varios bloques para cubrir diferentes casos de uso. Por ejemplo, puedes agregar 1 bloque para mostrar fechas de vencimiento y otro para mostrar los datos del plazo de uso.
 8.  Haz clic en Guardar
 
+## Mostrar la fecha de vencimiento de un paquete
+
+Para mostrar la fecha de vencimiento de un [paquete](https://help.screenstaring.com/es/docs/product-expiration-dates/adding-expiration-data-to-bundles), debes habilitarla desde la sección **Paquetes** (**Bundles**) en la [integración de temas de Datos de vencimiento](https://help.screenstaring.com/es/docs/product-expiration-dates/shopify-pages). Solo se muestra la fecha de vencimiento más próxima entre los productos componentes del paquete.
+
 ## Agregar nuestro fragmento a tu tema
 
 **Agregar los datos de vencimiento debe hacerse mediante [nuestra integración con temas de Shopify](https://help.screenstaring.com/es/docs/product-expiration-dates/shopify-pages). Agregar el fragmento de forma explícita solo es necesario en casos especializados.**
@@ -1685,7 +1689,7 @@ Es posible acceder a los datos de vencimiento de tu sitio o mostrarlos en él. E
 5.  Copia el código de [nuestro fragmento de Liquid](https://help.screenstaring.com/es/product-expiration-dates/images/ss-product-expiration-dates.txt) y pégalo en la pestaña
 6.  Haz clic en Guardar
 
-## Mostrar los datos de vencimiento
+### Mostrar los datos de vencimiento
 
 Una vez que hayas [agregado nuestro fragmento a tu tema](https://help.screenstaring.com/es/docs/product-expiration-dates/shopify-pages#adding-liquid-snippet), el siguiente paso es renderizarlo en la ubicación donde quieres que se muestren los datos de vencimiento. Puedes hacerlo desde el administrador de Shopify, en la página de personalización del tema.
 

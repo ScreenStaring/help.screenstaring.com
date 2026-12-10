@@ -1631,6 +1631,10 @@ Sie können Ablaufdaten direkt in Ihrem Onlineshop abrufen und/oder anzeigen. Da
 1.  Klicken Sie auf den Block „Expiration Data“, um weitere Konfigurationsoptionen aufzurufen. Bei Produkten mit mehreren Varianten werden die Ablaufdaten der jeweils ausgewählten Variante angezeigt. Es können mehrere Blöcke hinzugefügt werden, um verschiedene Anwendungsfälle abzudecken – z. B. ein Block für Ablaufdaten und ein weiterer für die Empfehlung zum Verbrauch nach dem Öffnen.
 1.  Klicken Sie auf Speichern
 
+## Ablaufdatum eines Bundles anzeigen
+
+Um das Ablaufdatum eines [Bundles](https://help.screenstaring.com/de/docs/product-expiration-dates/adding-expiration-data-to-bundles) anzuzeigen, müssen Sie diese Option im Abschnitt **Bundles** der [Expiration Data-Theme-Integration](https://help.screenstaring.com/de/docs/product-expiration-dates/shopify-pages) aktivieren. Es wird nur das früheste Ablaufdatum unter den Komponentenprodukten des Bundles angezeigt.
+
 ## Hinzufügen unseres Snippets zu Ihrem Theme
 
 **Das Hinzufügen von Ablaufdaten sollte in der Regel über [unsere Shopify-Theme-Integration](https://help.screenstaring.com/de/docs/product-expiration-dates/shopify-pages) erfolgen. Das manuelle Hinzufügen des Snippets ist nur für spezielle Anwendungsfälle erforderlich.**
@@ -1646,7 +1650,7 @@ Sie können Ablaufdaten direkt in Ihrem Onlineshop abrufen und/oder anzeigen. Da
 5.  Kopieren Sie den Code aus [unserem Liquid-Snippet](https://help.screenstaring.com/de/product-expiration-dates/images/ss-product-expiration-dates.txt) und fügen Sie ihn in den Tab ein
 6.  Klicken Sie auf Speichern
 
-## Anzeigen der Ablaufdaten
+### Anzeigen der Ablaufdaten
 
 Nachdem Sie [unser Snippet zu Ihrem Theme hinzugefügt](https://help.screenstaring.com/de/docs/product-expiration-dates/shopify-pages#adding-liquid-snippet) haben, besteht der nächste Schritt darin, es an der Stelle zu rendern, an der die Ablaufdaten angezeigt werden sollen. Dies kann über den Shopify-Adminbereich auf der Theme-Anpassungsseite erfolgen.
 

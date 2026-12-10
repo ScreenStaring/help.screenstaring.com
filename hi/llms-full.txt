@@ -1324,6 +1324,10 @@ Source: https://help.screenstaring.com/hi/docs/product-expiration-dates/shopify-
 1.  अतिरिक्त कॉन्फ़िगरेशन विकल्पों को एक्सेस करने के लिए *Expiration Data* ब्लॉक पर क्लिक करें। कई वेरिएंट वाले उत्पादों के लिए, चयनित वेरिएंट का समाप्ति डेटा दिखाया जाएगा। अलग-अलग उपयोग मामलों को पूरा करने के लिए कई ब्लॉक जोड़े जा सकते हैं। उदाहरण के लिए, आप समाप्ति तिथियां दिखाने के लिए 1 ब्लॉक और उपयोग अवधि डेटा दिखाने के लिए दूसरा ब्लॉक जोड़ सकते हैं।
 1.  सेव करें पर क्लिक करें
 
+## बंडल की समाप्ति तिथि प्रदर्शित करना
+
+किसी [बंडल](https://help.screenstaring.com/hi/docs/product-expiration-dates/adding-expiration-data-to-bundles) की समाप्ति तिथि प्रदर्शित करने के लिए, आपको इसे [समाप्ति डेटा थीम एकीकरण](https://help.screenstaring.com/hi/docs/product-expiration-dates/shopify-pages) के **बंडल** (**Bundles**) सेक्शन से सक्षम करना होगा। बंडल के घटक उत्पादों में से केवल सबसे जल्दी आने वाली समाप्ति तिथि ही दिखाई जाती है।
+
 ## अपनी थीम में हमारा स्निपेट जोड़ना
 
 **समाप्ति डेटा जोड़ने का कार्य [हमारे Shopify थीम एकीकरण](https://help.screenstaring.com/hi/docs/product-expiration-dates/shopify-pages) के माध्यम से किया जाना चाहिए। स्निपेट को अलग से जोड़ना केवल विशेष मामलों में ही आवश्यक है।**
@@ -1339,7 +1343,7 @@ Source: https://help.screenstaring.com/hi/docs/product-expiration-dates/shopify-
 5.  [हमारे Liquid स्निपेट](https://help.screenstaring.com/hi/product-expiration-dates/images/ss-product-expiration-dates.txt) से कोड कॉपी करें और उसे टैब में पेस्ट करें
 6.  सेव करें पर क्लिक करें
 
-## समाप्ति डेटा प्रदर्शित करना
+### समाप्ति डेटा प्रदर्शित करना
 
 एक बार जब आप [अपनी थीम में हमारा स्निपेट जोड़ लेते हैं](https://help.screenstaring.com/hi/docs/product-expiration-dates/shopify-pages#adding-liquid-snippet), तो अगला चरण इसे उस स्थान पर रेंडर करना है जहां आप समाप्ति डेटा प्रदर्शित करना चाहते हैं। यह Shopify एडमिन से थीम कस्टमाइज़ेशन पेज के माध्यम से किया जा सकता है।
 

@@ -1656,6 +1656,10 @@ Source: https://help.screenstaring.com/pt-BR/docs/product-expiration-dates/shopi
 7.  Clique no bloco Expiration Data para acessar opções de configuração adicionais. Para produtos com várias variantes, os dados de validade da variante selecionada serão exibidos. Vários blocos podem ser adicionados para atender a casos de uso diferentes. Por exemplo, você pode adicionar 1 bloco para exibir datas de validade e outro para exibir os dados de prazo de uso.
 8.  Clique em Save
 
+## Exibindo a Data de Validade de um Pacote
+
+Para exibir a data de validade de um [pacote](https://help.screenstaring.com/pt-BR/docs/product-expiration-dates/adding-expiration-data-to-bundles), você precisa ativá-la na seção **Pacotes** (**Bundles**) na [integração com temas Expiration Data](https://help.screenstaring.com/pt-BR/docs/product-expiration-dates/shopify-pages). Apenas a data de validade mais próxima entre os produtos componentes do pacote é exibida.
+
 ## Adicionando Nosso Snippet ao Seu Tema
 
 **Adicionar os dados de validade deve ser feito via [nossa integração com temas da Shopify](https://help.screenstaring.com/pt-BR/docs/product-expiration-dates/shopify-pages). Adicionar o snippet explicitamente só é necessário em casos especializados.**
@@ -1671,7 +1675,7 @@ Source: https://help.screenstaring.com/pt-BR/docs/product-expiration-dates/shopi
 5.  Copie o código do [nosso snippet Liquid](https://help.screenstaring.com/pt-BR/product-expiration-dates/images/ss-product-expiration-dates.txt) e cole na aba
 6.  Clique em Save
 
-## Exibindo os Dados de Validade
+### Exibindo os Dados de Validade
 
 Depois de [adicionar nosso snippet ao seu tema](https://help.screenstaring.com/pt-BR/docs/product-expiration-dates/shopify-pages#adding-liquid-snippet), o próximo passo é renderizá-lo no local onde você quer que os dados de validade sejam exibidos. Isso pode ser feito no Admin da Shopify, pela página de personalização do tema.
 
