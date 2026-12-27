@@ -14,11 +14,19 @@ If you're using Shopify install our [Nutrition Facts Shopify App](https://apps.s
 The majority of Shopify users should use the Shopify Theme editor to add the nutrition labels.
 
 - [Shopify Theme Editor](/docs/itsgot/adding-labels/shopify/theme-editor)
-- [Add to Product's Description button](/docs/itsgot/adding-labels/shopify/directly-from-app)
+- [Add to Description Button](/docs/itsgot/adding-labels/directly-from-app)
+- [Copy and Paste Label Embed Code](/docs/itsgot/adding-labels/embed-code)
+- [Automatically by Adding Our Liquid Snippet to Your Theme](/docs/itsgot/adding-labels/shopify/liquid-snippet)
 
-## Label Embed Code
+## Tiendanube/Nuvemshop
+
+- [Predefined Theme Location](/docs/itsgot/adding-labels/tiendanube-nuvemshop/use-a-predefined-location)
+- [Add to Description Button](/docs/itsgot/adding-labels/directly-from-app)
+- [Copy and Paste Label Embed Code](/docs/itsgot/adding-labels/embed-code)
+
+## Copy and Paste Label Embed Code
 
 The embed code can be used to make a product's label appear anywhere.
 
-- [Label Embed Code](/docs/itsgot/adding-labels/embed-code)
+- [Copy and Paste Label Embed Code](/docs/itsgot/adding-labels/embed-code)
 You can also use the [Combine API](/docs/itsgot/combine-api).

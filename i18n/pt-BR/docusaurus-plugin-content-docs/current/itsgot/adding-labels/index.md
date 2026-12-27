@@ -14,7 +14,7 @@ Se você usa a Shopify, instale nosso [aplicativo Nutrition Facts para Shopify](
 A maioria dos usuários da Shopify deve usar o editor de temas da Shopify para adicionar os rótulos nutricionais.
 
 - [Editor de Temas da Shopify](/docs/itsgot/adding-labels/shopify/theme-editor)
-- [Botão Adicionar à descrição do produto](/docs/itsgot/adding-labels/shopify/directly-from-app)
+- [Botão Adicionar à descrição do produto](/docs/itsgot/adding-labels/directly-from-app)
 
 ## Código de Incorporação do Rótulo
 

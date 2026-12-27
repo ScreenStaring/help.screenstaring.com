@@ -14,7 +14,7 @@ Si vous utilisez Shopify, installez notre [application Shopify Nutrition Facts](
 La majorité des utilisateurs de Shopify devraient utiliser l'éditeur de thème Shopify pour ajouter les étiquettes nutritionnelles.
 
 - [Éditeur de thème Shopify](/docs/itsgot/adding-labels/shopify/theme-editor)
-- [Bouton Ajouter à la description du produit](/docs/itsgot/adding-labels/shopify/directly-from-app)
+- [Bouton Ajouter à la description du produit](/docs/itsgot/adding-labels/directly-from-app)
 
 ## Code d'intégration de l'étiquette
 

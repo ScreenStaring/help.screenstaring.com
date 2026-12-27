@@ -11,6 +11,10 @@
     "message": "Shopify",
     "description": "The label for category 'Shopify' in sidebar 'itsgotSidebar'"
   },
+  "sidebar.itsgotSidebar.category.Tiendanube/Nuvemshop": {
+    "message": "Tiendanube",
+    "description": "The label for category 'Tiendanube/Nuvemshop' in sidebar 'itsgotSidebar'"
+  },
   "sidebar.itsgotSidebar.category.Setting a Label's Width": {
     "message": "Definir el ancho de una etiqueta",
     "description": "The label for category 'Setting a Label's Width' in sidebar 'itsgotSidebar'"

@@ -14,7 +14,7 @@ Als je Shopify gebruikt, installeer dan onze [Nutrition Facts Shopify-app](https
 De meeste Shopify-gebruikers kunnen het beste de Shopify-thema-editor gebruiken om voedingswaardelabels toe te voegen.
 
 - [Shopify-thema-editor](/docs/itsgot/adding-labels/shopify/theme-editor)
-- [Knop Toevoegen aan productbeschrijving](/docs/itsgot/adding-labels/shopify/directly-from-app)
+- [Knop Toevoegen aan productbeschrijving](/docs/itsgot/adding-labels/directly-from-app)
 
 ## Label-insluitcode
 

@@ -14,7 +14,7 @@ Shopifyをご利用の場合は、当社の [Nutrition Facts Shopifyアプリ](h
 ほとんどのShopifyユーザーには、Shopifyテーマエディタを使用して栄養成分表示ラベルを追加することをお勧めします。
 
 - [Shopifyテーマエディタ](/docs/itsgot/adding-labels/shopify/theme-editor)
-- [「商品説明に追加」ボタン](/docs/itsgot/adding-labels/shopify/directly-from-app)
+- [「商品説明に追加」ボタン](/docs/itsgot/adding-labels/directly-from-app)
 
 ## ラベル埋め込みコード
 

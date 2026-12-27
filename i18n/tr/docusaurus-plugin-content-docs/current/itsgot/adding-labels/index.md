@@ -14,7 +14,7 @@ Shopify kullanıyorsanız [Nutrition Facts Shopify Uygulamamızı](https://apps.
 Shopify kullanıcılarının büyük çoğunluğu besin değerleri etiketlerini eklemek için Shopify tema düzenleyiciyi kullanmalıdır.
 
 - [Shopify Tema Düzenleyici](/docs/itsgot/adding-labels/shopify/theme-editor)
-- [Ürün Açıklamasına Ekle düğmesi](/docs/itsgot/adding-labels/shopify/directly-from-app)
+- [Ürün Açıklamasına Ekle düğmesi](/docs/itsgot/adding-labels/directly-from-app)
 
 ## Etiket Yerleştirme Kodu
 

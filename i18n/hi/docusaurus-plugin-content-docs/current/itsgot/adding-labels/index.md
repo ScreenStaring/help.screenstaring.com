@@ -14,7 +14,7 @@ sidebar_position: 1
 अधिकांश Shopify उपयोगकर्ताओं को पोषण लेबल जोड़ने के लिए Shopify थीम एडिटर का उपयोग करना चाहिए।
 
 - [Shopify थीम एडिटर](/docs/itsgot/adding-labels/shopify/theme-editor)
-- [उत्पाद के विवरण में जोड़ें बटन](/docs/itsgot/adding-labels/shopify/directly-from-app)
+- [उत्पाद के विवरण में जोड़ें बटन](/docs/itsgot/adding-labels/directly-from-app)
 
 ## लेबल एम्बेड कोड
 

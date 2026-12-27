@@ -14,7 +14,7 @@ sidebar_position: 1
 大多数 Shopify 用户推荐使用 Shopify 模版编辑器来添加营养成分标签。
 
 - [Shopify 模版编辑器](/docs/itsgot/adding-labels/shopify/theme-editor)
-- [“添加到产品描述”按钮](/docs/itsgot/adding-labels/shopify/directly-from-app)
+- [“添加到产品描述”按钮](/docs/itsgot/adding-labels/directly-from-app)
 
 ## 标签嵌入代码
 

@@ -14,7 +14,7 @@ Wenn Sie Shopify verwenden, installieren Sie unsere [Nutrition Facts Shopify App
 Die meisten Shopify-Nutzer sollten den Shopify-Theme-Editor verwenden, um die Nährwertetiketten hinzuzufügen.
 
 - [Shopify-Theme-Editor](/docs/itsgot/adding-labels/shopify/theme-editor)
-- [Schaltfläche „Zur Produktbeschreibung hinzufügen“](/docs/itsgot/adding-labels/shopify/directly-from-app)
+- [Schaltfläche „Zur Produktbeschreibung hinzufügen“](/docs/itsgot/adding-labels/directly-from-app)
 
 ## Etiketten-Einbettungscode
 
