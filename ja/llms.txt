@@ -6,9 +6,9 @@
 
 - [It's Got ユーザーガイド](https://help.screenstaring.com/ja/docs/itsgot/): Shopify向け It's Got Nutrition Facts アプリの使い方。
 - [サイトへの栄養成分表示ラベルの追加](https://help.screenstaring.com/ja/docs/itsgot/adding-labels/): テーマエディタ、商品説明、または埋め込みコードを使用して、栄養成分表示ラベルや Supplement Facts パネルなどを Shopify ストアに追加する方法。
+- [「商品説明に追加」ボタン](https://help.screenstaring.com/ja/docs/itsgot/adding-labels/directly-from-app): 栄養成分表示ラベルや Supplement Facts ラベルを、Shopify商品の説明欄の上部、下部、またはカスタムCSS・XPathセレクタで指定した場所に自動追加します。
 - [ラベル埋め込みコード](https://help.screenstaring.com/ja/docs/itsgot/adding-labels/embed-code/): ラベルの埋め込みコードをコピーし、任意のShopifyページ、ブログ記事、コレクション、または商品に貼り付けて、栄養成分表示ラベルを希望の場所に表示します。
 - [Shopifyテーマエディタ](https://help.screenstaring.com/ja/docs/itsgot/adding-labels/shopify/theme-editor): コード不要で、Shopifyテーマエディタのアプリブロックまたはメタフィールドの動的ソースを使用して商品テンプレートに栄養成分表示ラベルを追加します。
-- [「商品説明に追加」ボタン](https://help.screenstaring.com/ja/docs/itsgot/adding-labels/shopify/directly-from-app): 栄養成分表示ラベルや Supplement Facts ラベルを、Shopify商品の説明欄の上部、下部、またはカスタムCSS・XPathセレクタで指定した場所に自動追加します。
 - [テーマへのLiquidスニペット追加による自動表示](https://help.screenstaring.com/ja/docs/itsgot/adding-labels/shopify/liquid-snippet): It's Got の Liquid スニペットを Shopify テーマに追加し、カスタム Liquid ブロックでレンダリングして商品ページにラベルを自動表示します。
 - [ラベルの幅の設定](https://help.screenstaring.com/ja/docs/itsgot/label-width/): 栄養成分表示ラベルの幅を固定ピクセル値や親要素に対するパーセンテージで設定したり、デスクトップ・タブレット・モバイル別に異なるラベルを表示したりできます。
 - [固定ピクセル値](https://help.screenstaring.com/ja/docs/itsgot/label-width/fixed-pixel-value): ラベルを400pxなどの固定ピクセル幅に設定します。最大幅として適用されるため、スマートフォンなどの狭いカラムからはみ出すことはありません。

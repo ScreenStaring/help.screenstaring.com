@@ -45,7 +45,7 @@ Si vous utilisez Shopify, installez notre [application Shopify Nutrition Facts](
 La majorité des utilisateurs de Shopify devraient utiliser l'éditeur de thème Shopify pour ajouter les étiquettes nutritionnelles.
 
 - [Éditeur de thème Shopify](https://help.screenstaring.com/fr/docs/itsgot/adding-labels/shopify/theme-editor)
-- [Bouton Ajouter à la description du produit](https://help.screenstaring.com/fr/docs/itsgot/adding-labels/shopify/directly-from-app)
+- [Bouton Ajouter à la description du produit](https://help.screenstaring.com/fr/docs/itsgot/adding-labels/directly-from-app)
 
 ## Code d'intégration de l'étiquette
 
@@ -53,6 +53,35 @@ Le code d'intégration peut être utilisé pour faire apparaître l'étiquette d
 
 - [Code d'intégration de l'étiquette](https://help.screenstaring.com/fr/docs/itsgot/adding-labels/embed-code)
 Vous pouvez aussi utiliser la [Combine API](https://help.screenstaring.com/fr/docs/itsgot/combine-api).
+
+---
+
+## Bouton Ajouter à la description du produit
+
+Source: https://help.screenstaring.com/fr/docs/itsgot/adding-labels/directly-from-app
+
+Une étiquette nutritionnelle peut être ajoutée en haut, en bas ou à un emplacement personnalisé dans la description de votre produit.
+Vous pouvez définir l'emplacement par défaut sur la page des paramètres de votre compte.
+
+Un emplacement personnalisé est généralement utilisé lorsque la description contient des onglets ou un accordéon et que vous souhaitez
+que l'étiquette soit ajoutée à un panneau précis (voir les instructions ci-dessous pour plus d'informations).
+
+Pour ajouter une étiquette à la description du produit :
+
+1. Créez une étiquette de produit. Si le produit existe déjà, retrouvez-le sur la page Mes étiquettes et cliquez sur le nom du produit.
+
+2. Sur la page du produit, repérez la section *Add to Product's Description*
+3. Sélectionnez l'endroit où vous souhaitez ajouter l'étiquette : en haut, en bas ou personnalisé :
+
+   La valeur de l'emplacement personnalisé doit être [un sélecteur CSS ou XPath](https://www.awesome-testing.com/2017/05/how-to-find-test-cssselector-using.html).
+
+4. Cliquez sur le bouton Ajouter
+
+L'étiquette sera insérée dans la description de votre produit. L'apparition de l'étiquette sur la page du produit peut prendre jusqu'à 1 minute.
+
+Veillez à ne pas supprimer le code d'intégration de l'étiquette lorsque vous modifiez la description du produit dans l'admin Shopify
+
+Vous pouvez aussi ajouter des étiquettes aux descriptions de vos produits lors de l'[importation de produits en masse](https://help.screenstaring.com/fr/docs/itsgot/importing-products).
 
 ---
 
@@ -148,35 +177,6 @@ Si vous souhaitez ajouter des étiquettes à un emplacement en dehors du modèle
 
 - [Extrait Liquid](https://help.screenstaring.com/fr/docs/itsgot/adding-labels/shopify/liquid-snippet)
 - [Code d'intégration de l'étiquette](https://help.screenstaring.com/fr/docs/itsgot/adding-labels/embed-code)
-
----
-
-## Bouton Ajouter à la description du produit
-
-Source: https://help.screenstaring.com/fr/docs/itsgot/adding-labels/shopify/directly-from-app
-
-Une étiquette nutritionnelle peut être ajoutée en haut, en bas ou à un emplacement personnalisé dans la description de votre produit.
-Vous pouvez définir l'un de ces emplacements par défaut depuis la page des paramètres de votre compte.
-
-Un emplacement personnalisé est généralement utilisé lorsque la description contient des onglets ou un accordéon et que vous souhaitez
-que l'étiquette soit ajoutée à un panneau précis (voir les instructions ci-dessous pour plus d'informations).
-
-Pour ajouter une étiquette à la description du produit :
-
-1. Créez une étiquette de produit. Si le produit existe déjà, retrouvez-le sur la page Mes étiquettes et cliquez sur le nom du produit.
-
-2. Sur la page du produit, repérez la section *Add to Product's Description*
-3. Sélectionnez l'endroit où vous souhaitez ajouter l'étiquette : en haut, en bas ou personnalisé :
-
-   La valeur de l'emplacement personnalisé doit être [un sélecteur CSS ou XPath](https://www.awesome-testing.com/2017/05/how-to-find-test-cssselector-using.html).
-
-4. Cliquez sur le bouton Ajouter
-
-L'étiquette sera insérée dans la description de votre produit. L'apparition de l'étiquette sur la page du produit peut prendre jusqu'à 1 minute.
-
-Veillez à ne pas supprimer le code d'intégration de l'étiquette lorsque vous modifiez la description du produit dans l'admin Shopify
-
-Vous pouvez aussi ajouter des étiquettes aux descriptions de vos produits lors de l'[importation de produits en masse](https://help.screenstaring.com/fr/docs/itsgot/importing-products).
 
 ---
 

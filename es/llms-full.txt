@@ -46,7 +46,7 @@ Si usas Shopify, instala nuestra [aplicación Nutrition Facts para Shopify](http
 La mayoría de los usuarios de Shopify debería usar el editor de temas de Shopify para agregar las etiquetas nutricionales.
 
 - [Editor de temas de Shopify](https://help.screenstaring.com/es/docs/itsgot/adding-labels/shopify/theme-editor)
-- [Botón Agregar a la descripción del producto](https://help.screenstaring.com/es/docs/itsgot/adding-labels/shopify/directly-from-app)
+- [Botón Agregar a la descripción del producto](https://help.screenstaring.com/es/docs/itsgot/adding-labels/directly-from-app)
 
 ## Código de inserción de etiquetas
 
@@ -54,6 +54,35 @@ El código de inserción se puede usar para hacer que la etiqueta de un producto
 
 - [Código de inserción de etiquetas](https://help.screenstaring.com/es/docs/itsgot/adding-labels/embed-code)
 También puedes usar la [Combine API](https://help.screenstaring.com/es/docs/itsgot/combine-api).
+
+---
+
+## Botón Agregar a la descripción del producto
+
+Source: https://help.screenstaring.com/es/docs/itsgot/adding-labels/directly-from-app
+
+Una etiqueta nutricional se puede agregar en la parte superior, en la parte inferior o en una ubicación personalizada de la descripción de tu producto.
+Puedes establecer la ubicación predeterminada en la página de configuración de tu cuenta.
+
+Una ubicación personalizada se usa normalmente cuando la descripción contiene pestañas o un acordeón y quieres
+que la etiqueta se agregue a un panel específico (consulta las instrucciones a continuación para obtener más información).
+
+Para agregar una etiqueta a la descripción del producto:
+
+1. Crea una etiqueta de producto. Si el producto ya existe, búscalo en la página Mis etiquetas y haz clic en el nombre del producto.
+
+2. En la página del producto, ubica la sección *Agregar a la descripción del producto*
+3. Selecciona dónde quieres agregar la etiqueta: parte superior, parte inferior o personalizada:
+
+   El valor para la ubicación personalizada debe ser [un selector CSS o XPath](https://www.awesome-testing.com/2017/05/how-to-find-test-cssselector-using.html).
+
+4. Haz clic en el botón Agregar
+
+La etiqueta se insertará en la descripción de tu producto. La etiqueta puede tardar hasta 1 minuto en aparecer en la página del producto.
+
+Ten cuidado de no eliminar el código de inserción de la etiqueta cuando edites la descripción del producto en el administrador de Shopify
+
+También puedes agregar a las descripciones de tus productos cuando [importas productos de forma masiva](https://help.screenstaring.com/es/docs/itsgot/importing-products).
 
 ---
 
@@ -149,35 +178,6 @@ Si quieres agregar etiquetas en una ubicación fuera de la plantilla de producto
 
 - [Fragmento de Liquid](https://help.screenstaring.com/es/docs/itsgot/adding-labels/shopify/liquid-snippet)
 - [Código de inserción de etiquetas](https://help.screenstaring.com/es/docs/itsgot/adding-labels/embed-code)
-
----
-
-## Botón Agregar a la descripción del producto
-
-Source: https://help.screenstaring.com/es/docs/itsgot/adding-labels/shopify/directly-from-app
-
-Una etiqueta nutricional se puede agregar en la parte superior, en la parte inferior o en una ubicación personalizada de la descripción de tu producto.
-Puedes establecer una de estas ubicaciones como predeterminada desde la página de configuración de tu cuenta.
-
-Una ubicación personalizada se usa normalmente cuando la descripción contiene pestañas o un acordeón y quieres
-que la etiqueta se agregue a un panel específico (consulta las instrucciones a continuación para obtener más información).
-
-Para agregar una etiqueta a la descripción del producto:
-
-1. Crea una etiqueta de producto. Si el producto ya existe, búscalo en la página Mis etiquetas y haz clic en el nombre del producto.
-
-2. En la página del producto, ubica la sección *Agregar a la descripción del producto*
-3. Selecciona dónde quieres agregar la etiqueta: parte superior, parte inferior o personalizada:
-
-   El valor para la ubicación personalizada debe ser [un selector CSS o XPath](https://www.awesome-testing.com/2017/05/how-to-find-test-cssselector-using.html).
-
-4. Haz clic en el botón Agregar
-
-La etiqueta se insertará en la descripción de tu producto. La etiqueta puede tardar hasta 1 minuto en aparecer en la página del producto.
-
-Ten cuidado de no eliminar el código de inserción de la etiqueta cuando edites la descripción del producto en el administrador de Shopify
-
-También puedes agregar a las descripciones de tus productos cuando [importas productos de forma masiva](https://help.screenstaring.com/es/docs/itsgot/importing-products).
 
 ---
 

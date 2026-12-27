@@ -45,7 +45,7 @@ Shopifyをご利用の場合は、当社の [Nutrition Facts Shopifyアプリ](h
 ほとんどのShopifyユーザーには、Shopifyテーマエディタを使用して栄養成分表示ラベルを追加することをお勧めします。
 
 - [Shopifyテーマエディタ](https://help.screenstaring.com/ja/docs/itsgot/adding-labels/shopify/theme-editor)
-- [「商品説明に追加」ボタン](https://help.screenstaring.com/ja/docs/itsgot/adding-labels/shopify/directly-from-app)
+- [「商品説明に追加」ボタン](https://help.screenstaring.com/ja/docs/itsgot/adding-labels/directly-from-app)
 
 ## ラベル埋め込みコード
 
@@ -54,6 +54,34 @@ Shopifyをご利用の場合は、当社の [Nutrition Facts Shopifyアプリ](h
 - [ラベル埋め込みコード](https://help.screenstaring.com/ja/docs/itsgot/adding-labels/embed-code)
 
 また、[Combine API](https://help.screenstaring.com/ja/docs/itsgot/combine-api) を使用することもできます。
+
+---
+
+## 「商品説明に追加」ボタン
+
+Source: https://help.screenstaring.com/ja/docs/itsgot/adding-labels/directly-from-app
+
+栄養成分表示ラベルは、商品説明の上部、下部、またはカスタム位置に追加できます。
+デフォルトの位置はアカウントの設定ページで設定できます。
+
+カスタム位置は、主に商品説明にタブやアコーディオンが含まれており、特定のパネル内にラベルを追加したい場合に使用します（詳細は以下の手順をご覧ください）。
+
+商品説明にラベルを追加する手順は以下のとおりです。
+
+1. 商品ラベルを作成します。商品がすでに存在する場合は、マイラベル（My Labels）ページから対象の商品を探し、商品名をクリックします。
+
+2. 商品ページで「商品説明に追加（Add to Product's Description）」セクションを見つけます。
+3. ラベルを追加する場所（上部、下部、またはカスタム）を選択します：
+
+   カスタム位置の値には、[CSSセレクタまたはXPathセレクタ](https://www.awesome-testing.com/2017/05/how-to-find-test-cssselector-using.html)を指定する必要があります。
+
+4. 「Add（追加）」ボタンをクリックします。
+
+ラベルが商品説明に挿入されます。商品ページにラベルが表示されるまで最大1分かかる場合があります。
+
+Shopify管理画面で商品説明を編集する際は、誤ってラベルの埋め込みコードを削除しないようご注意ください。
+
+[商品を一括インポート](https://help.screenstaring.com/ja/docs/itsgot/importing-products)する際にも、商品説明にラベルを追加できます。
 
 ---
 
@@ -139,34 +167,6 @@ Source: https://help.screenstaring.com/ja/docs/itsgot/adding-labels/shopify/them
 
 - [Liquidスニペット](https://help.screenstaring.com/ja/docs/itsgot/adding-labels/shopify/liquid-snippet)
 - [ラベル埋め込みコード](https://help.screenstaring.com/ja/docs/itsgot/adding-labels/embed-code)
-
----
-
-## 「商品説明に追加」ボタン
-
-Source: https://help.screenstaring.com/ja/docs/itsgot/adding-labels/shopify/directly-from-app
-
-栄養成分表示ラベルは、商品説明の上部、下部、またはカスタム位置に追加できます。
-これらのいずれかをアカウントの設定ページからデフォルトとして設定できます。
-
-カスタム位置は、主に商品説明にタブやアコーディオンが含まれており、特定のパネル内にラベルを追加したい場合に使用します（詳細は以下の手順をご覧ください）。
-
-商品説明にラベルを追加する手順は以下のとおりです。
-
-1. 商品ラベルを作成します。商品がすでに存在する場合は、マイラベル（My Labels）ページから対象の商品を探し、商品名をクリックします。
-
-2. 商品ページで「商品説明に追加（Add to Product's Description）」セクションを見つけます。
-3. ラベルを追加する場所（上部、下部、またはカスタム）を選択します：
-
-   カスタム位置の値には、[CSSセレクタまたはXPathセレクタ](https://www.awesome-testing.com/2017/05/how-to-find-test-cssselector-using.html)を指定する必要があります。
-
-4. 「Add（追加）」ボタンをクリックします。
-
-ラベルが商品説明に挿入されます。商品ページにラベルが表示されるまで最大1分かかる場合があります。
-
-Shopify管理画面で商品説明を編集する際は、誤ってラベルの埋め込みコードを削除しないようご注意ください。
-
-[商品を一括インポート](https://help.screenstaring.com/ja/docs/itsgot/importing-products)する際にも、商品説明にラベルを追加できます。
 
 ---
 

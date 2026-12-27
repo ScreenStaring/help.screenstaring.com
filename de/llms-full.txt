@@ -45,7 +45,7 @@ Wenn Sie Shopify verwenden, installieren Sie unsere [Nutrition Facts Shopify App
 Die meisten Shopify-Nutzer sollten den Shopify-Theme-Editor verwenden, um die Nährwertetiketten hinzuzufügen.
 
 - [Shopify-Theme-Editor](https://help.screenstaring.com/de/docs/itsgot/adding-labels/shopify/theme-editor)
-- [Schaltfläche „Zur Produktbeschreibung hinzufügen“](https://help.screenstaring.com/de/docs/itsgot/adding-labels/shopify/directly-from-app)
+- [Schaltfläche „Zur Produktbeschreibung hinzufügen“](https://help.screenstaring.com/de/docs/itsgot/adding-labels/directly-from-app)
 
 ## Etiketten-Einbettungscode
 
@@ -53,6 +53,34 @@ Der Einbettungscode kann verwendet werden, um das Etikett eines Produkts an eine
 
 - [Etiketten-Einbettungscode](https://help.screenstaring.com/de/docs/itsgot/adding-labels/embed-code)
 Sie können außerdem die [Combine API](https://help.screenstaring.com/de/docs/itsgot/combine-api) verwenden.
+
+---
+
+## Schaltfläche „Zur Produktbeschreibung hinzufügen“
+
+Source: https://help.screenstaring.com/de/docs/itsgot/adding-labels/directly-from-app
+
+Ein Nährwertetikett kann oben, unten oder an einer benutzerdefinierten Position in der Beschreibung Ihres Produkts hinzugefügt werden.
+Sie können die Standardposition auf der Einstellungsseite Ihres Kontos festlegen.
+
+Eine benutzerdefinierte Position wird in der Regel verwendet, wenn die Beschreibung Tabs oder ein Akkordeon enthält und das Etikett einem bestimmten Bereich hinzugefügt werden soll (weitere Informationen finden Sie in der Anleitung unten).
+
+So fügen Sie ein Etikett zur Produktbeschreibung hinzu:
+
+1. Erstellen Sie ein Produktetikett. Falls das Produkt bereits vorhanden ist, suchen Sie es auf der Seite Meine Etiketten und klicken Sie auf den Namen des Produkts.
+
+2. Suchen Sie auf der Produktseite den Bereich *Add to Product's Description* (Zur Produktbeschreibung hinzufügen)
+3. Wählen Sie aus, wo das Etikett hinzugefügt werden soll: oben (*top*), unten (*bottom*) oder benutzerdefiniert (*custom*):
+
+   Der Wert für die benutzerdefinierte Position muss [ein CSS- oder XPath-Selektor](https://www.awesome-testing.com/2017/05/how-to-find-test-cssselector-using.html) sein.
+
+4. Klicken Sie auf die Schaltfläche Add (Hinzufügen)
+
+Das Etikett wird in die Beschreibung Ihres Produkts eingefügt. Es kann bis zu einer Minute dauern, bis das Etikett auf der Produktseite erscheint.
+
+Achten Sie beim Bearbeiten der Produktbeschreibung im Shopify-Adminbereich darauf, den Einbettungscode des Etiketts nicht versehentlich zu entfernen
+
+Sie können Etiketten auch dann zu Ihren Produktbeschreibungen hinzufügen, wenn Sie [Produkte gesammelt importieren](https://help.screenstaring.com/de/docs/itsgot/importing-products).
 
 ---
 
@@ -141,34 +169,6 @@ Wenn Sie Etiketten an einer Stelle außerhalb der Produktvorlage oder an einem b
 
 - [Liquid-Snippet](https://help.screenstaring.com/de/docs/itsgot/adding-labels/shopify/liquid-snippet)
 - [Etiketten-Einbettungscode](https://help.screenstaring.com/de/docs/itsgot/adding-labels/embed-code)
-
----
-
-## Schaltfläche „Zur Produktbeschreibung hinzufügen“
-
-Source: https://help.screenstaring.com/de/docs/itsgot/adding-labels/shopify/directly-from-app
-
-Ein Nährwertetikett kann oben, unten oder an einer benutzerdefinierten Position in der Beschreibung Ihres Produkts hinzugefügt werden.
-Sie können eine dieser Optionen auf der Einstellungsseite Ihres Kontos als Standard festlegen.
-
-Eine benutzerdefinierte Position wird in der Regel verwendet, wenn die Beschreibung Tabs oder ein Akkordeon enthält und das Etikett einem bestimmten Bereich hinzugefügt werden soll (weitere Informationen finden Sie in der Anleitung unten).
-
-So fügen Sie ein Etikett zur Produktbeschreibung hinzu:
-
-1. Erstellen Sie ein Produktetikett. Falls das Produkt bereits vorhanden ist, suchen Sie es auf der Seite Meine Etiketten und klicken Sie auf den Namen des Produkts.
-
-2. Suchen Sie auf der Produktseite den Bereich *Add to Product's Description* (Zur Produktbeschreibung hinzufügen)
-3. Wählen Sie aus, wo das Etikett hinzugefügt werden soll: oben (*top*), unten (*bottom*) oder benutzerdefiniert (*custom*):
-
-   Der Wert für die benutzerdefinierte Position muss [ein CSS- oder XPath-Selektor](https://www.awesome-testing.com/2017/05/how-to-find-test-cssselector-using.html) sein.
-
-4. Klicken Sie auf die Schaltfläche Add (Hinzufügen)
-
-Das Etikett wird in die Beschreibung Ihres Produkts eingefügt. Es kann bis zu einer Minute dauern, bis das Etikett auf der Produktseite erscheint.
-
-Achten Sie beim Bearbeiten der Produktbeschreibung im Shopify-Adminbereich darauf, den Einbettungscode des Etiketts nicht versehentlich zu entfernen
-
-Sie können Etiketten auch dann zu Ihren Produktbeschreibungen hinzufügen, wenn Sie [Produkte gesammelt importieren](https://help.screenstaring.com/de/docs/itsgot/importing-products).
 
 ---
 

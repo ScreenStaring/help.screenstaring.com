@@ -46,7 +46,7 @@ Shopify kullanıyorsanız [Nutrition Facts Shopify Uygulamamızı](https://apps.
 Shopify kullanıcılarının büyük çoğunluğu besin değerleri etiketlerini eklemek için Shopify tema düzenleyiciyi kullanmalıdır.
 
 - [Shopify Tema Düzenleyici](https://help.screenstaring.com/tr/docs/itsgot/adding-labels/shopify/theme-editor)
-- [Ürün Açıklamasına Ekle düğmesi](https://help.screenstaring.com/tr/docs/itsgot/adding-labels/shopify/directly-from-app)
+- [Ürün Açıklamasına Ekle düğmesi](https://help.screenstaring.com/tr/docs/itsgot/adding-labels/directly-from-app)
 
 ## Etiket Yerleştirme Kodu
 
@@ -55,6 +55,35 @@ Yerleştirme kodu, bir ürünün etiketinin istediğiniz her yerde görünmesini
 - [Etiket Yerleştirme Kodu](https://help.screenstaring.com/tr/docs/itsgot/adding-labels/embed-code)
 
 Ayrıca [Combine API](https://help.screenstaring.com/tr/docs/itsgot/combine-api) özelliğini de kullanabilirsiniz.
+
+---
+
+## Ürün Açıklamasına Ekle Düğmesi
+
+Source: https://help.screenstaring.com/tr/docs/itsgot/adding-labels/directly-from-app
+
+Bir besin değerleri etiketi ürün açıklamanızın üstüne, altına veya özel bir konumuna eklenebilir.
+Varsayılan konumu hesabınızın ayarlar sayfasında ayarlayabilirsiniz.
+
+Özel konum genellikle açıklama sekmeler (tabs) veya akordeon içerdiğinde ve etiketin belirli bir panele
+eklenmesini istediğinizde kullanılır (daha fazla bilgi için aşağıdaki talimatlara bakın).
+
+Ürün açıklamasına etiket eklemek için:
+
+1. Bir ürün etiketi oluşturun. Ürün zaten mevcutsa Etiketlerim sayfasından ürünü bulun ve adına tıklayın.
+
+2. Ürünün sayfasında *Ürün açıklamasına ekle* bölümünü bulun
+3. Etiketi nereye eklemek istediğinizi seçin: *Üst*, *Alt* veya *Özel konum*:
+
+   *Özel konum* için girilen değer [bir CSS veya XPath seçicisi](https://www.awesome-testing.com/2017/05/how-to-find-test-cssselector-using.html) olmalıdır.
+
+4. Ekle düğmesine tıklayın
+
+Etiket ürün açıklamanıza eklenecektir. Etiketin ürün sayfasında görünmesi 1 dakikaya kadar sürebilir.
+
+Shopify yöneticisinde ürün açıklamasını düzenlerken etiketin yerleştirme kodunu silmemeye dikkat edin
+
+[Ürünleri toplu olarak içe aktarırken](https://help.screenstaring.com/tr/docs/itsgot/importing-products) de etiketleri ürün açıklamalarınıza ekleyebilirsiniz.
 
 ---
 
@@ -148,35 +177,6 @@ Etiketleri ürün şablonunun dışındaki bir konuma veya sitenizin başka herh
 
 - [Liquid kod parçacığı](https://help.screenstaring.com/tr/docs/itsgot/adding-labels/shopify/liquid-snippet)
 - [Etiket yerleştirme kodu](https://help.screenstaring.com/tr/docs/itsgot/adding-labels/embed-code)
-
----
-
-## Ürün Açıklamasına Ekle Düğmesi
-
-Source: https://help.screenstaring.com/tr/docs/itsgot/adding-labels/shopify/directly-from-app
-
-Bir besin değerleri etiketi ürün açıklamanızın üstüne, altına veya özel bir konumuna eklenebilir.
-Bunlardan birini hesabınızın ayarlar sayfasından varsayılan olarak belirleyebilirsiniz.
-
-Özel konum genellikle açıklama sekmeler (tabs) veya akordeon içerdiğinde ve etiketin belirli bir panele
-eklenmesini istediğinizde kullanılır (daha fazla bilgi için aşağıdaki talimatlara bakın).
-
-Ürün açıklamasına etiket eklemek için:
-
-1. Bir ürün etiketi oluşturun. Ürün zaten mevcutsa Etiketlerim sayfasından ürünü bulun ve adına tıklayın.
-
-2. Ürünün sayfasında *Ürün açıklamasına ekle* bölümünü bulun
-3. Etiketi nereye eklemek istediğinizi seçin: *Üst*, *Alt* veya *Özel konum*:
-
-   *Özel konum* için girilen değer [bir CSS veya XPath seçicisi](https://www.awesome-testing.com/2017/05/how-to-find-test-cssselector-using.html) olmalıdır.
-
-4. Ekle düğmesine tıklayın
-
-Etiket ürün açıklamanıza eklenecektir. Etiketin ürün sayfasında görünmesi 1 dakikaya kadar sürebilir.
-
-Shopify yöneticisinde ürün açıklamasını düzenlerken etiketin yerleştirme kodunu silmemeye dikkat edin
-
-[Ürünleri toplu olarak içe aktarırken](https://help.screenstaring.com/tr/docs/itsgot/importing-products) de etiketleri ürün açıklamalarınıza ekleyebilirsiniz.
 
 ---
 

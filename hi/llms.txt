@@ -6,9 +6,9 @@
 
 - [It's Got उपयोगकर्ता मार्गदर्शिका](https://help.screenstaring.com/hi/docs/itsgot/): Shopify के लिए It's Got पोषण तथ्य (Nutrition Facts) ऐप का उपयोग कैसे करें।
 - [अपनी साइट पर पोषण लेबल जोड़ना](https://help.screenstaring.com/hi/docs/itsgot/adding-labels/): Shopify स्टोर पर पोषण लेबल, पूरक तथ्य पैनल और अन्य लेबल प्रकार जोड़ने के तरीके: थीम एडिटर, उत्पाद विवरण या एम्बेड कोड।
+- [उत्पाद के विवरण में जोड़ें बटन](https://help.screenstaring.com/hi/docs/itsgot/adding-labels/directly-from-app): किसी Shopify उत्पाद के विवरण के शीर्ष, नीचे या किसी कस्टम CSS अथवा XPath स्थान पर स्वचालित रूप से पोषण या पूरक तथ्य लेबल जोड़ें।
 - [लेबल एम्बेड कोड](https://help.screenstaring.com/hi/docs/itsgot/adding-labels/embed-code/): किसी लेबल का एम्बेड कोड कॉपी करें और उसे किसी भी Shopify पेज, ब्लॉग पोस्ट, कलेक्शन या उत्पाद में पेस्ट करें ताकि पोषण तथ्य लेबल ठीक वहीं दिखाई दे जहाँ आप चाहते हैं।
 - [Shopify थीम एडिटर](https://help.screenstaring.com/hi/docs/itsgot/adding-labels/shopify/theme-editor): थीम एडिटर में बिना किसी कोड के ऐप ब्लॉक के रूप में या मेटाफ़ील्ड के डायनेमिक सोर्स के माध्यम से Shopify उत्पाद टेम्पलेट में पोषण लेबल जोड़ें।
-- [उत्पाद के विवरण में जोड़ें बटन](https://help.screenstaring.com/hi/docs/itsgot/adding-labels/shopify/directly-from-app): किसी Shopify उत्पाद के विवरण के शीर्ष, नीचे या किसी कस्टम CSS अथवा XPath स्थान पर स्वचालित रूप से पोषण या पूरक तथ्य लेबल जोड़ें।
 - [अपनी थीम में हमारा Liquid स्निपेट जोड़कर स्वचालित रूप से](https://help.screenstaring.com/hi/docs/itsgot/adding-labels/shopify/liquid-snippet): किसी Shopify थीम में It's Got Liquid स्निपेट जोड़ें और उसे कस्टम Liquid ब्लॉक के साथ रेंडर करें ताकि उत्पाद पेजों पर उत्पाद लेबल स्वचालित रूप से दिखाई दें।
 - [लेबल पोषक तत्वों से वेब पेजों को लिंक करना](https://help.screenstaring.com/hi/docs/itsgot/display-settings-links): पोषण तथ्य या पूरक तथ्य लेबल पर किसी पोषक तत्व या आहारीय घटक को किसी भी वेब पेज के लिंक में बदलें, जो उसी विंडो या नए टैब में खुलता है।
 - [लेबल टेक्स्ट का अनुवाद करना](https://help.screenstaring.com/hi/docs/itsgot/translations): सामग्री, चेतावनियाँ और अन्य ब्लॉक टेक्स्ट सहित लेबल के लोकेल के लिए अनुवाद बनाकर पोषण लेबल पर किसी भी टेक्स्ट को बदलें।

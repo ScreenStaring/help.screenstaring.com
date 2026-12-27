@@ -46,18 +46,76 @@ If you're using Shopify install our [Nutrition Facts Shopify App](https://apps.s
 The majority of Shopify users should use the Shopify Theme editor to add the nutrition labels.
 
 - [Shopify Theme Editor](https://help.screenstaring.com/docs/itsgot/adding-labels/shopify/theme-editor)
-- [Add to Product's Description button](https://help.screenstaring.com/docs/itsgot/adding-labels/shopify/directly-from-app)
+- [Add to Description Button](https://help.screenstaring.com/docs/itsgot/adding-labels/directly-from-app)
+- [Copy and Paste Label Embed Code](https://help.screenstaring.com/docs/itsgot/adding-labels/embed-code)
+- [Automatically by Adding Our Liquid Snippet to Your Theme](https://help.screenstaring.com/docs/itsgot/adding-labels/shopify/liquid-snippet)
 
-## Label Embed Code
+## Tiendanube/Nuvemshop
+
+- [Predefined Theme Location](https://help.screenstaring.com/docs/itsgot/adding-labels/tiendanube-nuvemshop/use-a-predefined-location)
+- [Add to Description Button](https://help.screenstaring.com/docs/itsgot/adding-labels/directly-from-app)
+- [Copy and Paste Label Embed Code](https://help.screenstaring.com/docs/itsgot/adding-labels/embed-code)
+
+## Copy and Paste Label Embed Code
 
 The embed code can be used to make a product's label appear anywhere.
 
-- [Label Embed Code](https://help.screenstaring.com/docs/itsgot/adding-labels/embed-code)
+- [Copy and Paste Label Embed Code](https://help.screenstaring.com/docs/itsgot/adding-labels/embed-code)
 You can also use the [Combine API](https://help.screenstaring.com/docs/itsgot/combine-api).
 
 ---
 
-## Label Embed Code
+## Add to Description Button
+
+Source: https://help.screenstaring.com/docs/itsgot/adding-labels/directly-from-app
+
+A nutrition label can be added the top, bottom, or custom location in your product's description.
+You can set the default location on your account's settings page.
+
+A custom location is typically used when the description contains tabs or an accordion and you want
+the label to be added to a specific panel (see below instructions for more information).
+
+To add a label to the product's description:
+
+1. Create a product label. If the product already exists, locate it from the My Labels page and click on the product's name.
+
+2. From the product's page locate the *Add to Product's Description* section
+3. Select where you'd like to add the label: top, bottom or custom:
+
+   The value for custom location must be [a CSS or XPath selector](https://www.awesome-testing.com/2017/05/how-to-find-test-cssselector-using.html).
+
+4. Click on the Add button
+
+The label will be inserted into your product's description. It can take up to 1 minute for the label to appear on the product's page.
+
+Be careful not to remove the label's embed code when editing the product description in your store's admin
+
+You can also add to your products' descriptions when [importing products in bulk](https://help.screenstaring.com/docs/itsgot/importing-products).
+
+## Using a Custom Location
+
+A custom location uses a CSS or XPath selector to find an element inside your product's description HTML and **replaces that element's content** with the label's embed code.
+
+For example, if your product description uses tabs or an accordion with a dedicated panel for nutrition facts:
+
+```html
+<div class="tabs">
+  <div id="description">
+    <p>Product details...</p>
+  </div>
+  <div id="nutrition-facts"></div>
+</div>
+```
+
+Set the custom location to `#nutrition-facts` (a CSS selector). When you click Add, the label's embed code is placed inside `...`, leaving the rest of your description unchanged.
+
+If you prefer XPath, the equivalent selector is `//div[@id='nutrition-facts']`.
+
+Because the matched element's contents are replaced, make sure your selector points to an empty placeholder element or one whose contents you want overwritten. If the selector is invalid or doesn't match anything in the description, the label will not be added.
+
+---
+
+## Copy and Paste Label Embed Code
 
 Source: https://help.screenstaring.com/docs/itsgot/adding-labels/embed-code/
 
@@ -145,37 +203,29 @@ Product labels will now be shown on your site.
 
 If you want to add labels to a location outside of the product template or, anywhere else on your site, try one of the following:
 
+- [Add to Product's Description button](https://help.screenstaring.com/docs/itsgot/adding-labels/directly-from-app)
 - [Liquid snippet](https://help.screenstaring.com/docs/itsgot/adding-labels/shopify/liquid-snippet)
 - [Label embed code](https://help.screenstaring.com/docs/itsgot/adding-labels/embed-code)
 
 ---
 
-## Add to Product Description Button
+## Add to Description Button
 
 Source: https://help.screenstaring.com/docs/itsgot/adding-labels/shopify/directly-from-app
 
-A nutrition label can be added the top, bottom, or custom location in your product's description.
-You can set one of these as the default from your account's settings page.
+You can insert a nutrition label at the top, bottom, or a custom location inside a product's description directly from the app.
 
-A custom location is typically used when the description contains tabs or an accordion and you want
-the label to be added to a specific panel (see below instructions for more information).
+See [Add to Description Button](https://help.screenstaring.com/docs/itsgot/adding-labels/directly-from-app) for full instructions.
 
-To add a label to the product's description:
+---
 
-1. Create a product label. If the product already exists, locate it from the My Labels page and click on the product's name.
+## Copy and Paste Label Embed Code
 
-2. From the product's page locate the *Add to Product's Description* section
-3. Select where you'd like to add the label: top, bottom or custom:
+Source: https://help.screenstaring.com/docs/itsgot/adding-labels/shopify/embed-code
 
-   The value for custom location must be [a CSS or XPath selector](https://www.awesome-testing.com/2017/05/how-to-find-test-cssselector-using.html).
+You can copy a label's HTML embed code and paste it into any page, blog post, collection, or product description to display the label wherever you want it.
 
-4. Click on the Add button
-
-The label will be inserted into your product's description. It can take up to 1 minute for the label to appear on the product's page.
-
-Be careful not to remove the label's embed code when editing the product description in the Shopify Admin
-
-You can also add to your products' descriptions when [importing products in bulk](https://help.screenstaring.com/docs/itsgot/importing-products).
+See [Copy and Paste Label Embed Code](https://help.screenstaring.com/docs/itsgot/adding-labels/embed-code) for full instructions.
 
 ---
 
@@ -232,6 +282,50 @@ it in the location you want the label displayed. This can be done from the Shopi
 1. Click Save
 
 Now current and future labels will appear automatically on the products page.
+
+---
+
+## Predefined Theme Location
+
+Source: https://help.screenstaring.com/docs/itsgot/adding-labels/tiendanube-nuvemshop/use-a-predefined-location
+
+Tiendanube/Nuvemshop uses predefined locations known as *slots* on your storefront's product page where apps can automatically display content without editing theme code. The availability of a particular slot depends on your store's theme.
+
+- **Self-explanatory names**: Most slot names describe their location relative to an existing element on the page (for example, *before* or *after* a section such as the product description or add-to-cart button).
+- **Theme support**: Which slots are available and exactly where they render can vary depending on your theme. If a selected slot is not supported by your theme, the label will not appear in that spot.
+
+## Selecting a Slot
+
+Label placement is controlled by selecting a predefined slot, which determines where the label is displayed on your store's product page. You can select the default slot from the *Label* tab on your account's settings page, under the *Insert Product Labels Here* field.
+
+If a particular slot name in your dropdown is unclear, try selecting it and previewing a product page to confirm its placement. You can always contact support if you need assistance.
+
+## Other Locations
+
+If none of the available slots match where you want your label displayed, you can also use:
+
+- [Add to Description Button](https://help.screenstaring.com/docs/itsgot/adding-labels/directly-from-app)
+- [Copy and Paste Label Embed Code](https://help.screenstaring.com/docs/itsgot/adding-labels/embed-code) to manually insert the label into your desired location
+
+---
+
+## Add to Description Button
+
+Source: https://help.screenstaring.com/docs/itsgot/adding-labels/tiendanube-nuvemshop/directly-from-app
+
+You can insert a nutrition label at the top, bottom, or a custom location inside a product's description directly from the app.
+
+See [Add to Description Button](https://help.screenstaring.com/docs/itsgot/adding-labels/directly-from-app) for full instructions.
+
+---
+
+## Copy and Paste Label Embed Code
+
+Source: https://help.screenstaring.com/docs/itsgot/adding-labels/tiendanube-nuvemshop/embed-code
+
+You can copy a label's HTML embed code and paste it into any product description or page to display the label wherever you want it.
+
+See [Copy and Paste Label Embed Code](https://help.screenstaring.com/docs/itsgot/adding-labels/embed-code) for full instructions.
 
 ---
 

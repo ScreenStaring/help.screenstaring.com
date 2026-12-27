@@ -46,7 +46,7 @@ Se você usa a Shopify, instale nosso [aplicativo Nutrition Facts para Shopify](
 A maioria dos usuários da Shopify deve usar o editor de temas da Shopify para adicionar os rótulos nutricionais.
 
 - [Editor de Temas da Shopify](https://help.screenstaring.com/pt-BR/docs/itsgot/adding-labels/shopify/theme-editor)
-- [Botão Adicionar à descrição do produto](https://help.screenstaring.com/pt-BR/docs/itsgot/adding-labels/shopify/directly-from-app)
+- [Botão Adicionar à descrição do produto](https://help.screenstaring.com/pt-BR/docs/itsgot/adding-labels/directly-from-app)
 
 ## Código de Incorporação do Rótulo
 
@@ -54,6 +54,35 @@ O código de incorporação pode ser usado para fazer o rótulo de um produto ap
 
 - [Código de Incorporação do Rótulo](https://help.screenstaring.com/pt-BR/docs/itsgot/adding-labels/embed-code)
 Você também pode usar a [API Combine](https://help.screenstaring.com/pt-BR/docs/itsgot/combine-api).
+
+---
+
+## Botão Adicionar à Descrição do Produto
+
+Source: https://help.screenstaring.com/pt-BR/docs/itsgot/adding-labels/directly-from-app
+
+Um rótulo pode ser adicionado no topo, na parte inferior ou em um local personalizado na descrição do seu produto.
+Você pode definir o local padrão na página de configurações da sua conta.
+
+Um local personalizado geralmente é usado quando a descrição contém abas ou um acordeão e você deseja
+que o rótulo seja adicionado a um painel específico (veja as instruções abaixo para mais informações).
+
+Para adicionar um rótulo à descrição do produto:
+
+1. Crie um rótulo de produto. Se o produto já existir, localize-o na página Meus Rótulos e clique no nome do produto.
+
+2. Na página do produto, localize a seção *Adicionar à Descrição do Produto*
+3. Selecione onde você gostaria de adicionar o rótulo: topo, parte inferior ou personalizado:
+
+   O valor para o local personalizado deve ser [um seletor CSS ou XPath](https://www.awesome-testing.com/2017/05/how-to-find-test-cssselector-using.html).
+
+4. Clique no botão Adicionar
+
+O rótulo será inserido na descrição do seu produto. Pode levar até 1 minuto para que o rótulo apareça na página do produto.
+
+Cuidado para não remover o código de incorporação do rótulo ao editar a descrição do produto no Admin da Shopify
+
+Você também pode adicionar às descrições dos seus produtos ao [importar produtos em massa](https://help.screenstaring.com/pt-BR/docs/itsgot/importing-products).
 
 ---
 
@@ -147,35 +176,6 @@ Se você quiser adicionar rótulos a um local fora do modelo de produto ou em qu
 
 - [Snippet Liquid](https://help.screenstaring.com/pt-BR/docs/itsgot/adding-labels/shopify/liquid-snippet)
 - [Código de incorporação do rótulo](https://help.screenstaring.com/pt-BR/docs/itsgot/adding-labels/embed-code)
-
----
-
-## Botão Adicionar à Descrição do Produto
-
-Source: https://help.screenstaring.com/pt-BR/docs/itsgot/adding-labels/shopify/directly-from-app
-
-Um rótulo pode ser adicionado no topo, na parte inferior ou em um local personalizado na descrição do seu produto.
-Você pode definir um destes como padrão na página de configurações da sua conta.
-
-Um local personalizado geralmente é usado quando a descrição contém abas ou um acordeão e você deseja
-que o rótulo seja adicionado a um painel específico (veja as instruções abaixo para mais informações).
-
-Para adicionar um rótulo à descrição do produto:
-
-1. Crie um rótulo de produto. Se o produto já existir, localize-o na página Meus Rótulos e clique no nome do produto.
-
-2. Na página do produto, localize a seção *Adicionar à Descrição do Produto*
-3. Selecione onde você gostaria de adicionar o rótulo: topo, parte inferior ou personalizado:
-
-   O valor para o local personalizado deve ser [um seletor CSS ou XPath](https://www.awesome-testing.com/2017/05/how-to-find-test-cssselector-using.html).
-
-4. Clique no botão Adicionar
-
-O rótulo será inserido na descrição do seu produto. Pode levar até 1 minuto para que o rótulo apareça na página do produto.
-
-Cuidado para não remover o código de incorporação do rótulo ao editar a descrição do produto no Admin da Shopify
-
-Você também pode adicionar às descrições dos seus produtos ao [importar produtos em massa](https://help.screenstaring.com/pt-BR/docs/itsgot/importing-products).
 
 ---
 

@@ -46,7 +46,7 @@ Source: https://help.screenstaring.com/hi/docs/itsgot/adding-labels/
 अधिकांश Shopify उपयोगकर्ताओं को पोषण लेबल जोड़ने के लिए Shopify थीम एडिटर का उपयोग करना चाहिए।
 
 - [Shopify थीम एडिटर](https://help.screenstaring.com/hi/docs/itsgot/adding-labels/shopify/theme-editor)
-- [उत्पाद के विवरण में जोड़ें बटन](https://help.screenstaring.com/hi/docs/itsgot/adding-labels/shopify/directly-from-app)
+- [उत्पाद के विवरण में जोड़ें बटन](https://help.screenstaring.com/hi/docs/itsgot/adding-labels/directly-from-app)
 
 ## लेबल एम्बेड कोड
 
@@ -54,6 +54,35 @@ Source: https://help.screenstaring.com/hi/docs/itsgot/adding-labels/
 
 - [लेबल एम्बेड कोड](https://help.screenstaring.com/hi/docs/itsgot/adding-labels/embed-code)
 आप [Combine API](https://help.screenstaring.com/hi/docs/itsgot/combine-api) का भी उपयोग कर सकते हैं।
+
+---
+
+## उत्पाद के विवरण में जोड़ें बटन
+
+Source: https://help.screenstaring.com/hi/docs/itsgot/adding-labels/directly-from-app
+
+किसी पोषण लेबल को आपके उत्पाद के विवरण के शीर्ष, नीचे या कस्टम स्थान पर जोड़ा जा सकता है।
+आप अपने खाते के सेटिंग्स पृष्ठ पर डिफ़ॉल्ट स्थान सेट कर सकते हैं।
+
+कस्टम स्थान का उपयोग आमतौर पर तब किया जाता है जब विवरण में टैब या अकॉर्डियन होते हैं और आप
+किसी विशिष्ट पैनल में लेबल जोड़ना चाहते हैं (अधिक जानकारी के लिए नीचे दिए गए निर्देश देखें)।
+
+उत्पाद के विवरण में लेबल जोड़ने के लिए:
+
+1. एक उत्पाद लेबल बनाएं। यदि उत्पाद पहले से मौजूद है, तो उसे मेरे लेबल पृष्ठ से ढूंढें और उत्पाद के नाम पर क्लिक करें।
+
+2. उत्पाद के पृष्ठ से *उत्पाद के विवरण में जोड़ें* अनुभाग ढूंढें
+3. चुनें कि आप लेबल कहाँ जोड़ना चाहते हैं: शीर्ष, नीचे या कस्टम स्थान:
+
+   कस्टम स्थान के लिए मान [एक CSS या XPath चयनकर्ता](https://www.awesome-testing.com/2017/05/how-to-find-test-cssselector-using.html) होना चाहिए।
+
+4. जोड़ें बटन पर क्लिक करें
+
+लेबल आपके उत्पाद के विवरण में डाल दिया जाएगा। उत्पाद के पेज पर लेबल दिखाई देने में 1 मिनट तक का समय लग सकता है।
+
+Shopify एडमिन में उत्पाद विवरण संपादित करते समय सावधान रहें कि लेबल का एम्बेड कोड न हट जाए
+
+आप [बल्क में उत्पाद इम्पोर्ट करते समय](https://help.screenstaring.com/hi/docs/itsgot/importing-products) भी अपने उत्पादों के विवरण में लेबल जोड़ सकते हैं।
 
 ---
 
@@ -146,35 +175,6 @@ Source: https://help.screenstaring.com/hi/docs/itsgot/adding-labels/shopify/them
 
 - [Liquid स्निपेट](https://help.screenstaring.com/hi/docs/itsgot/adding-labels/shopify/liquid-snippet)
 - [लेबल एम्बेड कोड](https://help.screenstaring.com/hi/docs/itsgot/adding-labels/embed-code)
-
----
-
-## उत्पाद के विवरण में जोड़ें बटन
-
-Source: https://help.screenstaring.com/hi/docs/itsgot/adding-labels/shopify/directly-from-app
-
-किसी पोषण लेबल को आपके उत्पाद के विवरण के शीर्ष, नीचे या कस्टम स्थान पर जोड़ा जा सकता है।
-आप अपने खाते के सेटिंग्स पृष्ठ से इनमें से किसी एक को डिफ़ॉल्ट के रूप में सेट कर सकते हैं।
-
-कस्टम स्थान का उपयोग आमतौर पर तब किया जाता है जब विवरण में टैब या अकॉर्डियन होते हैं और आप
-किसी विशिष्ट पैनल में लेबल जोड़ना चाहते हैं (अधिक जानकारी के लिए नीचे दिए गए निर्देश देखें)।
-
-उत्पाद के विवरण में लेबल जोड़ने के लिए:
-
-1. एक उत्पाद लेबल बनाएं। यदि उत्पाद पहले से मौजूद है, तो उसे मेरे लेबल पृष्ठ से ढूंढें और उत्पाद के नाम पर क्लिक करें।
-
-2. उत्पाद के पृष्ठ से *उत्पाद के विवरण में जोड़ें* अनुभाग ढूंढें
-3. चुनें कि आप लेबल कहाँ जोड़ना चाहते हैं: शीर्ष, नीचे या कस्टम स्थान:
-
-   कस्टम स्थान के लिए मान [एक CSS या XPath चयनकर्ता](https://www.awesome-testing.com/2017/05/how-to-find-test-cssselector-using.html) होना चाहिए।
-
-4. जोड़ें बटन पर क्लिक करें
-
-लेबल आपके उत्पाद के विवरण में डाल दिया जाएगा। उत्पाद के पेज पर लेबल दिखाई देने में 1 मिनट तक का समय लग सकता है।
-
-Shopify एडमिन में उत्पाद विवरण संपादित करते समय सावधान रहें कि लेबल का एम्बेड कोड न हट जाए
-
-आप [बल्क में उत्पाद इम्पोर्ट करते समय](https://help.screenstaring.com/hi/docs/itsgot/importing-products) भी अपने उत्पादों के विवरण में लेबल जोड़ सकते हैं।
 
 ---
 

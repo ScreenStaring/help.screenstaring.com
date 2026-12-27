@@ -45,7 +45,7 @@ Als je Shopify gebruikt, installeer dan onze [Nutrition Facts Shopify-app](https
 De meeste Shopify-gebruikers kunnen het beste de Shopify-thema-editor gebruiken om voedingswaardelabels toe te voegen.
 
 - [Shopify-thema-editor](https://help.screenstaring.com/nl/docs/itsgot/adding-labels/shopify/theme-editor)
-- [Knop Toevoegen aan productbeschrijving](https://help.screenstaring.com/nl/docs/itsgot/adding-labels/shopify/directly-from-app)
+- [Knop Toevoegen aan productbeschrijving](https://help.screenstaring.com/nl/docs/itsgot/adding-labels/directly-from-app)
 
 ## Label-insluitcode
 
@@ -53,6 +53,35 @@ De insluitcode kan worden gebruikt om het label van een product overal te laten 
 
 - [Label-insluitcode](https://help.screenstaring.com/nl/docs/itsgot/adding-labels/embed-code)
 Je kunt ook gebruikmaken van de [Combine-API](https://help.screenstaring.com/nl/docs/itsgot/combine-api).
+
+---
+
+## Knop Toevoegen aan productbeschrijving
+
+Source: https://help.screenstaring.com/nl/docs/itsgot/adding-labels/directly-from-app
+
+Een voedingswaardelabel kan worden toegevoegd aan de bovenkant, onderkant of op een aangepaste locatie in de productbeschrijving.
+Je kunt de standaardlocatie instellen op de instellingenpagina van je account.
+
+Een aangepaste locatie wordt meestal gebruikt wanneer de beschrijving tabbladen of een accordeon bevat en je wilt
+dat het label aan een specifiek paneel wordt toegevoegd (zie de onderstaande instructies voor meer informatie).
+
+Een label toevoegen aan de productbeschrijving:
+
+1. Maak een productlabel aan. Als het product al bestaat, zoek je het op via de pagina Mijn labels en klik je op de naam van het product.
+
+2. Zoek op de pagina van het product de sectie *Toevoegen aan productbeschrijving*
+3. Selecteer waar je het label wilt toevoegen: *Bovenkant*, *Onderkant* of *Aangepaste locatie*:
+
+   De waarde voor een aangepaste locatie moet [een CSS- of XPath-selector](https://www.awesome-testing.com/2017/05/how-to-find-test-cssselector-using.html) zijn.
+
+4. Klik op de knop Toevoegen
+
+Het label wordt ingevoegd in de productbeschrijving. Het kan tot 1 minuut duren voordat het label op de productpagina verschijnt.
+
+Let op dat je de insluitcode van het label niet verwijdert wanneer je de productbeschrijving bewerkt in het Shopify-beheercentrum
+
+Je kunt labels ook aan je productbeschrijvingen toevoegen wanneer je [producten bulksgewijs importeert](https://help.screenstaring.com/nl/docs/itsgot/importing-products).
 
 ---
 
@@ -146,35 +175,6 @@ Als je labels wilt toevoegen op een locatie buiten het productsjabloon, of ergen
 
 - [Liquid-codefragment](https://help.screenstaring.com/nl/docs/itsgot/adding-labels/shopify/liquid-snippet)
 - [Label-insluitcode](https://help.screenstaring.com/nl/docs/itsgot/adding-labels/embed-code)
-
----
-
-## Knop Toevoegen aan productbeschrijving
-
-Source: https://help.screenstaring.com/nl/docs/itsgot/adding-labels/shopify/directly-from-app
-
-Een voedingswaardelabel kan worden toegevoegd aan de bovenkant, onderkant of op een aangepaste locatie in de productbeschrijving.
-Je kunt een van deze opties als standaard instellen via de instellingenpagina van je account.
-
-Een aangepaste locatie wordt meestal gebruikt wanneer de beschrijving tabbladen of een accordeon bevat en je wilt
-dat het label aan een specifiek paneel wordt toegevoegd (zie de onderstaande instructies voor meer informatie).
-
-Een label toevoegen aan de productbeschrijving:
-
-1. Maak een productlabel aan. Als het product al bestaat, zoek je het op via de pagina Mijn labels en klik je op de naam van het product.
-
-2. Zoek op de pagina van het product de sectie *Toevoegen aan productbeschrijving*
-3. Selecteer waar je het label wilt toevoegen: *Bovenkant*, *Onderkant* of *Aangepaste locatie*:
-
-   De waarde voor een aangepaste locatie moet [een CSS- of XPath-selector](https://www.awesome-testing.com/2017/05/how-to-find-test-cssselector-using.html) zijn.
-
-4. Klik op de knop Toevoegen
-
-Het label wordt ingevoegd in de productbeschrijving. Het kan tot 1 minuut duren voordat het label op de productpagina verschijnt.
-
-Let op dat je de insluitcode van het label niet verwijdert wanneer je de productbeschrijving bewerkt in het Shopify-beheercentrum
-
-Je kunt labels ook aan je productbeschrijvingen toevoegen wanneer je [producten bulksgewijs importeert](https://help.screenstaring.com/nl/docs/itsgot/importing-products).
 
 ---
 
