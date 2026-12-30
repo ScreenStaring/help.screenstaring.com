@@ -45,18 +45,26 @@ Si vous utilisez Shopify, installez notre [application Shopify Nutrition Facts](
 La majorité des utilisateurs de Shopify devraient utiliser l'éditeur de thème Shopify pour ajouter les étiquettes nutritionnelles.
 
 - [Éditeur de thème Shopify](https://help.screenstaring.com/fr/docs/itsgot/adding-labels/shopify/theme-editor)
-- [Bouton Ajouter à la description du produit](https://help.screenstaring.com/fr/docs/itsgot/adding-labels/directly-from-app)
+- [Bouton Ajouter à la description](https://help.screenstaring.com/fr/docs/itsgot/adding-labels/directly-from-app)
+- [Copier et coller le code d'intégration de l'étiquette](https://help.screenstaring.com/fr/docs/itsgot/adding-labels/embed-code)
+- [Automatiquement en ajoutant notre extrait Liquid à votre thème](https://help.screenstaring.com/fr/docs/itsgot/adding-labels/shopify/liquid-snippet)
 
-## Code d'intégration de l'étiquette
+## Tiendanube/Nuvemshop
+
+- [Emplacement prédéfini du thème](https://help.screenstaring.com/fr/docs/itsgot/adding-labels/tiendanube-nuvemshop/use-a-predefined-location)
+- [Bouton Ajouter à la description](https://help.screenstaring.com/fr/docs/itsgot/adding-labels/directly-from-app)
+- [Copier et coller le code d'intégration de l'étiquette](https://help.screenstaring.com/fr/docs/itsgot/adding-labels/embed-code)
+
+## Copier et coller le code d'intégration de l'étiquette
 
 Le code d'intégration peut être utilisé pour faire apparaître l'étiquette d'un produit n'importe où.
 
-- [Code d'intégration de l'étiquette](https://help.screenstaring.com/fr/docs/itsgot/adding-labels/embed-code)
+- [Copier et coller le code d'intégration de l'étiquette](https://help.screenstaring.com/fr/docs/itsgot/adding-labels/embed-code)
 Vous pouvez aussi utiliser la [Combine API](https://help.screenstaring.com/fr/docs/itsgot/combine-api).
 
 ---
 
-## Bouton Ajouter à la description du produit
+## Bouton Ajouter à la description
 
 Source: https://help.screenstaring.com/fr/docs/itsgot/adding-labels/directly-from-app
 
@@ -79,13 +87,34 @@ Pour ajouter une étiquette à la description du produit :
 
 L'étiquette sera insérée dans la description de votre produit. L'apparition de l'étiquette sur la page du produit peut prendre jusqu'à 1 minute.
 
-Veillez à ne pas supprimer le code d'intégration de l'étiquette lorsque vous modifiez la description du produit dans l'admin Shopify
+Veillez à ne pas supprimer le code d'intégration de l'étiquette lorsque vous modifiez la description du produit dans l'admin de votre boutique
 
 Vous pouvez aussi ajouter des étiquettes aux descriptions de vos produits lors de l'[importation de produits en masse](https://help.screenstaring.com/fr/docs/itsgot/importing-products).
 
+## Utiliser un emplacement personnalisé
+
+Un emplacement personnalisé utilise un sélecteur CSS ou XPath pour trouver un élément dans le HTML de la description de votre produit et **remplace le contenu de cet élément** par le code d'intégration de l'étiquette.
+
+Par exemple, si la description de votre produit utilise des onglets ou un accordéon avec un panneau dédié aux informations nutritionnelles :
+
+```html
+<div class="tabs">
+  <div id="description">
+    <p>Détails du produit...</p>
+  </div>
+  <div id="nutrition-facts"></div>
+</div>
+```
+
+Définissez l'emplacement personnalisé sur `#nutrition-facts` (un sélecteur CSS). Lorsque vous cliquez sur Ajouter, le code d'intégration de l'étiquette est placé à l'intérieur de `...`, laissant le reste de votre description inchangé.
+
+Si vous préférez XPath, le sélecteur équivalent est `//div[@id='nutrition-facts']`.
+
+Comme le contenu de l'élément correspondant est remplacé, assurez-vous que votre sélecteur pointe vers un élément vide réservé à cet effet ou vers un élément dont vous souhaitez écraser le contenu. Si le sélecteur est invalide ou ne correspond à rien dans la description, l'étiquette ne sera pas ajoutée.
+
 ---
 
-## Code d'intégration de l'étiquette
+## Copier et coller le code d'intégration de l'étiquette
 
 Source: https://help.screenstaring.com/fr/docs/itsgot/adding-labels/embed-code/
 
@@ -175,8 +204,29 @@ Les étiquettes des produits seront désormais affichées sur votre site.
 
 Si vous souhaitez ajouter des étiquettes à un emplacement en dehors du modèle de produit, ou ailleurs sur votre site, essayez l'une des options suivantes :
 
+- [Bouton Ajouter à la description](https://help.screenstaring.com/fr/docs/itsgot/adding-labels/directly-from-app)
 - [Extrait Liquid](https://help.screenstaring.com/fr/docs/itsgot/adding-labels/shopify/liquid-snippet)
 - [Code d'intégration de l'étiquette](https://help.screenstaring.com/fr/docs/itsgot/adding-labels/embed-code)
+
+---
+
+## Bouton Ajouter à la description
+
+Source: https://help.screenstaring.com/fr/docs/itsgot/adding-labels/shopify/directly-from-app
+
+Vous pouvez insérer une étiquette nutritionnelle en haut, en bas ou à un emplacement personnalisé dans la description d'un produit directement depuis l'application.
+
+Consultez [Bouton Ajouter à la description](https://help.screenstaring.com/fr/docs/itsgot/adding-labels/directly-from-app) pour obtenir les instructions complètes.
+
+---
+
+## Copier et coller le code d'intégration de l'étiquette
+
+Source: https://help.screenstaring.com/fr/docs/itsgot/adding-labels/shopify/embed-code
+
+Vous pouvez copier le code d'intégration HTML d'une étiquette et le coller dans n'importe quelle page, article de blog, collection ou description de produit pour afficher l'étiquette où vous le souhaitez.
+
+Consultez [Copier et coller le code d'intégration de l'étiquette](https://help.screenstaring.com/fr/docs/itsgot/adding-labels/embed-code) pour obtenir les instructions complètes.
 
 ---
 
@@ -234,6 +284,50 @@ Une fois [notre extrait ajouté à votre thème](#adding-labels-liquid-snippet-t
 9. Cliquez sur Enregistrer
 
 Les étiquettes actuelles et futures apparaîtront désormais automatiquement sur la page des produits.
+
+---
+
+## Emplacement prédéfini du thème
+
+Source: https://help.screenstaring.com/fr/docs/itsgot/adding-labels/tiendanube-nuvemshop/use-a-predefined-location
+
+Tiendanube/Nuvemshop utilise des emplacements prédéfinis appelés *slots* sur la page produit de votre boutique où les applications peuvent afficher du contenu automatiquement sans modifier le code du thème. La disponibilité d'un slot particulier dépend du thème de votre boutique.
+
+- **Noms explicites** : La plupart des noms de slots décrivent leur emplacement par rapport à un élément existant sur la page (par exemple, *avant* ou *après* une section telle que la description du produit ou le bouton d'ajout au panier).
+- **Prise en charge du thème** : Les slots disponibles et l'endroit exact où ils s'affichent peuvent varier selon votre thème. Si un slot sélectionné n'est pas pris en charge par votre thème, l'étiquette n'apparaîtra pas à cet endroit.
+
+## Sélectionner un slot
+
+Le placement de l'étiquette est contrôlé en sélectionnant un slot prédéfini, qui détermine où l'étiquette s'affiche sur la page produit de votre boutique. Vous pouvez sélectionner le slot par défaut depuis l'onglet *Étiquette* de la page des paramètres de votre compte, sous le champ *Insérer les étiquettes de produit ici*.
+
+Si un nom de slot dans votre liste déroulante n'est pas clair, essayez de le sélectionner et de prévisualiser une page produit pour confirmer son emplacement. Vous pouvez toujours contacter le support si vous avez besoin d'aide.
+
+## Autres emplacements
+
+Si aucun des slots disponibles ne correspond à l'endroit où vous souhaitez afficher votre étiquette, vous pouvez également utiliser :
+
+- [Bouton Ajouter à la description](https://help.screenstaring.com/fr/docs/itsgot/adding-labels/directly-from-app)
+- [Copier et coller le code d'intégration de l'étiquette](https://help.screenstaring.com/fr/docs/itsgot/adding-labels/embed-code) pour insérer manuellement l'étiquette à l'emplacement souhaité
+
+---
+
+## Bouton Ajouter à la description
+
+Source: https://help.screenstaring.com/fr/docs/itsgot/adding-labels/tiendanube-nuvemshop/directly-from-app
+
+Vous pouvez insérer une étiquette nutritionnelle en haut, en bas ou à un emplacement personnalisé dans la description d'un produit directement depuis l'application.
+
+Consultez [Bouton Ajouter à la description](https://help.screenstaring.com/fr/docs/itsgot/adding-labels/directly-from-app) pour obtenir les instructions complètes.
+
+---
+
+## Copier et coller le code d'intégration de l'étiquette
+
+Source: https://help.screenstaring.com/fr/docs/itsgot/adding-labels/tiendanube-nuvemshop/embed-code
+
+Vous pouvez copier le code d'intégration HTML d'une étiquette et le coller dans n'importe quelle description de produit ou page pour afficher l'étiquette où vous le souhaitez.
+
+Consultez [Copier et coller le code d'intégration de l'étiquette](https://help.screenstaring.com/fr/docs/itsgot/adding-labels/embed-code) pour obtenir les instructions complètes.
 
 ---
 

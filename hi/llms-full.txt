@@ -46,18 +46,26 @@ Source: https://help.screenstaring.com/hi/docs/itsgot/adding-labels/
 अधिकांश Shopify उपयोगकर्ताओं को पोषण लेबल जोड़ने के लिए Shopify थीम एडिटर का उपयोग करना चाहिए।
 
 - [Shopify थीम एडिटर](https://help.screenstaring.com/hi/docs/itsgot/adding-labels/shopify/theme-editor)
-- [उत्पाद के विवरण में जोड़ें बटन](https://help.screenstaring.com/hi/docs/itsgot/adding-labels/directly-from-app)
+- [विवरण में जोड़ें बटन](https://help.screenstaring.com/hi/docs/itsgot/adding-labels/directly-from-app)
+- [लेबल एम्बेड कोड कॉपी और पेस्ट करें](https://help.screenstaring.com/hi/docs/itsgot/adding-labels/embed-code)
+- [हमारा Liquid स्निपेट अपनी थीम में जोड़कर स्वचालित रूप से](https://help.screenstaring.com/hi/docs/itsgot/adding-labels/shopify/liquid-snippet)
 
-## लेबल एम्बेड कोड
+## Tiendanube/Nuvemshop
+
+- [पूर्वनिर्धारित थीम स्थान](https://help.screenstaring.com/hi/docs/itsgot/adding-labels/tiendanube-nuvemshop/use-a-predefined-location)
+- [विवरण में जोड़ें बटन](https://help.screenstaring.com/hi/docs/itsgot/adding-labels/directly-from-app)
+- [लेबल एम्बेड कोड कॉपी और पेस्ट करें](https://help.screenstaring.com/hi/docs/itsgot/adding-labels/embed-code)
+
+## लेबल एम्बेड कोड कॉपी और पेस्ट करें
 
 किसी उत्पाद के लेबल को कहीं भी प्रदर्शित करने के लिए एम्बेड कोड का उपयोग किया जा सकता है।
 
-- [लेबल एम्बेड कोड](https://help.screenstaring.com/hi/docs/itsgot/adding-labels/embed-code)
+- [लेबल एम्बेड कोड कॉपी और पेस्ट करें](https://help.screenstaring.com/hi/docs/itsgot/adding-labels/embed-code)
 आप [Combine API](https://help.screenstaring.com/hi/docs/itsgot/combine-api) का भी उपयोग कर सकते हैं।
 
 ---
 
-## उत्पाद के विवरण में जोड़ें बटन
+## विवरण में जोड़ें बटन
 
 Source: https://help.screenstaring.com/hi/docs/itsgot/adding-labels/directly-from-app
 
@@ -80,13 +88,34 @@ Source: https://help.screenstaring.com/hi/docs/itsgot/adding-labels/directly-fro
 
 लेबल आपके उत्पाद के विवरण में डाल दिया जाएगा। उत्पाद के पेज पर लेबल दिखाई देने में 1 मिनट तक का समय लग सकता है।
 
-Shopify एडमिन में उत्पाद विवरण संपादित करते समय सावधान रहें कि लेबल का एम्बेड कोड न हट जाए
+अपने स्टोर के एडमिन में उत्पाद विवरण संपादित करते समय सावधान रहें कि लेबल का एम्बेड कोड न हट जाए
 
 आप [बल्क में उत्पाद इम्पोर्ट करते समय](https://help.screenstaring.com/hi/docs/itsgot/importing-products) भी अपने उत्पादों के विवरण में लेबल जोड़ सकते हैं।
 
+## कस्टम स्थान का उपयोग करना
+
+एक कस्टम स्थान आपके उत्पाद के विवरण HTML के अंदर किसी तत्व को खोजने के लिए CSS या XPath सेलेक्टर का उपयोग करता है और **उस तत्व की सामग्री को लेबल के एम्बेड कोड से बदल देता है**।
+
+उदाहरण के लिए, यदि आपके उत्पाद विवरण में पोषण तथ्यों के लिए एक समर्पित पैनल के साथ टैब या अकॉर्डियन का उपयोग होता है:
+
+```html
+<div class="tabs">
+  <div id="description">
+    <p>उत्पाद विवरण...</p>
+  </div>
+  <div id="nutrition-facts"></div>
+</div>
+```
+
+कस्टम स्थान को `#nutrition-facts` (एक CSS सेलेक्टर) पर सेट करें। जब आप जोड़ें पर क्लिक करते हैं, तो लेबल का एम्बेड कोड `...` के अंदर रख दिया जाता है, और आपके बाकी विवरण में कोई बदलाव नहीं होता।
+
+यदि आप XPath पसंद करते हैं, तो समतुल्य सेलेक्टर `//div[@id='nutrition-facts']` है।
+
+चूंकि मिलान किए गए तत्व की सामग्री बदल दी जाती है, इसलिए सुनिश्चित करें कि आपका सेलेक्टर किसी खाली प्लेसहोल्डर तत्व या ऐसे तत्व की ओर इशारा करता हो जिसकी सामग्री आप बदलना चाहते हैं। यदि सेलेक्टर अमान्य है या विवरण में किसी भी तत्व से मेल नहीं खाता है, तो लेबल जोड़ा नहीं जाएगा।
+
 ---
 
-## लेबल एम्बेड कोड
+## लेबल एम्बेड कोड कॉपी और पेस्ट करें
 
 Source: https://help.screenstaring.com/hi/docs/itsgot/adding-labels/embed-code/
 
@@ -173,8 +202,29 @@ Source: https://help.screenstaring.com/hi/docs/itsgot/adding-labels/shopify/them
 
 यदि आप उत्पाद टेम्पलेट के बाहर किसी स्थान पर या अपनी साइट पर कहीं और लेबल जोड़ना चाहते हैं, तो निम्नलिखित में से कोई एक तरीका आज़माएं:
 
+- [विवरण में जोड़ें बटन](https://help.screenstaring.com/hi/docs/itsgot/adding-labels/directly-from-app)
 - [Liquid स्निपेट](https://help.screenstaring.com/hi/docs/itsgot/adding-labels/shopify/liquid-snippet)
 - [लेबल एम्बेड कोड](https://help.screenstaring.com/hi/docs/itsgot/adding-labels/embed-code)
+
+---
+
+## विवरण में जोड़ें बटन
+
+Source: https://help.screenstaring.com/hi/docs/itsgot/adding-labels/shopify/directly-from-app
+
+आप ऐप से सीधे किसी उत्पाद के विवरण के ऊपर, नीचे या कस्टम स्थान पर पोषण लेबल डाल सकते हैं।
+
+पूर्ण निर्देशों के लिए [विवरण में जोड़ें बटन](https://help.screenstaring.com/hi/docs/itsgot/adding-labels/directly-from-app) देखें।
+
+---
+
+## लेबल एम्बेड कोड कॉपी और पेस्ट करें
+
+Source: https://help.screenstaring.com/hi/docs/itsgot/adding-labels/shopify/embed-code
+
+आप किसी लेबल के HTML एम्बेड कोड को कॉपी कर सकते हैं और जहाँ भी आप लेबल दिखाना चाहते हैं, किसी भी पेज, ब्लॉग पोस्ट, कलेक्शन या उत्पाद विवरण में पेस्ट कर सकते हैं।
+
+पूर्ण निर्देशों के लिए [लेबल एम्बेड कोड कॉपी और पेस्ट करें](https://help.screenstaring.com/hi/docs/itsgot/adding-labels/embed-code) देखें।
 
 ---
 
@@ -231,6 +281,50 @@ Source: https://help.screenstaring.com/hi/docs/itsgot/adding-labels/shopify/liqu
 1. सेव करें पर क्लिक करें
 
 अब वर्तमान और भविष्य के लेबल उत्पाद पेज पर स्वचालित रूप से दिखाई देंगे।
+
+---
+
+## पूर्वनिर्धारित थीम स्थान
+
+Source: https://help.screenstaring.com/hi/docs/itsgot/adding-labels/tiendanube-nuvemshop/use-a-predefined-location
+
+Tiendanube/Nuvemshop आपके स्टोर के उत्पाद पेज पर *स्लॉट्स* कहे जाने वाले पूर्वनिर्धारित स्थानों का उपयोग करता है, जहाँ ऐप्स थीम कोड को संपादित किए बिना स्वचालित रूप से सामग्री प्रदर्शित कर सकते हैं। किसी विशेष स्लॉट की उपलब्धता आपके स्टोर की थीम पर निर्भर करती है।
+
+- **स्व-व्याख्यात्मक नाम**: अधिकांश स्लॉट नाम पेज पर किसी मौजूदा तत्व के सापेक्ष अपने स्थान का वर्णन करते हैं (उदाहरण के लिए, उत्पाद विवरण या कार्ट में जोड़ें बटन जैसे अनुभाग से *पहले* या *बाद में*)।
+- **थीम समर्थन**: कौन से स्लॉट उपलब्ध हैं और वे ठीक कहाँ रेंडर होते हैं, यह आपकी थीम के अनुसार भिन्न हो सकता है। यदि कोई चयनित स्लॉट आपकी थीम द्वारा समर्थित नहीं है, तो लेबल उस स्थान पर दिखाई नहीं देगा।
+
+## स्लॉट का चयन करना
+
+लेबल का स्थान एक पूर्वनिर्धारित स्लॉट का चयन करके नियंत्रित किया जाता है, जो यह निर्धारित करता है कि लेबल आपके स्टोर के उत्पाद पेज पर कहाँ प्रदर्शित होता है। आप अपने खाते के सेटिंग्स पेज पर *लेबल* टैब में, *यहाँ उत्पाद लेबल डालें* फ़ील्ड के अंतर्गत डिफ़ॉल्ट स्लॉट चुन सकते हैं।
+
+यदि आपके ड्रॉपडाउन में किसी स्लॉट का नाम अस्पष्ट है, तो उसे चुनने और उसके स्थान की पुष्टि करने के लिए किसी उत्पाद पेज का पूर्वावलोकन करने का प्रयास करें। यदि आपको सहायता की आवश्यकता हो, तो आप हमेशा सपोर्ट से संपर्क कर सकते हैं।
+
+## अन्य स्थान
+
+यदि उपलब्ध स्लॉट में से कोई भी उस स्थान से मेल नहीं खाता जहाँ आप अपना लेबल दिखाना चाहते हैं, तो आप इनका भी उपयोग कर सकते हैं:
+
+- [विवरण में जोड़ें बटन](https://help.screenstaring.com/hi/docs/itsgot/adding-labels/directly-from-app)
+- अपनी वांछित जगह पर लेबल को मैन्युअल रूप से डालने के लिए [लेबल एम्बेड कोड कॉपी और पेस्ट करें](https://help.screenstaring.com/hi/docs/itsgot/adding-labels/embed-code)
+
+---
+
+## विवरण में जोड़ें बटन
+
+Source: https://help.screenstaring.com/hi/docs/itsgot/adding-labels/tiendanube-nuvemshop/directly-from-app
+
+आप ऐप से सीधे किसी उत्पाद के विवरण के ऊपर, नीचे या कस्टम स्थान पर पोषण लेबल डाल सकते हैं।
+
+पूर्ण निर्देशों के लिए [विवरण में जोड़ें बटन](https://help.screenstaring.com/hi/docs/itsgot/adding-labels/directly-from-app) देखें।
+
+---
+
+## लेबल एम्बेड कोड कॉपी और पेस्ट करें
+
+Source: https://help.screenstaring.com/hi/docs/itsgot/adding-labels/tiendanube-nuvemshop/embed-code
+
+आप किसी लेबल के HTML एम्बेड कोड को कॉपी कर सकते हैं और जहाँ भी आप लेबल दिखाना चाहते हैं, किसी भी उत्पाद विवरण या पेज में पेस्ट कर सकते हैं।
+
+पूर्ण निर्देशों के लिए [लेबल एम्बेड कोड कॉपी और पेस्ट करें](https://help.screenstaring.com/hi/docs/itsgot/adding-labels/embed-code) देखें।
 
 ---
 

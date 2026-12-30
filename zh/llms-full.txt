@@ -45,19 +45,27 @@ Source: https://help.screenstaring.com/zh/docs/itsgot/adding-labels/
 大多数 Shopify 用户推荐使用 Shopify 模版编辑器来添加营养成分标签。
 
 - [Shopify 模版编辑器](https://help.screenstaring.com/zh/docs/itsgot/adding-labels/shopify/theme-editor)
-- [“添加到产品描述”按钮](https://help.screenstaring.com/zh/docs/itsgot/adding-labels/directly-from-app)
+- [添加到描述按钮](https://help.screenstaring.com/zh/docs/itsgot/adding-labels/directly-from-app)
+- [复制并粘贴标签嵌入代码](https://help.screenstaring.com/zh/docs/itsgot/adding-labels/embed-code)
+- [通过向您的主题添加我们的 Liquid 代码片段自动显示](https://help.screenstaring.com/zh/docs/itsgot/adding-labels/shopify/liquid-snippet)
 
-## 标签嵌入代码
+## Tiendanube/Nuvemshop
+
+- [预定义主题位置](https://help.screenstaring.com/zh/docs/itsgot/adding-labels/tiendanube-nuvemshop/use-a-predefined-location)
+- [添加到描述按钮](https://help.screenstaring.com/zh/docs/itsgot/adding-labels/directly-from-app)
+- [复制并粘贴标签嵌入代码](https://help.screenstaring.com/zh/docs/itsgot/adding-labels/embed-code)
+
+## 复制并粘贴标签嵌入代码
 
 嵌入代码可用于在任意位置显示产品标签。
 
-- [标签嵌入代码](https://help.screenstaring.com/zh/docs/itsgot/adding-labels/embed-code)
+- [复制并粘贴标签嵌入代码](https://help.screenstaring.com/zh/docs/itsgot/adding-labels/embed-code)
 
 您也可以使用 [Combine API](https://help.screenstaring.com/zh/docs/itsgot/combine-api)。
 
 ---
 
-## “添加到产品描述”按钮
+## 添加到描述按钮
 
 Source: https://help.screenstaring.com/zh/docs/itsgot/adding-labels/directly-from-app
 
@@ -79,13 +87,34 @@ Source: https://help.screenstaring.com/zh/docs/itsgot/adding-labels/directly-fro
 
 标签随即会被插入到您的产品描述中。标签最多可能需要 1 分钟才会显示在产品页面上。
 
-在 Shopify 后台编辑产品描述时，请注意不要误删标签的嵌入代码。
+在商店后台编辑产品描述时，请注意不要误删标签的嵌入代码。
 
 您也可以在[批量导入产品](https://help.screenstaring.com/zh/docs/itsgot/importing-products)时将标签添加到产品描述中。
 
+## 使用自定义位置
+
+自定义位置使用 CSS 或 XPath 选择器在产品描述 HTML 中查找元素，并**使用标签的嵌入代码替换该元素的内容**。
+
+例如，如果您的产品描述使用选项卡或手风琴，并包含用于显示营养成分的专用面板：
+
+```html
+<div class="tabs">
+  <div id="description">
+    <p>产品详情...</p>
+  </div>
+  <div id="nutrition-facts"></div>
+</div>
+```
+
+将自定义位置设置为 `#nutrition-facts`（CSS 选择器）。点击添加后，标签的嵌入代码将放置在 `...` 内，而描述的其余部分保持不变。
+
+如果您更喜欢 XPath，等效的选择器为 `//div[@id='nutrition-facts']`。
+
+由于匹配元素的内容会被替换，请确保您的选择器指向空的占位符元素或您希望覆盖其内容的元素。如果选择器无效或在描述中未匹配到任何元素，则不会添加标签。
+
 ---
 
-## 标签嵌入代码
+## 复制并粘贴标签嵌入代码
 
 Source: https://help.screenstaring.com/zh/docs/itsgot/adding-labels/embed-code/
 
@@ -163,8 +192,29 @@ Source: https://help.screenstaring.com/zh/docs/itsgot/adding-labels/shopify/them
 
 如果您希望将标签添加到产品模版以外的区域，或网站上的其他任意位置，请尝试以下方法之一：
 
+- [添加到描述按钮](https://help.screenstaring.com/zh/docs/itsgot/adding-labels/directly-from-app)
 - [Liquid 代码片段](https://help.screenstaring.com/zh/docs/itsgot/adding-labels/shopify/liquid-snippet)
 - [标签嵌入代码](https://help.screenstaring.com/zh/docs/itsgot/adding-labels/embed-code)
+
+---
+
+## 添加到描述按钮
+
+Source: https://help.screenstaring.com/zh/docs/itsgot/adding-labels/shopify/directly-from-app
+
+您可以直接从应用中将营养成分标签插入到产品描述的顶部、底部或自定义位置。
+
+有关完整说明，请参阅[添加到描述按钮](https://help.screenstaring.com/zh/docs/itsgot/adding-labels/directly-from-app)。
+
+---
+
+## 复制并粘贴标签嵌入代码
+
+Source: https://help.screenstaring.com/zh/docs/itsgot/adding-labels/shopify/embed-code
+
+您可以复制标签的 HTML 嵌入代码，并将其粘贴到任何页面、博客文章、产品系列或产品描述中，以便在所需位置显示标签。
+
+有关完整说明，请参阅[复制并粘贴标签嵌入代码](https://help.screenstaring.com/zh/docs/itsgot/adding-labels/embed-code)。
 
 ---
 
@@ -219,6 +269,50 @@ Source: https://help.screenstaring.com/zh/docs/itsgot/adding-labels/shopify/liqu
 1. 点击 保存
 
 完成设置后，现有及今后新增的标签都将自动显示在产品页面上。
+
+---
+
+## 预定义主题位置
+
+Source: https://help.screenstaring.com/zh/docs/itsgot/adding-labels/tiendanube-nuvemshop/use-a-predefined-location
+
+Tiendanube/Nuvemshop 在商店的产品页面上使用称为*插槽*（slot）的预定义位置，应用无需编辑主题代码即可在这些位置自动显示内容。特定插槽是否可用取决于您商店的主题。
+
+- **直观的名称**：大多数插槽名称都会描述其相对于页面上现有元素的位置（例如，在产品描述或“加入购物车”按钮等部分*之前*或*之后*）。
+- **主题支持**：哪些插槽可用以及它们的确切渲染位置可能因主题而异。如果您的主题不支持所选插槽，标签将不会显示在该位置。
+
+## 选择插槽
+
+标签的放置位置通过选择预定义插槽来控制，这决定了标签在商店产品页面上的显示位置。您可以在账户设置页面的*标签*选项卡中，在*在此处插入产品标签*字段下选择默认插槽。
+
+如果下拉菜单中的某个插槽名称不太清楚，请尝试选择它并预览产品页面以确认其位置。如需帮助，您可以随时联系支持团队。
+
+## 其他位置
+
+如果可用插槽中没有适合您显示标签的位置，您还可以使用：
+
+- [添加到描述按钮](https://help.screenstaring.com/zh/docs/itsgot/adding-labels/directly-from-app)
+- [复制并粘贴标签嵌入代码](https://help.screenstaring.com/zh/docs/itsgot/adding-labels/embed-code)以手动将标签插入到所需位置
+
+---
+
+## 添加到描述按钮
+
+Source: https://help.screenstaring.com/zh/docs/itsgot/adding-labels/tiendanube-nuvemshop/directly-from-app
+
+您可以直接从应用中将营养成分标签插入到产品描述的顶部、底部或自定义位置。
+
+有关完整说明，请参阅[添加到描述按钮](https://help.screenstaring.com/zh/docs/itsgot/adding-labels/directly-from-app)。
+
+---
+
+## 复制并粘贴标签嵌入代码
+
+Source: https://help.screenstaring.com/zh/docs/itsgot/adding-labels/tiendanube-nuvemshop/embed-code
+
+您可以复制标签的 HTML 嵌入代码，并将其粘贴到任何产品描述或页面中，以便在所需位置显示标签。
+
+有关完整说明，请参阅[复制并粘贴标签嵌入代码](https://help.screenstaring.com/zh/docs/itsgot/adding-labels/embed-code)。
 
 ---
 

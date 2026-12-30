@@ -46,19 +46,27 @@ Shopify kullanıyorsanız [Nutrition Facts Shopify Uygulamamızı](https://apps.
 Shopify kullanıcılarının büyük çoğunluğu besin değerleri etiketlerini eklemek için Shopify tema düzenleyiciyi kullanmalıdır.
 
 - [Shopify Tema Düzenleyici](https://help.screenstaring.com/tr/docs/itsgot/adding-labels/shopify/theme-editor)
-- [Ürün Açıklamasına Ekle düğmesi](https://help.screenstaring.com/tr/docs/itsgot/adding-labels/directly-from-app)
+- [Açıklamaya Ekle Düğmesi](https://help.screenstaring.com/tr/docs/itsgot/adding-labels/directly-from-app)
+- [Etiket Yerleştirme Kodunu Kopyala ve Yapıştır](https://help.screenstaring.com/tr/docs/itsgot/adding-labels/embed-code)
+- [Temanıza Liquid Kod Parçacığımızı Ekleyerek Otomatik Olarak](https://help.screenstaring.com/tr/docs/itsgot/adding-labels/shopify/liquid-snippet)
 
-## Etiket Yerleştirme Kodu
+## Tiendanube/Nuvemshop
+
+- [Önceden Tanımlanmış Tema Konumu](https://help.screenstaring.com/tr/docs/itsgot/adding-labels/tiendanube-nuvemshop/use-a-predefined-location)
+- [Açıklamaya Ekle Düğmesi](https://help.screenstaring.com/tr/docs/itsgot/adding-labels/directly-from-app)
+- [Etiket Yerleştirme Kodunu Kopyala ve Yapıştır](https://help.screenstaring.com/tr/docs/itsgot/adding-labels/embed-code)
+
+## Etiket Yerleştirme Kodunu Kopyala ve Yapıştır
 
 Yerleştirme kodu, bir ürünün etiketinin istediğiniz her yerde görünmesini sağlamak için kullanılabilir.
 
-- [Etiket Yerleştirme Kodu](https://help.screenstaring.com/tr/docs/itsgot/adding-labels/embed-code)
+- [Etiket Yerleştirme Kodunu Kopyala ve Yapıştır](https://help.screenstaring.com/tr/docs/itsgot/adding-labels/embed-code)
 
 Ayrıca [Combine API](https://help.screenstaring.com/tr/docs/itsgot/combine-api) özelliğini de kullanabilirsiniz.
 
 ---
 
-## Ürün Açıklamasına Ekle Düğmesi
+## Açıklamaya Ekle Düğmesi
 
 Source: https://help.screenstaring.com/tr/docs/itsgot/adding-labels/directly-from-app
 
@@ -81,13 +89,34 @@ eklenmesini istediğinizde kullanılır (daha fazla bilgi için aşağıdaki tal
 
 Etiket ürün açıklamanıza eklenecektir. Etiketin ürün sayfasında görünmesi 1 dakikaya kadar sürebilir.
 
-Shopify yöneticisinde ürün açıklamasını düzenlerken etiketin yerleştirme kodunu silmemeye dikkat edin
+Mağazanızın yöneticisinde ürün açıklamasını düzenlerken etiketin yerleştirme kodunu silmemeye dikkat edin
 
 [Ürünleri toplu olarak içe aktarırken](https://help.screenstaring.com/tr/docs/itsgot/importing-products) de etiketleri ürün açıklamalarınıza ekleyebilirsiniz.
 
+## Özel Konum Kullanma
+
+Özel konum, ürün açıklamanızın HTML kodu içinde bir öğeyi bulmak için CSS veya XPath seçici kullanır ve **o öğenin içeriğini etiketin yerleştirme koduyla değiştirir**.
+
+Örneğin, ürün açıklamanız besin değerleri için ayrılmış bir panele sahip sekmeler veya bir akordeon kullanıyorsa:
+
+```html
+<div class="tabs">
+  <div id="description">
+    <p>Ürün detayları...</p>
+  </div>
+  <div id="nutrition-facts"></div>
+</div>
+```
+
+Özel konumu `#nutrition-facts` (bir CSS seçici) olarak ayarlayın. Ekle düğmesine tıkladığınızda, etiketin yerleştirme kodu `...` içine yerleştirilir ve açıklamanızın geri kalanı değişmeden kalır.
+
+XPath tercih ederseniz eşdeğer seçici `//div[@id='nutrition-facts']` olur.
+
+Eşleşen öğenin içeriği değiştirildiği için seçicinizin boş bir yer tutucu öğeyi veya içeriğinin üzerine yazılmasını istediğiniz bir öğeyi işaret ettiğinden emin olun. Seçici geçersizse veya açıklamada hiçbir öğeyle eşleşmiyorsa etiket eklenmez.
+
 ---
 
-## Etiket Yerleştirme Kodu
+## Etiket Yerleştirme Kodunu Kopyala ve Yapıştır
 
 Source: https://help.screenstaring.com/tr/docs/itsgot/adding-labels/embed-code/
 
@@ -175,8 +204,29 @@ Bu yöntem yalnızca hedef bölüm veya blok dinamik kaynakları destekliyorsa �
 
 Etiketleri ürün şablonunun dışındaki bir konuma veya sitenizin başka herhangi bir yerine eklemek isterseniz aşağıdakilerden birini deneyin:
 
+- [Açıklamaya Ekle Düğmesi](https://help.screenstaring.com/tr/docs/itsgot/adding-labels/directly-from-app)
 - [Liquid kod parçacığı](https://help.screenstaring.com/tr/docs/itsgot/adding-labels/shopify/liquid-snippet)
 - [Etiket yerleştirme kodu](https://help.screenstaring.com/tr/docs/itsgot/adding-labels/embed-code)
+
+---
+
+## Açıklamaya Ekle Düğmesi
+
+Source: https://help.screenstaring.com/tr/docs/itsgot/adding-labels/shopify/directly-from-app
+
+Doğrudan uygulamadan bir ürünün açıklamasının üstüne, altına veya özel bir konumuna besin değeri etiketi ekleyebilirsiniz.
+
+Tam talimatlar için [Açıklamaya Ekle Düğmesi](https://help.screenstaring.com/tr/docs/itsgot/adding-labels/directly-from-app) sayfasına bakın.
+
+---
+
+## Etiket Yerleştirme Kodunu Kopyala ve Yapıştır
+
+Source: https://help.screenstaring.com/tr/docs/itsgot/adding-labels/shopify/embed-code
+
+Bir etiketin HTML yerleştirme kodunu kopyalayıp istediğiniz yerde göstermek için herhangi bir sayfaya, blog yazısına, koleksiyona veya ürün açıklamasına yapıştırabilirsiniz.
+
+Tam talimatlar için [Etiket Yerleştirme Kodunu Kopyala ve Yapıştır](https://help.screenstaring.com/tr/docs/itsgot/adding-labels/embed-code) sayfasına bakın.
 
 ---
 
@@ -233,6 +283,50 @@ konumda oluşturmaktır. Bu işlem Shopify yöneticisindeki tema özelleştirme 
 1. Kaydet düğmesine tıklayın
 
 Artık mevcut ve gelecekteki etiketler ürün sayfasında otomatik olarak görünecektir.
+
+---
+
+## Önceden Tanımlanmış Tema Konumu
+
+Source: https://help.screenstaring.com/tr/docs/itsgot/adding-labels/tiendanube-nuvemshop/use-a-predefined-location
+
+Tiendanube/Nuvemshop, mağazanızın ürün sayfasında uygulamaların tema kodunu düzenlemeden otomatik olarak içerik gösterebileceği *yuva* (slot) adı verilen önceden tanımlanmış konumlar kullanır. Belirli bir yuvanın kullanılabilirliği mağazanızın temasına bağlıdır.
+
+- **Açıklayıcı adlar**: Çoğu yuva adı, sayfadaki mevcut bir öğeye göre konumunu tanımlar (örneğin, ürün açıklaması veya sepete ekle düğmesi gibi bir bölümün *öncesi* veya *sonrası*).
+- **Tema desteği**: Hangi yuvaların kullanılabildiği ve tam olarak nerede görüntülendikleri temanıza göre değişebilir. Seçilen bir yuva temanız tarafından desteklenmiyorsa etiket o konumda görünmez.
+
+## Bir Yuva Seçme
+
+Etiket yerleşimi, etiketin mağazanızın ürün sayfasında nerede gösterileceğini belirleyen önceden tanımlanmış bir yuva seçilerek kontrol edilir. Varsayılan yuvayı, hesap ayarları sayfanızdaki *Etiket* sekmesinde yer alan *Ürün Etiketlerini Buraya Ekle* alanından seçebilirsiniz.
+
+Açılır listedeki belirli bir yuva adı net değilse, seçip bir ürün sayfasını önizleyerek yerleşimini doğrulamayı deneyin. Yardıma ihtiyacınız olursa her zaman destek ekibiyle iletişime geçebilirsiniz.
+
+## Diğer Konumlar
+
+Kullanılabilir yuvalardan hiçbiri etiketinizin görünmesini istediğiniz yerle eşleşmiyorsa şunları da kullanabilirsiniz:
+
+- [Açıklamaya Ekle Düğmesi](https://help.screenstaring.com/tr/docs/itsgot/adding-labels/directly-from-app)
+- Etiketi istediğiniz konuma manuel olarak yerleştirmek için [Etiket Yerleştirme Kodunu Kopyala ve Yapıştır](https://help.screenstaring.com/tr/docs/itsgot/adding-labels/embed-code)
+
+---
+
+## Açıklamaya Ekle Düğmesi
+
+Source: https://help.screenstaring.com/tr/docs/itsgot/adding-labels/tiendanube-nuvemshop/directly-from-app
+
+Doğrudan uygulamadan bir ürünün açıklamasının üstüne, altına veya özel bir konumuna besin değeri etiketi ekleyebilirsiniz.
+
+Tam talimatlar için [Açıklamaya Ekle Düğmesi](https://help.screenstaring.com/tr/docs/itsgot/adding-labels/directly-from-app) sayfasına bakın.
+
+---
+
+## Etiket Yerleştirme Kodunu Kopyala ve Yapıştır
+
+Source: https://help.screenstaring.com/tr/docs/itsgot/adding-labels/tiendanube-nuvemshop/embed-code
+
+Bir etiketin HTML yerleştirme kodunu kopyalayıp istediğiniz yerde göstermek için herhangi bir ürün açıklamasına veya sayfaya yapıştırabilirsiniz.
+
+Tam talimatlar için [Etiket Yerleştirme Kodunu Kopyala ve Yapıştır](https://help.screenstaring.com/tr/docs/itsgot/adding-labels/embed-code) sayfasına bakın.
 
 ---
 

@@ -45,18 +45,26 @@ Wenn Sie Shopify verwenden, installieren Sie unsere [Nutrition Facts Shopify App
 Die meisten Shopify-Nutzer sollten den Shopify-Theme-Editor verwenden, um die Nährwertetiketten hinzuzufügen.
 
 - [Shopify-Theme-Editor](https://help.screenstaring.com/de/docs/itsgot/adding-labels/shopify/theme-editor)
-- [Schaltfläche „Zur Produktbeschreibung hinzufügen“](https://help.screenstaring.com/de/docs/itsgot/adding-labels/directly-from-app)
+- [Schaltfläche Zur Beschreibung hinzufügen](https://help.screenstaring.com/de/docs/itsgot/adding-labels/directly-from-app)
+- [Etiketten-Einbettungscode kopieren und einfügen](https://help.screenstaring.com/de/docs/itsgot/adding-labels/embed-code)
+- [Automatisch durch Hinzufügen unseres Liquid-Snippets zu Ihrem Theme](https://help.screenstaring.com/de/docs/itsgot/adding-labels/shopify/liquid-snippet)
 
-## Etiketten-Einbettungscode
+## Tiendanube/Nuvemshop
+
+- [Vordefinierte Theme-Position](https://help.screenstaring.com/de/docs/itsgot/adding-labels/tiendanube-nuvemshop/use-a-predefined-location)
+- [Schaltfläche Zur Beschreibung hinzufügen](https://help.screenstaring.com/de/docs/itsgot/adding-labels/directly-from-app)
+- [Etiketten-Einbettungscode kopieren und einfügen](https://help.screenstaring.com/de/docs/itsgot/adding-labels/embed-code)
+
+## Etiketten-Einbettungscode kopieren und einfügen
 
 Der Einbettungscode kann verwendet werden, um das Etikett eines Produkts an einer beliebigen Stelle anzuzeigen.
 
-- [Etiketten-Einbettungscode](https://help.screenstaring.com/de/docs/itsgot/adding-labels/embed-code)
+- [Etiketten-Einbettungscode kopieren und einfügen](https://help.screenstaring.com/de/docs/itsgot/adding-labels/embed-code)
 Sie können außerdem die [Combine API](https://help.screenstaring.com/de/docs/itsgot/combine-api) verwenden.
 
 ---
 
-## Schaltfläche „Zur Produktbeschreibung hinzufügen“
+## Schaltfläche Zur Beschreibung hinzufügen
 
 Source: https://help.screenstaring.com/de/docs/itsgot/adding-labels/directly-from-app
 
@@ -78,13 +86,34 @@ So fügen Sie ein Etikett zur Produktbeschreibung hinzu:
 
 Das Etikett wird in die Beschreibung Ihres Produkts eingefügt. Es kann bis zu einer Minute dauern, bis das Etikett auf der Produktseite erscheint.
 
-Achten Sie beim Bearbeiten der Produktbeschreibung im Shopify-Adminbereich darauf, den Einbettungscode des Etiketts nicht versehentlich zu entfernen
+Achten Sie beim Bearbeiten der Produktbeschreibung im Adminbereich Ihres Shops darauf, den Einbettungscode des Etiketts nicht versehentlich zu entfernen
 
 Sie können Etiketten auch dann zu Ihren Produktbeschreibungen hinzufügen, wenn Sie [Produkte gesammelt importieren](https://help.screenstaring.com/de/docs/itsgot/importing-products).
 
+## Eine benutzerdefinierte Position verwenden
+
+Eine benutzerdefinierte Position verwendet einen CSS- oder XPath-Selektor, um ein Element im HTML der Produktbeschreibung zu finden, und **ersetzt den Inhalt dieses Elements** durch den Einbettungscode des Etiketts.
+
+Wenn Ihre Produktbeschreibung beispielsweise Tabs oder ein Akkordeon mit einem eigenen Bereich für Nährwertangaben verwendet:
+
+```html
+<div class="tabs">
+  <div id="description">
+    <p>Produktdetails...</p>
+  </div>
+  <div id="nutrition-facts"></div>
+</div>
+```
+
+Setzen Sie die benutzerdefinierte Position auf `#nutrition-facts` (einen CSS-Selektor). Wenn Sie auf Hinzufügen klicken, wird der Einbettungscode des Etiketts in `...` eingefügt, während der Rest Ihrer Beschreibung unverändert bleibt.
+
+Wenn Sie XPath bevorzugen, lautet der entsprechende Selektor `//div[@id='nutrition-facts']`.
+
+Da der Inhalt des gefundenen Elements ersetzt wird, stellen Sie sicher, dass Ihr Selektor auf ein leeres Platzhalterelement oder ein Element verweist, dessen Inhalt überschrieben werden soll. Wenn der Selektor ungültig ist oder in der Beschreibung nichts findet, wird das Etikett nicht hinzugefügt.
+
 ---
 
-## Etiketten-Einbettungscode
+## Etiketten-Einbettungscode kopieren und einfügen
 
 Source: https://help.screenstaring.com/de/docs/itsgot/adding-labels/embed-code/
 
@@ -167,8 +196,29 @@ Produktetiketten werden nun auf Ihrer Website angezeigt.
 
 Wenn Sie Etiketten an einer Stelle außerhalb der Produktvorlage oder an einem beliebigen anderen Ort auf Ihrer Website hinzufügen möchten, nutzen Sie eine der folgenden Möglichkeiten:
 
+- [Schaltfläche Zur Beschreibung hinzufügen](https://help.screenstaring.com/de/docs/itsgot/adding-labels/directly-from-app)
 - [Liquid-Snippet](https://help.screenstaring.com/de/docs/itsgot/adding-labels/shopify/liquid-snippet)
 - [Etiketten-Einbettungscode](https://help.screenstaring.com/de/docs/itsgot/adding-labels/embed-code)
+
+---
+
+## Schaltfläche Zur Beschreibung hinzufügen
+
+Source: https://help.screenstaring.com/de/docs/itsgot/adding-labels/shopify/directly-from-app
+
+Sie können ein Nährwertetikett direkt aus der App oben, unten oder an einer benutzerdefinierten Stelle in einer Produktbeschreibung einfügen.
+
+Vollständige Anweisungen finden Sie unter [Schaltfläche Zur Beschreibung hinzufügen](https://help.screenstaring.com/de/docs/itsgot/adding-labels/directly-from-app).
+
+---
+
+## Etiketten-Einbettungscode kopieren und einfügen
+
+Source: https://help.screenstaring.com/de/docs/itsgot/adding-labels/shopify/embed-code
+
+Sie können den HTML-Einbettungscode eines Etiketts kopieren und in eine beliebige Seite, einen Blogbeitrag, eine Kollektion oder eine Produktbeschreibung einfügen, um das Etikett genau dort anzuzeigen, wo Sie es wünschen.
+
+Vollständige Anweisungen finden Sie unter [Etiketten-Einbettungscode kopieren und einfügen](https://help.screenstaring.com/de/docs/itsgot/adding-labels/embed-code).
 
 ---
 
@@ -223,6 +273,50 @@ Nachdem Sie [unser Snippet zu Ihrem Theme hinzugefügt](#adding-labels-liquid-sn
 1. Klicken Sie auf Speichern
 
 Nun werden aktuelle und zukünftige Etiketten automatisch auf der Produktseite angezeigt.
+
+---
+
+## Vordefinierte Theme-Position
+
+Source: https://help.screenstaring.com/de/docs/itsgot/adding-labels/tiendanube-nuvemshop/use-a-predefined-location
+
+Tiendanube/Nuvemshop verwendet vordefinierte Positionen, sogenannte *Slots*, auf der Produktseite Ihres Shops, an denen Apps Inhalte automatisch anzeigen können, ohne den Theme-Code zu bearbeiten. Die Verfügbarkeit eines bestimmten Slots hängt vom Theme Ihres Shops ab.
+
+- **Selbsterklärende Namen**: Die meisten Slot-Namen beschreiben ihre Position relativ zu einem vorhandenen Element auf der Seite (zum Beispiel *vor* oder *nach* einem Abschnitt wie der Produktbeschreibung oder der Schaltfläche „In den Warenkorb").
+- **Theme-Unterstützung**: Welche Slots verfügbar sind und wo genau sie gerendert werden, kann je nach Theme variieren. Wenn ein ausgewählter Slot von Ihrem Theme nicht unterstützt wird, erscheint das Etikett an dieser Stelle nicht.
+
+## Einen Slot auswählen
+
+Die Platzierung des Etiketts wird durch die Auswahl eines vordefinierten Slots gesteuert, der bestimmt, wo das Etikett auf der Produktseite Ihres Shops angezeigt wird. Sie können den Standard-Slot auf der Registerkarte *Etikett* Ihrer Kontoeinstellungen im Feld *Produktetiketten hier einfügen* auswählen.
+
+Wenn ein Slot-Name in Ihrem Dropdown-Menü unklar ist, wählen Sie ihn einfach aus und sehen Sie sich eine Produktseite in der Vorschau an, um die Platzierung zu überprüfen. Bei Bedarf können Sie jederzeit den Support kontaktieren.
+
+## Andere Positionen
+
+Wenn keiner der verfügbaren Slots der gewünschten Position entspricht, können Sie auch Folgendes verwenden:
+
+- [Schaltfläche Zur Beschreibung hinzufügen](https://help.screenstaring.com/de/docs/itsgot/adding-labels/directly-from-app)
+- [Etiketten-Einbettungscode kopieren und einfügen](https://help.screenstaring.com/de/docs/itsgot/adding-labels/embed-code), um das Etikett manuell an der gewünschten Stelle einzufügen
+
+---
+
+## Schaltfläche Zur Beschreibung hinzufügen
+
+Source: https://help.screenstaring.com/de/docs/itsgot/adding-labels/tiendanube-nuvemshop/directly-from-app
+
+Sie können ein Nährwertetikett direkt aus der App oben, unten oder an einer benutzerdefinierten Stelle in einer Produktbeschreibung einfügen.
+
+Vollständige Anweisungen finden Sie unter [Schaltfläche Zur Beschreibung hinzufügen](https://help.screenstaring.com/de/docs/itsgot/adding-labels/directly-from-app).
+
+---
+
+## Etiketten-Einbettungscode kopieren und einfügen
+
+Source: https://help.screenstaring.com/de/docs/itsgot/adding-labels/tiendanube-nuvemshop/embed-code
+
+Sie können den HTML-Einbettungscode eines Etiketts kopieren und in eine beliebige Produktbeschreibung oder Seite einfügen, um das Etikett genau dort anzuzeigen, wo Sie es wünschen.
+
+Vollständige Anweisungen finden Sie unter [Etiketten-Einbettungscode kopieren und einfügen](https://help.screenstaring.com/de/docs/itsgot/adding-labels/embed-code).
 
 ---
 

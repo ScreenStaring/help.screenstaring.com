@@ -6,10 +6,15 @@
 
 - [It's Got 用户指南](https://help.screenstaring.com/zh/docs/itsgot/): 如何使用适用于 Shopify 的 It's Got Nutrition Facts 应用。
 - [向网站添加营养成分标签](https://help.screenstaring.com/zh/docs/itsgot/adding-labels/): 向 Shopify 商店添加营养成分标签、膳食补充剂成分面板及其他类型标签的方法：模版编辑器、产品描述或嵌入代码。
-- [“添加到产品描述”按钮](https://help.screenstaring.com/zh/docs/itsgot/adding-labels/directly-from-app): 通过自动插入或自定义 CSS、XPath 选择器位置，将营养成分或膳食补充剂标签添加到 Shopify 产品描述的顶部、底部或指定位置。
-- [标签嵌入代码](https://help.screenstaring.com/zh/docs/itsgot/adding-labels/embed-code/): 复制标签嵌入代码并粘贴到任意 Shopify 页面、博客文章、产品系列或产品中，在理想位置精准展示营养成分标签。
+- [添加到描述按钮](https://help.screenstaring.com/zh/docs/itsgot/adding-labels/directly-from-app): 通过自动插入或自定义 CSS、XPath 选择器位置，将营养成分或膳食补充剂标签添加到 Shopify 产品描述的顶部、底部或指定位置。
+- [复制并粘贴标签嵌入代码](https://help.screenstaring.com/zh/docs/itsgot/adding-labels/embed-code/): 复制标签嵌入代码并粘贴到任意 Shopify 页面、博客文章、产品系列或产品中，在理想位置精准展示营养成分标签。
 - [Shopify 模版编辑器](https://help.screenstaring.com/zh/docs/itsgot/adding-labels/shopify/theme-editor): 无需编写代码，即可在 Shopify 模版编辑器中通过应用分块或元字段动态源，将营养成分标签添加到产品模版中。
+- [添加到描述按钮](https://help.screenstaring.com/zh/docs/itsgot/adding-labels/shopify/directly-from-app): 使用“添加到描述”按钮将营养成分或膳食补充剂标签直接添加到产品描述中。
+- [复制并粘贴标签嵌入代码](https://help.screenstaring.com/zh/docs/itsgot/adding-labels/shopify/embed-code): 复制标签的 HTML 嵌入代码并粘贴到任何页面、博客文章、产品系列或产品描述中。
 - [通过向模版添加 Liquid 代码片段自动显示标签](https://help.screenstaring.com/zh/docs/itsgot/adding-labels/shopify/liquid-snippet): 将 It's Got 的 Liquid 代码片段添加到 Shopify 模版，并通过自定义 Liquid 分块渲染，使产品标签自动显示在产品页面上。
+- [预定义主题位置](https://help.screenstaring.com/zh/docs/itsgot/adding-labels/tiendanube-nuvemshop/use-a-predefined-location): 如何向 Tiendanube/Nuvemshop 商店添加营养成分标签、膳食补充剂面板和其他标签类型。
+- [添加到描述按钮](https://help.screenstaring.com/zh/docs/itsgot/adding-labels/tiendanube-nuvemshop/directly-from-app): 使用“添加到描述”按钮将营养成分或膳食补充剂标签直接添加到产品描述中。
+- [复制并粘贴标签嵌入代码](https://help.screenstaring.com/zh/docs/itsgot/adding-labels/tiendanube-nuvemshop/embed-code): 复制标签的 HTML 嵌入代码并粘贴到任何产品描述或页面中。
 - [设置标签宽度](https://help.screenstaring.com/zh/docs/itsgot/label-width/): 将营养成分标签宽度设为固定像素值或父元素的百分比，或者为桌面端、平板电脑和移动端展示不同的标签。
 - [固定像素值](https://help.screenstaring.com/zh/docs/itsgot/label-width/fixed-pixel-value): 将标签设为固定像素宽度（例如 400px），并作为最大宽度生效，确保在手机等小屏幕的窄栏中不会溢出。
 - [父 HTML 元素尺寸的百分比](https://help.screenstaring.com/zh/docs/itsgot/label-width/percentage-of-its-parent-html-elements-size): 将标签宽度设为父元素的百分比（例如 100%），使其随所在的模版分块或产品页面栏宽自动缩放。

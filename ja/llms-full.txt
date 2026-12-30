@@ -45,19 +45,27 @@ Shopifyをご利用の場合は、当社の [Nutrition Facts Shopifyアプリ](h
 ほとんどのShopifyユーザーには、Shopifyテーマエディタを使用して栄養成分表示ラベルを追加することをお勧めします。
 
 - [Shopifyテーマエディタ](https://help.screenstaring.com/ja/docs/itsgot/adding-labels/shopify/theme-editor)
-- [「商品説明に追加」ボタン](https://help.screenstaring.com/ja/docs/itsgot/adding-labels/directly-from-app)
+- [説明に追加ボタン](https://help.screenstaring.com/ja/docs/itsgot/adding-labels/directly-from-app)
+- [ラベル埋め込みコードをコピーして貼り付ける](https://help.screenstaring.com/ja/docs/itsgot/adding-labels/embed-code)
+- [テーマにLiquidスニペットを追加して自動的に表示する](https://help.screenstaring.com/ja/docs/itsgot/adding-labels/shopify/liquid-snippet)
 
-## ラベル埋め込みコード
+## Tiendanube/Nuvemshop
+
+- [定義済みのテーマ位置](https://help.screenstaring.com/ja/docs/itsgot/adding-labels/tiendanube-nuvemshop/use-a-predefined-location)
+- [説明に追加ボタン](https://help.screenstaring.com/ja/docs/itsgot/adding-labels/directly-from-app)
+- [ラベル埋め込みコードをコピーして貼り付ける](https://help.screenstaring.com/ja/docs/itsgot/adding-labels/embed-code)
+
+## ラベル埋め込みコードをコピーして貼り付ける
 
 埋め込みコードを使用すると、商品のラベルを任意の場所に表示できます。
 
-- [ラベル埋め込みコード](https://help.screenstaring.com/ja/docs/itsgot/adding-labels/embed-code)
+- [ラベル埋め込みコードをコピーして貼り付ける](https://help.screenstaring.com/ja/docs/itsgot/adding-labels/embed-code)
 
 また、[Combine API](https://help.screenstaring.com/ja/docs/itsgot/combine-api) を使用することもできます。
 
 ---
 
-## 「商品説明に追加」ボタン
+## 説明に追加ボタン
 
 Source: https://help.screenstaring.com/ja/docs/itsgot/adding-labels/directly-from-app
 
@@ -79,13 +87,34 @@ Source: https://help.screenstaring.com/ja/docs/itsgot/adding-labels/directly-fro
 
 ラベルが商品説明に挿入されます。商品ページにラベルが表示されるまで最大1分かかる場合があります。
 
-Shopify管理画面で商品説明を編集する際は、誤ってラベルの埋め込みコードを削除しないようご注意ください。
+ストアの管理画面で商品説明を編集する際は、誤ってラベルの埋め込みコードを削除しないようご注意ください。
 
 [商品を一括インポート](https://help.screenstaring.com/ja/docs/itsgot/importing-products)する際にも、商品説明にラベルを追加できます。
 
+## カスタム位置を使用する
+
+カスタム位置では、CSSセレクタまたはXPathセレクタを使用して商品説明HTML内の要素を検索し、**その要素の内容をラベルの埋め込みコードに置き換えます**。
+
+たとえば、商品説明にタブやアコーディオンがあり、栄養成分表示専用のパネルが用意されている場合：
+
+```html
+<div class="tabs">
+  <div id="description">
+    <p>商品の詳細...</p>
+  </div>
+  <div id="nutrition-facts"></div>
+</div>
+```
+
+カスタム位置に `#nutrition-facts`（CSSセレクタ）を設定します。追加をクリックすると、ラベルの埋め込みコードが `...` 内に配置され、説明の残りの部分は変更されません。
+
+XPathを使用する場合、同等のセレクタは `//div[@id='nutrition-facts']` です。
+
+一致した要素の内容が置き換えられるため、セレクタが空のプレースホルダー要素、または内容を上書きしてもよい要素を指していることを確認してください。セレクタが無効であるか、説明内のどの要素にも一致しない場合、ラベルは追加されません。
+
 ---
 
-## ラベル埋め込みコード
+## ラベル埋め込みコードをコピーして貼り付ける
 
 Source: https://help.screenstaring.com/ja/docs/itsgot/adding-labels/embed-code/
 
@@ -165,8 +194,29 @@ Source: https://help.screenstaring.com/ja/docs/itsgot/adding-labels/shopify/them
 
 商品テンプレート以外の場所やサイト内の他のページにラベルを追加したい場合は、以下のいずれかの方法をお試しください。
 
+- [説明に追加ボタン](https://help.screenstaring.com/ja/docs/itsgot/adding-labels/directly-from-app)
 - [Liquidスニペット](https://help.screenstaring.com/ja/docs/itsgot/adding-labels/shopify/liquid-snippet)
 - [ラベル埋め込みコード](https://help.screenstaring.com/ja/docs/itsgot/adding-labels/embed-code)
+
+---
+
+## 説明に追加ボタン
+
+Source: https://help.screenstaring.com/ja/docs/itsgot/adding-labels/shopify/directly-from-app
+
+アプリから直接、商品の説明の上部、下部、またはカスタム位置に栄養成分表示ラベルを挿入できます。
+
+詳しい手順については、[説明に追加ボタン](https://help.screenstaring.com/ja/docs/itsgot/adding-labels/directly-from-app)をご覧ください。
+
+---
+
+## ラベル埋め込みコードをコピーして貼り付ける
+
+Source: https://help.screenstaring.com/ja/docs/itsgot/adding-labels/shopify/embed-code
+
+ラベルのHTML埋め込みコードをコピーして、任意のページ、ブログ記事、コレクション、または商品の説明に貼り付けることで、好きな場所にラベルを表示できます。
+
+詳しい手順については、[ラベル埋め込みコードをコピーして貼り付ける](https://help.screenstaring.com/ja/docs/itsgot/adding-labels/embed-code)をご覧ください。
 
 ---
 
@@ -221,6 +271,50 @@ Shopifyサイトに商品ラベルを追加する最も推奨される方法は�
 1. 「保存」をクリックします
 
 これで、現在のラベルおよび今後作成するラベルが商品ページに自動的に表示されるようになります。
+
+---
+
+## 定義済みのテーマ位置
+
+Source: https://help.screenstaring.com/ja/docs/itsgot/adding-labels/tiendanube-nuvemshop/use-a-predefined-location
+
+Tiendanube/Nuvemshopでは、ストアの商品ページに*スロット*と呼ばれる定義済みの位置が用意されており、テーマコードを編集せずにアプリからコンテンツを自動的に表示できます。特定のスロットが利用できるかどうかは、ストアのテーマによって異なります。
+
+- **分かりやすい名前**: ほとんどのスロット名は、ページ上の既存要素に対する相対位置（例：商品説明やカートに追加ボタンなどのセクションの*前*や*後*）を表しています。
+- **テーマの対応状況**: 利用できるスロットや正確な表示位置は、テーマによって異なる場合があります。選択したスロットがテーマでサポートされていない場合、その場所にはラベルが表示されません。
+
+## スロットを選択する
+
+ラベルの配置は定義済みのスロットを選択することで制御され、ストアの商品ページのどこにラベルを表示するかが決まります。デフォルトのスロットは、アカウントの設定ページの *ラベル* タブにある *ここに商品ラベルを挿入* フィールドから選択できます。
+
+ドロップダウン内の特定のスロット名が分かりにくい場合は、そのスロットを選択して商品ページをプレビューし、配置を確認してみてください。サポートが必要な場合は、いつでもサポートにお問い合わせいただけます。
+
+## その他の位置
+
+利用可能なスロットの中にラベルを表示したい場所がない場合は、次の方法も利用できます。
+
+- [説明に追加ボタン](https://help.screenstaring.com/ja/docs/itsgot/adding-labels/directly-from-app)
+- 希望の場所に手動でラベルを挿入するための [ラベル埋め込みコードをコピーして貼り付ける](https://help.screenstaring.com/ja/docs/itsgot/adding-labels/embed-code)
+
+---
+
+## 説明に追加ボタン
+
+Source: https://help.screenstaring.com/ja/docs/itsgot/adding-labels/tiendanube-nuvemshop/directly-from-app
+
+アプリから直接、商品の説明の上部、下部、またはカスタム位置に栄養成分表示ラベルを挿入できます。
+
+詳しい手順については、[説明に追加ボタン](https://help.screenstaring.com/ja/docs/itsgot/adding-labels/directly-from-app)をご覧ください。
+
+---
+
+## ラベル埋め込みコードをコピーして貼り付ける
+
+Source: https://help.screenstaring.com/ja/docs/itsgot/adding-labels/tiendanube-nuvemshop/embed-code
+
+ラベルのHTML埋め込みコードをコピーして、任意の商品の説明やページに貼り付けることで、好きな場所にラベルを表示できます。
+
+詳しい手順については、[ラベル埋め込みコードをコピーして貼り付ける](https://help.screenstaring.com/ja/docs/itsgot/adding-labels/embed-code)をご覧ください。
 
 ---
 

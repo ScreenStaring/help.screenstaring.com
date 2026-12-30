@@ -46,18 +46,26 @@ Se utiliza a Shopify, instale a nossa [aplicação Nutrition Facts para a Shopif
 A maioria dos utilizadores da Shopify deve utilizar o editor de temas da Shopify para adicionar os rótulos nutricionais.
 
 - [Editor de Temas da Shopify](https://help.screenstaring.com/pt-PT/docs/itsgot/adding-labels/shopify/theme-editor)
-- [Botão Adicionar à descrição do produto](https://help.screenstaring.com/pt-PT/docs/itsgot/adding-labels/directly-from-app)
+- [Botão Adicionar à Descrição](https://help.screenstaring.com/pt-PT/docs/itsgot/adding-labels/directly-from-app)
+- [Copiar e Colar o Código de Incorporação do Rótulo](https://help.screenstaring.com/pt-PT/docs/itsgot/adding-labels/embed-code)
+- [Automaticamente ao Adicionar o Nosso Snippet Liquid ao Seu Tema](https://help.screenstaring.com/pt-PT/docs/itsgot/adding-labels/shopify/liquid-snippet)
 
-## Código de Incorporação do Rótulo
+## Nuvemshop
+
+- [Local Predefinido no Tema](https://help.screenstaring.com/pt-PT/docs/itsgot/adding-labels/tiendanube-nuvemshop/use-a-predefined-location)
+- [Botão Adicionar à Descrição](https://help.screenstaring.com/pt-PT/docs/itsgot/adding-labels/directly-from-app)
+- [Copiar e Colar o Código de Incorporação do Rótulo](https://help.screenstaring.com/pt-PT/docs/itsgot/adding-labels/embed-code)
+
+## Copiar e Colar o Código de Incorporação do Rótulo
 
 O código de incorporação pode ser utilizado para fazer com que o rótulo de um produto seja apresentado em qualquer lugar.
 
-- [Código de Incorporação do Rótulo](https://help.screenstaring.com/pt-PT/docs/itsgot/adding-labels/embed-code)
+- [Copiar e Colar o Código de Incorporação do Rótulo](https://help.screenstaring.com/pt-PT/docs/itsgot/adding-labels/embed-code)
 Também pode utilizar a [API Combine](https://help.screenstaring.com/pt-PT/docs/itsgot/combine-api).
 
 ---
 
-## Botão Adicionar à Descrição do Produto
+## Botão Adicionar à Descrição
 
 Source: https://help.screenstaring.com/pt-PT/docs/itsgot/adding-labels/directly-from-app
 
@@ -80,13 +88,34 @@ Para adicionar um rótulo à descrição do produto:
 
 O rótulo será inserido na descrição do seu produto. Pode demorar até 1 minuto para que o rótulo seja apresentado na página do produto.
 
-Tenha o cuidado de não remover o código de incorporação do rótulo ao editar a descrição do produto no Admin da Shopify
+Tenha o cuidado de não remover o código de incorporação do rótulo ao editar a descrição do produto no admin da sua loja
 
 Também pode adicionar rótulos às descrições dos seus produtos ao [importar produtos em massa](https://help.screenstaring.com/pt-PT/docs/itsgot/importing-products).
 
+## Utilizar um Local Personalizado
+
+Um local personalizado utiliza um seletor CSS ou XPath para encontrar um elemento dentro do HTML da descrição do produto e **substitui o conteúdo desse elemento** pelo código de incorporação do rótulo.
+
+Por exemplo, se a descrição do seu produto utilizar separadores ou um acordeão com um painel dedicado à informação nutricional:
+
+```html
+<div class="tabs">
+  <div id="description">
+    <p>Detalhes do produto...</p>
+  </div>
+  <div id="nutrition-facts"></div>
+</div>
+```
+
+Defina o local personalizado como `#nutrition-facts` (um seletor CSS). Ao clicar em Adicionar, o código de incorporação do rótulo é colocado dentro de `...`, deixando o restante da descrição inalterado.
+
+Se preferir XPath, o seletor equivalente é `//div[@id='nutrition-facts']`.
+
+Como o conteúdo do elemento correspondente é substituído, certifique-se de que o seu seletor aponta para um elemento marcador de posição vazio ou cujo conteúdo pretende substituir. Se o seletor for inválido ou não corresponder a nada na descrição, o rótulo não será adicionado.
+
 ---
 
-## Código de Incorporação do Rótulo
+## Copiar e Colar o Código de Incorporação do Rótulo
 
 Source: https://help.screenstaring.com/pt-PT/docs/itsgot/adding-labels/embed-code/
 
@@ -174,8 +203,29 @@ Os rótulos dos produtos serão agora apresentados no seu site.
 
 Se pretender adicionar rótulos a uma localização fora do modelo de produto ou em qualquer outro ponto do seu site, tente uma das seguintes opções:
 
+- [Botão Adicionar à Descrição](https://help.screenstaring.com/pt-PT/docs/itsgot/adding-labels/directly-from-app)
 - [Snippet Liquid](https://help.screenstaring.com/pt-PT/docs/itsgot/adding-labels/shopify/liquid-snippet)
 - [Código de incorporação do rótulo](https://help.screenstaring.com/pt-PT/docs/itsgot/adding-labels/embed-code)
+
+---
+
+## Botão Adicionar à Descrição
+
+Source: https://help.screenstaring.com/pt-PT/docs/itsgot/adding-labels/shopify/directly-from-app
+
+Pode inserir um rótulo nutricional no topo, na parte inferior ou num local personalizado dentro da descrição de um produto diretamente a partir da aplicação.
+
+Consulte [Botão Adicionar à Descrição](https://help.screenstaring.com/pt-PT/docs/itsgot/adding-labels/directly-from-app) para obter as instruções completas.
+
+---
+
+## Copiar e Colar o Código de Incorporação do Rótulo
+
+Source: https://help.screenstaring.com/pt-PT/docs/itsgot/adding-labels/shopify/embed-code
+
+Pode copiar o código de incorporação HTML de um rótulo e colá-lo em qualquer página, publicação de blog, coleção ou descrição de produto para apresentar o rótulo onde desejar.
+
+Consulte [Copiar e Colar o Código de Incorporação do Rótulo](https://help.screenstaring.com/pt-PT/docs/itsgot/adding-labels/embed-code) para obter as instruções completas.
 
 ---
 
@@ -232,6 +282,50 @@ na localização onde pretende que o rótulo seja apresentado. Pode fazê-lo no 
 1. Clique em Guardar
 
 Os rótulos atuais e futuros serão agora apresentados automaticamente na página de produtos.
+
+---
+
+## Local Predefinido no Tema
+
+Source: https://help.screenstaring.com/pt-PT/docs/itsgot/adding-labels/tiendanube-nuvemshop/use-a-predefined-location
+
+A Nuvemshop utiliza locais predefinidos conhecidos como *slots* na página do produto da sua loja onde as aplicações podem apresentar conteúdo automaticamente sem editar o código do tema. A disponibilidade de um determinado slot depende do tema da sua loja.
+
+- **Nomes autoexplicativos**: A maioria dos nomes de slots descreve a sua localização em relação a um elemento existente na página (por exemplo, *antes* ou *depois* de uma secção como a descrição do produto ou o botão de adicionar ao carrinho).
+- **Suporte do tema**: Os slots disponíveis e o local exato onde são apresentados podem variar consoante o seu tema. Se o slot selecionado não for suportado pelo seu tema, o rótulo não aparecerá nesse local.
+
+## Selecionar um Slot
+
+O posicionamento do rótulo é controlado pela seleção de um slot predefinido, que determina onde o rótulo é apresentado na página do produto da sua loja. Pode selecionar o slot predefinido no separador *Rótulo* da página de definições da sua conta, no campo *Inserir Rótulos de Produto Aqui*.
+
+Se o nome de um slot na lista pendente não for claro, experimente selecioná-lo e pré-visualizar uma página de produto para confirmar o posicionamento. Pode sempre contactar o suporte se precisar de ajuda.
+
+## Outros Locais
+
+Se nenhum dos slots disponíveis corresponder ao local onde pretende apresentar o rótulo, também pode utilizar:
+
+- [Botão Adicionar à Descrição](https://help.screenstaring.com/pt-PT/docs/itsgot/adding-labels/directly-from-app)
+- [Copiar e Colar o Código de Incorporação do Rótulo](https://help.screenstaring.com/pt-PT/docs/itsgot/adding-labels/embed-code) para inserir manualmente o rótulo no local pretendido
+
+---
+
+## Botão Adicionar à Descrição
+
+Source: https://help.screenstaring.com/pt-PT/docs/itsgot/adding-labels/tiendanube-nuvemshop/directly-from-app
+
+Pode inserir um rótulo nutricional no topo, na parte inferior ou num local personalizado dentro da descrição de um produto diretamente a partir da aplicação.
+
+Consulte [Botão Adicionar à Descrição](https://help.screenstaring.com/pt-PT/docs/itsgot/adding-labels/directly-from-app) para obter as instruções completas.
+
+---
+
+## Copiar e Colar o Código de Incorporação do Rótulo
+
+Source: https://help.screenstaring.com/pt-PT/docs/itsgot/adding-labels/tiendanube-nuvemshop/embed-code
+
+Pode copiar o código de incorporação HTML de um rótulo e colá-lo em qualquer descrição de produto ou página para apresentar o rótulo onde desejar.
+
+Consulte [Copiar e Colar o Código de Incorporação do Rótulo](https://help.screenstaring.com/pt-PT/docs/itsgot/adding-labels/embed-code) para obter as instruções completas.
 
 ---
 
