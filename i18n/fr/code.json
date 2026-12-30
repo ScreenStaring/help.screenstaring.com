@@ -1,8 +1,4 @@
 {
-  "theme.DocItem.installButton": {
-    "message": "Installer maintenant",
-    "description": "Label for the app install button shown at the bottom of doc pages"
-  },
   "productExpirationDates.snippetGenerator.integration": {
     "message": "Intégration",
     "description": "Label for the integration select of the expiration data snippet generator"

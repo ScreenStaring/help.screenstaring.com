@@ -1,8 +1,4 @@
 {
-  "theme.DocItem.installButton": {
-    "message": "Jetzt installieren",
-    "description": "Label for the app install button shown at the bottom of doc pages"
-  },
   "productExpirationDates.snippetGenerator.notificationsNote": {
     "message": "Dieses Snippet ist für die Vorlage der Versandbestätigung"
   },

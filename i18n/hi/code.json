@@ -1,8 +1,4 @@
 {
-  "theme.DocItem.installButton": {
-    "message": "अभी इंस्टॉल करें",
-    "description": "Label for the app install button shown at the bottom of doc pages"
-  },
   "productExpirationDates.snippetGenerator.notificationsNote": {
     "message": "यह कोड स्निपेट शिपिंग पुष्टि टेम्प्लेट के लिए है"
   },
