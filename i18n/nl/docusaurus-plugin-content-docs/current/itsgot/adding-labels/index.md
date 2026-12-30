@@ -14,11 +14,19 @@ Als je Shopify gebruikt, installeer dan onze [Nutrition Facts Shopify-app](https
 De meeste Shopify-gebruikers kunnen het beste de Shopify-thema-editor gebruiken om voedingswaardelabels toe te voegen.
 
 - [Shopify-thema-editor](/docs/itsgot/adding-labels/shopify/theme-editor)
-- [Knop Toevoegen aan productbeschrijving](/docs/itsgot/adding-labels/directly-from-app)
+- [Knop Toevoegen aan beschrijving](/docs/itsgot/adding-labels/directly-from-app)
+- [Insluitcode voor etiket kopiëren en plakken](/docs/itsgot/adding-labels/embed-code)
+- [Automatisch door ons Liquid-codefragment aan je thema toe te voegen](/docs/itsgot/adding-labels/shopify/liquid-snippet)
 
-## Label-insluitcode
+## Tiendanube/Nuvemshop
+
+- [Vooraf gedefinieerde themalocatie](/docs/itsgot/adding-labels/tiendanube-nuvemshop/use-a-predefined-location)
+- [Knop Toevoegen aan beschrijving](/docs/itsgot/adding-labels/directly-from-app)
+- [Insluitcode voor etiket kopiëren en plakken](/docs/itsgot/adding-labels/embed-code)
+
+## Insluitcode voor etiket kopiëren en plakken
 
 De insluitcode kan worden gebruikt om het label van een product overal te laten verschijnen.
 
-- [Label-insluitcode](/docs/itsgot/adding-labels/embed-code)
+- [Insluitcode voor etiket kopiëren en plakken](/docs/itsgot/adding-labels/embed-code)
 Je kunt ook gebruikmaken van de [Combine-API](/docs/itsgot/combine-api).

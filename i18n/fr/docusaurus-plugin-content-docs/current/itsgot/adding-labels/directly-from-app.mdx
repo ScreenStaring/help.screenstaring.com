@@ -1,11 +1,11 @@
 ---
 description: Ajoutez une étiquette nutritionnelle en haut, en bas ou à un emplacement personnalisé de la description de votre produit Shopify avec le bouton Ajouter.
-sidebar_position: 2
+sidebar_position: 3
 ---
 
 import Link from '@site/src/components/ItsGot/Link';
 
-# Bouton Ajouter à la description du produit
+# Bouton Ajouter à la description
 
 Une étiquette nutritionnelle peut être ajoutée en haut, en bas ou à un emplacement personnalisé dans la description de votre produit.
 Vous pouvez définir l'emplacement par défaut sur la <Link path="/settings/edit">page des paramètres de votre compte</Link>.
@@ -30,8 +30,33 @@ L'étiquette sera insérée dans la description de votre produit. L'apparition d
 
 :::warning
 
-Veillez à ne pas supprimer le code d'intégration de l'étiquette lorsque vous modifiez la description du produit dans l'admin Shopify
+Veillez à ne pas supprimer le code d'intégration de l'étiquette lorsque vous modifiez la description du produit dans l'admin de votre boutique
 
 :::
 
 Vous pouvez aussi ajouter des étiquettes aux descriptions de vos produits lors de l'[importation de produits en masse](/docs/itsgot/importing-products).
+
+## Utiliser un emplacement personnalisé
+
+Un emplacement personnalisé utilise un sélecteur CSS ou XPath pour trouver un élément dans le HTML de la description de votre produit et **remplace le contenu de cet élément** par le code d'intégration de l'étiquette.
+
+Par exemple, si la description de votre produit utilise des onglets ou un accordéon avec un panneau dédié aux informations nutritionnelles :
+
+```html
+<div class="tabs">
+  <div id="description">
+    <p>Détails du produit...</p>
+  </div>
+  <div id="nutrition-facts"></div>
+</div>
+```
+
+Définissez l'emplacement personnalisé sur `#nutrition-facts` (un sélecteur CSS). Lorsque vous cliquez sur <kbd>Ajouter</kbd>, le code d'intégration de l'étiquette est placé à l'intérieur de `<div id="nutrition-facts">...</div>`, laissant le reste de votre description inchangé.
+
+Si vous préférez XPath, le sélecteur équivalent est `//div[@id='nutrition-facts']`.
+
+:::warning
+
+Comme le contenu de l'élément correspondant est remplacé, assurez-vous que votre sélecteur pointe vers un élément vide réservé à cet effet ou vers un élément dont vous souhaitez écraser le contenu. Si le sélecteur est invalide ou ne correspond à rien dans la description, l'étiquette ne sera pas ajoutée.
+
+:::

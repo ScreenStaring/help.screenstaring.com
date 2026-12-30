@@ -1,11 +1,11 @@
 ---
 description: "Agrega una etiqueta nutricional o de suplementos en la parte superior, inferior o una ubicación personalizada con CSS o XPath en la descripción de un producto de Shopify."
-sidebar_position: 2
+sidebar_position: 3
 ---
 
 import Link from '@site/src/components/ItsGot/Link';
 
-# Botón Agregar a la descripción del producto
+# Botón Agregar a la descripción
 
 Una etiqueta nutricional se puede agregar en la parte superior, en la parte inferior o en una ubicación personalizada de la descripción de tu producto.
 Puedes establecer la ubicación predeterminada en la <Link path="/settings/edit">página de configuración de tu cuenta</Link>.
@@ -30,8 +30,33 @@ La etiqueta se insertará en la descripción de tu producto. La etiqueta puede t
 
 :::warning
 
-Ten cuidado de no eliminar el código de inserción de la etiqueta cuando edites la descripción del producto en el administrador de Shopify
+Ten cuidado de no eliminar el código de inserción de la etiqueta cuando edites la descripción del producto en el panel de administración de tu tienda
 
 :::
 
 También puedes agregar a las descripciones de tus productos cuando [importas productos de forma masiva](/docs/itsgot/importing-products).
+
+## Usar una ubicación personalizada
+
+Una ubicación personalizada usa un selector CSS o XPath para encontrar un elemento dentro del HTML de la descripción de tu producto y **reemplaza el contenido de ese elemento** con el código de inserción de la etiqueta.
+
+Por ejemplo, si la descripción de tu producto usa pestañas o un acordeón con un panel dedicado para la información nutricional:
+
+```html
+<div class="tabs">
+  <div id="description">
+    <p>Detalles del producto...</p>
+  </div>
+  <div id="nutrition-facts"></div>
+</div>
+```
+
+Establece la ubicación personalizada en `#nutrition-facts` (un selector CSS). Al hacer clic en <kbd>Agregar</kbd>, el código de inserción de la etiqueta se coloca dentro de `<div id="nutrition-facts">...</div>`, dejando el resto de tu descripción sin cambios.
+
+Si prefieres XPath, el selector equivalente es `//div[@id='nutrition-facts']`.
+
+:::warning
+
+Dado que el contenido del elemento coincidente se reemplaza, asegúrate de que tu selector apunte a un elemento marcador de posición vacío o cuyo contenido quieras sobrescribir. Si el selector no es válido o no coincide con nada en la descripción, la etiqueta no se agregará.
+
+:::

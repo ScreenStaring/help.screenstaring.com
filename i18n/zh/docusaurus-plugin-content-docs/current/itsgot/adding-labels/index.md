@@ -14,12 +14,20 @@ sidebar_position: 1
 大多数 Shopify 用户推荐使用 Shopify 模版编辑器来添加营养成分标签。
 
 - [Shopify 模版编辑器](/docs/itsgot/adding-labels/shopify/theme-editor)
-- [“添加到产品描述”按钮](/docs/itsgot/adding-labels/directly-from-app)
+- [添加到描述按钮](/docs/itsgot/adding-labels/directly-from-app)
+- [复制并粘贴标签嵌入代码](/docs/itsgot/adding-labels/embed-code)
+- [通过向您的主题添加我们的 Liquid 代码片段自动显示](/docs/itsgot/adding-labels/shopify/liquid-snippet)
 
-## 标签嵌入代码
+## Tiendanube/Nuvemshop
+
+- [预定义主题位置](/docs/itsgot/adding-labels/tiendanube-nuvemshop/use-a-predefined-location)
+- [添加到描述按钮](/docs/itsgot/adding-labels/directly-from-app)
+- [复制并粘贴标签嵌入代码](/docs/itsgot/adding-labels/embed-code)
+
+## 复制并粘贴标签嵌入代码
 
 嵌入代码可用于在任意位置显示产品标签。
 
-- [标签嵌入代码](/docs/itsgot/adding-labels/embed-code)
+- [复制并粘贴标签嵌入代码](/docs/itsgot/adding-labels/embed-code)
 
 您也可以使用 [Combine API](/docs/itsgot/combine-api)。

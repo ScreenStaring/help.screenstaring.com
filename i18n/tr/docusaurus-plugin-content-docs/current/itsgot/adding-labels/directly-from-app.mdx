@@ -1,11 +1,11 @@
 ---
 description: "Bir Shopify ürün açıklamasının üstüne, altına veya özel bir CSS ya da XPath konumuna besin değerleri veya takviye bilgileri etiketini otomatik olarak ekleyin."
-sidebar_position: 2
+sidebar_position: 3
 ---
 
 import Link from '@site/src/components/ItsGot/Link';
 
-# Ürün Açıklamasına Ekle Düğmesi
+# Açıklamaya Ekle Düğmesi
 
 Bir besin değerleri etiketi ürün açıklamanızın üstüne, altına veya özel bir konumuna eklenebilir.
 Varsayılan konumu <Link path="/settings/edit">hesabınızın ayarlar sayfasında</Link> ayarlayabilirsiniz.
@@ -30,8 +30,33 @@ Etiket ürün açıklamanıza eklenecektir. Etiketin ürün sayfasında görünm
 
 :::warning
 
-Shopify yöneticisinde ürün açıklamasını düzenlerken etiketin yerleştirme kodunu silmemeye dikkat edin
+Mağazanızın yöneticisinde ürün açıklamasını düzenlerken etiketin yerleştirme kodunu silmemeye dikkat edin
 
 :::
 
 [Ürünleri toplu olarak içe aktarırken](/docs/itsgot/importing-products) de etiketleri ürün açıklamalarınıza ekleyebilirsiniz.
+
+## Özel Konum Kullanma
+
+Özel konum, ürün açıklamanızın HTML kodu içinde bir öğeyi bulmak için CSS veya XPath seçici kullanır ve **o öğenin içeriğini etiketin yerleştirme koduyla değiştirir**.
+
+Örneğin, ürün açıklamanız besin değerleri için ayrılmış bir panele sahip sekmeler veya bir akordeon kullanıyorsa:
+
+```html
+<div class="tabs">
+  <div id="description">
+    <p>Ürün detayları...</p>
+  </div>
+  <div id="nutrition-facts"></div>
+</div>
+```
+
+Özel konumu `#nutrition-facts` (bir CSS seçici) olarak ayarlayın. <kbd>Ekle</kbd> düğmesine tıkladığınızda, etiketin yerleştirme kodu `<div id="nutrition-facts">...</div>` içine yerleştirilir ve açıklamanızın geri kalanı değişmeden kalır.
+
+XPath tercih ederseniz eşdeğer seçici `//div[@id='nutrition-facts']` olur.
+
+:::warning
+
+Eşleşen öğenin içeriği değiştirildiği için seçicinizin boş bir yer tutucu öğeyi veya içeriğinin üzerine yazılmasını istediğiniz bir öğeyi işaret ettiğinden emin olun. Seçici geçersizse veya açıklamada hiçbir öğeyle eşleşmiyorsa etiket eklenmez.
+
+:::

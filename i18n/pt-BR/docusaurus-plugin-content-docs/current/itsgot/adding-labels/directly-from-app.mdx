@@ -1,11 +1,11 @@
 ---
 description: "Insira o rótulo nutricional no topo, na parte inferior ou em um local personalizado da descrição do produto direto pelo aplicativo It's Got."
-sidebar_position: 2
+sidebar_position: 3
 ---
 
 import Link from '@site/src/components/ItsGot/Link';
 
-# Botão Adicionar à Descrição do Produto
+# Botão Adicionar à Descrição
 
 Um rótulo pode ser adicionado no topo, na parte inferior ou em um local personalizado na descrição do seu produto.
 Você pode definir o local padrão na <Link path="/settings/edit">página de configurações da sua conta</Link>.
@@ -30,8 +30,33 @@ O rótulo será inserido na descrição do seu produto. Pode levar até 1 minuto
 
 :::warning
 
-Cuidado para não remover o código de incorporação do rótulo ao editar a descrição do produto no Admin da Shopify
+Cuidado para não remover o código de incorporação do rótulo ao editar a descrição do produto no admin da sua loja
 
 :::
 
 Você também pode adicionar às descrições dos seus produtos ao [importar produtos em massa](/docs/itsgot/importing-products).
+
+## Usando um Local Personalizado
+
+Um local personalizado usa um seletor CSS ou XPath para encontrar um elemento dentro do HTML da descrição do produto e **substitui o conteúdo desse elemento** pelo código de incorporação do rótulo.
+
+Por exemplo, se a descrição do seu produto usar abas ou um acordeão com um painel dedicado às informações nutricionais:
+
+```html
+<div class="tabs">
+  <div id="description">
+    <p>Detalhes do produto...</p>
+  </div>
+  <div id="nutrition-facts"></div>
+</div>
+```
+
+Defina o local personalizado como `#nutrition-facts` (um seletor CSS). Ao clicar em <kbd>Adicionar</kbd>, o código de incorporação do rótulo é colocado dentro de `<div id="nutrition-facts">...</div>`, deixando o restante da descrição inalterado.
+
+Se preferir XPath, o seletor equivalente é `//div[@id='nutrition-facts']`.
+
+:::warning
+
+Como o conteúdo do elemento correspondente é substituído, certifique-se de que seu seletor aponte para um elemento reservado vazio ou cujo conteúdo você deseja sobrescrever. Se o seletor for inválido ou não corresponder a nada na descrição, o rótulo não será adicionado.
+
+:::

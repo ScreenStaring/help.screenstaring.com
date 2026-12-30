@@ -1,11 +1,11 @@
 ---
 description: "Nährwert- oder Nahrungsergänzungsetikett automatisch oben, unten oder per CSS-/XPath-Selektor in eine Shopify-Produktbeschreibung einfügen."
-sidebar_position: 2
+sidebar_position: 3
 ---
 
 import Link from '@site/src/components/ItsGot/Link';
 
-# Schaltfläche „Zur Produktbeschreibung hinzufügen“
+# Schaltfläche Zur Beschreibung hinzufügen
 
 Ein Nährwertetikett kann oben, unten oder an einer benutzerdefinierten Position in der Beschreibung Ihres Produkts hinzugefügt werden.
 Sie können die Standardposition auf der <Link path="/settings/edit">Einstellungsseite Ihres Kontos</Link> festlegen.
@@ -29,8 +29,33 @@ Das Etikett wird in die Beschreibung Ihres Produkts eingefügt. Es kann bis zu e
 
 :::warning
 
-Achten Sie beim Bearbeiten der Produktbeschreibung im Shopify-Adminbereich darauf, den Einbettungscode des Etiketts nicht versehentlich zu entfernen
+Achten Sie beim Bearbeiten der Produktbeschreibung im Adminbereich Ihres Shops darauf, den Einbettungscode des Etiketts nicht versehentlich zu entfernen
 
 :::
 
 Sie können Etiketten auch dann zu Ihren Produktbeschreibungen hinzufügen, wenn Sie [Produkte gesammelt importieren](/docs/itsgot/importing-products).
+
+## Eine benutzerdefinierte Position verwenden
+
+Eine benutzerdefinierte Position verwendet einen CSS- oder XPath-Selektor, um ein Element im HTML der Produktbeschreibung zu finden, und **ersetzt den Inhalt dieses Elements** durch den Einbettungscode des Etiketts.
+
+Wenn Ihre Produktbeschreibung beispielsweise Tabs oder ein Akkordeon mit einem eigenen Bereich für Nährwertangaben verwendet:
+
+```html
+<div class="tabs">
+  <div id="description">
+    <p>Produktdetails...</p>
+  </div>
+  <div id="nutrition-facts"></div>
+</div>
+```
+
+Setzen Sie die benutzerdefinierte Position auf `#nutrition-facts` (einen CSS-Selektor). Wenn Sie auf <kbd>Hinzufügen</kbd> klicken, wird der Einbettungscode des Etiketts in `<div id="nutrition-facts">...</div>` eingefügt, während der Rest Ihrer Beschreibung unverändert bleibt.
+
+Wenn Sie XPath bevorzugen, lautet der entsprechende Selektor `//div[@id='nutrition-facts']`.
+
+:::warning
+
+Da der Inhalt des gefundenen Elements ersetzt wird, stellen Sie sicher, dass Ihr Selektor auf ein leeres Platzhalterelement oder ein Element verweist, dessen Inhalt überschrieben werden soll. Wenn der Selektor ungültig ist oder in der Beschreibung nichts findet, wird das Etikett nicht hinzugefügt.
+
+:::

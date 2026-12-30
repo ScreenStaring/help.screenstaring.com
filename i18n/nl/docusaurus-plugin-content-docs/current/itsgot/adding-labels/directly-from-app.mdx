@@ -1,11 +1,11 @@
 ---
 description: "Voeg automatisch een voedingswaarde- of supplementenlabel toe aan de bovenkant, onderkant of een aangepaste CSS- of XPath-locatie in een productbeschrijving."
-sidebar_position: 2
+sidebar_position: 3
 ---
 
 import Link from '@site/src/components/ItsGot/Link';
 
-# Knop Toevoegen aan productbeschrijving
+# Knop Toevoegen aan beschrijving
 
 Een voedingswaardelabel kan worden toegevoegd aan de bovenkant, onderkant of op een aangepaste locatie in de productbeschrijving.
 Je kunt de standaardlocatie instellen op de <Link path="/settings/edit">instellingenpagina van je account</Link>.
@@ -30,8 +30,33 @@ Het label wordt ingevoegd in de productbeschrijving. Het kan tot 1 minuut duren 
 
 :::warning
 
-Let op dat je de insluitcode van het label niet verwijdert wanneer je de productbeschrijving bewerkt in het Shopify-beheercentrum
+Let op dat je de insluitcode van het label niet verwijdert wanneer je de productbeschrijving bewerkt in het beheercentrum van je winkel
 
 :::
 
 Je kunt labels ook aan je productbeschrijvingen toevoegen wanneer je [producten bulksgewijs importeert](/docs/itsgot/importing-products).
+
+## Een aangepaste locatie gebruiken
+
+Een aangepaste locatie gebruikt een CSS- of XPath-selector om een element in de HTML van je productbeschrijving te vinden en **vervangt de inhoud van dat element** door de insluitcode van het label.
+
+Bijvoorbeeld als je productbeschrijving tabbladen of een accordeon gebruikt met een speciaal paneel voor voedingswaarden:
+
+```html
+<div class="tabs">
+  <div id="description">
+    <p>Productdetails...</p>
+  </div>
+  <div id="nutrition-facts"></div>
+</div>
+```
+
+Stel de aangepaste locatie in op `#nutrition-facts` (een CSS-selector). Wanneer je op <kbd>Toevoegen</kbd> klikt, wordt de insluitcode van het label geplaatst binnen `<div id="nutrition-facts">...</div>`, waardoor de rest van je beschrijving ongewijzigd blijft.
+
+Als je de voorkeur geeft aan XPath, is de equivalente selector `//div[@id='nutrition-facts']`.
+
+:::warning
+
+Omdat de inhoud van het gevonden element wordt vervangen, moet je ervoor zorgen dat je selector verwijst naar een leeg plaatshouder-element of een element waarvan je de inhoud wilt overschrijven. Als de selector ongeldig is of niets in de beschrijving overeenkomt, wordt het label niet toegevoegd.
+
+:::

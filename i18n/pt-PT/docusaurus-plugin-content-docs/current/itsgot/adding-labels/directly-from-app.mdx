@@ -1,11 +1,11 @@
 ---
 description: "Insira o rótulo nutricional no topo, na parte inferior ou numa localização personalizada da descrição do produto diretamente através da aplicação It's Got."
-sidebar_position: 2
+sidebar_position: 3
 ---
 
 import Link from '@site/src/components/ItsGot/Link';
 
-# Botão Adicionar à Descrição do Produto
+# Botão Adicionar à Descrição
 
 Um rótulo pode ser adicionado no topo, na parte inferior ou numa localização personalizada na descrição do seu produto.
 Pode definir a localização predefinida na <Link path="/settings/edit">página de definições da sua conta</Link>.
@@ -30,8 +30,33 @@ O rótulo será inserido na descrição do seu produto. Pode demorar até 1 minu
 
 :::warning
 
-Tenha o cuidado de não remover o código de incorporação do rótulo ao editar a descrição do produto no Admin da Shopify
+Tenha o cuidado de não remover o código de incorporação do rótulo ao editar a descrição do produto no admin da sua loja
 
 :::
 
 Também pode adicionar rótulos às descrições dos seus produtos ao [importar produtos em massa](/docs/itsgot/importing-products).
+
+## Utilizar um Local Personalizado
+
+Um local personalizado utiliza um seletor CSS ou XPath para encontrar um elemento dentro do HTML da descrição do produto e **substitui o conteúdo desse elemento** pelo código de incorporação do rótulo.
+
+Por exemplo, se a descrição do seu produto utilizar separadores ou um acordeão com um painel dedicado à informação nutricional:
+
+```html
+<div class="tabs">
+  <div id="description">
+    <p>Detalhes do produto...</p>
+  </div>
+  <div id="nutrition-facts"></div>
+</div>
+```
+
+Defina o local personalizado como `#nutrition-facts` (um seletor CSS). Ao clicar em <kbd>Adicionar</kbd>, o código de incorporação do rótulo é colocado dentro de `<div id="nutrition-facts">...</div>`, deixando o restante da descrição inalterado.
+
+Se preferir XPath, o seletor equivalente é `//div[@id='nutrition-facts']`.
+
+:::warning
+
+Como o conteúdo do elemento correspondente é substituído, certifique-se de que o seu seletor aponta para um elemento marcador de posição vazio ou cujo conteúdo pretende substituir. Se o seletor for inválido ou não corresponder a nada na descrição, o rótulo não será adicionado.
+
+:::

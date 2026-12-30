@@ -14,12 +14,20 @@ Shopifyをご利用の場合は、当社の [Nutrition Facts Shopifyアプリ](h
 ほとんどのShopifyユーザーには、Shopifyテーマエディタを使用して栄養成分表示ラベルを追加することをお勧めします。
 
 - [Shopifyテーマエディタ](/docs/itsgot/adding-labels/shopify/theme-editor)
-- [「商品説明に追加」ボタン](/docs/itsgot/adding-labels/directly-from-app)
+- [説明に追加ボタン](/docs/itsgot/adding-labels/directly-from-app)
+- [ラベル埋め込みコードをコピーして貼り付ける](/docs/itsgot/adding-labels/embed-code)
+- [テーマにLiquidスニペットを追加して自動的に表示する](/docs/itsgot/adding-labels/shopify/liquid-snippet)
 
-## ラベル埋め込みコード
+## Tiendanube/Nuvemshop
+
+- [定義済みのテーマ位置](/docs/itsgot/adding-labels/tiendanube-nuvemshop/use-a-predefined-location)
+- [説明に追加ボタン](/docs/itsgot/adding-labels/directly-from-app)
+- [ラベル埋め込みコードをコピーして貼り付ける](/docs/itsgot/adding-labels/embed-code)
+
+## ラベル埋め込みコードをコピーして貼り付ける
 
 埋め込みコードを使用すると、商品のラベルを任意の場所に表示できます。
 
-- [ラベル埋め込みコード](/docs/itsgot/adding-labels/embed-code)
+- [ラベル埋め込みコードをコピーして貼り付ける](/docs/itsgot/adding-labels/embed-code)
 
 また、[Combine API](/docs/itsgot/combine-api) を使用することもできます。

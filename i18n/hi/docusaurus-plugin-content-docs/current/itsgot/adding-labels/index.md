@@ -14,11 +14,19 @@ sidebar_position: 1
 अधिकांश Shopify उपयोगकर्ताओं को पोषण लेबल जोड़ने के लिए Shopify थीम एडिटर का उपयोग करना चाहिए।
 
 - [Shopify थीम एडिटर](/docs/itsgot/adding-labels/shopify/theme-editor)
-- [उत्पाद के विवरण में जोड़ें बटन](/docs/itsgot/adding-labels/directly-from-app)
+- [विवरण में जोड़ें बटन](/docs/itsgot/adding-labels/directly-from-app)
+- [लेबल एम्बेड कोड कॉपी और पेस्ट करें](/docs/itsgot/adding-labels/embed-code)
+- [हमारा Liquid स्निपेट अपनी थीम में जोड़कर स्वचालित रूप से](/docs/itsgot/adding-labels/shopify/liquid-snippet)
 
-## लेबल एम्बेड कोड
+## Tiendanube/Nuvemshop
+
+- [पूर्वनिर्धारित थीम स्थान](/docs/itsgot/adding-labels/tiendanube-nuvemshop/use-a-predefined-location)
+- [विवरण में जोड़ें बटन](/docs/itsgot/adding-labels/directly-from-app)
+- [लेबल एम्बेड कोड कॉपी और पेस्ट करें](/docs/itsgot/adding-labels/embed-code)
+
+## लेबल एम्बेड कोड कॉपी और पेस्ट करें
 
 किसी उत्पाद के लेबल को कहीं भी प्रदर्शित करने के लिए एम्बेड कोड का उपयोग किया जा सकता है।
 
-- [लेबल एम्बेड कोड](/docs/itsgot/adding-labels/embed-code)
+- [लेबल एम्बेड कोड कॉपी और पेस्ट करें](/docs/itsgot/adding-labels/embed-code)
 आप [Combine API](/docs/itsgot/combine-api) का भी उपयोग कर सकते हैं।

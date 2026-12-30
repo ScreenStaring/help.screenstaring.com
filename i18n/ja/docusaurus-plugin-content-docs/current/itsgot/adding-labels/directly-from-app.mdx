@@ -1,11 +1,11 @@
 ---
 description: "栄養成分表示ラベルや Supplement Facts ラベルを、Shopify商品の説明欄の上部、下部、またはカスタムCSS・XPathセレクタで指定した場所に自動追加します。"
-sidebar_position: 2
+sidebar_position: 3
 ---
 
 import Link from '@site/src/components/ItsGot/Link';
 
-# 「商品説明に追加」ボタン
+# 説明に追加ボタン
 
 栄養成分表示ラベルは、商品説明の上部、下部、またはカスタム位置に追加できます。
 デフォルトの位置は<Link path="/settings/edit">アカウントの設定ページ</Link>で設定できます。
@@ -29,8 +29,33 @@ import Link from '@site/src/components/ItsGot/Link';
 
 :::warning
 
-Shopify管理画面で商品説明を編集する際は、誤ってラベルの埋め込みコードを削除しないようご注意ください。
+ストアの管理画面で商品説明を編集する際は、誤ってラベルの埋め込みコードを削除しないようご注意ください。
 
 :::
 
 [商品を一括インポート](/docs/itsgot/importing-products)する際にも、商品説明にラベルを追加できます。
+
+## カスタム位置を使用する
+
+カスタム位置では、CSSセレクタまたはXPathセレクタを使用して商品説明HTML内の要素を検索し、**その要素の内容をラベルの埋め込みコードに置き換えます**。
+
+たとえば、商品説明にタブやアコーディオンがあり、栄養成分表示専用のパネルが用意されている場合：
+
+```html
+<div class="tabs">
+  <div id="description">
+    <p>商品の詳細...</p>
+  </div>
+  <div id="nutrition-facts"></div>
+</div>
+```
+
+カスタム位置に `#nutrition-facts`（CSSセレクタ）を設定します。<kbd>追加</kbd>をクリックすると、ラベルの埋め込みコードが `<div id="nutrition-facts">...</div>` 内に配置され、説明の残りの部分は変更されません。
+
+XPathを使用する場合、同等のセレクタは `//div[@id='nutrition-facts']` です。
+
+:::warning
+
+一致した要素の内容が置き換えられるため、セレクタが空のプレースホルダー要素、または内容を上書きしてもよい要素を指していることを確認してください。セレクタが無効であるか、説明内のどの要素にも一致しない場合、ラベルは追加されません。
+
+:::

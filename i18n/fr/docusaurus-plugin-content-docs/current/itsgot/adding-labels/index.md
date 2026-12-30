@@ -14,11 +14,19 @@ Si vous utilisez Shopify, installez notre [application Shopify Nutrition Facts](
 La majorité des utilisateurs de Shopify devraient utiliser l'éditeur de thème Shopify pour ajouter les étiquettes nutritionnelles.
 
 - [Éditeur de thème Shopify](/docs/itsgot/adding-labels/shopify/theme-editor)
-- [Bouton Ajouter à la description du produit](/docs/itsgot/adding-labels/directly-from-app)
+- [Bouton Ajouter à la description](/docs/itsgot/adding-labels/directly-from-app)
+- [Copier et coller le code d'intégration de l'étiquette](/docs/itsgot/adding-labels/embed-code)
+- [Automatiquement en ajoutant notre extrait Liquid à votre thème](/docs/itsgot/adding-labels/shopify/liquid-snippet)
 
-## Code d'intégration de l'étiquette
+## Tiendanube/Nuvemshop
+
+- [Emplacement prédéfini du thème](/docs/itsgot/adding-labels/tiendanube-nuvemshop/use-a-predefined-location)
+- [Bouton Ajouter à la description](/docs/itsgot/adding-labels/directly-from-app)
+- [Copier et coller le code d'intégration de l'étiquette](/docs/itsgot/adding-labels/embed-code)
+
+## Copier et coller le code d'intégration de l'étiquette
 
 Le code d'intégration peut être utilisé pour faire apparaître l'étiquette d'un produit n'importe où.
 
-- [Code d'intégration de l'étiquette](/docs/itsgot/adding-labels/embed-code)
+- [Copier et coller le code d'intégration de l'étiquette](/docs/itsgot/adding-labels/embed-code)
 Vous pouvez aussi utiliser la [Combine API](/docs/itsgot/combine-api).
